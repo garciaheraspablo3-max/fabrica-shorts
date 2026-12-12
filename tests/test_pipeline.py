@@ -65,6 +65,16 @@ class TestGuion(unittest.TestCase):
         self.assertIsNone(plan["escenas"][0]["recorte"])
 
 
+class TestTexto(unittest.TestCase):
+    def test_no_parte_palabras(self):
+        import textwrap
+        for t in ["SIGUE EL LANZAGUISANTES", "UN DISPARO CADA ~1,5 S", "100 SOLES. ¿POR QUÉ PRIMERO?"]:
+            n = -(-len(t) // 20)
+            lineas = textwrap.wrap(t, max(max(len(w) for w in t.split()), -(-len(t) // n)), break_long_words=False)
+            self.assertEqual(" ".join(lineas), t)
+            self.assertTrue(all(len(x) > 2 for x in lineas), lineas)
+
+
 class TestPunteaPunta(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

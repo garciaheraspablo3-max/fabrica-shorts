@@ -201,7 +201,8 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
         if e.get("texto", "").strip():
             limpio = _limpio(e["texto"]).upper()
             n_lineas = -(-len(limpio) // d["max_caracteres"])
-            tx = "\\N".join(textwrap.wrap(limpio, -(-len(limpio) // n_lineas)))  # líneas equilibradas (sin palabra suelta)
+            ancho = max(max(len(w) for w in limpio.split()), -(-len(limpio) // n_lineas))   # nunca se parte una palabra
+            tx = "\\N".join(textwrap.wrap(limpio, ancho, break_long_words=False))  # líneas equilibradas
             lineas.append(f"Dialogue: 0,{_t(t['t0'] + 0.2)},{_t(t['t0'] + t['dur'] - 0.1)},Destacado,,0,0,0,,{tx}")
             n += 1
         palabras = por_indice.get(e["indice"], {}).get("palabras", [])
