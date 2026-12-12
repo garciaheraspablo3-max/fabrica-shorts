@@ -245,13 +245,16 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
             (palabras_intro if base + w["inicio"] < fin_intro else palabras_resto).append({"texto": w["texto"], "ini": base + w["inicio"], "fin": base + w["fin"], "escena": e["indice"]})
     # --- subtítulos de la intro: aparecen palabra a palabra (efecto "máquina de escribir" con pop), en una franja pequeña bajo la planta
     bloques = trocear([{"texto": w["texto"], "inicio": w["ini"], "fin": w["fin"]} for w in palabras_intro], 5, 22)
-    for bloque in bloques:
+    for b, bloque in enumerate(bloques):
         for k, w in enumerate(bloque):
             ini = w["inicio"]
-            fin = bloque[k + 1]["inicio"] if k + 1 < len(bloque) else fin_intro
-            fin = min(fin, fin_intro)
-            if bloque is bloques[-1] and k == len(bloque) - 1:
+            if k + 1 < len(bloque):
+                fin = bloque[k + 1]["inicio"]
+            elif b + 1 < len(bloques):
+                fin = min(bloques[b + 1][0]["inicio"], w["fin"] + 0.5)   # el bloque siguiente empieza limpio
+            else:
                 fin = fin_intro
+            fin = min(fin, fin_intro)
             previo = " ".join(_limpio(x["texto"]).upper() for x in bloque[:k])
             nuevo = _limpio(w["texto"]).upper()
             txt = (previo + " " if previo else "") + POP_REVELA + f"{{\\c{_ass_color(s['color_resalte'])}}}" + nuevo

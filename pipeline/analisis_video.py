@@ -177,7 +177,13 @@ def _num(nombre: str) -> int:
 
 
 def _trabajo(args):
-    ruta, nombre, destino, ocr = args
+    ruta, nombre, destino, ocr = args[:4]
+    if len(args) > 4 and args[4]:
+        c = detectar_cortes(Path(ruta), args[4])
+        Path(destino).mkdir(parents=True, exist_ok=True)
+        guardar_json({"video": nombre, "umbral": args[4], "cortes": c, "n_cortes": len(c), "duracion": inspeccionar(Path(ruta))["duracion"]},
+                     Path(destino) / f"{slug(Path(nombre).stem)}-cortes.json")
+        return {"video": nombre, "solo_cortes": True}
     return analizar(Path(ruta), nombre, Path(destino), ocr)
 
 
@@ -211,6 +217,7 @@ def main(argv=None):
     p.add_argument("--video")
     p.add_argument("--salida", default="salida/referencias")
     p.add_argument("--sin-ocr", action="store_true")
+    p.add_argument("--solo-cortes", type=float, metavar="UMBRAL", help="solo detectar cortes con este umbral de ffmpeg (0.05 = muy sensible)")
     p.add_argument("--local")
     p.add_argument("--solo", type=int, help="analizar solo el vídeo número N de la carpeta")
     a = p.parse_args(argv)
@@ -230,10 +237,10 @@ def main(argv=None):
     trabajos = []
     for it in vids:
         f = fuente.descargar(ruta, it["name"], Path("trabajo/referencias"))
-        trabajos.append((str(f), it["name"], str(out), not a.sin_ocr))
+        trabajos.append((str(f), it["name"], str(out), not a.sin_ocr, a.solo_cortes))
     log(f"{len(trabajos)} referencias descargadas; analizando…")
     res = [_trabajo(t) for t in trabajos]
-    if res:
+    if res and not a.solo_cortes:
         (out / (f"resumen-{a.solo}.md" if a.solo else "resumen.md")).write_text(resumen_md(res), encoding="utf-8")
         log(f"listo: {[r['video'] for r in res]}")
 
