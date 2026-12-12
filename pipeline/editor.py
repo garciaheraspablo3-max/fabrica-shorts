@@ -16,7 +16,7 @@ if __package__ in (None, ""):
 
 from pipeline.comun import canal as cfg_canal
 from pipeline.comun import cargar_ajustes, ejecutar, guardar_json, leer_json, log
-from pipeline.inspeccion import inspeccionar
+from pipeline.inspeccion import area_util, inspeccionar
 
 PUNTUACION = (".", ",", ";", ":", "!", "?", "…")
 
@@ -64,14 +64,18 @@ def renderizar_escena(e: dict, tiempo: dict, rutas: dict, ajustes: dict, canal: 
     clip = e.get("clip")
     ruta_clip = rutas.get(clip["archivo"]) if clip else None
     sin_clip = not ruta_clip
+    area = None
     if sin_clip:
         entradas += ["-f", "lavfi", "-t", f"{dur}", "-i", f"color=c=0x16213e:s={W}x{H}:r={FPS}"]
         filtros.append(f"[0:v]setsar=1,format=yuv420p[b0]")
     else:
         ex = canal.get("encuadre_x", 0.5)
+        aw, ah, ax, ay = area_util(ruta_clip, clip["inicio"])
+        area = [aw, ah, ax, ay]
         entradas += ["-ss", f"{clip['inicio']}", "-i", ruta_clip]
         filtros.append(
-            f"[0:v]fps={FPS},crop=w='min(iw\\,ih*9/16)':h='min(ih\\,iw*16/9)':x='(iw-ow)*{ex}':y='(ih-oh)/2',"
+            f"[0:v]fps={FPS},crop={aw}:{ah}:{ax}:{ay},"
+            f"crop=w='min(iw\\,ih*9/16)':h='min(ih\\,iw*16/9)':x='(iw-ow)*{ex}':y='(ih-oh)/2',"
             f"scale={W}:{H}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration={dur + 1}[b0]")
     actual = "b0"
     if e.get("zoom"):
@@ -108,7 +112,8 @@ def renderizar_escena(e: dict, tiempo: dict, rutas: dict, ajustes: dict, canal: 
         if disponible < dur - 0.05:
             problemas.append({"nivel": "aviso", "msg": f"Escena {e['nombre']}: el clip solo tiene {max(disponible,0):.1f}s desde inicio={clip['inicio']} "
                                                        f"y la escena dura {dur:.1f}s; se congela el último fotograma."})
-    return {"archivo": str(salida), "sin_clip": sin_clip, "huecos": huecos}
+    return {"archivo": str(salida), "sin_clip": sin_clip, "huecos": huecos, "area": area,
+            "clip": (clip["archivo"] if clip else None), "tramo": ([clip["inicio"], clip["inicio"] + dur] if clip else None)}
 
 
 # --------------------------------------------------------------- subtítulos ---
@@ -289,6 +294,8 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
         if t["alargada_s"] > 0.05:
             log(f"  Escena {e['nombre']}: alargada {t['alargada_s']:.1f}s para que quepa la voz")
         escenas.append(renderizar_escena(e, t, rutas, aj, canal, tmp, problemas))
+        x = escenas[-1]
+        log(f"  CLIP usado en {e['nombre']}: {x['clip']} {x['tramo'][0]:.1f}-{x['tramo'][1]:.1f} s, área de juego (sin barras negras) {x['area']}" if x["clip"] and x["area"] else f"  {e['nombre']}: sin clip")
         if escenas[-1]["sin_clip"]:
             problemas.append({"nivel": "error", "msg": f"Escena {e['nombre']}: sin clip de gameplay (fondo de relleno)."})
     lista = tmp / "lista.txt"
@@ -327,6 +334,7 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
 
     info = {"salida": str(salida), "duracion_montaje": total, "duracion_guion": plan["duracion"],
             "tiempos": tiempos, "subtitulos": n_subs, "escenas_sin_clip": [e["nombre"] for e, x in zip(plan["escenas"], escenas) if x["sin_clip"]],
+            "clips": [{"escena": e["nombre"], "archivo": x["clip"], "tramo": x["tramo"], "area_juego": x["area"]} for e, x in zip(plan["escenas"], escenas)],
             "logo_aplicado": bool(ruta_logo), "efectos_de_sonido": len(efectos), "voces": len(voces),
             "musica": bool(res.get("musica")), "problemas": problemas}
     guardar_json(info, trabajo / "montaje.json")

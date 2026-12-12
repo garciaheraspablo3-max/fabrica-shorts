@@ -32,7 +32,8 @@ canales:
     # Música de fondo: archivo de la carpeta 'musica' (si no existe, no se pone música).
     musica_archivo: wii-party-soundtrack.opus
     otras_carpetas: [referencias]   # carpetas que existen en Drive y el sistema no usa
-    encuadre_x: 0.5        # 0 = izquierda, 0.5 = centro, 1 = derecha (recorte vertical)
+    # 0 = izquierda, 0.5 = centro, 1 = derecha del área de juego. 0.27 deja las columnas de plantas (lado izquierdo) a la vista.
+    encuadre_x: 0.27
     prefijo_release: pvz
 
   gta-comparaciones:

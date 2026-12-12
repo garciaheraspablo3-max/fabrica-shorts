@@ -58,7 +58,7 @@ jobs:
           DESDE: ${{ inputs.desde }}
           MOTOR: ${{ inputs.motor_voz }}
         run: |
-          ARGS=(pvz --guion "$GUION" --motor-voz "$MOTOR" --trabajo "trabajo/pvz" --registrar-progreso)
+          ARGS=(pvz --prerelease --guion "$GUION" --motor-voz "$MOTOR" --trabajo "trabajo/pvz" --registrar-progreso)
           if [ -n "$DESDE" ]; then ARGS+=(--desde "$DESDE"); fi
           python pipeline/fabrica.py "${ARGS[@]}"
 

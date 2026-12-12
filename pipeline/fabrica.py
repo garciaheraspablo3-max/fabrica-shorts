@@ -43,7 +43,7 @@ def _estado(trabajo: Path) -> dict:
 
 
 def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, motor_voz: str | None,
-                   sin_release: bool, desde: str | None, progreso: bool) -> int:
+                   sin_release: bool, desde: str | None, progreso: bool, prerelease: bool = False) -> int:
     cfg = cfg_canal(canal)
     trabajo.mkdir(parents=True, exist_ok=True)
     fuente = abrir_fuente(local, None)
@@ -93,6 +93,9 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
     largas = [f"{plan['escenas'][t['indice']]['nombre']} (+{t['alargada_s']:.1f} s)" for t in montaje["tiempos"] if t["alargada_s"] > 0.05]
     if largas:
         md += f"\n- Escenas alargadas porque la voz no cabía: {', '.join(largas)}\n"
+    md += "\n**Clips de entrada/ usados:**\n" + "".join(
+        f"- {c['escena']}: `{c['archivo']}` {c['tramo'][0]:.1f}–{c['tramo'][1]:.1f} s (área de juego sin barras negras: {c['area_juego']})\n"
+        for c in montaje["clips"] if c["archivo"])
     md += f"\n- Escenas: {len(plan['escenas'])} · duración montada: {montaje['duracion_montaje']:.1f} s · voz: {leer_json(trabajo/'voz.json')['motor']}\n"
     (trabajo / "calidad.md").write_text(md, encoding="utf-8")
     log(md)
@@ -105,7 +108,7 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
     if not sin_release:
         notas = f"Estado: **{res['estado'].upper()}**\n\n{md}"
         url = release.publicar(titulo, titulo, [salida.rename(trabajo / f"{titulo}.mp4"), trabajo / "calidad.md"], notas,
-                               prerelease=res["estado"] == "revisar")
+                               prerelease=prerelease or res["estado"] == "revisar")
         md += f"\nRelease: {url}\n"
         estado["hechas"].append("release")
         guardar_json(estado, trabajo / "estado.json")
@@ -127,11 +130,12 @@ def main(argv=None):
     p.add_argument("--local", help="directorio con estructura de Drive (pruebas)")
     p.add_argument("--motor-voz", choices=["edge", "piper", "prueba"])
     p.add_argument("--sin-release", action="store_true")
+    p.add_argument("--prerelease", action="store_true", help="subir siempre como pre-release")
     p.add_argument("--desde", choices=ETAPAS, help="repetir desde esta etapa")
     p.add_argument("--registrar-progreso", action="store_true", help="añadir el informe a PROGRESO.md")
     a = p.parse_args(argv)
     trabajo = Path(a.trabajo or f"trabajo/{a.canal}-{Path(a.guion).stem}")
-    raise SystemExit(ejecutar_short(a.canal, a.guion, trabajo, a.local, a.motor_voz, a.sin_release, a.desde, a.registrar_progreso))
+    raise SystemExit(ejecutar_short(a.canal, a.guion, trabajo, a.local, a.motor_voz, a.sin_release, a.desde, a.registrar_progreso, a.prerelease))
 
 
 if __name__ == "__main__":

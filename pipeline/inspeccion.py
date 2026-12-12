@@ -63,6 +63,18 @@ def inspeccionar(ruta) -> dict:
     return info
 
 
+def area_util(ruta, inicio: float = 0.0, segundos: float = 8.0) -> tuple[int, int, int, int]:
+    """(ancho, alto, x, y) del área sin barras negras, con cropdetect sobre un tramo del vídeo (la más repetida)."""
+    import re
+    r = ejecutar(["ffmpeg", "-v", "info", "-ss", f"{max(inicio, 0):.2f}", "-t", f"{segundos}", "-i", ruta,
+                  "-vf", "fps=3,cropdetect=limit=24:round=2:reset=0", "-f", "null", "-"], check=False)
+    cs = re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", r.stderr or "")
+    if not cs:
+        v = inspeccionar(ruta)["video"]
+        return v["ancho"], v["alto"], 0, 0
+    return tuple(int(x) for x in max(set(cs), key=cs.count))
+
+
 def resumen(info: dict) -> str:
     v, a = info["video"], info["audio"]
     vtxt = f"{v['codec']} {v['ancho']}x{v['alto']} {v['fps']}fps" if v else "sin vídeo"
