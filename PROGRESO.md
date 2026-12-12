@@ -55,6 +55,80 @@ Faltan 4 recursos y hay un problema de contenido:
 ## Informes automáticos
 <!-- INFORMES -->
 
+#### 2026-12-12 21:27 UTC
+
+### pvz-001-lanzaguisantes: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 38 s | ✅ | 38.00 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ✅ | 38.00 s |
+| El audio no está en silencio | ✅ | volumen medio -18.1 dB, máximo -0.9 dB |
+| El audio no satura | ✅ | máximo -0.9 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 109/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 98/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 73 subtítulos |
+| Ningún tramo usa una pantalla de pausa/menú | ✅ | 5 tramos revisados con OCR |
+| Máximo 2 golpes de zoom | ✅ | 1 golpes |
+| Sin movimiento de cámara repetido en escenas seguidas | ✅ | golpe; paneo; zoom-entrada; zoom-salida; quieta |
+| Sin transición repetida en cortes seguidos | ✅ | deslizar-izquierda; circulo; pixelar; barrido |
+| Encuadres alternados (no siempre el mismo) | ✅ | acercamiento; general; lateral; acercamiento; general |
+| Texto principal arriba y subtítulos abajo (nada en el centro) | ✅ | texto principal desde y=192, banda de subtítulos y=[1480, 1790] |
+| Cada sonido tiene su hora exacta | ✅ | 14 sonidos con hora |
+| Los efectos no tapan la voz | ✅ | pico efectos -15.6 dB, pico voz -7.1 dB |
+
+**Edición aplicada por escena:**
+
+| Escena | Clip (entrada/) y tramo | Encuadre | Movimiento | Zoom (inicio–fin, escala, centro) | Transición de entrada |
+|---|---|---|---|---|---|
+| GANCHO | `Gameplay Nivel Día.mp4` 7.0–14.3 s | acercamiento | golpe | 0.3–1.3 s ×1.20 planta (golpe) · planta en lienzo 0.50,0.54 | — |
+| DATO 1 | `Nivel.1-4Dia.mp4` 104.0–112.3 s | general | paneo | — · planta en lienzo 0.27,0.45 | deslizar-izquierda |
+| HUMOR | `Gameplay Nivel Piscina.mp4` 4.0–12.3 s | lateral | zoom-entrada | — · planta en lienzo 0.30,0.90 | circulo |
+| DATO 2 | `Gameplay Nivel Piscina3.mp4` 0.0–8.3 s | acercamiento | zoom-salida | — · planta en lienzo 0.50,0.35 | pixelar |
+| CIERRE | `Gameplay Nivel Piscina2.mp4` 10.0–17.0 s | general | quieta | — · planta en lienzo 0.26,0.68 | barrido |
+
+**Sonidos (hora exacta desde el inicio de su escena y del vídeo):**
+
+| Escena | Sonido | t escena | t vídeo | Vol. guion | Motivo |
+|---|---|---|---|---|---|
+| GANCHO | funny-whoosh-sfx.mp3 | 0.25 s | 0.25 s | auto | coincide con el golpe de zoom (t=0.30 s de la escena) |
+| GANCHO | pop-sfx.mp3 | 0.48 s | 0.48 s | 100.0 | coincide con el golpe de zoom (t=0.30 s de la escena) (desplazado 0,18 s para no solaparse con otro efecto) |
+| DATO 1 | transition.mp3 | -0.05 s | 6.95 s | auto | arranca justo antes del corte (transición) |
+| DATO 1 | pop-sfx.mp3 | 0.50 s | 7.50 s | auto | coincide con la aparición del recorte/ficha/meme |
+| DATO 1 | minecraft-hit.mp3 | 0.20 s | 7.20 s | 60.0 | coincide con la aparición del texto principal |
+| DATO 1 | whoosh.mp3 | 0.68 s | 7.68 s | 70.0 | coincide con la aparición del recorte/ficha/meme (desplazado 0,18 s para no solaparse con otro efecto) |
+| HUMOR | transition-sfx.mp3 | -0.05 s | 14.95 s | auto | arranca justo antes del corte (transición) |
+| HUMOR | vine-boom.mp3 | 0.20 s | 15.20 s | 80.0 | coincide con la aparición del texto principal |
+| DATO 2 | whoosh.mp3 | -0.05 s | 22.95 s | auto | arranca justo antes del corte (transición) |
+| DATO 2 | money-sound-effect.mp3 | 0.20 s | 23.20 s | 50.0 | coincide con la aparición del texto principal |
+| DATO 2 | minecraft-eat.mp3 | 6.80 s | 29.80 s | 50.0 | cerca del final de la escena |
+| CIERRE | whoosh-sfx-2.mp3 | -0.05 s | 30.95 s | auto | arranca justo antes del corte (transición) |
+| CIERRE | roblox-dead-ohhh.mp3 | 0.20 s | 31.20 s | 60.0 | coincide con la aparición del texto principal |
+| CIERRE | bruh.mp3 | 5.80 s | 36.80 s | 50.0 | cerca del final de la escena |
+
+**Revisión de pausas/menús (OCR) en cada tramo:**
+
+- GANCHO · `Gameplay Nivel Día.mp4` 7.0–14.7 s: sin pausa
+- DATO 1 · `Nivel.1-4Dia.mp4` 104.0–112.7 s: sin pausa
+- HUMOR · `Gameplay Nivel Piscina.mp4` 4.0–12.7 s: sin pausa
+- DATO 2 · `Gameplay Nivel Piscina3.mp4` 2.0–10.7 s: pausa detectada en t=[9.5]; tramo cambiado a 0-9 s (sin comprobar que se vea la planta)
+- CIERRE · `Gameplay Nivel Piscina2.mp4` 10.0–17.3 s: sin pausa
+
+Mezcla: pico de voz -7.1 dB · pico de efectos tras bajar con la voz -15.6 dB.
+
+- Escenas: 5 · duración montada: 38.0 s · voz: edge
+
+BORRADOR (no publicado en el Release del Short): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-12 21:20 UTC
 
 ### pvz-001-lanzaguisantes: ✅ OK
