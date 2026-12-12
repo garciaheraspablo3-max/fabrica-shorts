@@ -111,10 +111,13 @@ jobs:
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          python pipeline/analisis_video.py --canal pvz --ruta referencias/shorts-ejemplo --salida salida/referencias
+          export OMP_THREAD_LIMIT=1
           gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
-          gh release upload informes-sistema salida/referencias/*.png salida/referencias/*.json salida/referencias/resumen.md --clobber
-          mv salida/referencias/resumen.md salida/referencias/analisis-referencias.md || true
+          for n in 1 2 3 4 5 6 7 8 9 10 11 12 13; do
+            echo "== referencia $n"
+            timeout 420 python pipeline/analisis_video.py --canal pvz --ruta referencias/shorts-ejemplo --salida salida/referencias --solo $n || echo "FALLO en $n"
+            gh release upload informes-sistema salida/referencias/* --clobber || true
+          done
 
       - name: Comprobar guion (sin renderizar)
         if: inputs.guion != ''

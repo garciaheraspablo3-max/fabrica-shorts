@@ -110,7 +110,7 @@ def texto_en_pantalla(video: Path, dur: float, cada: float = 1.5) -> list[dict]:
     with tempfile.TemporaryDirectory() as t:
         ejecutar(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf", f"fps=1/{cada},scale=540:-2", f"{t}/f_%04d.png"])
         for i, f in enumerate(sorted(Path(t).glob("f_*.png"))):
-            r = subprocess.run(["tesseract", str(f), "stdout", "--psm", "11", "-l", "spa+eng", "tsv"], capture_output=True, text=True)
+            r = subprocess.run(["tesseract", str(f), "stdout", "--psm", "11", "-l", "eng", "tsv"], capture_output=True, text=True)
             if r.returncode != 0:
                 r = subprocess.run(["tesseract", str(f), "stdout", "--psm", "11", "tsv"], capture_output=True, text=True)
             H = Image.open(f).height
@@ -207,6 +207,7 @@ def main(argv=None):
     p.add_argument("--salida", default="salida/referencias")
     p.add_argument("--sin-ocr", action="store_true")
     p.add_argument("--local")
+    p.add_argument("--solo", type=int, help="analizar solo el vídeo número N de la carpeta")
     a = p.parse_args(argv)
     out = Path(a.salida)
     if a.video:
@@ -219,15 +220,17 @@ def main(argv=None):
     ruta = f"{c['carpeta']}/{a.ruta}"
     vids = [i for i in fuente.listar(ruta) if not i["is_dir"] and i["name"].lower().endswith((".mp4", ".webm", ".mov"))]
     vids.sort(key=lambda i: int(re.findall(r"\d+", i["name"])[-1]) if re.findall(r"\d+", i["name"]) else 0)
+    if a.solo:
+        vids = [i for i in vids if re.findall(r"\d+", i["name"]) and int(re.findall(r"\d+", i["name"])[-1]) == a.solo]
     trabajos = []
     for it in vids:
         f = fuente.descargar(ruta, it["name"], Path("trabajo/referencias"))
         trabajos.append((str(f), it["name"], str(out), not a.sin_ocr))
     log(f"{len(trabajos)} referencias descargadas; analizando…")
-    with Pool(4) as pool:
-        res = pool.map(_trabajo, trabajos, chunksize=1)
-    (out / "resumen.md").write_text(resumen_md(res), encoding="utf-8")
-    log((out / "resumen.md").read_text(encoding="utf-8")[:6000])
+    res = [_trabajo(t) for t in trabajos]
+    if res:
+        (out / (f"resumen-{a.solo}.md" if a.solo else "resumen.md")).write_text(resumen_md(res), encoding="utf-8")
+        log(f"listo: {[r['video'] for r in res]}")
 
 
 if __name__ == "__main__":
