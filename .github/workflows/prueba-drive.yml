@@ -1,0 +1,84 @@
+name: Prueba de Drive (Etapa 1)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ruta:
+        description: "Carpeta de Drive de la que descargar el archivo de prueba"
+        default: "PvZ/entrada"
+      archivo:
+        description: "Nombre del archivo (vacío = el más pequeño de la carpeta)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prueba-drive
+  cancel-in-progress: false
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Recuperar caché de Drive
+        uses: actions/cache@v4
+        with:
+          path: .cache/drive
+          key: drive-${{ github.run_id }}
+          restore-keys: drive-
+
+      - name: Árbol de Drive y nombres a revisar
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: |
+          python pipeline/drive.py arbol --salida salida/arbol-drive.md
+          cat salida/arbol-drive.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Descargar archivo de prueba
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          RUTA: ${{ inputs.ruta }}
+          ARCHIVO: ${{ inputs.archivo }}
+        run: |
+          if [ -n "$ARCHIVO" ]; then
+            python pipeline/drive.py descargar --ruta "$RUTA" --archivo "$ARCHIVO" --destino trabajo/prueba
+          else
+            python pipeline/drive.py descargar --ruta "$RUTA" --el-mas-pequeno --destino trabajo/prueba
+          fi
+          ls -l trabajo/prueba
+
+      - name: Inspeccionar (ffprobe) si es vídeo
+        run: |
+          for f in trabajo/prueba/*; do
+            case "$f" in
+              *.mp4|*.webm|*.mov|*.mkv) python pipeline/inspeccion.py "$f" | tee -a salida/inspeccion.txt ;;
+              *) echo "No es un vídeo, se omite: $f" ;;
+            esac
+          done
+          [ -f salida/inspeccion.txt ] && cat salida/inspeccion.txt >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Publicar informe en el Release "informes-sistema"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view informes-sistema >/dev/null 2>&1 || \
+            gh release create informes-sistema --title "informes-sistema" --notes "Informes automáticos del sistema (árbol de Drive, pruebas)." --prerelease
+          gh release upload informes-sistema salida/arbol-drive.md --clobber
+          [ -f salida/inspeccion.txt ] && gh release upload informes-sistema salida/inspeccion.txt --clobber || true
