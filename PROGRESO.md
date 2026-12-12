@@ -54,3 +54,37 @@ Faltan 4 recursos y hay un problema de contenido:
 
 ## Informes automáticos
 <!-- INFORMES -->
+
+#### 2026-12-12 20:31 UTC
+
+### pvz-001-lanzaguisantes: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 38 s | ✅ | 38.00 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ✅ | 38.00 s |
+| El audio no está en silencio | ✅ | volumen medio -18.6 dB, máximo -0.8 dB |
+| El audio no satura | ✅ | máximo -0.8 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 125/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 124/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 73 subtítulos |
+
+**Clips de entrada/ usados:**
+- GANCHO: `Gameplay Nivel Día.mp4` 7.0–14.0 s (área de juego sin barras negras: [1920, 864, 0, 108])
+- DATO 1: `Nivel.1-4Dia.mp4` 104.0–112.0 s (área de juego sin barras negras: [1920, 864, 0, 0])
+- HUMOR: `Gameplay Nivel Piscina.mp4` 4.0–12.0 s (área de juego sin barras negras: [1920, 864, 0, 108])
+- DATO 2: `Gameplay Nivel Piscina3.mp4` 2.0–10.0 s (área de juego sin barras negras: [1920, 864, 0, 108])
+- CIERRE: `Gameplay Nivel Piscina2.mp4` 10.0–17.0 s (área de juego sin barras negras: [1920, 864, 0, 108])
+
+- Escenas: 5 · duración montada: 38.0 s · voz: edge
+
+Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pvz-001-lanzaguisantes
+
