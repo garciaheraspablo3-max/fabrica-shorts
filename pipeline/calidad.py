@@ -78,19 +78,55 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
         c("Todas las escenas tienen su clip de gameplay", not montaje.get("escenas_sin_clip"), ", ".join(montaje.get("escenas_sin_clip", [])) or "sí")
         c("Hay voz en el Short", montaje.get("voces", 0) > 0, f"{montaje.get('voces', 0)} pistas de voz")
         c("Subtítulos generados", montaje.get("subtitulos", 0) > 0, f"{montaje.get('subtitulos', 0)} subtítulos")
-        esc = montaje.get("escenas_info", [])
-        if esc:
+        pl = montaje.get("planos", [])
+        if pl:
+            R = aj["ritmo"]
             mal_p = [p for p in montaje.get("pausas", []) if "NO se encontró" in p["estado"]]
             c("Ningún tramo usa una pantalla de pausa/menú", not mal_p, "; ".join(p["escena"] for p in mal_p) or f"{len(montaje.get('pausas', []))} tramos revisados con OCR")
-            golpes = sum(e["movimiento"] == "golpe" for e in esc)
+            try:
+                from pipeline import pausas
+                en_final = pausas.revisar_tramo(video, 0.0, max(0.5, info["duracion"] - 0.3))
+            except Exception as ex:   # sin tesseract no se puede, y se dice
+                en_final = None
+                c("OCR del vídeo final sin 'GAME PAUSED'", False, f"no se pudo ejecutar el OCR: {str(ex)[:100]}", grave=False)
+            if en_final is not None:
+                c("OCR del vídeo final sin 'GAME PAUSED'", not en_final, f"{len(en_final)} fotogramas con pausa" + (f" en t={[m['t'] for m in en_final][:6]}" if en_final else " (revisado cada 0,5 s)"))
+            c(f"Primer corte a los {R['primer_corte_s']:g} s", len(pl) > 1 and abs(pl[1]["t0"] - R["primer_corte_s"]) < 0.06, f"primer corte en {pl[1]['t0'] if len(pl) > 1 else None} s")
+            largos = [p["indice"] for p in pl[1:-1] if not (R["corte_min_s"] - 0.06 <= p["dur"] <= R["corte_max_s"] + 0.3)]
+            c(f"Un corte cada {R['corte_min_s']:g}-{R['corte_max_s']:g} s tras el primero", not largos,
+              f"{len(pl) - 1} planos; duraciones {min(p['dur'] for p in pl[1:]):.2f}-{max(p['dur'] for p in pl[1:]):.2f} s" + (f"; fuera de rango: {largos}" if largos else ""), grave=False)
+            golpes = sum(p["movimiento"] == "golpe" for p in pl)
             c("Máximo 2 golpes de zoom", golpes <= 2, f"{golpes} golpes")
-            rep_m = [esc[i]["escena"] for i in range(1, len(esc)) if esc[i]["movimiento"] == esc[i - 1]["movimiento"]]
-            c("Sin movimiento de cámara repetido en escenas seguidas", not rep_m, ", ".join(rep_m) or "; ".join(e["movimiento"] for e in esc))
-            rep_t = [esc[i]["escena"] for i in range(2, len(esc)) if esc[i]["transicion_entrada"] == esc[i - 1]["transicion_entrada"]]
-            c("Sin transición repetida en cortes seguidos", not rep_t, ", ".join(rep_t) or "; ".join(str(e["transicion_entrada"]) for e in esc[1:]))
-            c("Encuadres alternados (no siempre el mismo)", len({e["encuadre"] for e in esc}) >= min(2, len(esc)), "; ".join(e["encuadre"] for e in esc))
-            c("Texto principal arriba y subtítulos abajo (nada en el centro)", montaje.get("y_texto_principal", 9999) < 0.3 * V["alto"] and montaje["banda_subtitulos"][0] >= 0.7 * V["alto"],
-              f"texto principal desde y={montaje.get('y_texto_principal')}, banda de subtítulos y={montaje.get('banda_subtitulos')}")
+            rep_m = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["movimiento"] == pl[i - 1]["movimiento"]]
+            c("Cada plano con movimiento distinto del anterior", not rep_m, f"repetidos en planos {rep_m}" if rep_m else f"{len(pl)} planos sin repetir seguidos")
+            rep_e = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["encuadre"] == pl[i - 1]["encuadre"]]
+            c("Encuadres alternados (nunca el mismo en planos seguidos)", not rep_e, f"repetidos en planos {rep_e}" if rep_e else "general / acercamiento / lateral alternados")
+            trs = [p["transicion_entrada"] for p in pl[1:]]
+            c("Una transición distinta en cada corte", len(set(trs)) == len(trs), f"{len(set(trs))} distintas en {len(trs)} cortes")
+            sn = [x["inicio"] for x in montaje.get("sonidos", [])]
+            sin_sfx = [p["indice"] for p in pl[1:] if not any(abs(t - p["t0"]) <= 0.25 for t in sn)]
+            c("Un sonido en cada corte, en su instante", not sin_sfx, f"{len(pl) - 1} cortes" + (f"; sin sonido en planos {sin_sfx}" if sin_sfx else " con sonido a ±0,25 s"))
+            puntos = sorted([0.0, info["duracion"]] + sn)
+            hueco = max(b - a_ for a_, b in zip(puntos, puntos[1:]))
+            c(f"Nunca más de {R['hueco_sonido_max_s']:g} s sin sonido", hueco <= R["hueco_sonido_max_s"] + 0.05, f"hueco máximo {hueco:.2f} s entre {len(sn)} efectos")
+            zs = [(p["t0"] + z["inicio"]) for p in pl for z in p["zooms"]]
+            c("Sonido en cada golpe de zoom", all(any(abs(t - z) <= 0.3 for t in sn) for z in zs), f"{len(zs)} golpes")
+            capas = montaje.get("capas", [])
+            ent = [x for x in capas if x["tipo"] in ("intro-recorte", "recorte")]
+            c("Sonido en cada entrada de la planta", all(any(abs(t - x["t_on"]) <= 0.1 for t in sn) for x in ent), f"{len(ent)} entradas", grave=not any("Falta" in p_["msg"] for p_ in montaje.get("problemas", [])))
+            largo_r = [x for x in capas if x["tipo"] == "recorte" and x["t_off"] - x["t_on"] > aj["recorte_planta"]["duracion_max_s"] + 0.01]
+            c("El recorte de la planta dura como máximo 3 s", not largo_r, f"{len([x for x in capas if x['tipo'] == 'recorte'])} apariciones fuera de la intro")
+            memes = [x for x in capas if x["tipo"] == "meme"]
+            c("2 o 3 memes por Short", 2 <= len(memes) <= 3, f"{len(memes)} memes: " + ", ".join(f"{x['archivo']} {x['t_on']:g}-{x['t_off']:g} s" for x in memes), grave=not any("Falta" in p_["msg"] for p_ in montaje.get("problemas", [])))
+            tx = montaje.get("ass", {}).get("textos", [])
+            largo_t = [t_["escena"] for t_ in tx if t_["fin"] > t_["escena_fin"] + 0.01]
+            c("La superposición no dura más que su escena", not largo_t, f"{len(tx)} textos principales" + (f"; se pasan: {largo_t}" if largo_t else ""))
+            c("Texto principal arriba y subtítulos abajo (nada centrado)", montaje.get("y_texto_principal", 9999) < 0.3 * V["alto"] and montaje.get("y_subtitulos", 0) >= 0.6 * V["alto"],
+              f"texto principal desde y={montaje.get('y_texto_principal')}, subtítulos centrados en y={montaje.get('y_subtitulos')} (intro y={montaje.get('y_subtitulos_intro')})")
+            ass_f = Path(trabajo) / "montaje" / "subtitulos.ass"
+            estilos = [ln for ln in ass_f.read_text(encoding="utf-8").splitlines() if ln.startswith("Style:")] if ass_f.exists() else []
+            cajas = [ln.split(",")[0] for ln in estilos if ln.split(",")[15] != "1"]
+            c("Ningún subtítulo con caja de fondo", bool(estilos) and not cajas, f"{len(estilos)} estilos, todos con solo borde negro (fuente {montaje.get('fuente')})" if not cajas else f"con caja: {cajas}")
             sin_hora = [x for x in montaje.get("sonidos", []) if x.get("inicio") is None]
             c("Cada sonido tiene su hora exacta", not sin_hora, f"{len(montaje.get('sonidos', []))} sonidos con hora")
             mz = montaje.get("mezcla", {})

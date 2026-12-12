@@ -185,6 +185,12 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
 def construir_plan(texto: str) -> tuple[dict, list[str]]:
     plan, avisos = parsear(texto)
     avisos += camara.planificar_edicion(plan, cargar_ajustes())
+    # intro: la planta y su ficha del almanaque salen del propio guion (RECORTE / ALMANAQUE) o, si no, del nombre del recorte
+    rec = next((e["recorte"] for e in plan["escenas"] if e.get("recorte")), None)
+    alm = next((e["almanaque"] for e in plan["escenas"] if e.get("almanaque")), None)
+    if rec and not alm:
+        alm = rec   # mismo nombre de archivo en almanaque/ (p. ej. lanzaguisantes.png)
+    plan["intro_recorte"], plan["intro_almanaque"] = rec, alm
     return plan, avisos
 
 

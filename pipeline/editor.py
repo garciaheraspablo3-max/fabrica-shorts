@@ -16,6 +16,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from pipeline import camara
+from pipeline.planos import construir_capas, construir_planos, rellenar_huecos, sfx_automaticos
 from pipeline.comun import canal as cfg_canal
 from pipeline.comun import cargar_ajustes, ejecutar, guardar_json, leer_json, log
 from pipeline.inspeccion import area_util, inspeccionar
@@ -34,28 +35,12 @@ def calcular_tiempos(plan: dict, voz: dict | None, aj: dict) -> list[dict]:
         dv = por_indice.get(e["indice"], {}).get("duracion", 0.0)
         necesaria = dv + v["retraso_inicio_s"] + v["margen_final_s"] if dv else 0.0
         dur = max(planificada, necesaria)
+        if e["indice"] == 0:
+            dur = max(dur, float(aj.get("ritmo", {}).get("primer_corte_s", 0)))   # plano largo inicial
         cola = camara.DURACION_TRANSICION if e["indice"] < len(plan["escenas"]) - 1 else 0.0
         out.append({"indice": e["indice"], "t0": round(t, 3), "dur": round(dur, 3), "cola": cola, "planificada": planificada,
                     "voz": dv, "alargada_s": round(max(0.0, dur - planificada), 3)})
         t += dur
-    return out
-
-
-def huecos_imagenes(e: dict, dur: float, aj: dict) -> list[dict]:
-    """Cuándo aparece cada recorte/ficha/meme dentro de la escena (segundos relativos al inicio de la escena)."""
-    im = aj["imagenes"]
-    lista = [(k, e[k]) for k in ("recorte", "almanaque", "meme") if e.get(k)]
-    if not lista:
-        return []
-    ini = min(im["aparicion_s"], max(0.0, dur / 3))
-    hueco = max(0.8, (dur - ini - 0.2) / len(lista))
-    out, t = [], ini
-    for tipo, nombre in lista:
-        fin = min(t + hueco, dur - 0.05)
-        if tipo == "meme":
-            fin = min(fin, t + im["duracion_meme_max_s"])
-        out.append({"tipo": tipo, "archivo": nombre, "t_on": round(t, 3), "t_off": round(fin, 3)})
-        t += hueco
     return out
 
 
@@ -88,16 +73,17 @@ def geometria(encuadre: str, aw: int, ah: int, planta: dict | None, ex: float, W
     return f, centro
 
 
-def renderizar_escena(e: dict, tiempo: dict, ci: dict, rutas: dict, ajustes: dict, canal: dict, destino: Path, problemas: list) -> dict:
+def renderizar_plano(p: dict, e: dict, ci: dict, rutas: dict, ajustes: dict, canal: dict, destino: Path, problemas: list) -> dict:
+    """Un plano = un trozo continuo del clip de la escena, con su encuadre y su movimiento de cámara. Sin superposiciones (van al final)."""
     W, H, FPS = ajustes["video"]["ancho"], ajustes["video"]["alto"], ajustes["video"]["fps"]
-    dur, cola = tiempo["dur"], tiempo["cola"]
+    dur, cola = p["dur"], p["cola"]
     largo = dur + cola
     clip = e.get("clip")
     ruta_clip = rutas.get(clip["archivo"]) if clip else None
     sin_clip = not ruta_clip
-    lenta = e.get("movimiento") == "lenta"
     entradas, filtros = [], []
     centro_planta = None
+    inicio = None
     if sin_clip:
         entradas += ["-f", "lavfi", "-t", f"{largo}", "-i", f"color=c=0x16213e:s={W}x{H}:r={FPS}"]
         filtros.append("[0:v]setsar=1,format=yuv420p[base]")
@@ -105,43 +91,77 @@ def renderizar_escena(e: dict, tiempo: dict, ci: dict, rutas: dict, ajustes: dic
     else:
         aw, ah, ax, ay = ci["area"]
         area = ci["area"]
-        inicio = ci["inicio"]
-        entradas += ["-ss", f"{inicio}", "-t", f"{largo * (0.5 if lenta else 1.0) + 0.5:.3f}", "-i", ruta_clip]
-        geo, centro_planta = geometria(e["encuadre"], aw, ah, ci.get("planta"), canal.get("encuadre_x", 0.5), W, H)
-        pre = "setpts=2.0*(PTS-STARTPTS)," if lenta else ""
-        filtros.append(f"[0:v]{pre}fps={FPS},tpad=stop_mode=clone:stop_duration={largo + 1},crop={aw}:{ah}:{ax}:{ay},{geo}[base]")
-    cam = camara.filtro_camara(largo, e["movimiento"], e["zooms"], centro_planta, FPS, W, H)
+        inicio = round(ci["inicio"] + (p["t0"] - p["t0_escena"]), 3)
+        entradas += ["-ss", f"{inicio}", "-t", f"{largo + 0.5:.3f}", "-i", ruta_clip]
+        geo, centro_planta = geometria(p["encuadre"], aw, ah, ci.get("planta"), canal.get("encuadre_x", 0.5), W, H)
+        filtros.append(f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration={largo + 1},crop={aw}:{ah}:{ax}:{ay},{geo}[base]")
+    cam = camara.filtro_camara(largo, p["movimiento"], p["zooms"], centro_planta, FPS, W, H)
     filtros.append(f"[base]{cam}[cam]" if cam else "[base]null[cam]")
-    actual = "cam"
-    huecos, k, im = [], 1, ajustes["imagenes"]
-    for h in huecos_imagenes(e, dur, ajustes):
-        ruta = rutas.get(h["archivo"])
-        if not ruta:
-            continue  # fallback: sin recorte / sin meme (ya registrado como error en recursos.py)
-        entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{largo}", "-i", ruta]
-        ancho_max = int(W * im["ancho_max_relativo"] * (1.08 if h["tipo"] == "meme" else 1))
-        alto_max = int(H * im["alto_max_relativo"] * (1.15 if h["tipo"] == "meme" else 1))
-        y0 = int(H * im["zona_superior_relativa"])
-        filtros.append(f"[{k}:v]scale={ancho_max}:{alto_max}:force_original_aspect_ratio=decrease,format=rgba,"
-                       f"fade=t=in:st={h['t_on']}:d=0.18:alpha=1[im{k}]")
-        filtros.append(f"[{actual}][im{k}]overlay=x=(W-w)/2:y={y0}+({alto_max}-h)/2:enable='between(t,{h['t_on']},{h['t_off']})'[o{k}]")
-        actual = f"o{k}"
-        huecos.append(h)
-        k += 1
-    filtros.append(f"[{actual}]format=yuv420p[v]")
-    salida = destino / f"escena_{e['indice']:02d}.mp4"
-    script = destino / f"escena_{e['indice']:02d}.filtro"
+    filtros.append("[cam]format=yuv420p[v]")
+    salida = destino / f"plano_{p['indice']:02d}.mp4"
+    script = destino / f"plano_{p['indice']:02d}.filtro"
     script.write_text(";\n".join(filtros))
     ejecutar(["ffmpeg", "-y", "-v", "error", *entradas, "-filter_complex_script", script, "-map", "[v]", "-an",
               "-t", f"{largo}", "-r", FPS, "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", salida])
     if ruta_clip:
-        disponible = inspeccionar(ruta_clip)["duracion"] - ci["inicio"]
-        necesario = largo * (0.5 if lenta else 1.0)
-        if disponible < necesario - 0.05:
-            problemas.append({"nivel": "aviso", "msg": f"Escena {e['nombre']}: el clip solo tiene {max(disponible, 0):.1f}s desde inicio={ci['inicio']} "
-                                                       f"y hacen falta {necesario:.1f}s; se congela el último fotograma."})
-    return {"archivo": str(salida), "sin_clip": sin_clip, "huecos": huecos, "area": area, "centro_planta": centro_planta,
-            "clip": (clip["archivo"] if clip else None), "tramo": ([ci["inicio"], round(ci["inicio"] + largo * (0.5 if lenta else 1.0), 2)] if clip and ci else None)}
+        disponible = inspeccionar(ruta_clip)["duracion"] - inicio
+        if disponible < largo - 0.05:
+            problemas.append({"nivel": "aviso", "msg": f"Plano {p['indice']} ({e['nombre']}): el clip solo tiene {max(disponible, 0):.1f}s desde {inicio} "
+                                                       f"y hacen falta {largo:.1f}s; se congela el último fotograma."})
+    return {"archivo": str(salida), "sin_clip": sin_clip, "area": area, "centro_planta": centro_planta,
+            "clip": (clip["archivo"] if clip else None), "tramo": ([inicio, round(inicio + largo, 2)] if inicio is not None else None)}
+
+
+# ------------------------------------------------------------ capas de imagen ---
+def _tam(ruta: str) -> tuple[int, int]:
+    from PIL import Image
+    with Image.open(ruta) as im:
+        return im.size
+
+
+def capa_filtro(k: int, c: dict, aj: dict, ruta: str, W: int, H: int, fps: int) -> tuple[list[str], str] | None:
+    """Filtros de una capa de imagen en el vídeo final. Devuelve (filtros, 'sobre qué etiqueta') o None si no se puede dibujar."""
+    it, rp, me = aj["intro"], aj["recorte_planta"], aj["memes"]
+    t_on, t_off = c["t_on"], c["t_off"]
+    u = f"(t-{t_on})"
+    tipo = c["tipo"]
+    anim = f"setpts=PTS-STARTPTS+{t_on}/TB"
+    if tipo == "intro-campo":
+        return ([f"[{k}:v]format=rgba,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{anim}[ic{k}]"],
+                f"overlay=0:0:enable='between(t,{t_on},{t_off})':eof_action=pass")
+    iw, ih = _tam(ruta)
+    esc_exit = "1"
+    if tipo == "intro-almanaque":
+        bw = it["almanaque_ancho"]; bh = bw * ih / iw
+        s = f"if(lt({u},0.25),0.85+0.15*{u}/0.25,1)"
+        cx, cy, fy, offx = W / 2, it["almanaque_centro_y"], "0", "0"
+    elif tipo == "intro-recorte":
+        bh = it["recorte_alto"]; bw = bh * iw / ih
+        e0, e1, e2 = it["pop_escala"]
+        d, d1 = it["pop_s"], it["pop_s"] * 0.6
+        s = f"if(lt({u},{d1:.3f}),{e0}+({e1}-{e0})*{u}/{d1:.3f},if(lt({u},{d}),{e1}-({e1}-{e2})*({u}-{d1:.3f})/{d - d1:.3f},{e2}))"
+        cx, cy = W / 2, it["recorte_centro_y"]
+        fy = f"{it['flotar_px']}*sin(2*PI*{u}/{it['flotar_periodo_s']})"
+        offx = "0"
+    elif tipo == "recorte":
+        bh = rp["alto"]; bw = bh * iw / ih
+        d = rp["entrada_s"]
+        s = f"if(lt({u},{d}),{rp['escala_inicial']}+(1-{rp['escala_inicial']})*{u}/{d},1)"
+        esc_exit = f"min(1,max(0.02,({t_off}-t)/{rp['salida_s']}))"
+        lado = c.get("lado", 1)
+        cx, cy = W / 2 + lado * W * 0.17, rp["centro_y"]
+        offx = f"{lado}*{W * 0.65:.0f}*pow(1-min(1,{u}/{d}),2)"      # entra deslizando desde ese lado
+        fy = "0"
+    else:   # meme
+        bw = min(W * 0.78, 0.34 * H * iw / ih); bh = bw * ih / iw
+        s = f"if(lt({u},0.2),0.8+0.2*{u}/0.2,1)"
+        esc_exit = f"min(1,max(0.02,({t_off}-t)/0.15))"
+        cx, cy, fy, offx = W / 2, 0.445 * H, "0", "0"
+    bw = int(bw)
+    f = (f"[{k}:v]format=rgba,scale={bw}:-2:flags=bilinear,{anim},"
+         f"scale=w='max(2,trunc({bw}*({s})*({esc_exit})/2)*2)':h=-2:eval=frame:flags=bilinear[ic{k}]")
+    ov = f"overlay=x='{cx:.0f}-w/2+{offx}':y='{cy:.0f}-h/2+{fy}':enable='between(t,{t_on},{t_off})':eof_action=pass"
+    return [f], ov
 
 
 # --------------------------------------------------------------- subtítulos ---
@@ -174,98 +194,134 @@ def trocear(palabras: list[dict], max_pal: int, max_car: int) -> list[list[dict]
     return bloques
 
 
-def generar_ass(plan: dict, tiempos: list[dict], voz: dict | None, aj: dict, y_texto: int) -> tuple[str, int]:
-    """Texto principal ARRIBA (debajo del logo, y_texto) y subtítulos ABAJO centrados en una banda oscura. Nada en el centro."""
-    s, d = aj["subtitulos"], aj["subtitulos"]["texto_destacado"]
+POP_REVELA = r"{\fscx70\fscy70\t(0,110,\fscx118\fscy118)\t(110,210,\fscx100\fscy100)}"
+POP_BLOQUE = r"{\fscx86\fscy86\t(0,80,\fscx106\fscy106)\t(80,160,\fscx100\fscy100)}"
+
+
+def generar_ass(plan: dict, tiempos: list[dict], voz: dict | None, aj: dict, y_texto: int) -> tuple[str, int, dict]:
+    """Sin cajas de fondo. TEXTO del guion arriba (debajo del logo); intro (0-3 s): título y subtítulos pequeños bajo la planta, que se
+    van revelando con un pop; desde 3 s: subtítulos gruesos con borde negro a la altura de las referencias (76 %)."""
+    s, d, it = aj["subtitulos"], aj["subtitulos"]["texto_destacado"], aj["intro"]
     W, H = aj["video"]["ancho"], aj["video"]["alto"]
-    yc = int(s["banda_y"] + s["banda_alto"] / 2)
+    fin_intro = it["duracion_s"]
     cab = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
 PlayResY: {H}
-WrapStyle: 0
+WrapStyle: 2
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: Voz,{s['fuente']},{s['tamano']},{_ass_color(s['color_texto'])},{_ass_color(s['color_resalte'])},{_ass_color(s['color_borde'])},&H80000000,-1,0,0,0,100,100,0,0,1,{s['grosor_borde']},3,5,60,60,0,1
-Style: Destacado,{s['fuente']},{d['tamano']},{_ass_color(d['color_texto'])},{_ass_color(d['color_texto'])},{_ass_color(d['color_caja'])},{_ass_color(d['color_caja'])},-1,0,0,0,100,100,0,0,3,16,0,8,{d['margen_lateral']},{d['margen_lateral']},{y_texto},1
+Style: Voz,{s['fuente']},{s['tamano']},{_ass_color(s['color_texto'])},{_ass_color(s['color_resalte'])},{_ass_color(s['color_borde'])},&H00000000,0,0,0,0,100,100,0,0,1,{s['grosor_borde']},0,5,60,60,0,1
+Style: Intro,{s['fuente']},{it['sub_tamano']},{_ass_color(s['color_texto'])},{_ass_color(s['color_resalte'])},{_ass_color(s['color_borde'])},&H00000000,0,0,0,0,100,100,0,0,1,6,0,5,60,60,0,1
+Style: Titulo,{s['fuente']},130,{_ass_color(s['color_texto'])},{_ass_color(s['color_resalte'])},{_ass_color(s['color_borde'])},&H00000000,0,0,0,0,100,100,2,0,1,10,0,5,40,40,0,1
+Style: Destacado,{s['fuente']},{d['tamano']},{_ass_color(d['color_texto'])},{_ass_color(d['color_texto'])},{_ass_color(d['color_borde'])},&H00000000,0,0,0,0,100,100,0,0,1,{d['grosor_borde']},0,8,{d['margen_lateral']},{d['margen_lateral']},{y_texto},1
 
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """
     lineas, n = [], 0
+    lineas.append(f"Dialogue: 1,{_t(0.0)},{_t(it['almanaque_hasta_s'])},Titulo,,0,0,0,,{{\\an5\\pos({W // 2},{it['titulo_y']})}}{POP_BLOQUE}{it['titulo']}")
     por_indice = {e["indice"]: e for e in (voz or {}).get("escenas", [])}
     retraso = aj["voz"]["retraso_inicio_s"]
+    palabras_intro, palabras_resto, resumen = [], [], {"intro_palabras": 0, "textos": []}
     for e, t in zip(plan["escenas"], tiempos):
+        dv = por_indice.get(e["indice"], {}).get("duracion", 0.0)
         if e.get("texto", "").strip():
             limpio = _limpio(e["texto"]).upper()
             n_lineas = -(-len(limpio) // d["max_caracteres"])
             ancho = max(max(len(w) for w in limpio.split()), -(-len(limpio) // n_lineas))   # nunca se parte una palabra
-            tx = "\\N".join(textwrap.wrap(limpio, ancho, break_long_words=False))  # líneas equilibradas
-            lineas.append(f"Dialogue: 0,{_t(t['t0'] + 0.2)},{_t(t['t0'] + t['dur'] - 0.1)},Destacado,,0,0,0,,{tx}")
+            tx = "\\N".join(textwrap.wrap(limpio, ancho, break_long_words=False))
+            ini = t["t0"] + 0.2
+            fin = t["t0"] + t["dur"] - 0.1
+            if dv:   # la superposición no dura más de lo que dice la escena
+                fin = min(fin, t["t0"] + retraso + dv + 0.3)
+            lineas.append(f"Dialogue: 0,{_t(ini)},{_t(fin)},Destacado,,0,0,0,,{POP_BLOQUE}{tx}")
+            resumen["textos"].append({"escena": e["nombre"], "ini": round(ini, 2), "fin": round(fin, 2), "escena_ini": t["t0"], "escena_fin": round(t["t0"] + t["dur"], 2)})
             n += 1
-        palabras = por_indice.get(e["indice"], {}).get("palabras", [])
         base = t["t0"] + retraso
-        bloques = trocear(palabras, s["max_palabras"], s["max_caracteres"])
-        for b, bloque in enumerate(bloques):
-            siguiente_bloque = base + bloques[b + 1][0]["inicio"] if b + 1 < len(bloques) else t["t0"] + t["dur"]
-            for k, w in enumerate(bloque):
-                ini = base + w["inicio"]
-                fin = base + bloque[k + 1]["inicio"] if k + 1 < len(bloque) else min(base + w["fin"] + 0.12, siguiente_bloque)
-                partes = []
-                for j, x in enumerate(bloque):
-                    txt = _limpio(x["texto"]).upper()
-                    partes.append(f"{{\\c{_ass_color(s['color_resalte'])}}}{txt}{{\\c{_ass_color(s['color_texto'])}}}" if j == k else txt)
-                lineas.append(f"Dialogue: 1,{_t(ini)},{_t(fin)},Voz,,0,0,0,,{{\\an5\\pos({W // 2},{yc})}}{' '.join(partes)}")
-                n += 1
-    return cab + "\n".join(lineas) + "\n", n
+        for w in por_indice.get(e["indice"], {}).get("palabras", []):
+            (palabras_intro if base + w["inicio"] < fin_intro else palabras_resto).append({"texto": w["texto"], "ini": base + w["inicio"], "fin": base + w["fin"], "escena": e["indice"]})
+    # --- subtítulos de la intro: aparecen palabra a palabra (efecto "máquina de escribir" con pop), en una franja pequeña bajo la planta
+    bloques = trocear([{"texto": w["texto"], "inicio": w["ini"], "fin": w["fin"]} for w in palabras_intro], 5, 22)
+    for bloque in bloques:
+        for k, w in enumerate(bloque):
+            ini = w["inicio"]
+            fin = bloque[k + 1]["inicio"] if k + 1 < len(bloque) else fin_intro
+            fin = min(fin, fin_intro)
+            if bloque is bloques[-1] and k == len(bloque) - 1:
+                fin = fin_intro
+            previo = " ".join(_limpio(x["texto"]).upper() for x in bloque[:k])
+            nuevo = _limpio(w["texto"]).upper()
+            txt = (previo + " " if previo else "") + POP_REVELA + f"{{\\c{_ass_color(s['color_resalte'])}}}" + nuevo
+            lineas.append(f"Dialogue: 1,{_t(ini)},{_t(fin)},Intro,,0,0,0,,{{\\an5\\pos({W // 2},{it['sub_y']})}}{txt}")
+            n += 1
+            resumen["intro_palabras"] += 1
+    # --- subtítulos normales (desde 3 s)
+    bloques = trocear([{"texto": w["texto"], "inicio": w["ini"], "fin": w["fin"]} for w in palabras_resto], s["max_palabras"], s["max_caracteres"])
+    for b, bloque in enumerate(bloques):
+        siguiente = bloques[b + 1][0]["inicio"] if b + 1 < len(bloques) else bloque[-1]["fin"] + 0.3
+        for k, w in enumerate(bloque):
+            ini = max(w["inicio"], fin_intro)
+            fin = bloque[k + 1]["inicio"] if k + 1 < len(bloque) else min(w["fin"] + 0.12, siguiente)
+            partes = []
+            for j, x in enumerate(bloque):
+                txt = _limpio(x["texto"]).upper()
+                partes.append(f"{{\\c{_ass_color(s['color_resalte'])}}}{txt}{{\\c{_ass_color(s['color_texto'])}}}" if j == k else txt)
+            lineas.append(f"Dialogue: 1,{_t(ini)},{_t(fin)},Voz,,0,0,0,,{{\\an5\\pos({W // 2},{s['y_centro']})}}{POP_BLOQUE}{' '.join(partes)}")
+            n += 1
+    return cab + "\n".join(lineas) + "\n", n, resumen
 
 
 # -------------------------------------------------------------------- audio ---
-def resolver_sonidos(plan, tiempos, huecos_por_escena, rutas, aj) -> tuple[list[dict], list[dict]]:
-    """Hora exacta de cada efecto (s del vídeo final), con el motivo (acción con la que coincide)."""
+def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[list[dict], list[dict]]:
+    """Hora exacta de cada efecto (s del vídeo final) y la acción con la que coincide: SONIDO del guion + automáticos
+    (cada corte, golpes de zoom, intro, entrada de la planta y de memes) + relleno si hay más de 2,5 s sin sonido."""
     a = aj["audio"]
     efectos, avisos = [], []
+    acciones = [("corte", p["t0"]) for p in planos if p["transicion"]] + [("golpe de zoom", p["t0"] + z["inicio"]) for p in planos for z in p["zooms"]] \
+        + [(f"entrada de {c['tipo']}", c["t_on"]) for c in capas]
     for e, t in zip(plan["escenas"], tiempos):
-        h = huecos_por_escena.get(e["indice"], [])
-        t_img = next((x["t_on"] for x in h if x["tipo"] in ("recorte", "almanaque")), None)
-        if t_img is None and h:
-            t_img = h[0]["t_on"]
-        acciones = [("corte", 0.0)] if e["indice"] > 0 else []
-        acciones += [(f"zoom:{i}", z["inicio"]) for i, z in enumerate(e["zooms"])] + [("texto", 0.2)] + [(f"imagen:{x['tipo']}", x["t_on"]) for x in h]
-        for s in e["sfx"]:
-            ruta = rutas.get(s["archivo"])
+        imagenes = [c["t_on"] - t["t0"] for c in capas if c.get("escena") == e["nombre"] and c["tipo"] in ("recorte", "meme")]
+        for sx in e["sfx"]:
+            ruta = rutas.get(sx["archivo"])
             if not ruta:
                 continue
-            an = s["ancla"]
-            if an == "corte":
-                rel, motivo = -0.05, "arranca justo antes del corte (transición)"
-            elif an.startswith("zoom"):
-                i = int(an.split(":")[1])
-                rel = e["zooms"][i]["inicio"] - (0.05 if s["origen"] == "auto" else 0.0)
-                motivo = f"coincide con el {'golpe de zoom' if e['zooms'][i].get('rapido') else 'zoom'} (t={e['zooms'][i]['inicio']:.2f} s de la escena)"
-            elif an == "texto":
+            an = sx["ancla"]
+            if an == "texto":
                 rel, motivo = 0.2, "coincide con la aparición del texto principal"
             elif an == "imagen":
-                rel = t_img if t_img is not None else 0.5
+                rel = imagenes[0] if imagenes else 0.5
                 motivo = "coincide con la aparición del recorte/ficha/meme"
             elif an == "t":
-                rel = s["t"]
-                cerca = [n for n, x in acciones if abs(x - rel) <= 0.3]
-                motivo = f"hora fijada en el guion (t={rel:g}); " + (f"coincide con {cerca[0]}" if cerca else "NO coincide con ninguna acción")
+                rel = sx["t"]
+                cerca = [n for n, x in acciones if abs(t["t0"] + rel - x) <= 0.3]
+                motivo = f"hora fijada en el guion (t={rel:g}); " + (f"coincide con {cerca[0]}" if cerca else "NO coincide con ningún corte, golpe de zoom ni entrada de imagen")
                 if not cerca:
-                    avisos.append(f"Escena {e['nombre']}: el sonido {s['archivo']} con t={rel:g} no coincide con ningún zoom, texto, imagen o corte.")
+                    avisos.append(f"Escena {e['nombre']}: el sonido {sx['archivo']} con t={rel:g} no coincide con ningún corte, golpe de zoom o entrada de imagen.")
             else:
                 rel, motivo = max(0.3, t["dur"] - 1.2), "cerca del final de la escena"
-            vol = a["volumen_voz"] * s["volumen"] / 100 * a["escala_sfx_guion"] if s["volumen"] is not None else a["volumen_sfx"]
-            if an != "t":   # que dos efectos no arranquen a la vez: el segundo se retrasa un poco
-                while any(abs((t["t0"] + rel) - x["inicio"]) < 0.06 for x in efectos if x["escena"] == e["nombre"]):
-                    rel += 0.18
-                    motivo += " (desplazado 0,18 s para no solaparse con otro efecto)"
-            efectos.append({"archivo": ruta, "nombre": s["archivo"], "escena": e["nombre"], "inicio": max(0.0, round(t["t0"] + rel, 3)),
-                            "t_escena": round(rel, 3), "vol": vol, "volumen_guion": s["volumen"], "origen": s["origen"], "motivo": motivo,
-                            "max": None if s["origen"] == "guion" else a["sfx_max_s"], "normalizar": True})
+            vol = a["volumen_voz"] * sx["volumen"] / 100 * a["escala_sfx_guion"] if sx["volumen"] is not None else a["volumen_sfx"]
+            efectos.append({"archivo": ruta, "nombre": sx["archivo"], "escena": e["nombre"], "inicio": max(0.0, round(t["t0"] + rel, 3)),
+                            "t_escena": round(rel, 3), "vol": vol, "volumen_guion": sx["volumen"], "origen": "guion", "motivo": motivo,
+                            "max": None, "normalizar": True})
+    auto = sfx_automaticos(planos, capas, aj, total)
+    auto += rellenar_huecos([x["inicio"] for x in efectos] + [x["t"] for x in auto], aj, total)
+    por_escena = {e["nombre"]: t for e, t in zip(plan["escenas"], tiempos)}
+    for x in sorted(auto, key=lambda x: x["t"]):
+        ruta = rutas.get(x["archivo"])
+        if not ruta:
+            avisos.append(f"Falta el sonido automático {x['archivo']!r} ({x['motivo']}).")
+            continue
+        ini = max(0.0, x["t"])
+        while any(abs(ini - o["inicio"]) < 0.06 for o in efectos):     # dos efectos no arrancan a la vez
+            ini += 0.18
+            x = {**x, "motivo": x["motivo"] + " (desplazado 0,18 s para no solaparse con otro efecto)"}
+        t0 = por_escena.get(x["escena"], {"t0": 0.0})["t0"]
+        efectos.append({"archivo": ruta, "nombre": x["archivo"], "escena": x["escena"], "inicio": round(ini, 3), "t_escena": round(ini - t0, 3),
+                        "vol": a["volumen_sfx"], "volumen_guion": None, "origen": "auto", "motivo": x["motivo"], "max": a["sfx_max_s"], "normalizar": True})
+    efectos.sort(key=lambda x: x["inicio"])
     return efectos, avisos
 
 
@@ -372,19 +428,22 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
     tiempos = calcular_tiempos(plan, voz, aj)
     total = round(sum(t["dur"] for t in tiempos), 3)
     log(f"Duración total del montaje: {total:.1f}s (guion: {plan['duracion']:.0f}s)")
-    escenas = []
-    for e, t in zip(plan["escenas"], tiempos):
-        if t["alargada_s"] > 0.05:
-            log(f"  Escena {e['nombre']}: alargada {t['alargada_s']:.1f}s para que quepa la voz")
+    planos = construir_planos(plan, tiempos, aj)
+    for i, pl in enumerate(planos):
+        pl["cola"] = camara.DURACION_TRANSICION if i < len(planos) - 1 else 0.0
+    por_nombre = {e["nombre"]: e for e in plan["escenas"]}
+    renders = []
+    for pl in planos:
+        e = por_nombre[pl["escena"]]
         ci = clips["escenas"].get(str(e["indice"]))
         if e.get("clip") and not ci and rutas.get(e["clip"]["archivo"]):
             ci = {"inicio": e["clip"]["inicio"], "area": list(area_util(rutas[e["clip"]["archivo"]], e["clip"]["inicio"])), "planta": None}
-        x = renderizar_escena(e, t, ci or {}, rutas, aj, canal, tmp, problemas)
-        escenas.append(x)
-        log(f"  {e['nombre']}: CLIP {x['clip']} {x['tramo'][0]:.1f}-{x['tramo'][1]:.1f} s · encuadre {e['encuadre']} · movimiento {e['movimiento']}"
-            f" · zoom {[(z['inicio'], z['escala']) for z in e['zooms']]} · centro planta {x['centro_planta']}" if x["clip"] else f"  {e['nombre']}: sin clip")
+        x = renderizar_plano(pl, e, ci or {}, rutas, aj, canal, tmp, problemas)
+        renders.append(x)
+        log(f"  plano {pl['indice']:02d} {pl['t0']:.2f}+{pl['dur']:.2f}s [{pl['escena']}] CLIP {x['clip']} {x['tramo']} · {pl['encuadre']} · {pl['movimiento']} · transición {pl['transicion']}")
         if x["sin_clip"]:
             problemas.append({"nivel": "error", "msg": f"Escena {e['nombre']}: sin clip de gameplay (fondo de relleno)."})
+    sin_clip = sorted({pl["escena"] for pl, x in zip(planos, renders) if x["sin_clip"]})
 
     # logo y posición del texto principal (debajo del logo)
     logo = plan.get("logo")
@@ -398,19 +457,29 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
             lh = int(lw * im.height / im.width)
     y_texto = m + lh + 28
 
-    ass_txt, n_subs = generar_ass(plan, tiempos, voz, aj, y_texto)
+    ass_txt, n_subs, ass_info = generar_ass(plan, tiempos, voz, aj, y_texto)
     ass = tmp / "subtitulos.ass"
     ass.write_text(ass_txt, encoding="utf-8")
 
-    huecos = {e["indice"]: x["huecos"] for e, x in zip(plan["escenas"], escenas)}
-    efectos, av_sonidos = resolver_sonidos(plan, tiempos, huecos, rutas, aj)
+    capas = []
+    for c in construir_capas(plan, tiempos, rutas, aj, total):
+        if c["tipo"] == "intro-campo":
+            capas.append(c)
+        elif rutas.get(c["archivo"]):
+            capas.append({**c, "archivo": rutas[c["archivo"]]})
+        else:
+            problemas.append({"nivel": "error" if c["tipo"] in ("intro-almanaque", "intro-recorte") else "aviso",
+                              "msg": f"Falta la imagen {c['archivo']!r} ({c['tipo']}); no se dibuja."})
+    nombres = {v: k for k, v in rutas.items()}
+    capas_info = [{**c, "archivo": nombres.get(c["archivo"], Path(c["archivo"]).name)} for c in capas]
+    efectos, av_sonidos = resolver_sonidos(plan, tiempos, planos, [{**c, "archivo": ci_["archivo"]} for c, ci_ in zip(capas, capas_info)], rutas, aj, total)
     problemas += [{"nivel": "aviso", "msg": m_} for m_ in av_sonidos]
     mezcla = mezclar_audio(voz, tiempos, plan, efectos, res.get("musica"), total, aj, tmp / "mezcla.wav", problemas, tmp)
 
-    # --- ensamblado final: transiciones (xfade) + banda oscura + logo + subtítulos, en una sola pasada
-    n = len(escenas)
+    # --- ensamblado final: transiciones (xfade) + capas de imagen + logo + subtítulos, en una sola pasada
+    n = len(renders)
     entradas = []
-    for x in escenas:
+    for x in renders:
         entradas += ["-i", x["archivo"]]
     cadena = []
     if n == 1:
@@ -418,14 +487,22 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
     else:
         acc = "0:v"
         for i in range(1, n):
-            xf = camara.TRANSICIONES[plan["escenas"][i]["transicion"]]
-            cadena.append(f"[{acc}][{i}:v]xfade=transition={xf}:duration={camara.DURACION_TRANSICION}:offset={tiempos[i]['t0']}[x{i}]")
+            xf = camara.TRANSICIONES[planos[i]["transicion"]]
+            cadena.append(f"[{acc}][{i}:v]xfade=transition={xf}:duration={camara.DURACION_TRANSICION}:offset={planos[i]['t0']}[x{i}]")
             acc = f"x{i}"
         ultimo = acc
-    s_ = aj["subtitulos"]
-    cadena.append(f"[{ultimo}]drawbox=x=0:y={s_['banda_y']}:w=iw:h={s_['banda_alto']}:color=black@{s_['banda_opacidad']}:t=fill[vb]")
-    ultimo = "vb"
     idx = n
+    for c in capas:
+        ruta_c = c["archivo"]
+        r_ = capa_filtro(idx, c, aj, ruta_c, W, H, FPS)
+        if not r_:
+            continue
+        filtros_c, ov = r_
+        entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{c['t_off'] + 0.5:.2f}", "-i", ruta_c]
+        cadena += filtros_c
+        cadena.append(f"[{ultimo}][ic{idx}]{ov}[ov{idx}]")
+        ultimo = f"ov{idx}"
+        idx += 1
     if ruta_logo:
         entradas += ["-i", ruta_logo]
         pos = POS_LOGO.get((logo["vertical"], logo["horizontal"]), POS_LOGO[("superior", "derecha")]).format(m=m)
@@ -433,7 +510,8 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
         cadena.append(f"[{ultimo}][lg]overlay={pos}[vl]")
         ultimo = "vl"
         idx += 1
-    cadena.append(f"[{ultimo}]ass=filename={ass}[vf]")
+    fuentes = (Path(__file__).resolve().parent.parent / aj["subtitulos"]["carpeta_fuentes"]).resolve()
+    cadena.append(f"[{ultimo}]ass=filename={ass}:fontsdir={fuentes}[vf]")
     entradas += ["-i", mezcla["archivo"]]
     script = tmp / "final.filtro"
     script.write_text(";\n".join(cadena))
@@ -443,18 +521,23 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
               "-r", FPS, "-c:v", "libx264", "-preset", v["preset"], "-crf", v["crf"], "-pix_fmt", "yuv420p",
               "-c:a", "aac", "-b:a", v["audio_bitrate"], "-ar", "48000", "-movflags", "+faststart", "-t", f"{total}", salida])
 
+    esc_info = []
+    for e, t in zip(plan["escenas"], tiempos):
+        mios = [(pl, x) for pl, x in zip(planos, renders) if pl["escena"] == e["nombre"]]
+        esc_info.append({"escena": e["nombre"], "t0": t["t0"], "dur": t["dur"], "planos": len(mios)})
     info = {"salida": str(salida), "duracion_montaje": total, "duracion_guion": plan["duracion"],
-            "tiempos": tiempos, "subtitulos": n_subs,
-            "escenas_sin_clip": [e["nombre"] for e, x in zip(plan["escenas"], escenas) if x["sin_clip"]],
-            "escenas_info": [{"escena": e["nombre"], "t0": t["t0"], "dur": t["dur"], "clip": x["clip"], "tramo": x["tramo"], "area_juego": x["area"],
-                              "encuadre": e["encuadre"], "movimiento": e["movimiento"], "zooms": e["zooms"], "centro_planta_lienzo": x["centro_planta"],
-                              "transicion_entrada": e["transicion"], "imagenes": x["huecos"]}
-                             for e, t, x in zip(plan["escenas"], tiempos, escenas)],
+            "tiempos": tiempos, "subtitulos": n_subs, "ass": ass_info,
+            "escenas_sin_clip": sin_clip,
+            "escenas_info": esc_info,
+            "planos": [{"indice": pl["indice"], "escena": pl["escena"], "t0": pl["t0"], "dur": pl["dur"], "clip": x["clip"], "tramo": x["tramo"],
+                        "area_juego": x["area"], "encuadre": pl["encuadre"], "movimiento": pl["movimiento"], "zooms": pl["zooms"],
+                        "centro_planta_lienzo": x["centro_planta"], "transicion_entrada": pl["transicion"]} for pl, x in zip(planos, renders)],
+            "capas": capas_info,
             "sonidos": [{k: ef[k] for k in ("escena", "nombre", "t_escena", "inicio", "volumen_guion", "origen", "motivo")} | {"ganancia": round(ef["vol"], 3)} for ef in efectos],
             "mezcla": {k: v_ for k, v_ in mezcla.items() if k != "archivo"},
             "pausas": clips.get("pausas", []),
             "logo_aplicado": bool(ruta_logo), "y_texto_principal": y_texto,
-            "banda_subtitulos": [s_["banda_y"], s_["banda_y"] + s_["banda_alto"]],
+            "y_subtitulos": aj["subtitulos"]["y_centro"], "y_subtitulos_intro": aj["intro"]["sub_y"], "fuente": aj["subtitulos"]["fuente"],
             "efectos_de_sonido": len(efectos), "voces": len([1 for e in (voz or {}).get("escenas", []) if e.get("archivo")]),
             "musica": bool(res.get("musica")), "problemas": problemas}
     guardar_json(info, trabajo / "montaje.json")

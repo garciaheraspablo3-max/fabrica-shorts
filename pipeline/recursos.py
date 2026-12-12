@@ -12,6 +12,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from pipeline.comun import cargar_ajustes
 from pipeline.comun import canal as cfg_canal
 from pipeline.comun import guardar_json, leer_json, log
 
@@ -59,6 +60,15 @@ def necesidades(plan: dict) -> list[tuple[str, str, str, str]]:
                 out.append((campo.upper(), e[campo], e["nombre"], "error"))
         for s in e.get("sfx", []):
             out.append(("SONIDO", s["archivo"], e["nombre"], "error" if s["origen"] == "guion" else "aviso"))
+    aj = cargar_ajustes()
+    a = aj["audio"]
+    if plan.get("intro_almanaque") and not any(e.get("almanaque") for e in plan["escenas"]):
+        out.append(("ALMANAQUE", plan["intro_almanaque"], "intro", "error"))
+    for nombre in aj["memes"]["extra"][: aj["memes"]["cuantos_extra"]]:
+        out.append(("MEME", nombre, "meme extra", "aviso"))
+    automaticos = a["transiciones"] + a["recorte_ficha"] + a["zoom"] + a["relleno"] + [aj["memes"]["sonido_extra"]]
+    for nombre in dict.fromkeys(automaticos):
+        out.append(("SONIDO", nombre, "efectos automáticos", "aviso"))
     return out
 
 

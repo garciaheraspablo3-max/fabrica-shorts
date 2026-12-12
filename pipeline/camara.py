@@ -22,17 +22,17 @@ MAX_GOLPES = 2
 
 ENCUADRES = ["acercamiento", "general", "lateral"]
 
-TRANSICIONES = {           # nombre canónico -> filtro xfade
-    "deslizar-izquierda": "slideleft",
-    "circulo": "circleopen",
-    "pixelar": "pixelize",
-    "barrido": "wipeleft",
-    "zoom": "zoomin",
-    "deslizar-derecha": "slideright",
-    "disolver": "dissolve",
-    "persiana": "hlslice",
+TRANSICIONES = {           # nombre canónico -> filtro xfade (30 distintas: así cada corte puede tener la suya)
+    "deslizar-izquierda": "slideleft", "circulo": "circleopen", "pixelar": "pixelize", "barrido": "wipeleft",
+    "zoom": "zoomin", "deslizar-derecha": "slideright", "disolver": "dissolve", "persiana": "hlslice",
+    "deslizar-arriba": "slideup", "deslizar-abajo": "slidedown", "barrido-derecha": "wiperight", "barrido-arriba": "wipeup",
+    "barrido-abajo": "wipedown", "circulo-cierra": "circleclose", "recorte-rect": "rectcrop", "distancia": "distance",
+    "fundido-negro": "fadeblack", "fundido-blanco": "fadewhite", "radial": "radial", "suave-izquierda": "smoothleft",
+    "suave-derecha": "smoothright", "suave-arriba": "smoothup", "suave-abajo": "smoothdown", "diagonal-1": "diagtl",
+    "diagonal-2": "diagbr", "puerta-horizontal": "horzopen", "puerta-vertical": "vertopen", "persiana-der": "hrslice",
+    "viento": "hlwind", "cubrir-izquierda": "coverleft",
 }
-DURACION_TRANSICION = 0.35
+DURACION_TRANSICION = 0.30
 
 ESCALA_MIN, ESCALA_MAX = 1.0, 1.2
 
@@ -153,20 +153,12 @@ def planificar_edicion(plan: dict, aj: dict) -> list[str]:
 
 
 def planificar_sonidos(plan: dict, aj: dict) -> None:
-    """Cada sonido queda con su ancla: 'corte', 'zoom:N', 'texto', 'imagen' o una hora exacta t (s desde el inicio de la escena)."""
+    """Solo los SONIDO del guion (con su hora exacta t o anclados a 'texto'/'imagen'/'final').
+    Los efectos automáticos (cortes, golpes de zoom, entrada de la planta, huecos) los calcula planos.py con las horas reales."""
     a = aj["audio"]
-    t_i = p_i = 0
     for e in plan["escenas"]:
         sfx = []
-        if e["indice"] > 0:
-            sfx.append({"archivo": a["transiciones"][t_i % len(a["transiciones"])], "ancla": "corte", "volumen": None, "origen": "auto"})
-            t_i += 1
-        if e.get("recorte") or e.get("almanaque"):
-            sfx.append({"archivo": a["recorte_ficha"][p_i % len(a["recorte_ficha"])], "ancla": "imagen", "volumen": None, "origen": "auto"})
-            p_i += 1
-        for i, z in enumerate(e["zooms"]):
-            sfx.append({"archivo": a["zoom"][0], "ancla": f"zoom:{i}", "volumen": None, "origen": "auto"})
-        libres = [f"zoom:{i}" for i in range(len(e["zooms"]))] + ["texto"] + (["imagen"] if (e.get("recorte") or e.get("almanaque") or e.get("meme")) else [])
+        libres = ["texto"] + (["imagen"] if (e.get("recorte") or e.get("almanaque") or e.get("meme")) else [])
         for s in e.get("sonidos", []):
             if s.get("t") is not None:
                 ancla = "t"

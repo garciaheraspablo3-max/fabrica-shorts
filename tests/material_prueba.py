@@ -19,10 +19,10 @@ CFG = cargar_canales()["canales"]["pvz"]
 GUION = """ARCHIVO: 001-lanzaguisantes
 TEMA: lanzaguisantes
 FORMATO: 9:16
-DURACION: 21s
+DURACION: 24s
 LOGO: logo-pvz-1.png (esquina superior derecha, toda la duración)
 
-[00-05] GANCHO
+[00-08] GANCHO
 VOZ: ¿Sabías que el lanzaguisantes es la planta más usada del juego?
 TEXTO: LANZAGUISANTES
 CLIP: gameplay-1.mp4 inicio=2.0 fin=7.0
@@ -31,7 +31,7 @@ MOVIMIENTO: golpe de zoom
 ZOOM: inicio=0.8 fin=2.0 escala=1.2 centro=planta
 SONIDO: meme-risa.mp3 volumen=50 t=0.8
 
-[05-12] DATO
+[08-16] DATO
 VOZ: Dispara un guisante por segundo y nunca falla, aunque venga un zombi enorme.
 TEXTO: 1 GUISANTE POR SEGUNDO
 CLIP: gameplay-1.mp4 inicio=10.0 fin=17.0
@@ -39,7 +39,7 @@ ALMANAQUE: ficha-lanzaguisantes.png
 ENCUADRE: general
 TRANSICION: circulo
 
-[12-20] CIERRE
+[16-24] CIERRE
 VOZ: Y tú, ¿cuántos lanzaguisantes pones en la primera fila?
 TEXTO: ¿CUÁNTOS PONES?
 CLIP: gameplay-1.mp4 inicio=20.0 fin=28.0
@@ -61,7 +61,7 @@ def imagen(destino: Path, texto: str, color, tam=(600, 600), transparente=False)
     d = ImageDraw.Draw(im)
     d.ellipse([20, 20, tam[0] - 20, tam[1] - 20], fill=color + (255,), outline=(255, 255, 255, 255), width=10)
     d.text((tam[0] // 2 - 6 * len(texto), tam[1] // 2 - 6), texto, fill=(255, 255, 255, 255))
-    im.save(destino)
+    im.convert("RGB").save(destino) if str(destino).endswith(".jpg") else im.save(destino)
 
 
 def crear(base: Path, con_faltantes: bool = False) -> Path:
@@ -86,12 +86,14 @@ def crear(base: Path, con_faltantes: bool = False) -> Path:
        "pad=1920:1080:0:108:black",
        "-c:v", "libx264", "-pix_fmt", "yuv420p", pvz / "entrada/gameplay-1.mp4")
     imagen(pvz / "recursos/almanaque/ficha-lanzaguisantes.png", "FICHA", (150, 100, 40), (500, 700))
+    imagen(pvz / "recursos/memes/calamardo-gigachad.jpg", "EXTRA", (60, 60, 200), (700, 700))
     if not con_faltantes:
         imagen(pvz / "recursos/memes/meme-sorpresa.png", "MEME", (200, 60, 60), (800, 500))
     s = pvz / "recursos" / snd
     for n, f in [("transition.mp3", 300), ("transition-sfx.mp3", 400), ("whoosh.mp3", 500), ("whoosh-sfx-2.mp3", 600),
                  ("whoosh-wind-sfx.mp3", 700), ("pop-sfx.mp3", 900), ("anime-pop-sfx.mp3", 1000), ("funny-whoosh-sfx.mp3", 800),
-                 ("meme-risa.mp3", 250), ("musica-fondo.mp3", 220)]:
+                 ("meme-risa.mp3", 250), ("minecraft-xp.mp3", 650), ("cartoon-boing.mp3", 750), ("mario-jump-sound.mp3", 850),
+                 ("bruh.mp3", 200), ("musica-fondo.mp3", 220)]:
         if con_faltantes and n == "pop-sfx.mp3":
             continue
         if n == "musica-fondo.mp3":

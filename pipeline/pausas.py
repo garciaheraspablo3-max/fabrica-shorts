@@ -49,7 +49,7 @@ def muestrear(video: Path, inicio: float, fin: float, paso: float = 0.5) -> list
 
 
 def revisar_tramo(video: Path, inicio: float, fin: float) -> list[dict]:
-    return [m for m in muestrear(video, inicio, fin) if m["pausa"]]
+    return [m for m in muestrear(video, inicio, fin, 0.25) if m["pausa"]]
 
 
 def buscar_alternativa(video: Path, largo: float, referencia: float, plantilla=None, area=None, minimo_planta: float = 0.70) -> dict | None:

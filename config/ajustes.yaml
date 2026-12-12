@@ -21,25 +21,67 @@ voz:
   retraso_inicio_s: 0.15     # la voz empieza un poco después del inicio de la escena
   margen_final_s: 0.30       # aire tras la última palabra
 
-subtitulos:
-  fuente: DejaVu Sans
-  tamano: 84
+subtitulos:                  # sin caja de fondo en ningún subtítulo (letra gruesa con borde negro, como las referencias)
+  fuente: Luckiest Guy       # assets/LuckiestGuy-Regular.ttf (Google Fonts, licencia Apache 2.0)
+  carpeta_fuentes: assets
+  tamano: 100
   color_texto: "#FFFFFF"
   color_resalte: "#FFE600"   # palabra que se está diciendo
   color_borde: "#000000"
-  grosor_borde: 7
+  grosor_borde: 9
   max_palabras: 3
-  max_caracteres: 16
-  banda_y: 1480              # banda oscura de subtítulos (abajo, sobre fondo oscuro)
-  banda_alto: 310
-  banda_opacidad: 0.62
-  texto_destacado:           # TEXTO: del guion
-    tamano: 66
-    color_texto: "#000000"
-    color_caja: "#FFE600"
-    margen_superior: 300
+  max_caracteres: 15
+  y_centro: 1460             # 76 % de la altura: donde están los subtítulos en las referencias (66-87 %)
+  texto_destacado:           # TEXTO: del guion, arriba debajo del logo
+    tamano: 74
+    color_texto: "#FFE600"
+    color_borde: "#000000"
+    grosor_borde: 8
     margen_lateral: 70
-    max_caracteres: 20
+    max_caracteres: 18
+
+intro:                       # primeros 3 s
+  duracion_s: 3.0
+  fondo: assets/campo-2300.png
+  titulo: ALMANAQUE
+  titulo_y: 430
+  almanaque_hasta_s: 1.5
+  almanaque_ancho: 800
+  almanaque_centro_y: 1000
+  recorte_desde_s: 1.5
+  recorte_alto: 760
+  recorte_centro_y: 1000
+  pop_escala: [0.6, 1.1, 1.0]  # de 0,6 a 1,1 y luego a 1
+  pop_s: 0.3
+  flotar_px: 8
+  flotar_periodo_s: 1.5
+  sub_y: 1700                # franja pequeña debajo de la planta
+  sub_tamano: 62
+
+ritmo:
+  primer_corte_s: 8          # plano largo de 0 a 8 s
+  corte_min_s: 1.0           # después, un corte cada 1-2 s
+  corte_max_s: 2.0
+  golpes_en_planos: [3, 9]   # posiciones (0 = plano largo inicial) con golpe de zoom (máximo 2 por Short)
+  plano_largo_movimiento: paneo     # lento: se mide en el informe
+  referencia_onsets: config/onsets_referencia.json
+  tolerancia_onset_s: 0.3
+  hueco_sonido_max_s: 2.5    # como mínimo un sonido cada 2-3 s
+
+recorte_planta:              # cada vez que aparece (fuera de la intro)
+  escala_inicial: 0.6
+  entrada_s: 0.3
+  duracion_max_s: 3.0
+  salida_s: 0.25
+  alto: 640
+  centro_y: 880
+
+memes:
+  cuantos_extra: 1           # además del MEME del guion: 2 memes por Short en total
+  extra: [calamardo-gigachad.jpg]
+  sonido_extra: bruh.mp3
+  momentos: [0.49, 0.63]     # fracción del vídeo en que aparecen los memes en la referencia (shorts-ejemplo-12: 15,3 s y 19,7 s de 31,2 s)
+  duracion_s: 2.5
 
 logo:
   ancho_relativo: 0.20       # fracción del ancho del vídeo
@@ -68,4 +110,5 @@ audio:
   lufs: -14
   transiciones: [transition.mp3, transition-sfx.mp3, whoosh.mp3, whoosh-sfx-2.mp3, whoosh-wind-sfx.mp3]
   recorte_ficha: [pop-sfx.mp3, anime-pop-sfx.mp3]
+  relleno: [minecraft-xp.mp3, cartoon-boing.mp3, mario-jump-sound.mp3]   # si pasan más de 2,5 s sin sonido
   zoom: [funny-whoosh-sfx.mp3]

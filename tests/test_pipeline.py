@@ -18,7 +18,7 @@ class TestGuion(unittest.TestCase):
     def test_formato_completo(self):
         plan, avisos = guion.construir_plan(material_prueba.GUION)
         self.assertEqual(plan["archivo"], "001-lanzaguisantes")
-        self.assertEqual(plan["duracion"], 21.0)
+        self.assertEqual(plan["duracion"], 24.0)
         self.assertEqual(plan["logo"]["archivo"], "logo-pvz-1.png")
         self.assertEqual((plan["logo"]["vertical"], plan["logo"]["horizontal"]), ("superior", "derecha"))
         self.assertEqual(len(plan["escenas"]), 3)
@@ -31,19 +31,31 @@ class TestGuion(unittest.TestCase):
         self.assertEqual(e0["zooms"][0]["escala"], 1.2)
         self.assertEqual(e0["sonidos"][0]["t"], 0.8)
 
-    def test_sonidos_automaticos(self):
-        plan, _ = guion.construir_plan(material_prueba.GUION)
-        trans = [s["archivo"] for e in plan["escenas"] for s in e["sfx"] if s["ancla"] == "corte"]
-        self.assertEqual(trans, ["transition.mp3", "transition-sfx.mp3"])
-        pops = [s["archivo"] for e in plan["escenas"] for s in e["sfx"] if s["ancla"] == "imagen" and s["origen"] == "auto"]
-        self.assertEqual(pops, ["pop-sfx.mp3", "anime-pop-sfx.mp3"][:len(pops)])
-        zooms = [s["archivo"] for e in plan["escenas"] for s in e["sfx"] if s["ancla"].startswith("zoom") and s["origen"] == "auto"]
-        self.assertEqual(zooms, ["funny-whoosh-sfx.mp3"])
+    def test_planos_ritmo(self):
+        from pipeline import camara, planos
+        from pipeline.comun import cargar_ajustes
+        aj = cargar_ajustes()
+        plan = {"escenas": [{"indice": i, "nombre": n} for i, n in enumerate("ABCD")]}
+        tiempos = [{"t0": a, "dur": d} for a, d in [(0, 8), (8, 8), (16, 8), (24, 7)]]
+        P = planos.construir_planos(plan, tiempos, aj)
+        self.assertEqual((P[0]["t0"], P[0]["dur"], P[1]["t0"]), (0, 8, 8))          # plano largo de 0 a 8 s
+        self.assertTrue(all(1.0 - 0.06 <= p["dur"] <= 2.3 for p in P[1:]), [p["dur"] for p in P])
+        self.assertAlmostEqual(sum(p["dur"] for p in P), 31, 2)
+        self.assertTrue(all(a["movimiento"] != b["movimiento"] and a["encuadre"] != b["encuadre"] for a, b in zip(P, P[1:])))
+        self.assertLessEqual(sum(p["movimiento"] == "golpe" for p in P), 2)
+        tr = [p["transicion"] for p in P[1:]]
+        self.assertEqual(len(set(tr)), len(tr))                                       # una distinta en cada corte
+        self.assertTrue(all(t in camara.TRANSICIONES for t in tr))
+        ev = planos.sfx_automaticos(P, [], aj, 31)
+        self.assertEqual(sum("corte" in x["motivo"] for x in ev), len(P) - 1)         # un sonido por corte
+        rell = planos.rellenar_huecos([x["t"] for x in ev], aj, 31)
+        pts = sorted([0.0, 31.0] + [x["t"] for x in ev] + [x["t"] for x in rell])
+        self.assertLessEqual(max(b - a for a, b in zip(pts, pts[1:])), 2.55)
 
     def test_reglas_de_camara(self):
         from pipeline import camara
         plan, avisos = guion.construir_plan(material_prueba.GUION.replace("MOVIMIENTO: golpe de zoom", "MOVIMIENTO: golpe de zoom\n").replace(
-            "[05-12] DATO", "[05-12] DATO\nMOVIMIENTO: golpe de zoom").replace("[12-20] CIERRE", "[12-20] CIERRE\nMOVIMIENTO: golpe de zoom"))
+            "[08-16] DATO", "[08-16] DATO\nMOVIMIENTO: golpe de zoom").replace("[16-24] CIERRE", "[16-24] CIERRE\nMOVIMIENTO: golpe de zoom"))
         esc = plan["escenas"]
         self.assertLessEqual(sum(e["movimiento"] == "golpe" for e in esc), 2)
         for a, b in zip(esc, esc[1:]):
@@ -100,7 +112,7 @@ class TestPunteaPunta(unittest.TestCase):
         pausas = {p["escena"]: p for p in montaje["pausas"]}
         self.assertIn("tramo cambiado", pausas["DATO"]["estado"])          # el tramo con "GAME PAUSED" se sustituyó
         self.assertEqual(pausas["GANCHO"]["estado"], "sin pausa")
-        self.assertTrue(all(e["centro_planta_lienzo"] for e in montaje["escenas_info"]))  # planta localizada en todas
+        self.assertTrue(all(p["centro_planta_lienzo"] for p in montaje["planos"]))  # planta localizada en todos los planos
         self.assertEqual((info["video"]["ancho"], info["video"]["alto"]), (1080, 1920))
 
     def test_reanuda_sin_repetir(self):
@@ -121,7 +133,7 @@ class TestPunteaPunta(unittest.TestCase):
     def test_duracion_fuera_de_rango_falla(self):
         d = material_prueba.crear(self.tmp / "drive_dur")
         g = d / "pvz/guiones/001-lanzaguisantes.txt"
-        g.write_text(g.read_text().replace("DURACION: 21s", "DURACION: 38s"))
+        g.write_text(g.read_text().replace("DURACION: 24s", "DURACION: 38s"))
         codigo, trabajo = self.correr("dur", d)
         self.assertEqual(codigo, 2)
         self.assertEqual(json.loads((trabajo / "calidad.json").read_text())["estado"], "fallo")

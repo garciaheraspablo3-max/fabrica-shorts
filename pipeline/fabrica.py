@@ -38,15 +38,16 @@ def registrar_en_progreso(md: str, ruta: Path = RAIZ / "PROGRESO.md") -> None:
 
 
 def informe_edicion(m: dict) -> str:
-    """Lista legible de lo aplicado en cada escena (clip, encuadre, movimiento, zoom, transición, sonidos, pausas)."""
-    L = ["", "**Edición aplicada por escena:**", "", "| Escena | Clip (entrada/) y tramo | Encuadre | Movimiento | Zoom (inicio–fin, escala, centro) | Transición de entrada |", "|---|---|---|---|---|---|"]
-    for e in m.get("escenas_info", []):
-        zs = "; ".join(f"{z['inicio']:.1f}–{z['fin']:.1f} s ×{z['escala']:.2f} {z['centro']['tipo']}{' (golpe)' if z.get('rapido') else ''}" for z in e["zooms"]) or "—"
-        cp = e.get("centro_planta_lienzo")
-        zs += f" · planta en lienzo {cp[0]:.2f},{cp[1]:.2f}" if cp else " · planta no localizada"
-        tr = e["tramo"]
-        L.append(f"| {e['escena']} | `{e['clip']}` {tr[0]:.1f}–{tr[1]:.1f} s | {e['encuadre']} | {e['movimiento']} | {zs} | {e['transicion_entrada'] or '—'} |")
-    L += ["", "**Sonidos (hora exacta desde el inicio de su escena y del vídeo):**", "", "| Escena | Sonido | t escena | t vídeo | Vol. guion | Motivo |", "|---|---|---|---|---|---|"]
+    """Lista legible de lo aplicado en cada plano (clip, encuadre, movimiento, zoom, transición, sonidos, capas, pausas)."""
+    L = ["", f"**Planos ({len(m.get('planos', []))}; plano largo inicial y luego un corte cada 1-2 s):**", "",
+         "| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento | Transición de entrada |", "|---|---|---|---|---|---|---|---|"]
+    for p in m.get("planos", []):
+        tr = p["tramo"] or [0, 0]
+        L.append(f"| {p['indice']} | {p['t0']:.2f} | {p['dur']:.2f} | {p['escena']} | `{p['clip']}` {tr[0]:.1f}–{tr[1]:.1f} s | {p['encuadre']} | {p['movimiento']}{' (golpe de zoom)' if p['zooms'] else ''} | {p['transicion_entrada'] or '—'} |")
+    L += ["", "**Capas de imagen (hora exacta en el vídeo):**", "", "| Capa | Archivo | Desde | Hasta |", "|---|---|---|---|"]
+    for c in m.get("capas", []):
+        L.append(f"| {c['tipo']} | {c['archivo']} | {c['t_on']:.2f} s | {c['t_off']:.2f} s |")
+    L += ["", f"**Sonidos ({len(m.get('sonidos', []))}; hora exacta desde el inicio de su escena y del vídeo):**", "", "| Escena | Sonido | t escena | t vídeo | Vol. guion | Motivo |", "|---|---|---|---|---|---|"]
     for x in m.get("sonidos", []):
         L.append(f"| {x['escena']} | {x['nombre']} | {x['t_escena']:.2f} s | {x['inicio']:.2f} s | {x['volumen_guion'] if x['volumen_guion'] is not None else 'auto'} | {x['motivo']} |")
     L += ["", "**Revisión de pausas/menús (OCR) en cada tramo:**", ""]
