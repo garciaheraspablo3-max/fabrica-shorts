@@ -44,6 +44,11 @@ Faltan 4 recursos y hay un problema de contenido:
 - Subtítulos: ASS quemados, 3 palabras como máximo, palabra activa en amarillo, sincronizados con los tiempos de edge-tts (si no los da, se reparten por longitud de palabra).
 - Los scripts se pueden ejecutar por separado; `pipeline/fabrica.py` los encadena y reanuda por etapas (`estado.json`).
 
+## Búsqueda del lanzaguisantes en pvz/entrada (hecha, sin renderizar)
+- Informe: `informe-lanzaguisantes.txt` en el Release `informes-sistema` (más `diagnostico-` y `tramos-lanzaguisantes.png`).
+- Con umbral 0.70 solo 5 de los 16 vídeos tienen tramo válido (Nivel Día, Nivel.1-4Dia, Piscina, Piscina3, Piscina2). No se llega a 7 y no se baja el umbral para rellenar (a 0.6 entran falsos positivos: setas del nivel de noche).
+- Límite del método: la plantilla es arte limpio y el sprite del juego es distinto; la puntuación separa bien niveles con lanzaguisantes (≥0.72) de los que no (≤0.65), pero hay que mirar la hoja de evidencia. Puede haber falsos negativos (p. ej. niveles de techo).
+
 ## Qué hago yo a mano
 - Decidir qué hacer con los recursos que faltan del guion 001 (ver arriba).
 
