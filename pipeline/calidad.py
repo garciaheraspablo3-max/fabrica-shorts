@@ -78,6 +78,24 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
         c("Todas las escenas tienen su clip de gameplay", not montaje.get("escenas_sin_clip"), ", ".join(montaje.get("escenas_sin_clip", [])) or "sí")
         c("Hay voz en el Short", montaje.get("voces", 0) > 0, f"{montaje.get('voces', 0)} pistas de voz")
         c("Subtítulos generados", montaje.get("subtitulos", 0) > 0, f"{montaje.get('subtitulos', 0)} subtítulos")
+        esc = montaje.get("escenas_info", [])
+        if esc:
+            mal_p = [p for p in montaje.get("pausas", []) if "NO se encontró" in p["estado"]]
+            c("Ningún tramo usa una pantalla de pausa/menú", not mal_p, "; ".join(p["escena"] for p in mal_p) or f"{len(montaje.get('pausas', []))} tramos revisados con OCR")
+            golpes = sum(e["movimiento"] == "golpe" for e in esc)
+            c("Máximo 2 golpes de zoom", golpes <= 2, f"{golpes} golpes")
+            rep_m = [esc[i]["escena"] for i in range(1, len(esc)) if esc[i]["movimiento"] == esc[i - 1]["movimiento"]]
+            c("Sin movimiento de cámara repetido en escenas seguidas", not rep_m, ", ".join(rep_m) or "; ".join(e["movimiento"] for e in esc))
+            rep_t = [esc[i]["escena"] for i in range(2, len(esc)) if esc[i]["transicion_entrada"] == esc[i - 1]["transicion_entrada"]]
+            c("Sin transición repetida en cortes seguidos", not rep_t, ", ".join(rep_t) or "; ".join(str(e["transicion_entrada"]) for e in esc[1:]))
+            c("Encuadres alternados (no siempre el mismo)", len({e["encuadre"] for e in esc}) >= min(2, len(esc)), "; ".join(e["encuadre"] for e in esc))
+            c("Texto principal arriba y subtítulos abajo (nada en el centro)", montaje.get("y_texto_principal", 9999) < 0.3 * V["alto"] and montaje["banda_subtitulos"][0] >= 0.7 * V["alto"],
+              f"texto principal desde y={montaje.get('y_texto_principal')}, banda de subtítulos y={montaje.get('banda_subtitulos')}")
+            sin_hora = [x for x in montaje.get("sonidos", []) if x.get("inicio") is None]
+            c("Cada sonido tiene su hora exacta", not sin_hora, f"{len(montaje.get('sonidos', []))} sonidos con hora")
+            mz = montaje.get("mezcla", {})
+            if mz.get("voz_max_db") is not None and mz.get("fx_max_db") is not None:
+                c("Los efectos no tapan la voz", mz["fx_max_db"] <= mz["voz_max_db"] - 3, f"pico efectos {mz['fx_max_db']} dB, pico voz {mz['voz_max_db']} dB", grave=False)
     return _cierre(checks, montaje, info)
 
 

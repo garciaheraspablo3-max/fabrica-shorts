@@ -17,15 +17,16 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from pipeline import camara
 from pipeline.comun import canal as cfg_canal
 from pipeline.comun import cargar_ajustes, guardar_json, log, normalizar, salir_con_error
 
 CABECERA = {"ARCHIVO", "TEMA", "FORMATO", "DURACION", "LOGO"}
-CAMPOS_ESCENA = {"VOZ", "TEXTO", "CLIP", "RECORTE", "ALMANAQUE", "MEME", "SONIDO"}
+CAMPOS_ESCENA = {"VOZ", "TEXTO", "CLIP", "RECORTE", "ALMANAQUE", "MEME", "SONIDO", "ZOOM", "MOVIMIENTO", "ENCUADRE", "TRANSICION"}
 RE_CLAVE = re.compile(r"^\s*([A-Za-zÁÉÍÓÚáéíóú]+)\s*:\s*(.*?)\s*$")
 RE_ESCENA = re.compile(r"^\s*\[\s*(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)\s*\]\s*(.*?)\s*$")
 RE_CLIP = re.compile(r"^(?P<n>.+?)\s+inicio\s*=\s*(?P<i>\d+(?:[.,]\d+)?)\s+fin\s*=\s*(?P<f>\d+(?:[.,]\d+)?)\s*$", re.I)
-RE_SONIDO = re.compile(r"^(?P<n>.+?)(?:\s+volumen\s*=\s*(?P<v>\d+(?:[.,]\d+)?))?\s*$", re.I)
+RE_CLAVEVALOR = re.compile(r"\b(volumen|t|inicio|fin|escala|centro|x|y)\s*=\s*([^\s]+)", re.I)
 RE_PAREN = re.compile(r"\s*\(([^)]*)\)\s*$")
 
 
@@ -62,7 +63,8 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
             if fin <= ini:
                 raise ValueError(f"Línea {n}: la escena [{m.group(1)}-{m.group(2)}] termina antes de empezar.")
             escena = {"indice": len(plan["escenas"]), "inicio": ini, "fin": fin, "nombre": m.group(3) or f"ESCENA{len(plan['escenas'])+1}",
-                      "voz": "", "texto": "", "clip": None, "recorte": None, "almanaque": None, "meme": None, "sonidos": []}
+                      "voz": "", "texto": "", "clip": None, "recorte": None, "almanaque": None, "meme": None, "sonidos": [],
+                      "zooms": [], "movimiento": None, "encuadre": None, "transicion": None}
             plan["escenas"].append(escena)
             ultimo_campo = None
             continue
@@ -102,9 +104,51 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
             elif clave == "SONIDO":
                 v = _limpio_recurso(valor)
                 if v:
-                    mm = RE_SONIDO.match(v)
-                    escena["sonidos"].append({"archivo": mm.group("n").strip(),
-                                              "volumen": _num(mm.group("v")) if mm.group("v") else None})
+                    kv = {k.lower(): x for k, x in RE_CLAVEVALOR.findall(v)}
+                    nombre = RE_CLAVEVALOR.split(v)[0].strip()
+                    try:
+                        escena["sonidos"].append({"archivo": nombre, "volumen": _num(kv["volumen"]) if "volumen" in kv else None,
+                                                  "t": _num(kv["t"]) if "t" in kv else None})
+                    except ValueError:
+                        raise ValueError(f"Línea {n}: SONIDO con valores no numéricos: {valor!r}")
+            elif clave == "ZOOM":
+                kv = {k.lower(): x for k, x in RE_CLAVEVALOR.findall(valor)}
+                try:
+                    ini = _num(kv.get("inicio", "0.3"))
+                    fin = _num(kv["fin"]) if "fin" in kv else ini + 1.5
+                    esc = _num(kv.get("escala", "1.15"))
+                    centro = {"tipo": "planta"}
+                    c = kv.get("centro", "planta").lower()
+                    if "x" in kv and "y" in kv:
+                        centro = {"tipo": "xy", "x": _num(kv["x"]), "y": _num(kv["y"])}
+                    elif "," in c:
+                        cx, cy = c.split(",", 1)
+                        centro = {"tipo": "xy", "x": _num(cx), "y": _num(cy)}
+                    elif c.startswith("cent"):
+                        centro = {"tipo": "centro"}
+                except ValueError:
+                    raise ValueError(f"Línea {n}: ZOOM no válido: {valor!r} (ejemplo: inicio=1.0 fin=3.0 escala=1.15 centro=planta)")
+                if fin <= ini:
+                    raise ValueError(f"Línea {n}: en ZOOM, fin debe ser mayor que inicio.")
+                if not (camara.ESCALA_MIN <= esc <= camara.ESCALA_MAX):
+                    avisos.append(f"Línea {n}: ZOOM escala {esc} fuera de 1.0–1.2; se ajusta.")
+                    esc = max(camara.ESCALA_MIN, min(camara.ESCALA_MAX, esc))
+                escena["zooms"].append({"inicio": ini, "fin": fin, "escala": esc, "centro": centro})
+            elif clave == "MOVIMIENTO":
+                m = camara.nombre_movimiento(valor)
+                if not m:
+                    raise ValueError(f"Línea {n}: MOVIMIENTO desconocido {valor!r}. Opciones: " + ", ".join(camara.MOVIMIENTOS.values()))
+                escena["movimiento"] = m
+            elif clave == "ENCUADRE":
+                m = camara.nombre_encuadre(valor)
+                if not m:
+                    raise ValueError(f"Línea {n}: ENCUADRE desconocido {valor!r}. Opciones: general, acercamiento, lateral")
+                escena["encuadre"] = m
+            elif clave == "TRANSICION":
+                m = camara.nombre_transicion(valor)
+                if not m:
+                    raise ValueError(f"Línea {n}: TRANSICION desconocida {valor!r}. Opciones: " + ", ".join(camara.TRANSICIONES))
+                escena["transicion"] = m
             else:
                 escena[clave.lower()] = _limpio_recurso(valor)
             if clave not in ("VOZ", "TEXTO"):
@@ -138,31 +182,9 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
     return plan, avisos
 
 
-def planificar_sonidos(plan: dict, ajustes: dict) -> None:
-    """Añade a cada escena la lista 'sfx' (efectos automáticos y los indicados con SONIDO)."""
-    a = ajustes["audio"]
-    z = ajustes["zoom"]["escenas_que_empiezan_por"]
-    t_i = p_i = 0
-    for e in plan["escenas"]:
-        sfx = []
-        e["zoom"] = any(e["nombre"].upper().startswith(p.upper()) for p in z)
-        if e["indice"] > 0:
-            sfx.append({"archivo": a["transiciones"][t_i % len(a["transiciones"])], "cuando": "transicion", "volumen": None, "origen": "auto"})
-            t_i += 1
-        if e["recorte"] or e["almanaque"]:
-            sfx.append({"archivo": a["recorte_ficha"][p_i % len(a["recorte_ficha"])], "cuando": "imagen", "volumen": None, "origen": "auto"})
-            p_i += 1
-        if e["zoom"]:
-            sfx.append({"archivo": a["zoom"][0], "cuando": "zoom", "volumen": None, "origen": "auto"})
-        for s in e["sonidos"]:
-            vol = s["volumen"] if s["volumen"] is not None else a["volumen_meme_por_defecto"]
-            sfx.append({"archivo": s["archivo"], "cuando": "meme" if e["meme"] else "inicio", "volumen": vol, "origen": "guion"})
-        e["sfx"] = sfx
-
-
 def construir_plan(texto: str) -> tuple[dict, list[str]]:
     plan, avisos = parsear(texto)
-    planificar_sonidos(plan, cargar_ajustes())
+    avisos += camara.planificar_edicion(plan, cargar_ajustes())
     return plan, avisos
 
 

@@ -27,12 +27,17 @@ VOZ: ¿Sabías que el lanzaguisantes es la planta más usada del juego?
 TEXTO: LANZAGUISANTES
 CLIP: gameplay-1.mp4 inicio=2.0 fin=7.0
 RECORTE: lanzaguisantes.png (opcional)
+MOVIMIENTO: golpe de zoom
+ZOOM: inicio=0.8 fin=2.0 escala=1.2 centro=planta
+SONIDO: meme-risa.mp3 volumen=50 t=0.8
 
 [05-12] DATO
 VOZ: Dispara un guisante por segundo y nunca falla, aunque venga un zombi enorme.
 TEXTO: 1 GUISANTE POR SEGUNDO
 CLIP: gameplay-1.mp4 inicio=10.0 fin=17.0
 ALMANAQUE: ficha-lanzaguisantes.png
+ENCUADRE: general
+TRANSICION: circulo
 
 [12-20] CIERRE
 VOZ: Y tú, ¿cuántos lanzaguisantes pones en la primera fila?
@@ -68,9 +73,18 @@ def crear(base: Path, con_faltantes: bool = False) -> Path:
     (base / "GTA-Comparaciones" / "entrada").mkdir(parents=True, exist_ok=True)
     (base / "GTA-Comparaciones" / "guiones").mkdir(parents=True, exist_ok=True)
     # gameplay horizontal 1920x1080 con movimiento y contador de tiempo
-    ff("-f", "lavfi", "-i", "testsrc2=size=1920x1080:rate=30:duration=32", "-c:v", "libx264", "-pix_fmt", "yuv420p", pvz / "entrada/gameplay-1.mp4")
     imagen(pvz / "recursos/logo/logo-pvz-1.png", "LOGO", (30, 140, 60), (400, 200), True)
     imagen(pvz / "recursos/recortes/lanzaguisantes.png", "RECORTE", (60, 170, 80), (600, 600), True)
+    # sprite de la planta (la misma imagen a 160 px de alto) puesto sobre el gameplay, con barras negras y una pantalla de pausa
+    plantilla = Image.open(pvz / "recursos/recortes/lanzaguisantes.png").convert("RGBA")
+    plantilla = plantilla.crop(plantilla.getchannel("A").point(lambda v: 255 if v > 16 else 0).getbbox())
+    plantilla.resize((round(plantilla.width * 160 / plantilla.height), 160)).save(base / "sprite_prueba.png")
+    ff("-f", "lavfi", "-i", "testsrc2=size=1920x864:rate=30:duration=32", "-i", base / "sprite_prueba.png",
+       "-filter_complex", "[0][1]overlay=700:420[a];[a]drawbox=x=0:y=0:w=iw:h=ih:color=black@0.0:t=fill[b];"
+       "[b]drawbox=x=300:y=250:w=1300:h=360:color=black@0.9:t=fill:enable='between(t,11,16)',"
+       "drawtext=text='GAME PAUSED':fontcolor=white:fontsize=140:x=(w-text_w)/2:y=(h-text_h)/2:enable='between(t,11,16)',"
+       "pad=1920:1080:0:108:black",
+       "-c:v", "libx264", "-pix_fmt", "yuv420p", pvz / "entrada/gameplay-1.mp4")
     imagen(pvz / "recursos/almanaque/ficha-lanzaguisantes.png", "FICHA", (150, 100, 40), (500, 700))
     if not con_faltantes:
         imagen(pvz / "recursos/memes/meme-sorpresa.png", "MEME", (200, 60, 60), (800, 500))

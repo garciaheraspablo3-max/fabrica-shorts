@@ -11,6 +11,11 @@ on:
         type: choice
         default: ""
         options: ["", guion, recursos, voz, montaje, calidad, release]
+      publicar:
+        description: "true = publicar el Short en su Release (pre-release); false = solo borrador en informes-sistema"
+        type: choice
+        default: "false"
+        options: ["false", "true"]
       motor_voz:
         description: "Motor de voz"
         type: choice
@@ -39,7 +44,7 @@ jobs:
       - name: Instalar dependencias
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core tesseract-ocr
           pip install -r requirements.txt
 
       - name: Recuperar caché de Drive (no se vuelve a descargar lo que no cambió)
@@ -57,9 +62,11 @@ jobs:
           GUION: ${{ inputs.guion }}
           DESDE: ${{ inputs.desde }}
           MOTOR: ${{ inputs.motor_voz }}
+          PUBLICAR: ${{ inputs.publicar }}
         run: |
           ARGS=(pvz --prerelease --guion "$GUION" --motor-voz "$MOTOR" --trabajo "trabajo/pvz" --registrar-progreso)
           if [ -n "$DESDE" ]; then ARGS+=(--desde "$DESDE"); fi
+          if [ "$PUBLICAR" != "true" ]; then ARGS+=(--borrador); fi
           python pipeline/fabrica.py "${ARGS[@]}"
 
       - name: Informe en el resumen del workflow
@@ -79,6 +86,8 @@ jobs:
             trabajo/pvz/plan.json
             trabajo/pvz/voz.json
             trabajo/pvz/recursos.json
+            trabajo/pvz/clips.json
+            trabajo/pvz/montaje.json
             trabajo/pvz/short.mp4
           if-no-files-found: ignore
           retention-days: 7

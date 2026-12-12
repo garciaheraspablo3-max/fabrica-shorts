@@ -17,12 +17,12 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline import calidad, editor, guion, recursos, release, voz
+from pipeline import calidad, clips, editor, guion, recursos, release, voz
 from pipeline.comun import RAIZ, canal as cfg_canal
 from pipeline.comun import guardar_json, leer_json, log, slug
 from pipeline.drive import abrir_fuente
 
-ETAPAS = ["guion", "recursos", "voz", "montaje", "calidad", "release"]
+ETAPAS = ["guion", "recursos", "voz", "clips", "montaje", "calidad", "release"]
 MARCA = "<!-- INFORMES -->"
 
 
@@ -37,13 +37,33 @@ def registrar_en_progreso(md: str, ruta: Path = RAIZ / "PROGRESO.md") -> None:
     ruta.write_text(s, encoding="utf-8")
 
 
+def informe_edicion(m: dict) -> str:
+    """Lista legible de lo aplicado en cada escena (clip, encuadre, movimiento, zoom, transición, sonidos, pausas)."""
+    L = ["", "**Edición aplicada por escena:**", "", "| Escena | Clip (entrada/) y tramo | Encuadre | Movimiento | Zoom (inicio–fin, escala, centro) | Transición de entrada |", "|---|---|---|---|---|---|"]
+    for e in m.get("escenas_info", []):
+        zs = "; ".join(f"{z['inicio']:.1f}–{z['fin']:.1f} s ×{z['escala']:.2f} {z['centro']['tipo']}{' (golpe)' if z.get('rapido') else ''}" for z in e["zooms"]) or "—"
+        cp = e.get("centro_planta_lienzo")
+        zs += f" · planta en lienzo {cp[0]:.2f},{cp[1]:.2f}" if cp else " · planta no localizada"
+        tr = e["tramo"]
+        L.append(f"| {e['escena']} | `{e['clip']}` {tr[0]:.1f}–{tr[1]:.1f} s | {e['encuadre']} | {e['movimiento']} | {zs} | {e['transicion_entrada'] or '—'} |")
+    L += ["", "**Sonidos (hora exacta desde el inicio de su escena y del vídeo):**", "", "| Escena | Sonido | t escena | t vídeo | Vol. guion | Motivo |", "|---|---|---|---|---|---|"]
+    for x in m.get("sonidos", []):
+        L.append(f"| {x['escena']} | {x['nombre']} | {x['t_escena']:.2f} s | {x['inicio']:.2f} s | {x['volumen_guion'] if x['volumen_guion'] is not None else 'auto'} | {x['motivo']} |")
+    L += ["", "**Revisión de pausas/menús (OCR) en cada tramo:**", ""]
+    for p in m.get("pausas", []):
+        L.append(f"- {p['escena']} · `{p['clip']}` {p['original'][0]:.1f}–{p['original'][1]:.1f} s: {p['estado']}")
+    mz = m.get("mezcla", {})
+    L += ["", f"Mezcla: pico de voz {mz.get('voz_max_db')} dB · pico de efectos tras bajar con la voz {mz.get('fx_max_db')} dB.", ""]
+    return "\n".join(L)
+
+
 def _estado(trabajo: Path) -> dict:
     ruta = trabajo / "estado.json"
     return leer_json(ruta) if ruta.exists() else {"huella": None, "hechas": []}
 
 
 def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, motor_voz: str | None,
-                   sin_release: bool, desde: str | None, progreso: bool, prerelease: bool = False) -> int:
+                   sin_release: bool, desde: str | None, progreso: bool, prerelease: bool = False, borrador: bool = False) -> int:
     cfg = cfg_canal(canal)
     trabajo.mkdir(parents=True, exist_ok=True)
     fuente = abrir_fuente(local, None)
@@ -82,6 +102,8 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
 
     paso("recursos", lambda: recursos.resolver(plan, canal, fuente, trabajo))
     paso("voz", lambda: voz.generar(plan, trabajo, motor_voz))
+    voz_json = leer_json(trabajo / "voz.json")
+    paso("clips", lambda: clips.revisar(plan, voz_json, leer_json(trabajo / "recursos.json")["rutas"], canal, fuente, trabajo))
     salida = trabajo / "short.mp4"
     paso("montaje", lambda: editor.montar(trabajo, salida, canal))
 
@@ -93,9 +115,7 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
     largas = [f"{plan['escenas'][t['indice']]['nombre']} (+{t['alargada_s']:.1f} s)" for t in montaje["tiempos"] if t["alargada_s"] > 0.05]
     if largas:
         md += f"\n- Escenas alargadas porque la voz no cabía: {', '.join(largas)}\n"
-    md += "\n**Clips de entrada/ usados:**\n" + "".join(
-        f"- {c['escena']}: `{c['archivo']}` {c['tramo'][0]:.1f}–{c['tramo'][1]:.1f} s (área de juego sin barras negras: {c['area_juego']})\n"
-        for c in montaje["clips"] if c["archivo"])
+    md += informe_edicion(montaje)
     md += f"\n- Escenas: {len(plan['escenas'])} · duración montada: {montaje['duracion_montaje']:.1f} s · voz: {leer_json(trabajo/'voz.json')['motor']}\n"
     (trabajo / "calidad.md").write_text(md, encoding="utf-8")
     log(md)
@@ -105,7 +125,15 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
     if res["estado"] == "fallo":
         _cerrar(md + "\nNo se sube al Release porque falló la calidad.\n", trabajo, progreso)
         return 2
-    if not sin_release:
+    if borrador and not sin_release:
+        # No se toca el Release del Short: el borrador va al Release interno para que se pueda revisar antes de publicar
+        base = trabajo / f"borrador-{titulo}"
+        mp4 = base.with_suffix(".mp4")
+        salida.rename(mp4)
+        (trabajo / f"borrador-{titulo}-informe.md").write_text(md, encoding="utf-8")
+        url = release.subir_borrador("informes-sistema", [mp4, trabajo / f"borrador-{titulo}-informe.md"])
+        md += f"\nBORRADOR (no publicado en el Release del Short): {url}\n"
+    elif not sin_release:
         notas = f"Estado: **{res['estado'].upper()}**\n\n{md}"
         url = release.publicar(titulo, titulo, [salida.rename(trabajo / f"{titulo}.mp4"), trabajo / "calidad.md"], notas,
                                prerelease=prerelease or res["estado"] == "revisar")
@@ -131,11 +159,12 @@ def main(argv=None):
     p.add_argument("--motor-voz", choices=["edge", "piper", "prueba"])
     p.add_argument("--sin-release", action="store_true")
     p.add_argument("--prerelease", action="store_true", help="subir siempre como pre-release")
+    p.add_argument("--borrador", action="store_true", help="subir solo un borrador al Release informes-sistema (no publica el Short)")
     p.add_argument("--desde", choices=ETAPAS, help="repetir desde esta etapa")
     p.add_argument("--registrar-progreso", action="store_true", help="añadir el informe a PROGRESO.md")
     a = p.parse_args(argv)
     trabajo = Path(a.trabajo or f"trabajo/{a.canal}-{Path(a.guion).stem}")
-    raise SystemExit(ejecutar_short(a.canal, a.guion, trabajo, a.local, a.motor_voz, a.sin_release, a.desde, a.registrar_progreso, a.prerelease))
+    raise SystemExit(ejecutar_short(a.canal, a.guion, trabajo, a.local, a.motor_voz, a.sin_release, a.desde, a.registrar_progreso, a.prerelease, a.borrador))
 
 
 if __name__ == "__main__":

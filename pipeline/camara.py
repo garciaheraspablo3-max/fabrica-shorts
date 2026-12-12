@@ -1,0 +1,251 @@
+"""Cámara y edición: catálogo de movimientos, encuadres y transiciones; planificación automática; trayectorias de zoom.
+
+Todo se decide aquí a partir del plan (guion.py) y se aplica en editor.py. Sin dependencias pesadas.
+"""
+from __future__ import annotations
+
+import re
+
+from pipeline.comun import normalizar
+
+# ---------------------------------------------------------------- catálogos ---
+MOVIMIENTOS = {            # nombre canónico -> descripción
+    "paneo": "paneo lento de izquierda a derecha",
+    "zoom-entrada": "zoom de entrada (acercarse despacio)",
+    "zoom-salida": "zoom de salida (alejarse despacio)",
+    "golpe": "golpe de zoom (acercamiento brusco y vuelta)",
+    "quieta": "cámara quieta",
+    "lenta": "cámara lenta 0,5x",
+}
+ORDEN_MOVIMIENTOS_AUTO = ["golpe", "paneo", "zoom-entrada", "zoom-salida", "quieta"]
+MAX_GOLPES = 2
+
+ENCUADRES = ["acercamiento", "general", "lateral"]
+
+TRANSICIONES = {           # nombre canónico -> filtro xfade
+    "deslizar-izquierda": "slideleft",
+    "circulo": "circleopen",
+    "pixelar": "pixelize",
+    "barrido": "wipeleft",
+    "zoom": "zoomin",
+    "deslizar-derecha": "slideright",
+    "disolver": "dissolve",
+    "persiana": "hlslice",
+}
+DURACION_TRANSICION = 0.35
+
+ESCALA_MIN, ESCALA_MAX = 1.0, 1.2
+
+
+def nombre_movimiento(txt: str) -> str | None:
+    t = normalizar(txt)
+    for clave, pistas in (("paneo", ("paneo", "panoram")), ("golpe", ("golpe",)), ("zoom-entrada", ("entrada", "acerc")),
+                          ("zoom-salida", ("salida", "alej")), ("quieta", ("quiet", "fija", "estatic")), ("lenta", ("lenta", "slow"))):
+        if any(p in t for p in pistas):
+            return clave
+    return None
+
+
+def nombre_transicion(txt: str) -> str | None:
+    t = normalizar(txt)
+    if t in TRANSICIONES:
+        return t
+    for clave, pistas in (("deslizar-derecha", ("derecha",)), ("deslizar-izquierda", ("desliz", "slide", "izquierda")),
+                          ("circulo", ("circ",)), ("pixelar", ("pixel",)), ("barrido", ("barrid", "wipe")),
+                          ("zoom", ("zoom",)), ("disolver", ("disolv", "fundido", "fade")), ("persiana", ("persian",))):
+        if any(p in t for p in pistas):
+            return clave
+    return None
+
+
+def nombre_encuadre(txt: str) -> str | None:
+    t = normalizar(txt)
+    for clave, pista in (("general", "general"), ("acercamiento", "acerc"), ("lateral", "lateral")):
+        if pista in t:
+            return clave
+    return None
+
+
+# -------------------------------------------------------------- planificación ---
+def planificar_edicion(plan: dict, aj: dict) -> list[str]:
+    """Rellena encuadre, movimiento, transición y sonidos de cada escena (respetando lo que ponga el guion).
+    Devuelve avisos (cambios hechos por las reglas: sin repetir, máximo de golpes, etc.)."""
+    avisos: list[str] = []
+    esc = plan["escenas"]
+
+    # -- encuadres: se alternan; nunca el mismo dos veces seguidas salvo que el guion lo pida
+    prev, k = None, 0
+    for e in esc:
+        if e.get("encuadre"):
+            if e["encuadre"] == prev:
+                avisos.append(f"Escena {e['nombre']}: el guion repite el encuadre '{prev}' de la escena anterior.")
+        else:
+            while ENCUADRES[k % 3] == prev:
+                k += 1
+            e["encuadre"] = ENCUADRES[k % 3]
+            k += 1
+        prev = e["encuadre"]
+
+    # -- movimientos: sin repetir en escenas seguidas, máximo 2 golpes de zoom
+    golpes = 0
+    for e in esc:
+        if e.get("movimiento") == "golpe":
+            golpes += 1
+            if golpes > MAX_GOLPES:
+                avisos.append(f"Escena {e['nombre']}: más de {MAX_GOLPES} golpes de zoom; esta escena pasa a 'zoom de entrada'.")
+                e["movimiento"] = "zoom-entrada"
+                golpes -= 1
+    prev, k = None, 0
+    for e in esc:
+        mov = e.get("movimiento")
+        if mov and mov == prev:
+            sustituto = next(m for m in ORDEN_MOVIMIENTOS_AUTO if m != prev and (m != "golpe" or golpes < MAX_GOLPES))
+            avisos.append(f"Escena {e['nombre']}: el movimiento '{mov}' repetía el de la escena anterior; se cambia a '{sustituto}'.")
+            if mov == "golpe":
+                golpes -= 1
+            if sustituto == "golpe":
+                golpes += 1
+            e["movimiento"] = mov = sustituto
+        if not mov:
+            for _ in range(len(ORDEN_MOVIMIENTOS_AUTO) + 1):
+                cand = ORDEN_MOVIMIENTOS_AUTO[k % len(ORDEN_MOVIMIENTOS_AUTO)]
+                k += 1
+                if cand != prev and (cand != "golpe" or golpes < MAX_GOLPES):
+                    e["movimiento"] = mov = cand
+                    golpes += cand == "golpe"
+                    break
+        prev = mov
+
+    # -- zooms: el golpe usa el primer ZOOM del guion (o uno implícito a 1,2x sobre la planta)
+    for e in esc:
+        zs = e.setdefault("zooms", [])
+        for z in zs:
+            z.setdefault("rapido", False)
+        if e["movimiento"] == "golpe":
+            if zs:
+                zs[0]["rapido"] = True
+            else:
+                zs.append({"inicio": 0.3, "fin": 1.3, "escala": 1.2, "centro": {"tipo": "planta"}, "rapido": True, "implicito": True})
+
+    # -- transiciones: una distinta en cada corte, nunca dos iguales seguidas
+    orden = list(TRANSICIONES)
+    prev, k = None, 0
+    for e in esc:
+        if e["indice"] == 0:
+            if e.get("transicion"):
+                avisos.append(f"Escena {e['nombre']}: la primera escena no tiene corte de entrada; se ignora TRANSICION.")
+            e["transicion"] = None
+            continue
+        t = e.get("transicion")
+        if t and t == prev:
+            nuevo = next(x for x in orden if x != prev)
+            avisos.append(f"Escena {e['nombre']}: la transición '{t}' repetía la anterior; se cambia a '{nuevo}'.")
+            t = nuevo
+        if not t:
+            while orden[k % len(orden)] == prev:
+                k += 1
+            t = orden[k % len(orden)]
+            k += 1
+        e["transicion"] = prev = t
+
+    planificar_sonidos(plan, aj)
+    return avisos
+
+
+def planificar_sonidos(plan: dict, aj: dict) -> None:
+    """Cada sonido queda con su ancla: 'corte', 'zoom:N', 'texto', 'imagen' o una hora exacta t (s desde el inicio de la escena)."""
+    a = aj["audio"]
+    t_i = p_i = 0
+    for e in plan["escenas"]:
+        sfx = []
+        if e["indice"] > 0:
+            sfx.append({"archivo": a["transiciones"][t_i % len(a["transiciones"])], "ancla": "corte", "volumen": None, "origen": "auto"})
+            t_i += 1
+        if e.get("recorte") or e.get("almanaque"):
+            sfx.append({"archivo": a["recorte_ficha"][p_i % len(a["recorte_ficha"])], "ancla": "imagen", "volumen": None, "origen": "auto"})
+            p_i += 1
+        for i, z in enumerate(e["zooms"]):
+            sfx.append({"archivo": a["zoom"][0], "ancla": f"zoom:{i}", "volumen": None, "origen": "auto"})
+        libres = [f"zoom:{i}" for i in range(len(e["zooms"]))] + ["texto"] + (["imagen"] if (e.get("recorte") or e.get("almanaque") or e.get("meme")) else [])
+        for s in e.get("sonidos", []):
+            if s.get("t") is not None:
+                ancla = "t"
+            elif libres:
+                ancla = libres.pop(0)
+            else:
+                ancla = "final"
+            sfx.append({"archivo": s["archivo"], "ancla": ancla, "t": s.get("t"), "volumen": s["volumen"] if s["volumen"] is not None else a["volumen_meme_por_defecto"],
+                        "origen": "guion"})
+        e["sfx"] = sfx
+
+
+# --------------------------------------------------------------- trayectorias ---
+def _lerp(a, b, u):
+    return a + (b - a) * max(0.0, min(1.0, u))
+
+
+def _suave(u):
+    u = max(0.0, min(1.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def trayectoria(dur: float, movimiento: str, zooms: list[dict], centro_planta: tuple[float, float] | None, fps: int = 30):
+    """Muestras por fotograma de (zoom, cx, cy) sobre el lienzo 1080x1920 normalizado (0-1)."""
+    n = int(round(dur * fps)) + 2
+    base_c = centro_planta or (0.5, 0.5)
+    zs, cxs, cys = [], [], []
+    for i in range(n):
+        t = i / fps
+        u = t / max(dur, 0.01)
+        z, cx, cy = 1.0, 0.5, 0.5
+        if movimiento == "paneo":
+            z = 1.14
+            cx = _lerp(0.5 / z, 1 - 0.5 / z, _suave(u))
+        elif movimiento == "zoom-entrada":
+            z = _lerp(1.0, 1.16, _suave(u)); cx, cy = base_c
+        elif movimiento == "zoom-salida":
+            z = _lerp(1.18, 1.0, _suave(u)); cx, cy = base_c
+        for ev in zooms:
+            ini, fin, esc = ev["inicio"], ev["fin"], max(ESCALA_MIN, min(ESCALA_MAX, ev["escala"]))
+            ataque, suelta = (0.10, 0.45) if ev.get("rapido") else (0.45, 0.45)
+            if ini - 1e-9 <= t <= fin + suelta:
+                w = _suave((t - ini) / ataque) if t < fin else 1 - _suave((t - fin) / suelta)
+            else:
+                continue
+            c = ev["centro"]
+            if c["tipo"] == "planta" and centro_planta:
+                ex, ey = centro_planta
+            elif c["tipo"] == "xy":
+                ex, ey = c["x"], c["y"]
+            else:
+                ex, ey = 0.5, 0.5
+            z = z * (1 + (esc - 1) * w)
+            cx, cy = _lerp(cx, ex, w), _lerp(cy, ey, w)
+        zs.append(min(z, 1.3)); cxs.append(cx); cys.append(cy)
+    return zs, cxs, cys
+
+
+def expr_lineal(valores: list[float], paso: int = 3) -> str:
+    """Expresión de ffmpeg (variable 'on' = nº de fotograma) que interpola linealmente cada 'paso' fotogramas."""
+    if max(valores) - min(valores) < 1e-6:
+        return f"{valores[0]:.5f}"
+    ptos = list(range(0, len(valores), paso))
+    if ptos[-1] != len(valores) - 1:
+        ptos.append(len(valores) - 1)
+    trozos = []
+    for a, b in zip(ptos, ptos[1:]):
+        va, vb = valores[a], valores[b]
+        trozos.append(f"gte(on,{a})*lt(on,{b})*({va:.5f}+({vb - va:.5f})*(on-{a})/{b - a})")
+    trozos.append(f"gte(on,{ptos[-1]})*{valores[ptos[-1]]:.5f}")
+    return "+".join(trozos)
+
+
+def filtro_camara(dur: float, movimiento: str, zooms: list[dict], centro_planta, fps: int, ancho: int, alto: int, sobremuestreo: float = 1.5):
+    """Devuelve el fragmento de filtro (de [base] a [cam]) o None si la cámara no se mueve."""
+    zs, cxs, cys = trayectoria(dur, movimiento, zooms, centro_planta, fps)
+    if max(zs) - 1.0 < 1e-4 and max(cxs) - min(cxs) < 1e-6:
+        return None
+    z, cx, cy = expr_lineal(zs, 2), expr_lineal(cxs, 3), expr_lineal(cys, 3)
+    return (f"scale={int(ancho * sobremuestreo)}:{int(alto * sobremuestreo)}:flags=bilinear,"
+            f"zoompan=z='{z}':x='max(0,min(iw-iw/zoom,({cx})*iw-iw/zoom/2))':y='max(0,min(ih-ih/zoom,({cy})*ih-ih/zoom/2))':"
+            f"d=1:s={ancho}x{alto}:fps={fps}")

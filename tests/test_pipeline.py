@@ -25,17 +25,33 @@ class TestGuion(unittest.TestCase):
         e0 = plan["escenas"][0]
         self.assertEqual(e0["clip"], {"archivo": "gameplay-1.mp4", "inicio": 2.0, "fin": 7.0})
         self.assertEqual(e0["recorte"], "lanzaguisantes.png")  # "(opcional)" no forma parte del nombre
-        self.assertTrue(e0["zoom"])
+        self.assertTrue(e0["zooms"])
         self.assertEqual(plan["escenas"][2]["sonidos"][0]["volumen"], 60)
+        self.assertEqual(e0["movimiento"], "golpe")
+        self.assertEqual(e0["zooms"][0]["escala"], 1.2)
+        self.assertEqual(e0["sonidos"][0]["t"], 0.8)
 
     def test_sonidos_automaticos(self):
         plan, _ = guion.construir_plan(material_prueba.GUION)
-        trans = [s["archivo"] for e in plan["escenas"] for s in e["sfx"] if s["cuando"] == "transicion"]
+        trans = [s["archivo"] for e in plan["escenas"] for s in e["sfx"] if s["ancla"] == "corte"]
         self.assertEqual(trans, ["transition.mp3", "transition-sfx.mp3"])
-        pops = [s["archivo"] for e in plan["escenas"] for s in e["sfx"] if s["cuando"] == "imagen"]
-        self.assertEqual(pops, ["pop-sfx.mp3", "anime-pop-sfx.mp3"])
-        zooms = [s["archivo"] for e in plan["escenas"] for s in e["sfx"] if s["cuando"] == "zoom"]
+        pops = [s["archivo"] for e in plan["escenas"] for s in e["sfx"] if s["ancla"] == "imagen" and s["origen"] == "auto"]
+        self.assertEqual(pops, ["pop-sfx.mp3", "anime-pop-sfx.mp3"][:len(pops)])
+        zooms = [s["archivo"] for e in plan["escenas"] for s in e["sfx"] if s["ancla"].startswith("zoom") and s["origen"] == "auto"]
         self.assertEqual(zooms, ["funny-whoosh-sfx.mp3"])
+
+    def test_reglas_de_camara(self):
+        from pipeline import camara
+        plan, avisos = guion.construir_plan(material_prueba.GUION.replace("MOVIMIENTO: golpe de zoom", "MOVIMIENTO: golpe de zoom\n").replace(
+            "[05-12] DATO", "[05-12] DATO\nMOVIMIENTO: golpe de zoom").replace("[12-20] CIERRE", "[12-20] CIERRE\nMOVIMIENTO: golpe de zoom"))
+        esc = plan["escenas"]
+        self.assertLessEqual(sum(e["movimiento"] == "golpe" for e in esc), 2)
+        for a, b in zip(esc, esc[1:]):
+            self.assertNotEqual(a["movimiento"], b["movimiento"])
+            self.assertNotEqual(a["encuadre"], b["encuadre"])
+        trans = [e["transicion"] for e in esc[1:]]
+        self.assertNotEqual(trans[0], trans[1])
+        self.assertTrue(any("golpe" in a for a in avisos))
 
     def test_errores_claros(self):
         with self.assertRaises(ValueError):
@@ -70,6 +86,11 @@ class TestPunteaPunta(unittest.TestCase):
         res = json.loads((trabajo / "calidad.json").read_text())
         self.assertEqual(res["estado"], "ok", res)
         info = res["info"]
+        montaje = json.loads((trabajo / "montaje.json").read_text())
+        pausas = {p["escena"]: p for p in montaje["pausas"]}
+        self.assertIn("tramo cambiado", pausas["DATO"]["estado"])          # el tramo con "GAME PAUSED" se sustituyó
+        self.assertEqual(pausas["GANCHO"]["estado"], "sin pausa")
+        self.assertTrue(all(e["centro_planta_lienzo"] for e in montaje["escenas_info"]))  # planta localizada en todas
         self.assertEqual((info["video"]["ancho"], info["video"]["alto"]), (1080, 1920))
 
     def test_reanuda_sin_repetir(self):

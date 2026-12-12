@@ -19,6 +19,14 @@ if __package__ in (None, ""):
 from pipeline.comun import ejecutar, log, salir_con_error
 
 
+def subir_borrador(tag: str, archivos: list[Path]) -> str:
+    """Sube archivos a un Release que ya existe sin tocar su título ni sus notas (borradores para revisar)."""
+    ejecutar(["gh", "release", "upload", tag, *archivos, "--clobber"])
+    r = ejecutar(["gh", "release", "view", tag, "--json", "url"])
+    log(f"Borrador subido a {json.loads(r.stdout)['url']}: " + ", ".join(Path(a).name for a in archivos))
+    return json.loads(r.stdout)["url"]
+
+
 def publicar(tag: str, titulo: str, archivos: list[Path], notas: str, prerelease: bool = False) -> str:
     for f in archivos:
         if not Path(f).exists():
