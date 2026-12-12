@@ -9,6 +9,9 @@ on:
       archivo:
         description: "Nombre del archivo (vacío = el más pequeño de la carpeta)"
         default: ""
+      hojas_entrada:
+        description: "true = generar hojas de fotogramas de pvz/entrada y subirlas al Release (no renderiza)"
+        default: "false"
       guion:
         description: "Si se indica (ej. 001-lanzaguisantes.txt), comprueba ese guion de pvz sin renderizar"
         default: ""
@@ -53,6 +56,18 @@ jobs:
           python pipeline/drive.py arbol --salida salida/arbol-drive.md
           cat salida/arbol-drive.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Hojas de fotogramas de pvz/entrada
+        if: inputs.hojas_entrada == 'true'
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python pipeline/hoja_entrada.py --canal pvz --cada 5 --salida salida/hojas
+          ls -l salida/hojas
+          gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
+          gh release upload informes-sistema salida/hojas/*.png --clobber
+
       - name: Comprobar guion (sin renderizar)
         if: inputs.guion != ''
         env:
@@ -64,6 +79,7 @@ jobs:
           cat salida/comprobacion-guion.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Descargar archivo de prueba
+        if: inputs.hojas_entrada != 'true'
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
@@ -78,6 +94,7 @@ jobs:
           ls -l trabajo/prueba
 
       - name: Inspeccionar (ffprobe) si es vídeo
+        if: inputs.hojas_entrada != 'true'
         run: |
           for f in trabajo/prueba/*; do
             case "$f" in
@@ -88,6 +105,7 @@ jobs:
           [ -f salida/inspeccion.txt ] && cat salida/inspeccion.txt >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Publicar informe en el Release "informes-sistema"
+        if: inputs.hojas_entrada != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
