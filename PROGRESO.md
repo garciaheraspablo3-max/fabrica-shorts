@@ -1,12 +1,12 @@
 # PROGRESO
 
-Última actualización: Etapa 2 (código hecho; falta ejecutar con Drive real).
+Última actualización: Etapa 1 verificada con Drive real; Etapa 2 PARADA esperando decisiones del usuario (ver abajo).
 
 ## Estado por etapas
 | Etapa | Estado |
 |---|---|
-| 1 Base (Drive + inspección + workflow de prueba) | Código listo. **Pendiente de probar con Drive real** (los workflows solo se pueden lanzar desde `main`). |
-| 2 PvZ de punta a punta | Código listo y probado en local con material sintético (9 tests OK). **Falta el Short real desde Drive en un Release.** |
+| 1 Base (Drive + inspección + workflow de prueba) | ✅ Probada con Drive real (workflow en verde; descargó `ZombisEscaleras.mp4`, 9,36 MB, h264 1920x1080 60 fps, 8,0 s). |
+| 2 PvZ de punta a punta | Código listo y probado en local con material sintético (9 tests OK). **Parada**: el guion 001 cita recursos que no existen (ver abajo). Nada renderizado con material real todavía. |
 | 3 GTA paso A | Sin empezar |
 | 4 GTA paso B | Sin empezar |
 | 5 Pulido | Sin empezar |
@@ -17,8 +17,22 @@
 - Descargas en `.cache/drive` (se reutilizan si el archivo no cambió); el trabajo se hace en `trabajo/`.
 - Si un guion es un Documento de Google en vez de `.txt`, se exporta como texto.
 
-## Nombres de Drive que no cumplen la convención
-(Se rellena con el informe `arbol-drive.md` del workflow "Prueba de Drive". No se renombra nada.)
+## Estructura real de Drive (distinta de la descrita; no se ha renombrado nada)
+- Carpetas raíz: `pvz` (no `PvZ`) y `GTA-Comparaciones` (no `GTA_Comparaciones`). La config usa los nombres reales.
+- Sonidos: `pvz/recursos/efectos-sonido/` (no `sonidos`) y `GTA-Comparaciones/recursos/efectos-sonidos/`.
+- Música: `recursos/musica-fondo-shorts/` (9 archivos `.opus`). Se usa `wii-party-soundtrack.opus` (decisión mía, cambiable en `config/canales.yaml`).
+- GTA: `recursos/logos/` (no `logo`); no existe carpeta `memes` en GTA. Los 2 vídeos son `GTA-comparaciones.webm` (314 MB) y `GTA-comparaciones-2.webm` (252 MB).
+- Carpetas extra `referencias/` (Shorts de ejemplo) en ambos canales: no las usa el sistema.
+- Vídeos de `pvz/entrada/` (16) con espacios, mayúsculas o acentos: Gameplay Jalapeño 2, Gameplay Nivel Día, Gameplay Nivel Final, Gameplay Nivel Piscina (+2 y 3), Gameplay Techo, GameplayNivelTecho, Nivel Día Gameplay, Nivel Noche Setas, Nivel Noche setas Parte2, Nivel Noche setas, Nivel.1-4Dia, Plantas Carnívoras, SetasMiedicas, ZombisEscaleras.
+- Archivos con acento/mayúsculas fuera de entrada: `jalapeño.png`, `lanzamaíz.png` (imagenes), `señor-cangrejo-dinero.jpg` (memes), `jalapeño.png` (recortes), `FAHHHHH.mp3`, `Piuww.mp3`.
+
+## Guion 001-lanzaguisantes: comprobación (sin renderizar)
+Faltan 4 recursos y hay un problema de contenido:
+- `CLIP: gameplay-lanzaguisantes` (7 escenas): no existe; no hay ningún vídeo en `entrada/` con ese nombre ni con "lanzaguisantes". Sin extensión además.
+- `LOGO: logo-pvz-1.png`: en Drive hay `logo/pvz-1.png` (también pvz-2, pvz-3, pvz-fusion, pvz-ultimate).
+- `MEME: lanzaguisantes-troll.png` y `MEME: calamardo-ojos.png`: no existen (hay `calamardo-loco.jpg`, `calamardo-tonto.jpg`, etc. en .jpg).
+- El guion contiene notas internas que se leerían en voz alta / saldrían en pantalla: `VOZ: ... Verificar. ...` y `TEXTO: ... (verificar)` en la escena DATO 1.
+- Existen: recorte `lanzaguisantes.png` y los 14 sonidos citados.
 
 - Voz: edge-tts `es-ES-AlvaroNeural` (con reintentos); si falla, piper (no probado: necesita modelo). El motor `prueba` (pitidos) solo existe para los tests, porque aquí no hay internet.
 - La voz manda: si dura más que la escena, se alarga el corte del clip (nunca se toca la voz). Por eso el total puede pasarse de DURACION: calidad.py lo marca como fallo si se desvía más de 1 s.
@@ -31,7 +45,7 @@
 - Los scripts se pueden ejecutar por separado; `pipeline/fabrica.py` los encadena y reanuda por etapas (`estado.json`).
 
 ## Qué hago yo a mano
-- Fusionar la Pull Request en `main` (una vez) para poder lanzar los workflows.
+- Decidir qué hacer con los recursos que faltan del guion 001 (ver arriba).
 
 ## Informes automáticos
 <!-- INFORMES -->

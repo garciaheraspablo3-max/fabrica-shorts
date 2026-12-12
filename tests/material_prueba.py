@@ -11,6 +11,11 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pipeline.comun import cargar_canales
+
+CFG = cargar_canales()["canales"]["pvz"]
+
 GUION = """ARCHIVO: 001-lanzaguisantes
 TEMA: lanzaguisantes
 FORMATO: 9:16
@@ -55,12 +60,13 @@ def imagen(destino: Path, texto: str, color, tam=(600, 600), transparente=False)
 
 
 def crear(base: Path, con_faltantes: bool = False) -> Path:
-    pvz = base / "PvZ"
+    pvz = base / CFG["carpeta"]
+    snd = CFG["recursos"]["sonidos"]
     for r in ["entrada", "guiones", "recursos/dave", "recursos/imagenes", "recursos/almanaque", "recursos/recortes",
-              "recursos/logo", "recursos/memes", "recursos/sonidos"]:
+              "recursos/logo", "recursos/memes", f"recursos/{snd}", f"recursos/{CFG['recursos']['musica']}"]:
         (pvz / r).mkdir(parents=True, exist_ok=True)
-    (base / "GTA_Comparaciones" / "entrada").mkdir(parents=True, exist_ok=True)
-    (base / "GTA_Comparaciones" / "guiones").mkdir(parents=True, exist_ok=True)
+    (base / "GTA-Comparaciones" / "entrada").mkdir(parents=True, exist_ok=True)
+    (base / "GTA-Comparaciones" / "guiones").mkdir(parents=True, exist_ok=True)
     # gameplay horizontal 1920x1080 con movimiento y contador de tiempo
     ff("-f", "lavfi", "-i", "testsrc2=size=1920x1080:rate=30:duration=32", "-c:v", "libx264", "-pix_fmt", "yuv420p", pvz / "entrada/gameplay-1.mp4")
     imagen(pvz / "recursos/logo/logo-pvz-1.png", "LOGO", (30, 140, 60), (400, 200), True)
@@ -68,13 +74,17 @@ def crear(base: Path, con_faltantes: bool = False) -> Path:
     imagen(pvz / "recursos/almanaque/ficha-lanzaguisantes.png", "FICHA", (150, 100, 40), (500, 700))
     if not con_faltantes:
         imagen(pvz / "recursos/memes/meme-sorpresa.png", "MEME", (200, 60, 60), (800, 500))
-    s = pvz / "recursos/sonidos"
+    s = pvz / "recursos" / snd
     for n, f in [("transition.mp3", 300), ("transition-sfx.mp3", 400), ("whoosh.mp3", 500), ("whoosh-sfx-2.mp3", 600),
                  ("whoosh-wind-sfx.mp3", 700), ("pop-sfx.mp3", 900), ("anime-pop-sfx.mp3", 1000), ("funny-whoosh-sfx.mp3", 800),
                  ("meme-risa.mp3", 250), ("musica-fondo.mp3", 220)]:
         if con_faltantes and n == "pop-sfx.mp3":
             continue
-        tono(s / n, f, 1.0 if n != "musica-fondo.mp3" else 12)
+        if n == "musica-fondo.mp3":
+            ff("-f", "lavfi", "-i", "sine=frequency=220:duration=12", "-c:a", "libopus",
+               pvz / "recursos" / CFG["recursos"]["musica"] / CFG["musica_archivo"])
+        else:
+            tono(s / n, f, 1.0)
     guion = GUION.replace("ARCHIVO: 001-lanzaguisantes", "ARCHIVO: 001-lanzaguisantes")
     (pvz / "guiones/001-lanzaguisantes.txt").write_text(guion, encoding="utf-8")
     return base

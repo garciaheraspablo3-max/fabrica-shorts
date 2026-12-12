@@ -89,7 +89,7 @@ class TestPunteaPunta(unittest.TestCase):
 
     def test_duracion_fuera_de_rango_falla(self):
         d = material_prueba.crear(self.tmp / "drive_dur")
-        g = d / "PvZ/guiones/001-lanzaguisantes.txt"
+        g = d / "pvz/guiones/001-lanzaguisantes.txt"
         g.write_text(g.read_text().replace("DURACION: 21s", "DURACION: 38s"))
         codigo, trabajo = self.correr("dur", d)
         self.assertEqual(codigo, 2)
@@ -97,7 +97,7 @@ class TestPunteaPunta(unittest.TestCase):
 
     def test_arbol_avisa_de_nombres(self):
         lineas, raros = arbol(FuenteLocal(self.drive))
-        self.assertTrue(any("GTA_Comparaciones/recursos" in r for r in raros))  # faltan carpetas en el material de prueba
+        self.assertTrue(any("GTA-Comparaciones/recursos" in r for r in raros))  # faltan carpetas en el material de prueba
 
 
 if __name__ == "__main__":
