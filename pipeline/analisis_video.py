@@ -171,6 +171,11 @@ def analizar(video: Path, nombre: str, destino: Path, ocr: bool = True) -> dict:
     return res
 
 
+def _num(nombre: str) -> int:
+    m = re.search(r"(\d+)\.[A-Za-z0-9]+$", nombre)
+    return int(m.group(1)) if m else 0
+
+
 def _trabajo(args):
     ruta, nombre, destino, ocr = args
     return analizar(Path(ruta), nombre, Path(destino), ocr)
@@ -219,9 +224,9 @@ def main(argv=None):
     fuente = abrir_fuente(a.local)
     ruta = f"{c['carpeta']}/{a.ruta}"
     vids = [i for i in fuente.listar(ruta) if not i["is_dir"] and i["name"].lower().endswith((".mp4", ".webm", ".mov"))]
-    vids.sort(key=lambda i: int(re.findall(r"\d+", i["name"])[-1]) if re.findall(r"\d+", i["name"]) else 0)
+    vids.sort(key=lambda i: _num(i["name"]))
     if a.solo:
-        vids = [i for i in vids if re.findall(r"\d+", i["name"]) and int(re.findall(r"\d+", i["name"])[-1]) == a.solo]
+        vids = [i for i in vids if _num(i["name"]) == a.solo]
     trabajos = []
     for it in vids:
         f = fuente.descargar(ruta, it["name"], Path("trabajo/referencias"))
