@@ -38,9 +38,9 @@ def log(*partes) -> None:
     print(*partes, flush=True)
 
 
-def ejecutar(cmd: list, *, capturar: bool = True, check: bool = True) -> subprocess.CompletedProcess:
+def ejecutar(cmd: list, *, capturar: bool = True, check: bool = True, cwd=None) -> subprocess.CompletedProcess:
     """Ejecuta un comando. En caso de error muestra el final de stderr (nunca secretos: no se pasan)."""
-    r = subprocess.run([str(c) for c in cmd], capture_output=capturar, text=True)
+    r = subprocess.run([str(c) for c in cmd], capture_output=capturar, text=True, cwd=cwd)
     if check and r.returncode != 0:
         cola = (r.stderr or "")[-2500:]
         raise RuntimeError(f"Falló {cmd[0]} (código {r.returncode}):\n{cola}")

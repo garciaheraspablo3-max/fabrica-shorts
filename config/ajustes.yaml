@@ -23,13 +23,13 @@ voz:
 
 subtitulos:
   fuente: DejaVu Sans
-  tamano: 92
+  tamano: 84
   color_texto: "#FFFFFF"
   color_resalte: "#FFE600"   # palabra que se está diciendo
   color_borde: "#000000"
   grosor_borde: 7
   max_palabras: 3
-  max_caracteres: 20
+  max_caracteres: 16
   margen_inferior: 560       # px desde abajo (fuera de lo importante del juego)
   texto_destacado:           # TEXTO: del guion
     tamano: 66
