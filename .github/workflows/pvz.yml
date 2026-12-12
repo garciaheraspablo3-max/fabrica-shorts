@@ -1,0 +1,96 @@
+name: PvZ - generar un Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Nombre del guion en PvZ/guiones (ej. 001-lanzaguisantes.txt)"
+        required: true
+      desde:
+        description: "Repetir desde una etapa (vacío = reanudar donde se quedó)"
+        type: choice
+        default: ""
+        options: ["", guion, recursos, voz, montaje, calidad, release]
+      motor_voz:
+        description: "Motor de voz"
+        type: choice
+        default: edge
+        options: [edge, piper]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pvz-${{ inputs.guion }}
+  cancel-in-progress: false
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Recuperar caché de Drive (no se vuelve a descargar lo que no cambió)
+        uses: actions/cache@v4
+        with:
+          path: .cache/drive
+          key: drive-${{ github.run_id }}
+          restore-keys: drive-
+
+      - name: Generar el Short
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GH_TOKEN: ${{ github.token }}
+          GUION: ${{ inputs.guion }}
+          DESDE: ${{ inputs.desde }}
+          MOTOR: ${{ inputs.motor_voz }}
+        run: |
+          ARGS=(pvz --guion "$GUION" --motor-voz "$MOTOR" --trabajo "trabajo/pvz" --registrar-progreso)
+          if [ -n "$DESDE" ]; then ARGS+=(--desde "$DESDE"); fi
+          python pipeline/fabrica.py "${ARGS[@]}"
+
+      - name: Informe en el resumen del workflow
+        if: always()
+        run: |
+          [ -f trabajo/pvz/informe.md ] && cat trabajo/pvz/informe.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Guardar informe y vídeo como artefacto (por si algo falla)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pvz-trabajo
+          path: |
+            trabajo/pvz/informe.md
+            trabajo/pvz/calidad.json
+            trabajo/pvz/montaje.json
+            trabajo/pvz/plan.json
+            trabajo/pvz/voz.json
+            trabajo/pvz/recursos.json
+            trabajo/pvz/short.mp4
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Guardar el informe en PROGRESO.md
+        if: always()
+        run: |
+          if ! git diff --quiet PROGRESO.md; then
+            git config user.name "fabrica-shorts[bot]"
+            git config user.email "actions@users.noreply.github.com"
+            git add PROGRESO.md
+            git commit -m "Informe automático del Short ${{ inputs.guion }}"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" || echo "No se pudo guardar en PROGRESO.md (el informe está en el resumen y en el artefacto)"
+          fi

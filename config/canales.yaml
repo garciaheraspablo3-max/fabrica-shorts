@@ -1,0 +1,52 @@
+# Canales y rutas de Google Drive. Copiado tal cual de la estructura creada a mano.
+# Los nombres de carpeta son exactamente los de Drive.
+drive:
+  # GOOGLE_DRIVE_FOLDER_ID apunta a la carpeta FabricaShorts.
+  # Si el ID apuntase a una carpeta que la contiene, se desciende a ella.
+  raiz_nombre: FabricaShorts
+
+canales:
+  pvz:
+    nombre: Plants vs. Zombies (PvZ Ultimate)
+    carpeta: PvZ
+    entrada: entrada        # vídeos de gameplay
+    guiones: guiones        # .txt, uno por Short
+    recursos:
+      dave: dave
+      imagenes: imagenes
+      almanaque: almanaque
+      recortes: recortes
+      logo: logo
+      memes: memes
+      sonidos: sonidos
+    # Qué carpeta de recursos se mira primero para cada campo del guion
+    # (si no está allí se buscan también en las demás carpetas de recursos).
+    campo_a_carpeta:
+      CLIP: entrada
+      LOGO: logo
+      RECORTE: recortes
+      ALMANAQUE: almanaque
+      MEME: memes
+      SONIDO: sonidos
+    # Música de fondo opcional: cualquier archivo de sonidos/ cuyo nombre empiece así.
+    musica_prefijos: [musica, music]
+    encuadre_x: 0.5        # 0 = izquierda, 0.5 = centro, 1 = derecha (recorte vertical)
+    prefijo_release: pvz
+
+  gta-comparaciones:
+    nombre: GTA Comparaciones
+    carpeta: GTA_Comparaciones
+    entrada: entrada        # los 2 vídeos largos (.webm)
+    guiones: guiones
+    recursos:
+      logo: logo
+      memes: memes
+      sonidos: sonidos
+    campo_a_carpeta:
+      CLIP: entrada
+      LOGO: logo
+      MEME: memes
+      SONIDO: sonidos
+    musica_prefijos: [musica, music]
+    encuadre_x: 0.5
+    prefijo_release: gta

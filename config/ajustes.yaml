@@ -1,0 +1,67 @@
+# Ajustes técnicos comunes a todos los canales.
+video:
+  ancho: 1080
+  alto: 1920
+  fps: 30
+  crf: 18
+  preset: medium
+  audio_bitrate: 192k
+
+duracion:
+  objetivo_min: 30
+  objetivo_max: 45
+  tolerancia_s: 1.0          # calidad.py: ±1 s respecto a DURACION del guion
+
+voz:
+  motor: edge                # edge | piper | prueba (prueba solo para tests, voz sintética)
+  voz_edge: es-ES-AlvaroNeural
+  velocidad: "+0%"
+  tono: "+0Hz"
+  piper_modelo: es_ES-davefx-medium
+  retraso_inicio_s: 0.15     # la voz empieza un poco después del inicio de la escena
+  margen_final_s: 0.30       # aire tras la última palabra
+
+subtitulos:
+  fuente: DejaVu Sans
+  tamano: 84
+  color_texto: "#FFFFFF"
+  color_resalte: "#FFE600"   # palabra que se está diciendo
+  color_borde: "#000000"
+  grosor_borde: 7
+  max_palabras: 3
+  max_caracteres: 16
+  margen_inferior: 560       # px desde abajo (fuera de lo importante del juego)
+  texto_destacado:           # TEXTO: del guion
+    tamano: 66
+    color_texto: "#000000"
+    color_caja: "#FFE600"
+    margen_superior: 300
+    margen_lateral: 70
+    max_caracteres: 20
+
+logo:
+  ancho_relativo: 0.20       # fracción del ancho del vídeo
+  margen: 36
+
+imagenes:                    # recortes, fichas del almanaque y memes
+  ancho_max_relativo: 0.74
+  alto_max_relativo: 0.27
+  zona_superior_relativa: 0.31
+  aparicion_s: 0.5           # segundos desde el inicio de la escena
+  duracion_meme_max_s: 2.5
+
+zoom:
+  escenas_que_empiezan_por: [GANCHO, ZOOM]
+  intensidad: 0.14
+  duracion_s: 0.7
+
+audio:
+  volumen_voz: 1.0
+  volumen_sfx: 0.85
+  volumen_meme_por_defecto: 60   # % del volumen de la voz si SONIDO no indica volumen=
+  volumen_musica: 0.10
+  sfx_max_s: 2.5
+  lufs: -14
+  transiciones: [transition.mp3, transition-sfx.mp3, whoosh.mp3, whoosh-sfx-2.mp3, whoosh-wind-sfx.mp3]
+  recorte_ficha: [pop-sfx.mp3, anime-pop-sfx.mp3]
+  zoom: [funny-whoosh-sfx.mp3]
