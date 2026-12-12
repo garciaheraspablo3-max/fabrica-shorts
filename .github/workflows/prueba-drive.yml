@@ -12,6 +12,9 @@ on:
       hojas_entrada:
         description: "true = generar hojas de fotogramas de pvz/entrada y subirlas al Release (no renderiza)"
         default: "false"
+      pausas_video:
+        description: "Nombre de un vídeo de pvz/entrada para buscar pantallas de pausa (diagnóstico, no renderiza)"
+        default: ""
       buscar_planta:
         description: "true = buscar el lanzaguisantes en pvz/entrada con la plantilla de recortes (no renderiza)"
         default: "false"
@@ -44,7 +47,7 @@ jobs:
       - name: Instalar dependencias
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core tesseract-ocr
           pip install -r requirements.txt
 
       - name: Recuperar caché de Drive
@@ -61,6 +64,18 @@ jobs:
         run: |
           python pipeline/drive.py arbol --salida salida/arbol-drive.md
           cat salida/arbol-drive.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Diagnóstico de pausas en un vídeo
+        if: inputs.pausas_video != ''
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GH_TOKEN: ${{ github.token }}
+          VIDEO: ${{ inputs.pausas_video }}
+        run: |
+          python pipeline/drive.py descargar --ruta pvz/entrada --archivo "$VIDEO" --destino trabajo/pausas
+          python pipeline/pausas.py "trabajo/pausas/$VIDEO" --hoja salida/pausas-diagnostico.png | tee salida/pausas-diagnostico.txt
+          gh release upload informes-sistema salida/pausas-diagnostico.txt salida/pausas-diagnostico.png --clobber || gh release upload informes-sistema salida/pausas-diagnostico.txt --clobber
 
       - name: Hojas de fotogramas de pvz/entrada
         if: inputs.hojas_entrada == 'true'
@@ -97,7 +112,7 @@ jobs:
           cat salida/comprobacion-guion.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Descargar archivo de prueba
-        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true'
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == ''
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
@@ -112,7 +127,7 @@ jobs:
           ls -l trabajo/prueba
 
       - name: Inspeccionar (ffprobe) si es vídeo
-        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true'
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == ''
         run: |
           for f in trabajo/prueba/*; do
             case "$f" in
@@ -123,7 +138,7 @@ jobs:
           [ -f salida/inspeccion.txt ] && cat salida/inspeccion.txt >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Publicar informe en el Release "informes-sistema"
-        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true'
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

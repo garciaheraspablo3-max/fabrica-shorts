@@ -76,12 +76,29 @@ def main(argv=None):
     p.add_argument("video")
     p.add_argument("--inicio", type=float, default=0)
     p.add_argument("--fin", type=float)
+    p.add_argument("--hoja", help="guardar una hoja PNG con los fotogramas marcados (máx. 8)")
     a = p.parse_args(argv)
     fin = a.fin or inspeccionar(a.video)["duracion"]
     mal = revisar_tramo(Path(a.video), a.inicio, fin)
     log(f"{len(mal)} fotogramas con pausa/menú entre {a.inicio} y {fin} s")
     for m in mal:
         log(f"  t={m['t']}s: {m['texto']!r}")
+    if a.hoja and mal:
+        from PIL import Image, ImageDraw
+        sel = mal[:: max(1, len(mal) // 8)][:8]
+        ims = []
+        for m in sel:
+            with tempfile.TemporaryDirectory() as t:
+                ejecutar(["ffmpeg", "-y", "-v", "error", "-ss", f"{m['t']}", "-i", a.video, "-frames:v", "1", "-vf", "scale=480:-2", f"{t}/f.png"])
+                im = Image.open(f"{t}/f.png").convert("RGB")
+            ImageDraw.Draw(im).text((6, 6), f"t={m['t']}s {m['texto'][:40]}", fill=(255, 255, 0))
+            ims.append(im)
+        w, h = ims[0].size
+        hoja = Image.new("RGB", (w * 2, h * -(-len(ims) // 2)))
+        for i, im in enumerate(ims):
+            hoja.paste(im, ((i % 2) * w, (i // 2) * h))
+        Path(a.hoja).parent.mkdir(parents=True, exist_ok=True)
+        hoja.save(a.hoja)
 
 
 if __name__ == "__main__":

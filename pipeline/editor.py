@@ -258,9 +258,13 @@ def resolver_sonidos(plan, tiempos, huecos_por_escena, rutas, aj) -> tuple[list[
             else:
                 rel, motivo = max(0.3, t["dur"] - 1.2), "cerca del final de la escena"
             vol = a["volumen_voz"] * s["volumen"] / 100 * a["escala_sfx_guion"] if s["volumen"] is not None else a["volumen_sfx"]
+            if an != "t":   # que dos efectos no arranquen a la vez: el segundo se retrasa un poco
+                while any(abs((t["t0"] + rel) - x["inicio"]) < 0.06 for x in efectos if x["escena"] == e["nombre"]):
+                    rel += 0.18
+                    motivo += " (desplazado 0,18 s para no solaparse con otro efecto)"
             efectos.append({"archivo": ruta, "nombre": s["archivo"], "escena": e["nombre"], "inicio": max(0.0, round(t["t0"] + rel, 3)),
                             "t_escena": round(rel, 3), "vol": vol, "volumen_guion": s["volumen"], "origen": s["origen"], "motivo": motivo,
-                            "max": None if s["origen"] == "guion" else a["sfx_max_s"]})
+                            "max": None if s["origen"] == "guion" else a["sfx_max_s"], "normalizar": True})
     return efectos, avisos
 
 
@@ -282,6 +286,12 @@ def mezclar_audio(voz, tiempos, plan, efectos, musica, total: float, aj: dict, s
             problemas.append({"nivel": "error", "msg": f"Audio no utilizable {Path(ev['archivo']).name}: {ex}"})
             return False
         entradas.extend(["-i", ev["archivo"]])
+        if ev.get("normalizar"):   # cada efecto se lleva a un pico común (los hay muy fuertes) antes de aplicar su volumen
+            r = ejecutar(["ffmpeg", "-v", "info", "-i", ev["archivo"], "-af", "volumedetect", "-f", "null", "-"], check=False)
+            mm = re.search(r"max_volume:\s*(-?[\d.]+) dB", r.stderr or "")
+            if mm:
+                ev["vol"] = ev["vol"] * 10 ** ((a["pico_sfx_db"] - float(mm.group(1))) / 20)
+                ev["pico_antes_db"] = float(mm.group(1))
         ms = int(round(ev["inicio"] * 1000))
         recorte = f"atrim=0:{ev['max']},asetpts=PTS-STARTPTS," if ev.get("max") else ""
         filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,{recorte}volume={ev['vol']:.3f},adelay={ms}|{ms}[{etiqueta}]")
