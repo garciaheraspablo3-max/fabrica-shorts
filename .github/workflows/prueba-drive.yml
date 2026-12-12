@@ -12,6 +12,12 @@ on:
       hojas_entrada:
         description: "true = generar hojas de fotogramas de pvz/entrada y subirlas al Release (no renderiza)"
         default: "false"
+      buscar_planta:
+        description: "true = buscar el lanzaguisantes en pvz/entrada con la plantilla de recortes (no renderiza)"
+        default: "false"
+      umbral:
+        description: "Umbral de coincidencia 0-1 para la búsqueda de planta"
+        default: "0.70"
       guion:
         description: "Si se indica (ej. 001-lanzaguisantes.txt), comprueba ese guion de pvz sin renderizar"
         default: ""
@@ -26,7 +32,7 @@ concurrency:
 jobs:
   prueba:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -68,6 +74,18 @@ jobs:
           gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
           gh release upload informes-sistema salida/hojas/*.png --clobber
 
+      - name: Buscar el lanzaguisantes en los vídeos (sin renderizar)
+        if: inputs.buscar_planta == 'true'
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GH_TOKEN: ${{ github.token }}
+          UMBRAL: ${{ inputs.umbral }}
+        run: |
+          python pipeline/buscar_planta.py --canal pvz --recorte lanzaguisantes.png --umbral "$UMBRAL" --salida salida/planta
+          gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
+          gh release upload informes-sistema salida/planta/informe-lanzaguisantes.txt salida/planta/diagnostico-lanzaguisantes.png salida/planta/tramos-lanzaguisantes.png salida/planta/plantilla-lanzaguisantes.png salida/planta/puntuaciones.json --clobber || true
+
       - name: Comprobar guion (sin renderizar)
         if: inputs.guion != ''
         env:
@@ -79,7 +97,7 @@ jobs:
           cat salida/comprobacion-guion.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Descargar archivo de prueba
-        if: inputs.hojas_entrada != 'true'
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true'
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
@@ -94,7 +112,7 @@ jobs:
           ls -l trabajo/prueba
 
       - name: Inspeccionar (ffprobe) si es vídeo
-        if: inputs.hojas_entrada != 'true'
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true'
         run: |
           for f in trabajo/prueba/*; do
             case "$f" in
@@ -105,7 +123,7 @@ jobs:
           [ -f salida/inspeccion.txt ] && cat salida/inspeccion.txt >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Publicar informe en el Release "informes-sistema"
-        if: inputs.hojas_entrada != 'true'
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

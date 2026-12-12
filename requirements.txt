@@ -4,3 +4,4 @@ numpy>=1.26
 requests>=2.31
 google-auth>=2.29
 edge-tts>=6.1.12
+opencv-python-headless>=4.8
