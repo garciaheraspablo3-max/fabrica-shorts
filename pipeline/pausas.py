@@ -54,21 +54,19 @@ def revisar_tramo(video: Path, inicio: float, fin: float) -> list[dict]:
 
 def buscar_alternativa(video: Path, largo: float, referencia: float, plantilla=None, area=None, minimo_planta: float = 0.70) -> dict | None:
     """Tramo limpio (sin pausa) de 'largo' segundos lo más cerca posible de 'referencia'.
-    Si se da una plantilla (tpl, mask) también exige que se vea la planta (puntuación media >= minimo_planta)."""
+    Si se dan plantillas preparadas (planta.preparar_plantillas) se prefiere un tramo donde se vea la planta (media >= minimo_planta);
+    si no hay ninguno así, se acepta uno limpio sin ese requisito."""
     dur = inspeccionar(video)["duracion"]
-    todas = muestrear(video, 0, dur, 1.0)
-    malas = {int(m["t"]) for m in todas if m["pausa"]}
+    flagged = [m["t"] for m in muestrear(video, 0, dur, 0.5) if m["pausa"]]
     candidatos = sorted(range(0, max(1, int(dur - largo) + 1)), key=lambda s: abs(s - referencia))
-    for s in candidatos:
-        if any(int(x) in malas for x in range(max(0, s - 1), int(s + largo) + 2)):
-            continue
-        if plantilla is not None:
-            from pipeline.planta import puntuar_ventana
+    limpios = [s for s in candidatos if not any(s - 0.6 <= t <= s + largo + 0.6 for t in flagged) and s + largo <= dur + 0.05]
+    if plantilla is not None:
+        from pipeline.planta import puntuar_ventana
+        for s in limpios:
             sc = puntuar_ventana(video, s, largo, plantilla, area)
-            if sc is None or sc["media"] < minimo_planta:
-                continue
-        return {"inicio": float(s), "fin": float(s) + largo}
-    return None
+            if sc is not None and sc["media"] >= minimo_planta:
+                return {"inicio": float(s), "fin": float(s) + largo, "planta_visible": True}
+    return {"inicio": float(limpios[0]), "fin": float(limpios[0]) + largo, "planta_visible": False} if limpios else None
 
 
 def main(argv=None):

@@ -60,7 +60,8 @@ def revisar(plan: dict, voz: dict | None, rutas: dict, canal: str, fuente, traba
             alt = pausas.buscar_alternativa(ruta, largo, ini, plantillas, None if plantillas is None else area_util(ruta, ini))
             if alt:
                 ini, fin = alt["inicio"], alt["fin"]
-                reg.update(nuevo=[ini, fin], estado=f"pausa detectada en t={[m['t'] for m in mal][:6]}; tramo cambiado a {ini:.0f}-{fin:.0f} s")
+                reg.update(nuevo=[ini, fin], estado=f"pausa detectada en t={[m['t'] for m in mal][:6]}; tramo cambiado a {ini:.0f}-{fin:.0f} s"
+                           + ("" if alt.get("planta_visible", True) else " (sin comprobar que se vea la planta)"))
             else:
                 reg["estado"] = (f"pausa detectada (t={[m['t'] for m in mal][:6]}, texto leído {mal[0]['texto']!r}) y NO se encontró otro tramo limpio "
                                  f"de {largo:.1f} s en el vídeo ({dur_video:.1f} s)")
