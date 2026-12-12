@@ -41,6 +41,8 @@ def main(argv=None):
         if e["clip"]:
             f = next((x for x in filas if x["campo"] == "CLIP" and x["nombre"] == e["clip"]["archivo"]), None)
             real = f["encontrado"] if f and f["existe"] else "**NO EXISTE**"
+            if f and f["existe"] and f["encontrado"] != e["clip"]["archivo"]:
+                real += " (**nombre NO exacto**)"
             L.append(f"| {e['nombre']} | `{e['clip']['archivo']}` | {real} | {e['clip']['inicio']}–{e['clip']['fin']} s |")
         else:
             L.append(f"| {e['nombre']} | (sin CLIP) | — | — |")
@@ -49,7 +51,8 @@ def main(argv=None):
         if f["campo"] == "CLIP":
             continue
         donde = f"{f['ruta']}/{f['encontrado']}" if f["existe"] else "—"
-        L.append(f"| {f['campo']} | `{f['nombre']}` | {'sí' if f['existe'] else '**NO**'} | {donde} | {f['gravedad']} |")
+        ex = "sí" if f["existe"] and f["encontrado"] == f["nombre"] else ("**solo con otro nombre**" if f["existe"] else "**NO**")
+        L.append(f"| {f['campo']} | `{f['nombre']}` | {ex} | {donde} | {f['gravedad']} |")
     faltan = [f for f in filas if not f["existe"]]
     L += ["", f"## Faltan {len(faltan)} recursos" if faltan else "## No falta ningún recurso", ""]
     L += [f"- {f['campo']} `{f['nombre']}` (escena {f['escena']}, {f['gravedad']})" for f in faltan]
