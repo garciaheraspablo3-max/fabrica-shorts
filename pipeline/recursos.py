@@ -24,7 +24,7 @@ def _rutas_candidatas(c: dict, campo: str) -> list[str]:
     rutas = []
     if primera == c["entrada"]:
         rutas.append(f"{base}/{c['entrada']}")
-    elif primera:
+    elif primera in c["recursos"]:
         rutas.append(f"{base}/recursos/{c['recursos'][primera]}")
     for k, v in c["recursos"].items():
         r = f"{base}/recursos/{v}"
@@ -62,6 +62,27 @@ def necesidades(plan: dict) -> list[tuple[str, str, str, str]]:
     return out
 
 
+def comprobar(plan: dict, canal: str, fuente) -> list[dict]:
+    """Solo comprueba que existe cada recurso (sin descargar). Devuelve una fila por recurso."""
+    c = cfg_canal(canal)
+    filas, vistos = [], set()
+    for campo, nombre, escena, gravedad in necesidades(plan):
+        if (campo, nombre) in vistos:
+            continue
+        vistos.add((campo, nombre))
+        fila = {"campo": campo, "nombre": nombre, "escena": escena, "gravedad": gravedad, "existe": False, "encontrado": None, "ruta": None}
+        for ruta in _rutas_candidatas(c, campo):
+            try:
+                it = fuente.buscar(ruta, nombre)
+            except FileNotFoundError:
+                continue
+            if it:
+                fila.update(existe=True, encontrado=it["name"], ruta=ruta, size=it["size"])
+                break
+        filas.append(fila)
+    return filas
+
+
 def resolver(plan: dict, canal: str, fuente, trabajo: Path) -> dict:
     c = cfg_canal(canal)
     destino = Path(trabajo) / "recursos"
@@ -80,21 +101,17 @@ def resolver(plan: dict, canal: str, fuente, trabajo: Path) -> dict:
         else:
             msg = f"Falta {campo} {nombre!r} (escena {escena}); se usa el fallback."
             (errores if gravedad == "error" else avisos).append(msg)
-    # música de fondo opcional
+    # música de fondo (opcional)
     musica = None
-    try:
-        sonidos = f"{c['carpeta']}/recursos/{c['recursos']['sonidos']}"
-        for it in fuente.listar(sonidos):
-            if not it["is_dir"] and any(it["name"].lower().startswith(pref) for pref in c.get("musica_prefijos", [])):
-                p = fuente.descargar(sonidos, it["name"], destino)
-                if p:
-                    musica = str(p)
-                    break
-    except (FileNotFoundError, KeyError):
-        pass
+    if c.get("musica_archivo") and "musica" in c["recursos"]:
+        carpeta_m = f"{c['carpeta']}/recursos/{c['recursos']['musica']}"
+        p = fuente.descargar(carpeta_m, c["musica_archivo"], destino)
+        if p:
+            musica = str(p)
     if not musica:
-        avisos.append("No hay música de fondo (archivo que empiece por 'musica' en sonidos/); el Short irá sin ella.")
-    res = {"rutas": rutas, "musica": musica, "errores": errores, "avisos": avisos + list(fuente.avisos)}
+        avisos.append(f"No se encontró la música de fondo {c.get('musica_archivo')!r}; el Short irá sin ella.")
+    res = {"rutas": rutas, "musica": musica, "errores": errores, "avisos": avisos + list(fuente.avisos),
+           "origen": {n: Path(p).name for n, p in rutas.items()}}
     guardar_json(res, Path(trabajo) / "recursos.json")
     return res
 

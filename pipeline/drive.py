@@ -38,6 +38,14 @@ def _segura(ruta: str) -> list[str]:
     return [p for p in ruta.replace("\\", "/").split("/") if p]
 
 
+class Avisos(list):
+    """Lista de avisos sin repetidos."""
+
+    def append(self, x):
+        if x not in self:
+            super().append(x)
+
+
 class FuenteBase:
     """Interfaz común: listar(ruta) y descargar(ruta, nombre, destino)."""
 
@@ -94,7 +102,7 @@ class Drive(FuenteBase):
         self._manifiesto = json.loads(self._manifiesto_ruta.read_text()) if self._manifiesto_ruta.exists() else {}
         self._ids: dict[str, str] = {}
         self._listados: dict[str, list[dict]] = {}
-        self.avisos = []
+        self.avisos = Avisos()
         self.descargados = 0
         self.reutilizados = 0
         self._raiz_resuelta: str | None = None
@@ -228,7 +236,7 @@ class FuenteLocal(FuenteBase):
 
     def __init__(self, base: Path):
         self.base = Path(base)
-        self.avisos = []
+        self.avisos = Avisos()
         self.descargados = 0
         self.reutilizados = 0
 
@@ -266,6 +274,7 @@ def estructura_esperada() -> dict[str, set[str]]:
     for c in cargar_canales()["canales"].values():
         base = c["carpeta"]
         esperado[base] = {c["entrada"], c["guiones"], "recursos"}
+        esperado[base] |= set(c.get("otras_carpetas", []))
         esperado[f"{base}/recursos"] = set(c["recursos"].values())
     return esperado
 

@@ -8,7 +8,7 @@ drive:
 canales:
   pvz:
     nombre: Plants vs. Zombies (PvZ Ultimate)
-    carpeta: PvZ
+    carpeta: pvz            # en Drive la carpeta se llama así (minúsculas)
     entrada: entrada        # vídeos de gameplay
     guiones: guiones        # .txt, uno por Short
     recursos:
@@ -18,7 +18,8 @@ canales:
       recortes: recortes
       logo: logo
       memes: memes
-      sonidos: sonidos
+      sonidos: efectos-sonido   # en Drive se llama así, no 'sonidos'
+      musica: musica-fondo-shorts
     # Qué carpeta de recursos se mira primero para cada campo del guion
     # (si no está allí se buscan también en las demás carpetas de recursos).
     campo_a_carpeta:
@@ -28,25 +29,27 @@ canales:
       ALMANAQUE: almanaque
       MEME: memes
       SONIDO: sonidos
-    # Música de fondo opcional: cualquier archivo de sonidos/ cuyo nombre empiece así.
-    musica_prefijos: [musica, music]
+    # Música de fondo: archivo de la carpeta 'musica' (si no existe, no se pone música).
+    musica_archivo: wii-party-soundtrack.opus
+    otras_carpetas: [referencias]   # carpetas que existen en Drive y el sistema no usa
     encuadre_x: 0.5        # 0 = izquierda, 0.5 = centro, 1 = derecha (recorte vertical)
     prefijo_release: pvz
 
   gta-comparaciones:
     nombre: GTA Comparaciones
-    carpeta: GTA_Comparaciones
+    carpeta: GTA-Comparaciones   # en Drive lleva guion medio
     entrada: entrada        # los 2 vídeos largos (.webm)
     guiones: guiones
     recursos:
-      logo: logo
-      memes: memes
-      sonidos: sonidos
+      logo: logos
+      sonidos: efectos-sonidos
+      musica: musica-fondo-shorts
     campo_a_carpeta:
       CLIP: entrada
       LOGO: logo
       MEME: memes
       SONIDO: sonidos
-    musica_prefijos: [musica, music]
+    musica_archivo: wii-party-soundtrack.opus
+    otras_carpetas: [referencias]
     encuadre_x: 0.5
     prefijo_release: gta
