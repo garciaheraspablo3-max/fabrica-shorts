@@ -256,7 +256,9 @@ def eventos_audio(plan, tiempos, voz, huecos_por_escena, rutas, aj, problemas) -
             if s.get("en") is not None:  # SONIDO: x.mp3 en=2.5 -> a los 2,5 s de empezar la escena
                 rel = min(float(s["en"]), max(0.0, t["dur"] - 0.3))
             vol = a["volumen_voz"] * s["volumen"] / 100 if s["volumen"] is not None else a["volumen_sfx"]
-            efectos.append({"archivo": ruta, "inicio": max(0.0, t["t0"] + rel), "vol": vol,
+            tipo = "meme" if s["origen"] == "guion" else ("pop" if c in ("logo", "imagen") else "transicion")
+            factor = (s["volumen"] / a.get("volumen_meme_por_defecto", 100)) if (tipo == "meme" and s["volumen"] is not None) else 1.0
+            efectos.append({"archivo": ruta, "inicio": max(0.0, t["t0"] + rel), "vol": vol, "tipo": tipo, "factor": factor,
                             "max": None if s["origen"] == "guion" else a["sfx_max_s"]})
     # sonido original del gameplay (coches, golpes...) por debajo de la música, si el canal lo pide
     vol_clip = a.get("volumen_clip", 0) or 0
@@ -277,8 +279,44 @@ def eventos_audio(plan, tiempos, voz, huecos_por_escena, rutas, aj, problemas) -
     return voces, efectos
 
 
+_MEDIAS: dict[str, tuple[float, float]] = {}
+
+
+def nivel_db(ruta, segundos: float = 90.0) -> tuple[float, float]:
+    """(volumen medio, pico) en dBFS de un audio (los primeros 'segundos'); se guarda para no medir dos veces."""
+    clave = str(ruta)
+    if clave not in _MEDIAS:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-t", f"{segundos}", "-i", str(ruta), "-vn", "-af", "volumedetect", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        med = re.search(r"mean_volume:\s*(-?[\d.]+)", r.stderr)
+        pico = re.search(r"max_volume:\s*(-?[\d.]+)", r.stderr)
+        _MEDIAS[clave] = (float(med.group(1)) if med else -20.0, float(pico.group(1)) if pico else 0.0)
+    return _MEDIAS[clave]
+
+
+def volumen_nivelado(archivo, tipo: str, ref_db: float, a: dict, factor: float = 1.0) -> float | None:
+    """Volumen para que el sonido quede a niveles_db[tipo] dB respecto a la voz (medio), sin que su pico pase de
+    ref + pico_max_db. Así un whoosh grabado muy fuerte suena igual que uno flojo. None = el canal no nivela ese tipo."""
+    niveles = a.get("niveles_db") or {}
+    if tipo not in niveles:
+        return None
+    media, pico = nivel_db(archivo)
+    if media < -80:
+        return 0.0
+    g = ref_db + niveles[tipo] - media
+    g = min(g, ref_db + a.get("pico_max_db", 6.0) - pico)
+    g = max(-40.0, min(15.0, g))
+    return round(10 ** (g / 20) * factor, 4)
+
+
 def mezclar_audio(voces, efectos, musica, total: float, aj: dict, salida: Path, problemas: list) -> Path:
     a = aj["audio"]
+    ref_db = -19.0  # nivel medio de referencia (el de la voz, si la hay)
+    if a.get("niveles_db") and voces:
+        medias = sorted(nivel_db(v["archivo"])[0] for v in voces if Path(v["archivo"]).exists())
+        medias = [m for m in medias if m > -60]
+        if medias:
+            ref_db = medias[len(medias) // 2]
     entradas = ["-f", "lavfi", "-t", f"{total}", "-i", "anullsrc=r=48000:cl=stereo"]
     filtros = [f"[0:a]aformat=sample_rates=48000:channel_layouts=stereo[base]"]
     idx = 1
@@ -291,6 +329,11 @@ def mezclar_audio(voces, efectos, musica, total: float, aj: dict, salida: Path, 
         except Exception as ex:
             problemas.append({"nivel": "error", "msg": f"Audio no utilizable {Path(ev['archivo']).name}: {ex}"})
             return False
+        if ev.get("tipo"):
+            nivelado = volumen_nivelado(ev["archivo"], ev["tipo"], ref_db, a, ev.get("factor", 1.0))
+            if nivelado is not None:
+                log(f"  Nivel {ev['tipo']:<10} {Path(ev['archivo']).name}: medio {nivel_db(ev['archivo'])[0]:.1f} dB -> volumen x{nivelado:g}")
+                ev = {**ev, "vol": nivelado}
         if ev.get("desde") is not None:  # tramo de un archivo largo (sonido del propio gameplay)
             entradas.extend(["-ss", f"{ev['desde']}", "-t", f"{ev['max']}", "-i", ev["archivo"]])
         else:
@@ -315,13 +358,16 @@ def mezclar_audio(voces, efectos, musica, total: float, aj: dict, salida: Path, 
         try:
             inspeccionar(musica)
             entradas.extend(["-stream_loop", "-1", "-i", musica])
-            filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{total},volume={a['volumen_musica']}[mus]")
+            vol_mus = volumen_nivelado(musica, "musica", ref_db, a)
+            vol_mus = a["volumen_musica"] if vol_mus is None else vol_mus
+            log(f"  Música {Path(musica).name}: medio {nivel_db(musica)[0]:.1f} dB -> volumen x{vol_mus:g} (voz {ref_db:.1f} dB)")
+            filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{total},volume={vol_mus}[mus]")
             idx += 1
             if nv:
                 filtros.append("[voz]asplit=2[vozm][vozs]")
                 # la voz se alarga con silencio hasta el final: si no, la música se cortaría donde acaba la última frase
                 filtros.append(f"[vozs]apad,atrim=0:{total}[vozsc]")
-                filtros.append("[mus][vozsc]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=400[musd]")
+                filtros.append(f"[mus][vozsc]sidechaincompress=threshold=0.02:ratio={a.get('ducking_ratio', 10)}:attack=15:release=400[musd]")
                 grupos.append("musd")
             else:
                 grupos.append("mus")
