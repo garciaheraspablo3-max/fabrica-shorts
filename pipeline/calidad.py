@@ -58,6 +58,12 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
     c("Resolución 1080x1920", v and (v["ancho"], v["alto"]) == (V["ancho"], V["alto"]), f"{v['ancho']}x{v['alto']}")
     c("30 fps", v and abs(v["fps"] - V["fps"]) < 0.1, f"{v['fps']} fps")
     c("Vídeo H.264", v["codec"] == "h264", v["codec"])
+    r_ = ejecutar(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", video], check=False)
+    try:
+        dv = int((r_.stdout or "0").strip().split(",")[0]) / v["fps"]
+    except ValueError:
+        dv = 0.0
+    c("La pista de vídeo dura lo mismo que el audio (sin congelarse ni cortarse)", abs(dv - info["duracion"]) <= 0.25, f"vídeo {dv:.2f} s, total {info['duracion']:.2f} s")
     c("Audio AAC presente", a is not None and a["codec"] == "aac", a["codec"] if a else "sin audio")
     if duracion_guion:
         tol = aj["duracion"]["tolerancia_s"]
@@ -101,8 +107,13 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c("Cada plano con movimiento distinto del anterior", not rep_m, f"repetidos en planos {rep_m}" if rep_m else f"{len(pl)} planos sin repetir seguidos")
             rep_e = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["encuadre"] == pl[i - 1]["encuadre"]]
             c("Encuadres alternados (nunca el mismo en planos seguidos)", not rep_e, f"repetidos en planos {rep_e}" if rep_e else "general / acercamiento / lateral alternados")
-            trs = [p["transicion_entrada"] for p in pl[1:]]
-            c("Una transición distinta en cada corte", len(set(trs)) == len(trs), f"{len(set(trs))} distintas en {len(trs)} cortes")
+            trs = [p["transicion_entrada"] for p in pl[1:] if p["transicion_entrada"]]
+            c("Solo 7 transiciones distintas en todo el Short", len(set(trs)) <= 7, f"{len(set(trs))} distintas ({', '.join(sorted(set(trs)))}) en {len(trs)} cortes con transición")
+            rep_t = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["transicion_entrada"] and any(q["transicion_entrada"] == p["transicion_entrada"] for q in pl[max(0, i - 6):i])]
+            c("Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales)", not rep_t, f"repetidas demasiado pronto en planos {rep_t}" if rep_t else "ninguna repite en menos de 6 cortes")
+            secos = [p for p in pl[1:] if p["corte_seco"]]
+            mal_s = [p["indice"] for p in secos if p["movimiento"] not in ("zoom-lento", "desliza-der", "desliza-izq")]
+            c("Sin transición: zoom lento o desplazamiento rápido", not mal_s, f"{len(secos)} cortes directos: " + ", ".join(f"{p['movimiento']}" for p in secos) if not mal_s else f"planos con otro movimiento: {mal_s}")
             sn = [x["inicio"] for x in montaje.get("sonidos", [])]
             sin_sfx = [p["indice"] for p in pl[1:] if not any(abs(t - p["t0"]) <= 0.25 for t in sn)]
             c("Un sonido en cada corte, en su instante", not sin_sfx, f"{len(pl) - 1} cortes" + (f"; sin sonido en planos {sin_sfx}" if sin_sfx else " con sonido a ±0,25 s"))
@@ -117,12 +128,17 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             largo_r = [x for x in capas if x["tipo"] == "recorte" and x["t_off"] - x["t_on"] > aj["recorte_planta"]["duracion_max_s"] + 0.01]
             c("El recorte de la planta dura como máximo 3 s", not largo_r, f"{len([x for x in capas if x['tipo'] == 'recorte'])} apariciones fuera de la intro")
             memes = [x for x in capas if x["tipo"] == "meme"]
-            c("2 o 3 memes por Short", 2 <= len(memes) <= 3, f"{len(memes)} memes: " + ", ".join(f"{x['archivo']} {x['t_on']:g}-{x['t_off']:g} s" for x in memes), grave=not any("Falta" in p_["msg"] for p_ in montaje.get("problemas", [])))
+            falta_f = any("Falta" in p_["msg"] for p_ in montaje.get("problemas", []))
+            c("2 o 3 memes por Short", 2 <= len(memes) <= 3, f"{len(memes)} memes: " + ", ".join(f"{x['archivo']} {x['t_on']:g}-{x['t_off']:g} s" for x in memes), grave=not falta_f)
+            malpos = [x["archivo"] for x in memes if x.get("desde_centro_pantalla") != [0, -550]]
+            c("Memes en x=0, y=-550 desde el centro de la pantalla", not malpos, "; ".join(f"{x['archivo']}: centro {x['centro']} (0, -550), tamaño {x['tam']}" for x in memes) if not malpos else f"fuera de sitio: {malpos}")
+            sm = {x["meme"]: x for x in montaje.get("sonidos", []) if x.get("meme")}
+            sin_s = [x["archivo"] for x in memes if x["archivo"] not in sm or abs(sm[x["archivo"]]["inicio"] - x["t_on"]) > 0.02]
+            c("Cada meme dispara su sonido en el mismo instante", not sin_s, "; ".join(f"{k} → {v['nombre']} a {v['inicio']:g} s" for k, v in sm.items()) if not sin_s else f"sin sonido exacto: {sin_s}", grave=not falta_f)
             tx = montaje.get("ass", {}).get("textos", [])
-            largo_t = [t_["escena"] for t_ in tx if t_["fin"] > t_["escena_fin"] + 0.01]
-            c("La superposición no dura más que su escena", not largo_t, f"{len(tx)} textos principales" + (f"; se pasan: {largo_t}" if largo_t else ""))
-            c("Texto principal arriba y subtítulos abajo (nada centrado)", montaje.get("y_texto_principal", 9999) < 0.3 * V["alto"] and montaje.get("y_subtitulos", 0) >= 0.6 * V["alto"],
-              f"texto principal desde y={montaje.get('y_texto_principal')}, subtítulos centrados en y={montaje.get('y_subtitulos')} (intro y={montaje.get('y_subtitulos_intro')})")
+            c("Sin texto principal (nada encima del logo)", not tx and montaje.get("texto_principal") is False, "no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro")
+            c("Subtítulos abajo (nada centrado en el borde superior)", montaje.get("y_subtitulos", 0) >= 0.6 * V["alto"],
+              f"subtítulos centrados en y={montaje.get('y_subtitulos')} (intro y={montaje.get('y_subtitulos_intro')}); título del almanaque en y={montaje.get('y_titulo_almanaque')}, debajo de la tarjeta")
             ass_f = Path(trabajo) / "montaje" / "subtitulos.ass"
             estilos = [ln for ln in ass_f.read_text(encoding="utf-8").splitlines() if ln.startswith("Style:")] if ass_f.exists() else []
             cajas = [ln.split(",")[0] for ln in estilos if ln.split(",")[15] != "1"]

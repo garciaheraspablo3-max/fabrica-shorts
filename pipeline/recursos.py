@@ -66,7 +66,7 @@ def necesidades(plan: dict) -> list[tuple[str, str, str, str]]:
         out.append(("ALMANAQUE", plan["intro_almanaque"], "intro", "error"))
     for nombre in aj["memes"]["extra"][: aj["memes"]["cuantos_extra"]]:
         out.append(("MEME", nombre, "meme extra", "aviso"))
-    automaticos = a["transiciones"] + a["recorte_ficha"] + a["zoom"] + a["relleno"] + [aj["memes"]["sonido_extra"]]
+    automaticos = a["transiciones"] + a["recorte_ficha"] + a["zoom"] + a["relleno"] + aj["memes"]["sonidos"]
     for nombre in dict.fromkeys(automaticos):
         out.append(("SONIDO", nombre, "efectos automáticos", "aviso"))
     return out

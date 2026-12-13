@@ -43,9 +43,12 @@ class TestGuion(unittest.TestCase):
         self.assertAlmostEqual(sum(p["dur"] for p in P), 31, 2)
         self.assertTrue(all(a["movimiento"] != b["movimiento"] and a["encuadre"] != b["encuadre"] for a, b in zip(P, P[1:])))
         self.assertLessEqual(sum(p["movimiento"] == "golpe" for p in P), 2)
-        tr = [p["transicion"] for p in P[1:]]
-        self.assertEqual(len(set(tr)), len(tr))                                       # una distinta en cada corte
+        tr = [p["transicion"] for p in P[1:] if p["transicion"]]
+        self.assertLessEqual(len(set(tr)), 7)                                         # solo 7 transiciones en todo el Short
         self.assertTrue(all(t in camara.TRANSICIONES for t in tr))
+        self.assertTrue(all(a != b for a, b in zip(tr, tr[1:])))
+        secos = [p for p in P[1:] if p["corte_seco"]]
+        self.assertTrue(secos and all(p["movimiento"] in ("zoom-lento", "desliza-der", "desliza-izq") for p in secos))
         ev = planos.sfx_automaticos(P, [], aj, 31)
         self.assertEqual(sum("corte" in x["motivo"] for x in ev), len(P) - 1)         # un sonido por corte
         rell = planos.rellenar_huecos([x["t"] for x in ev], aj, 31)

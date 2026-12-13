@@ -15,7 +15,9 @@ from pathlib import Path
 from pipeline import camara
 from pipeline.comun import RAIZ
 
-MOV_NORMALES = ["zoom-entrada", "zoom-salida", "quieta", "paneo"]
+MOV_CON_TRANSICION = ["zoom-salida", "quieta", "paneo", "zoom-entrada"]
+MOV_CORTE_SECO = ["zoom-lento", "desliza-der", "zoom-lento", "desliza-izq"]   # sin transición: zoom lento o desplazamiento rápido
+DURACION_CORTE_SECO = 0.034        # un solo fotograma: corte directo
 
 
 def _trocear(L: float, lo: float, hi: float) -> list[float]:
@@ -82,38 +84,40 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
                        "t0_escena": t["t0"], "largo": i == 0})
     # --- movimientos / encuadres / transiciones sin repetir
     golpes_en = set(r["golpes_en_planos"][: camara.MAX_GOLPES])
-    prev_m, prev_e, prev_t, k_m, k_e, k_t = None, None, None, 0, 0, 0
-    orden_t = list(camara.TRANSICIONES)
+    prev_m, prev_e = None, None
+    k_m = {"t": 0, "s": 0}
+    n_corte = 0
+    orden_t = list(r["transiciones"])               # solo 7 en todo el Short
+    k_t = 0
     for p in planos:
+        if p["indice"] == 0:
+            tr, seco = None, False
+        else:
+            n_corte += 1
+            seco = n_corte % r["corte_seco_cada"] == 0
+            tr = None if seco else orden_t[k_t % len(orden_t)]
+            k_t += 0 if seco else 1
         if p["largo"]:
             mov = r["plano_largo_movimiento"]
-        elif p["indice"] in golpes_en and p["dur"] >= 1.0:
+        elif p["indice"] in golpes_en and p["dur"] >= 1.0 and not seco:
             mov = "golpe"
         else:
-            mov = MOV_NORMALES[k_m % len(MOV_NORMALES)]
-            k_m += 1
+            lista, clave = (MOV_CORTE_SECO, "s") if seco else (MOV_CON_TRANSICION, "t")
+            mov = lista[k_m[clave] % len(lista)]
+            k_m[clave] += 1
             while mov == prev_m:
-                mov = MOV_NORMALES[k_m % len(MOV_NORMALES)]
-                k_m += 1
-        enc = camara.ENCUADRES[k_e % 3]
-        k_e += 1
+                mov = lista[k_m[clave] % len(lista)]
+                k_m[clave] += 1
+        enc = camara.ENCUADRES[len([q for q in planos if "encuadre" in q]) % 3]
+        k = 0
         while enc == prev_e:
-            enc = camara.ENCUADRES[k_e % 3]
-            k_e += 1
-        if p["indice"] == 0:
-            tr = None
-        else:
-            tr = orden_t[(p["indice"] * 7 + k_t) % len(orden_t)]   # saltos de 7 para que dos seguidas no se parezcan
-            while tr == prev_t or tr in {q["transicion"] for q in planos[: p["indice"]]}:
-                k_t += 1
-                tr = orden_t[(p["indice"] * 7 + k_t) % len(orden_t)]
-                if k_t > 60:
-                    break
+            k += 1
+            enc = camara.ENCUADRES[(len([q for q in planos if "encuadre" in q]) + k) % 3]
         zooms = []
         if mov == "golpe":
             zooms = [{"inicio": 0.12, "fin": min(0.55, p["dur"] - 0.3), "escala": 1.2, "centro": {"tipo": "planta"}, "rapido": True, "implicito": True}]
-        p.update(movimiento=mov, encuadre=enc, transicion=tr, zooms=zooms)
-        prev_m, prev_e, prev_t = mov, enc, tr
+        p.update(movimiento=mov, encuadre=enc, transicion=tr, corte_seco=seco, zooms=zooms)
+        prev_m, prev_e = mov, enc
     return planos
 
 
@@ -184,11 +188,10 @@ def sfx_automaticos(planos: list[dict], capas: list[dict], aj: dict, total: floa
         if c["tipo"] == "recorte":
             npop += 1
             ev.append({"archivo": a["recorte_ficha"][npop % len(a["recorte_ficha"])], "t": c["t_on"], "motivo": f"entrada con pop de {c['archivo']}", "escena": c["escena"]})
-        if c["tipo"] == "meme" and c.get("extra"):
-            ev.append({"archivo": aj["memes"]["sonido_extra"], "t": c["t_on"], "motivo": f"aparece el meme {c['archivo']}", "escena": "extra"})
     for p in planos:
-        if p["transicion"]:
-            ev.append({"archivo": trans(), "t": round(p["t0"] - 0.05, 3), "motivo": f"corte a plano {p['indice']} ({p['transicion']}), justo en el instante del corte", "escena": p["escena"]})
+        if p["indice"] > 0:
+            nombre = p["transicion"] or "corte directo"
+            ev.append({"archivo": trans(), "t": round(p["t0"] - 0.05, 3), "motivo": f"corte a plano {p['indice']} ({nombre}), justo en el instante del corte", "escena": p["escena"]})
         for z in p["zooms"]:
             ev.append({"archivo": a["zoom"][0], "t": round(p["t0"] + z["inicio"], 3), "motivo": f"golpe de zoom del plano {p['indice']}", "escena": p["escena"]})
     return ev

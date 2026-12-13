@@ -43,10 +43,12 @@ def informe_edicion(m: dict) -> str:
          "| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento | Transición de entrada |", "|---|---|---|---|---|---|---|---|"]
     for p in m.get("planos", []):
         tr = p["tramo"] or [0, 0]
-        L.append(f"| {p['indice']} | {p['t0']:.2f} | {p['dur']:.2f} | {p['escena']} | `{p['clip']}` {tr[0]:.1f}–{tr[1]:.1f} s | {p['encuadre']} | {p['movimiento']}{' (golpe de zoom)' if p['zooms'] else ''} | {p['transicion_entrada'] or '—'} |")
-    L += ["", "**Capas de imagen (hora exacta en el vídeo):**", "", "| Capa | Archivo | Desde | Hasta |", "|---|---|---|---|"]
+        L.append(f"| {p['indice']} | {p['t0']:.2f} | {p['dur']:.2f} | {p['escena']} | `{p['clip']}` {tr[0]:.1f}–{tr[1]:.1f} s | {p['encuadre']} | {p['movimiento']}{' (golpe de zoom)' if p['zooms'] else ''} | {p['transicion_entrada'] or 'corte directo'} |")
+    L += ["", f"Transiciones distintas usadas: **{len(m.get('transiciones_usadas', []))}** ({', '.join(m.get('transiciones_usadas', []))}).", "",
+          "**Capas de imagen (hora exacta en el vídeo):**", "", "| Capa | Archivo | Desde | Hasta | Posición |", "|---|---|---|---|---|"]
     for c in m.get("capas", []):
-        L.append(f"| {c['tipo']} | {c['archivo']} | {c['t_on']:.2f} s | {c['t_off']:.2f} s |")
+        pos = f"centro {c['centro']} = (0, {c['desde_centro_pantalla'][1]}) desde el centro; tamaño {c['tam']}; esquina sup. izq. {c['esquina_sup_izq']}" if c.get("centro") else ""
+        L.append(f"| {c['tipo']} | {c['archivo']} | {c['t_on']:.2f} s | {c['t_off']:.2f} s | {pos} |")
     L += ["", f"**Sonidos ({len(m.get('sonidos', []))}; hora exacta desde el inicio de su escena y del vídeo):**", "", "| Escena | Sonido | t escena | t vídeo | Vol. guion | Motivo |", "|---|---|---|---|---|---|"]
     for x in m.get("sonidos", []):
         L.append(f"| {x['escena']} | {x['nombre']} | {x['t_escena']:.2f} s | {x['inicio']:.2f} s | {x['volumen_guion'] if x['volumen_guion'] is not None else 'auto'} | {x['motivo']} |")

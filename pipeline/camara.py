@@ -16,6 +16,9 @@ MOVIMIENTOS = {            # nombre canónico -> descripción
     "golpe": "golpe de zoom (acercamiento brusco y vuelta)",
     "quieta": "cámara quieta",
     "lenta": "cámara lenta 0,5x",
+    "zoom-lento": "zoom lento (1,00 a 1,07)",
+    "desliza-der": "desplazamiento rápido hacia la derecha",
+    "desliza-izq": "desplazamiento rápido hacia la izquierda",
 }
 ORDEN_MOVIMIENTOS_AUTO = ["golpe", "paneo", "zoom-entrada", "zoom-salida", "quieta"]
 MAX_GOLPES = 2
@@ -158,14 +161,14 @@ def planificar_sonidos(plan: dict, aj: dict) -> None:
     a = aj["audio"]
     for e in plan["escenas"]:
         sfx = []
-        libres = ["texto"] + (["imagen"] if (e.get("recorte") or e.get("almanaque") or e.get("meme")) else [])
+        libres = ["imagen"] if (e.get("recorte") or e.get("almanaque") or e.get("meme")) else []
         for s in e.get("sonidos", []):
             if s.get("t") is not None:
                 ancla = "t"
             elif libres:
                 ancla = libres.pop(0)
             else:
-                ancla = "final"
+                ancla = "inicio"      # sin texto en pantalla: justo después del corte de entrada de la escena
             sfx.append({"archivo": s["archivo"], "ancla": ancla, "t": s.get("t"), "volumen": s["volumen"] if s["volumen"] is not None else a["volumen_meme_por_defecto"],
                         "origen": "guion"})
         e["sfx"] = sfx
@@ -193,6 +196,13 @@ def trayectoria(dur: float, movimiento: str, zooms: list[dict], centro_planta: t
         if movimiento == "paneo":
             z = 1.14
             cx = _lerp(0.5 / z, 1 - 0.5 / z, _suave(u))
+        elif movimiento == "zoom-lento":
+            z = _lerp(1.0, 1.07, _suave(u)); cx, cy = base_c
+        elif movimiento in ("desliza-der", "desliza-izq"):
+            z = 1.22
+            a, b = 0.5 / z, 1 - 0.5 / z
+            v = _suave(t / min(0.9, max(dur * 0.7, 0.3)))     # recorrido rápido (≈0,9 s) y se queda en el borde
+            cx = _lerp(a, b, v) if movimiento == "desliza-der" else _lerp(b, a, v)
         elif movimiento == "zoom-entrada":
             z = _lerp(1.0, 1.16, _suave(u)); cx, cy = base_c
         elif movimiento == "zoom-salida":

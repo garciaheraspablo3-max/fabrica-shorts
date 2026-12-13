@@ -86,6 +86,7 @@ def crear(base: Path, con_faltantes: bool = False) -> Path:
        "pad=1920:1080:0:108:black",
        "-c:v", "libx264", "-pix_fmt", "yuv420p", pvz / "entrada/gameplay-1.mp4")
     imagen(pvz / "recursos/almanaque/ficha-lanzaguisantes.png", "FICHA", (150, 100, 40), (500, 700))
+    imagen(pvz / "recursos/memes/bobesponja-fracasado.jpg", "EXTRA2", (200, 120, 60), (600, 800))
     imagen(pvz / "recursos/memes/calamardo-gigachad.jpg", "EXTRA", (60, 60, 200), (700, 700))
     if not con_faltantes:
         imagen(pvz / "recursos/memes/meme-sorpresa.png", "MEME", (200, 60, 60), (800, 500))
@@ -93,7 +94,7 @@ def crear(base: Path, con_faltantes: bool = False) -> Path:
     for n, f in [("transition.mp3", 300), ("transition-sfx.mp3", 400), ("whoosh.mp3", 500), ("whoosh-sfx-2.mp3", 600),
                  ("whoosh-wind-sfx.mp3", 700), ("pop-sfx.mp3", 900), ("anime-pop-sfx.mp3", 1000), ("funny-whoosh-sfx.mp3", 800),
                  ("meme-risa.mp3", 250), ("minecraft-xp.mp3", 650), ("cartoon-boing.mp3", 750), ("mario-jump-sound.mp3", 850),
-                 ("bruh.mp3", 200), ("musica-fondo.mp3", 220)]:
+                 ("bruh.mp3", 200), ("oh-my-gooood.mp3", 210), ("dun-dun-duuuunnnn.mp3", 230), ("FAHHHHH.mp3", 240), ("musica-fondo.mp3", 220)]:
         if con_faltantes and n == "pop-sfx.mp3":
             continue
         if n == "musica-fondo.mp3":
