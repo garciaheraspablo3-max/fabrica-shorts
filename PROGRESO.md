@@ -89,6 +89,11 @@ Faltan 4 recursos y hay un problema de contenido:
 - Sonidos de meme: arrancan saltándose el silencio inicial del archivo, para oírse justo cuando aparece el meme, y suenan 4 dB más fuertes (`audio.ganancia_memes_db`).
 - Con planos más cortos: desplazamientos de cámara cada 1,6 s (antes 2) y, si el plano del segundo zoom dura menos de 2,5 s, el zoom pasa al plano más largo del medio.
 - Nuevo en el guion: `palabra=` en MEME y SONIDO (p. ej. `MEME: calamardo-gigachad.jpg t=4.0 palabra=bestia`). Con voz grabada, el meme y su sonido salen justo cuando la voz dice esa palabra; si no se encuentra, se usa t=. En el 002 se añadió palabra= a los memes (mirar, bestia) y al bruh (jefe), porque con la hora escalada salían una frase antes.
+- Ronda de ajustes del 002 (pedido del usuario: efectos casi inaudibles, menos desplazamientos):
+  - Efectos más fuertes: `pico_sfx_db` -3 (antes -6), `volumen_sfx` 1.4, `escala_sfx_guion` 1.5, `ganancia_memes_db` 6.
+  - Los efectos bajan con la voz mucho menos (`bajar_efectos_con_voz`: umbral 0.12, ratio 2; antes 0.015 y 8). Los sonidos de meme ya no bajan nunca con la voz.
+  - Medido en el borrador: en los momentos de meme la mezcla sube 6-10 dB sobre la voz sola (antes apenas 1-2 dB).
+  - `ritmo.zooms_extra: 2`: los 2 planos más largos (sin ser seguidos) cambian sus desplazamientos por un zoom lento hasta la planta, muy de cerca (x2, o x3,8 en encuadre general), sin volver atrás. En el 002 son el plano 1 (lanzaguisantes, nivel de día) y el plano 6 (piscina). La comprobación de calidad pasa a "entre 2 y 4 zooms" y la de desplazamientos a ≥0,12 por segundo.
 - Detalle conocido del 002: la voz de DATO 1 («Dispara un guisante cada…») empieza a los 5,9 s, pero el primer corte está fijado a los 8 s, así que esos 2 s de voz suenan aún sobre el plano del zombistein.
 - Voz del Short 002: el MP3 que mandó el usuario por el chat (`guión-1.mp3`), guardado como `voces/pvz/002-lanzaguisantes-nuez.mp3` (el nombre original no se cambia en ningún otro sitio).
 
