@@ -66,6 +66,18 @@ con su título quemado arriba ("STEAL CAR", "FIGHT"…) y el logo del juego abaj
   más de 6 s -> x1.3, más de 9 s -> x1.4 (`velocidades` en comparaciones-gta.yaml; en el guion `CLIP: ... velocidad=1.3`).
   El Short dura unos 28-49 s.
 
+## Voz grabada en GTA (MP3 del usuario)
+1. El MP3 va a `voces/gta-comparaciones/<id>.mp3` (mismo nombre que la comparación, ej. `001-robar-coche.mp3`).
+2. Al subirlo, el workflow **Transcribir voces** lo pasa por Whisper (modelo small, en el runner) y guarda
+   `<id>.palabras.json` (cada palabra con su segundo). Se revisa a mano y se corrigen nombres mal oídos
+   (Claude, Vice City, Niko, "a por tabaco"...): los subtítulos salen de ese texto.
+3. `generar_guiones.py` ve la transcripción y ajusta el guion a la voz: el gancho dura lo que la pregunta del principio,
+   cada juego empieza justo cuando se nombra ("En GTA 3...", "En Vice City...", "Y en GTA 6..."), cada clip se acelera
+   o frena (x0.8 a x1.6) para llenar su tramo, y el meme por defecto suena en la pausa más larga de la voz en ese juego.
+4. En el montaje la voz es una sola toma desde el segundo 0 (se corta en los límites de las escenas y cada trozo va al
+   principio de su escena, sin retraso), así que voz, logos y subtítulos van sincronizados.
+- Hechos con voz: 001-robar-coche.
+
 ## Formato del guion GTA (campos nuevos)
 `JUEGO: san-andreas` en cada escena (acepta `sa`, `gta-4`, `4`, `gta-vi`… o el nombre del PNG) pone el logo de ese juego arriba. Cabecera opcional `MUSICA: wii-party-soundtrack.opus`.
 `SONIDO: vine-boom.mp3 en=2.5 volumen=80` = sonido a los 2,5 s de empezar la escena (en= y volumen= opcionales).

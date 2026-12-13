@@ -135,7 +135,51 @@ def sintetizar(texto: str, base: Path, aj: dict, motor: str) -> tuple[Path, list
     raise RuntimeError("No se pudo generar la voz. " + " | ".join(errores))
 
 
+# ------------------------------------------------ voz grabada (MP3 del usuario) ---
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def voz_grabada(plan: dict) -> tuple[Path, Path] | None:
+    """(audio, transcripción) si existe voces/<canal>/<ARCHIVO>.mp3|wav|m4a con su <ARCHIVO>.palabras.json al lado."""
+    for ext in ("mp3", "wav", "m4a"):
+        audio = RAIZ / "voces" / (plan.get("canal") or "") / f"{plan['archivo']}.{ext}"
+        if audio.exists() and audio.with_suffix(".palabras.json").exists():
+            return audio, audio.with_suffix(".palabras.json")
+    return None
+
+
+def generar_con_voz_grabada(plan: dict, trabajo: Path, audio: Path, transcripcion: Path) -> dict:
+    """El guion ya se escribió con los tiempos de esta voz (generar_guiones.py): la voz es una sola toma que empieza
+    en el segundo 0 del Short. Se corta en los límites de las escenas, así cada trozo va justo al principio de su escena
+    (sin retraso) y, puestos uno tras otro, suenan como el MP3 original. Los subtítulos usan los tiempos de Whisper."""
+    destino = Path(trabajo) / "voz"
+    destino.mkdir(parents=True, exist_ok=True)
+    palabras = leer_json(transcripcion)
+    dur_audio = inspeccionar(audio)["duracion"]
+    out = {"motor": "grabada", "archivo_grabado": str(audio.relative_to(RAIZ)), "escenas": []}
+    escenas = plan["escenas"]
+    for k, e in enumerate(escenas):
+        a = e["inicio"]
+        b = e["fin"] if k + 1 < len(escenas) else max(e["fin"], dur_audio)
+        b = min(b, dur_audio)
+        ws = [w for w in palabras if a <= w["inicio"] < b or (k + 1 == len(escenas) and w["inicio"] >= b)]
+        if b - a < 0.05:
+            out["escenas"].append({"indice": e["indice"], "archivo": None, "duracion": 0.0, "palabras": [], "motor": None})
+            continue
+        archivo = destino / f"voz_{e['indice']:02d}.wav"
+        ejecutar(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", audio, "-ar", "48000", "-ac", "1", archivo])
+        rel = [{"texto": w["texto"], "inicio": round(max(0.0, w["inicio"] - a), 3), "fin": round(max(0.05, w["fin"] - a), 3)} for w in ws]
+        out["escenas"].append({"indice": e["indice"], "archivo": str(archivo), "duracion": round(b - a, 3), "palabras": rel,
+                               "motor": "grabada", "tiempos_reales": True, "retraso": 0.0, "exacta": True})
+        log(f"  Escena {e['indice']+1} {e['nombre']}: voz grabada {a:.2f}-{b:.2f} s, {len(rel)} palabras")
+    guardar_json(out, Path(trabajo) / "voz.json")
+    return out
+
+
 def generar(plan: dict, trabajo: Path, motor: str | None = None) -> dict:
+    grabada = voz_grabada(plan)
+    if grabada and motor != "prueba":
+        return generar_con_voz_grabada(plan, trabajo, *grabada)
     aj = cargar_ajustes()["voz"]
     motor = motor or aj["motor"]
     destino = Path(trabajo) / "voz"
