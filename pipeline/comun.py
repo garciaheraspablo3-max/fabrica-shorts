@@ -19,8 +19,25 @@ def cargar_yaml(nombre: str) -> dict:
         return yaml.safe_load(f)
 
 
+def _mezclar(base: dict, extra: dict) -> dict:
+    out = dict(base)
+    for k, v in (extra or {}).items():
+        out[k] = _mezclar(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def estilo_actual() -> dict:
+    """Variación de estilo de un Short concreto (config/estilos.yaml, por ARCHIVO del guion), para que no todos salgan iguales.
+    El Short en curso se indica con la variable de entorno FABRICA_ARCHIVO (la pone fabrica.py)."""
+    import os
+    archivo = os.environ.get("FABRICA_ARCHIVO")
+    if not archivo or not (CONFIG / "estilos.yaml").exists():
+        return {}
+    return (cargar_yaml("estilos.yaml") or {}).get(archivo) or {}
+
+
 def cargar_ajustes() -> dict:
-    return cargar_yaml("ajustes.yaml")
+    return _mezclar(cargar_yaml("ajustes.yaml"), estilo_actual().get("ajustes"))
 
 
 def cargar_canales() -> dict:
@@ -31,7 +48,7 @@ def canal(nombre: str) -> dict:
     canales = cargar_canales()["canales"]
     if nombre not in canales:
         raise SystemExit(f"Canal desconocido: {nombre!r}. Canales: {', '.join(canales)}")
-    return canales[nombre]
+    return _mezclar(canales[nombre], estilo_actual().get("canal"))
 
 
 def log(*partes) -> None:

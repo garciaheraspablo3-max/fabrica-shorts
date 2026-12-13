@@ -1,0 +1,13 @@
+# Variaciones de estilo por Short (clave = ARCHIVO del guion). Lo que no se indica sale de ajustes.yaml / canales.yaml.
+# Sirve para que cada Short se parezca al anterior pero no sea igual (pedido del usuario).
+
+002-jalapeno:
+  canal:
+    musica_archivo: nintendo-dsi-shop-theme.opus      # otra música de la carpeta musica-fondo-shorts
+  ajustes:
+    subtitulos:
+      color_resalte: "#FF8A1F"                        # naranja picante en vez de amarillo
+    ritmo:
+      transiciones: [circulo, barrido, deslizar-derecha, pixelar, disolver, deslizar-izquierda, zoom]   # otro orden
+      eventos_ciclo: [desliza-der, desliza-izq, desliza-izq, desliza-der]
+      plano_zoom_2: 3

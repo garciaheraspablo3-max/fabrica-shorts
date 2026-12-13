@@ -91,12 +91,16 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
     def e_guion():
         plan, avisos = guion.construir_plan(ruta_guion.read_text(encoding="utf-8-sig"))
         plan["canal"], plan["avisos_guion"] = canal, avisos
+        import os
+        os.environ["FABRICA_ARCHIVO"] = plan["archivo"]     # estilo propio de este Short (config/estilos.yaml)
+        plan, avisos2 = guion.construir_plan(ruta_guion.read_text(encoding="utf-8-sig"))   # rehecho con su estilo
+        plan["canal"], plan["avisos_guion"] = canal, avisos2
         sin_tramo = [e["nombre"] for e in plan["escenas"] if e.get("clip_buscar") and not e.get("clip")]
         if sin_tramo:
             raise SystemExit(f"Las escenas {sin_tramo} tienen 'CLIP: BUSCAR' y aún no hay tramos elegidos (tramos/{canal}/{plan['archivo']}.json). "
                              "Primero se hace la búsqueda de la planta y se enseña la lista.")
         guardar_json(plan, trabajo / "plan.json")
-        for a in avisos:
+        for a in avisos2:
             log("AVISO:", a)
 
     try:
@@ -106,6 +110,8 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
         _cerrar(md, trabajo, progreso)
         return 2
     plan = leer_json(trabajo / "plan.json")
+    import os
+    os.environ["FABRICA_ARCHIVO"] = plan["archivo"]
 
     paso("recursos", lambda: recursos.resolver(plan, canal, fuente, trabajo))
     paso("voz", lambda: voz.generar(plan, trabajo, motor_voz))
