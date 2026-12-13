@@ -78,7 +78,9 @@ def revisar(plan: dict, voz: dict | None, rutas: dict, canal: str, fuente, traba
         out["pausas"].append(reg)
         area = area_util(ruta, ini)
         pos = None
-        if plantillas is not None:
+        if clip.get("foco"):     # el guion dice dónde mirar (p. ej. un zombi que no es la planta del tema)
+            pos = {"x": clip["foco"]["x"], "y": clip["foco"]["y"], "puntuacion": "foco del guion", "t": ini}
+        elif plantillas is not None:
             from pipeline import planta
             pos = planta.localizar(ruta, ini, min(largo, dur_video - ini), plantillas, area)
         out["escenas"][str(e["indice"])] = {"archivo": clip["archivo"], "inicio": ini, "area": list(area), "planta": pos, "segmentos": segmentos}

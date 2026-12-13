@@ -25,7 +25,8 @@ CABECERA = {"ARCHIVO", "TEMA", "FORMATO", "DURACION", "LOGO"}
 CAMPOS_ESCENA = {"VOZ", "TEXTO", "CLIP", "RECORTE", "ALMANAQUE", "MEME", "SONIDO", "ZOOM", "MOVIMIENTO", "ENCUADRE", "TRANSICION"}
 RE_CLAVE = re.compile(r"^\s*([A-Za-zÁÉÍÓÚáéíóú]+)\s*:\s*(.*?)\s*$")
 RE_ESCENA = re.compile(r"^\s*\[\s*(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)\s*\]\s*(.*?)\s*$")
-RE_CLIP = re.compile(r"^(?P<n>.+?)\s+inicio\s*=\s*(?P<i>\d+(?:[.,]\d+)?)\s+fin\s*=\s*(?P<f>\d+(?:[.,]\d+)?)\s*$", re.I)
+RE_CLIP = re.compile(r"^(?P<n>.+?)\s+inicio\s*=\s*(?P<i>\d+(?:[.,]\d+)?)\s+fin\s*=\s*(?P<f>\d+(?:[.,]\d+)?)"
+                     r"(?:\s+foco\s*=\s*(?P<fx>0?\.\d+|0|1)\s*,\s*(?P<fy>0?\.\d+|0|1))?\s*$", re.I)   # foco=x,y: dónde centrar el zoom (0-1)
 RE_CLAVEVALOR = re.compile(r"\b(volumen|t|inicio|fin|escala|centro|x|y)\s*=\s*([^\s]+)", re.I)
 RE_PAREN = re.compile(r"\s*\(([^)]*)\)\s*$")
 
@@ -101,6 +102,8 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
                 if f <= i:
                     raise ValueError(f"Línea {n}: en CLIP, fin debe ser mayor que inicio.")
                 escena["clip"] = {"archivo": mm.group("n").strip(), "inicio": i, "fin": f}
+                if mm.group("fx") is not None:
+                    escena["clip"]["foco"] = {"x": float(mm.group("fx")), "y": float(mm.group("fy"))}
             elif clave == "SONIDO":
                 v = _limpio_recurso(valor)
                 if v:

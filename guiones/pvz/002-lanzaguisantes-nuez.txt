@@ -1,0 +1,50 @@
+# Guion que el usuario pasó por el chat (no está en Drive). Copia literal, salvo:
+# - ARCHIVO: el usuario puso "001-lanzaguisantes", igual que el primer Short ya publicado; se cambia a
+#   "002-lanzaguisantes-nuez" para no sobrescribir su Release.
+# - CLIP: el usuario pidió "clips donde se vea el lanzaguisantes, la nuez y el zombistein"; se eligieron mirando
+#   fotogramas de cada segundo (hojas detalle-*.png en el Release informes-sistema). Clips originales:
+#   GANCHO Gameplay Nivel Día.mp4 7-15 · DATO 1 Nivel.1-4Dia.mp4 104-112 · HUMOR Gameplay Nivel Piscina.mp4 4-12
+#   · DATO 2 Gameplay Nivel Piscina3.mp4 0-8 · CIERRE Gameplay Nivel Piscina2.mp4 10-17 (se mantiene).
+#   foco=x,y = dónde se centra el zoom (el zombistein, que no es la planta del tema).
+ARCHIVO: 002-lanzaguisantes-nuez
+TEMA: lanzaguisantes
+FORMATO: 9:16
+DURACION: 39s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-08] GANCHO
+VOZ: ¿Cómo puede un guisante matar a un zombi gigante? Esta planta lo hace sin parar. Y tiene un truco.
+# zombistein (con el diablillo a la espalda y la señal) en la azotea del nivel final
+CLIP: Gameplay Nivel Final.mp4 inicio=139.0 fin=147.0 foco=0.58,0.45
+SONIDO: vine-boom.mp3 volumen=90 t=3.0
+SONIDO: dun-dun-duuuunnnn.mp3 volumen=80 t=5.6
+
+[08-16] DATO 1
+VOZ: Dispara un guisante cada segundo y medio, más o menos. Sin descansar. Nunca. Ni un solo minuto.
+# filas de lanzaguisantes disparando, con la columna de nueces delante
+CLIP: Gameplay Nivel Día.mp4 inicio=1.0 fin=9.0
+RECORTE: lanzaguisantes.png
+SONIDO: minecraft-hit.mp3 volumen=70 t=0.6
+SONIDO: slap-hard.mp3 volumen=70 t=4.8
+
+[16-24] HUMOR
+VOZ: Pero tiene un problema. Si el zombi llega, no puede hacer nada. Solo mirar. Y rezar.
+# el zombistein llega a las plantas y las aplasta
+CLIP: Gameplay Nivel Final.mp4 inicio=147.0 fin=155.0 foco=0.50,0.45
+MEME: calamardo-tonto.jpg t=5.2
+SONIDO: windows-xp-critical-error.mp3 volumen=80 t=5.2
+
+[24-32] DATO 2
+VOZ: Por eso se pone una nuez delante. La nuez no ataca, pero aguanta golpes como una bestia.
+# la columna de nueces delante de los lanzaguisantes, con los zombis llegando
+CLIP: Gameplay Nivel Día.mp4 inicio=16.0 fin=24.0
+MEME: calamardo-gigachad.jpg t=4.0
+SONIDO: thud.mp3 volumen=70 t=2.5
+SONIDO: siuuuu-cr7.mp3 volumen=80 t=4.0
+
+[32-39] CIERRE
+VOZ: Ella dispara, la nuez aguanta, y tú recoges soles. Jefe sin hacer nada. ¿Qué planta explico ahora?
+CLIP: Gameplay Nivel Piscina2.mp4 inicio=10.0 fin=17.0
+SONIDO: minecraft-xp.mp3 volumen=70 t=2.4
+SONIDO: bruh.mp3 volumen=90 t=4.9
+SONIDO: iphone-notificacion.mp3 volumen=70 t=6.0
