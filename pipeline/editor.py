@@ -528,7 +528,8 @@ def mezclar_audio(voz, tiempos, plan, efectos, musica, total: float, aj: dict, s
     grupos = ["base"]
     usos_voz = ["vozm", "vozst"] + (["vozs1"] if (nf and nv) else []) + (["vozs2"] if (musica and nv) else [])
     if nv:
-        filtros.append("".join(f"[{x}]" for x in nv) + f"amix=inputs={len(nv)}:normalize=0:duration=longest[voz]")
+        norm_voz = f",loudnorm=I={a['voz_lufs']}:TP=-1.5:LRA=11,aresample=48000" if a.get("voz_lufs") else ""   # voz a un nivel fijo (cada MP3 viene a su volumen)
+        filtros.append("".join(f"[{x}]" for x in nv) + f"amix=inputs={len(nv)}:normalize=0:duration=longest{norm_voz}[voz]")
         filtros.append(f"[voz]asplit={len(usos_voz)}" + "".join(f"[{u}]" for u in usos_voz))
         grupos.append("vozm")
     if nf or nm:
@@ -547,7 +548,9 @@ def mezclar_audio(voz, tiempos, plan, efectos, musica, total: float, aj: dict, s
         try:
             inspeccionar(musica)
             entradas.extend(["-stream_loop", "-1", "-i", musica])
-            filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,asetpts=PTS-STARTPTS,atrim=0:{total},volume={a['volumen_musica']}[mus]")
+            # cada canción viene a su volumen: se lleva a un nivel fijo y después se aplica volumen_musica
+            norm_mus = f",loudnorm=I={a['musica_lufs']}:TP=-2:LRA=11,aresample=48000" if a.get("musica_lufs") else ""
+            filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,asetpts=PTS-STARTPTS,atrim=0:{total}{norm_mus},volume={a['volumen_musica']}[mus]")
             idx += 1
             if nv:
                 filtros.append(f"[mus][vozs2]sidechaincompress=threshold={a['bajar_musica_con_voz']['umbral']}:ratio={a['bajar_musica_con_voz']['ratio']}:attack=15:release=400[musd]")
