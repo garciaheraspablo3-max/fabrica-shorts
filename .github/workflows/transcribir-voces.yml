@@ -1,0 +1,45 @@
+name: Transcribir voces (palabras con su segundo)
+
+# Cuando se sube un MP3 a voces/<canal>/, se transcribe con Whisper (gratis, en el propio runner)
+# y se guarda <archivo>.palabras.json al lado: así el montaje sabe en qué segundo dice cada palabra.
+on:
+  push:
+    paths: ["voces/**.mp3", "voces/**.wav", "voces/**.m4a"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: transcribir-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  transcribir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install "faster-whisper>=1.0" numpy
+      - name: Transcribir las voces que aún no tienen .palabras.json
+        run: python pipeline/transcribir.py voces
+      - name: Guardar las transcripciones
+        run: |
+          git add voces
+          if git diff --cached --quiet; then echo "Nada nuevo"; exit 0; fi
+          git config user.name "fabrica-shorts[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Transcripción automática de voces"
+          for intento in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((intento * 3))
+          done
+          exit 1
