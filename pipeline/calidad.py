@@ -128,7 +128,7 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c("Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca)", all(any(abs(t - z) <= 0.7 for t in sn) for z in zs), f"{len(zs)} golpes de zoom")
             capas = montaje.get("capas", [])
             ent = [x for x in capas if x["tipo"] == "intro-recorte"]
-            c("La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer", len(ent) == 1 and not [x for x in capas if x["tipo"] == "recorte"] and all(any(abs(t - x["t_on"]) <= 0.1 for t in sn) for x in ent),
+            c("La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer", len(ent) == 1 and not [x for x in capas if x["tipo"] == "recorte"] and all(any(abs(t - x["t_on"]) <= 0.35 for t in sn) for x in ent),
               f"entrada a {ent[0]['t_on'] if ent else None} s; sin recortes de la planta durante el vídeo", grave=not any("Falta" in p_["msg"] for p_ in montaje.get("problemas", [])))
             memes = [x for x in capas if x["tipo"] == "meme"]
             falta_f = any("Falta" in p_["msg"] for p_ in montaje.get("problemas", []))

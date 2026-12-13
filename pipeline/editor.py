@@ -376,6 +376,15 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
             avisos.append(f"Falta el sonido meme {nombre!r} para el meme {c['archivo']}.")
             continue
         añadir(nombre, ruta, c.get("escena", "extra"), c["t_on"], a["volumen_sfx"], None, "auto", f"sonido meme: aparece el meme {c['archivo']} (su golpe cae en ese instante)", 0, a["sfx_max_s"], meme=c["archivo"])
+    # 2b) los sonidos del guion tampoco quedan casi juntos: el segundo se retrasa hasta separacion_sonidos_s (salvo los de un meme)
+    prev = None
+    for o in sorted((o for o in efectos if o["origen"] == "guion"), key=lambda o: o["inicio"]):
+        if prev is not None and not o.get("meme") and o["inicio"] - prev["inicio"] < r["separacion_sonidos_s"] - 0.01:
+            nuevo = prev["inicio"] + r["separacion_sonidos_s"]
+            o["arranque"] = round(o["arranque"] + nuevo - o["inicio"], 3)
+            o["motivo"] += f" · retrasado {nuevo - o['inicio']:.2f} s para no pisar a {prev['nombre']}"
+            o["inicio"] = round(nuevo, 3)
+        prev = o
     # 3) automáticos por prioridad, descartando los que quedarían demasiado juntos a otro ya colocado
     sep = r["separacion_sonidos_s"]
     descartados = []
