@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import re
 import sys
 from pathlib import Path
 
@@ -27,11 +28,28 @@ def _t(x: float) -> str:
     return f"{x:05.1f}"
 
 
-def sonidos_de(c: dict, juego: str, dur: float, aj: dict) -> list[str]:
-    """Sonidos meme de un juego: los de la comparación o uno por defecto (a mitad de la escena aprox.)."""
+def velocidad_de(dur: float, aj: dict) -> float:
+    """Clips largos más rápidos (velocidades: [[desde_s, x], ...], la última que se cumpla)."""
+    vel = 1.0
+    for desde, x in aj.get("velocidades") or []:
+        if dur > desde:
+            vel = float(x)
+    return vel
+
+
+def _escalar_en(sonido: str, vel: float) -> str:
+    """en= se escribe en segundos del gameplay; con el clip acelerado, el momento llega antes."""
+    if vel == 1.0:
+        return sonido
+    return re.sub(r"en=(\d+(?:\.\d+)?)", lambda m: f"en={float(m.group(1)) / vel:.1f}", sonido)
+
+
+def sonidos_de(c: dict, juego: str, dur: float, aj: dict, vel: float = 1.0) -> list[str]:
+    """Sonidos meme de un juego: los de la comparación o uno por defecto (a mitad de la escena aprox.).
+    dur = duración en el Short (ya acelerada); los en= de la comparación van en segundos del gameplay."""
     propios = (c.get("sonidos") or {})
     if juego in propios:
-        return list(propios[juego] or [])
+        return [_escalar_en(x, vel) for x in (propios[juego] or [])]
     pool = (aj.get("memes_por_defecto") or {}).get(juego) or []
     if not pool:
         return []
@@ -52,21 +70,23 @@ def generar(c: dict, aj: dict) -> str:
     for n, (frase, juego) in enumerate(zip(hook, clips_gancho), 1):
         ini, dur = c["ventanas"][juego]
         ini_g = ini + min(gdesp, max(0.0, dur - gd))
-        escenas.append((t, t + gd, f"GANCHO {n}", None, frase if con_voz else "", (ini_g, ini_g + gd), []))
+        escenas.append((t, t + gd, f"GANCHO {n}", None, frase if con_voz else "", (ini_g, ini_g + gd, 1.0), []))
         t += gd
     for juego in ORDEN:
         ini, dur = c["ventanas"][juego]
-        escenas.append((t, t + dur, NOMBRES[juego], juego, "", (ini, ini + dur), sonidos_de(c, juego, dur, aj)))
-        t += dur
+        vel = velocidad_de(dur, aj)
+        d = round(dur / vel, 1)
+        escenas.append((t, t + d, NOMBRES[juego], juego, "", (ini, ini + dur, vel), sonidos_de(c, juego, d, aj, vel)))
+        t += d
     total = round(t)
     L = [f"ARCHIVO: {c['id']}", f"TEMA: {c['titulo']} en cada GTA", "FORMATO: 9:16", f"DURACION: {total}s", ""]
-    for a, b, nombre, juego, voz, (ci, cf), sonidos in escenas:
+    for a, b, nombre, juego, voz, (ci, cf, vel), sonidos in escenas:
         L.append(f"[{_t(a)}-{_t(b)}] {nombre}")
         if voz:
             L.append(f"VOZ: {voz}")
         if juego:
             L.append(f"JUEGO: {juego}")
-        L.append(f"CLIP: {c['video']} inicio={ci:.1f} fin={cf:.1f}")
+        L.append(f"CLIP: {c['video']} inicio={ci:.1f} fin={cf:.1f}" + (f" velocidad={vel:g}" if vel != 1.0 else ""))
         L.extend(f"SONIDO: {x}" for x in sonidos)
         L.append("")
     return "\n".join(L)

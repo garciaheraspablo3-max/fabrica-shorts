@@ -1,6 +1,6 @@
 # Una comparación = un Short. De aquí sale cada guion (pipeline/generar_guiones.py -> guiones/gta-comparaciones/*.txt).
 # ventanas: juego -> [segundo de inicio en el gameplay, duración]. Orden fijo: III, Vice City, SA, IV, V, VI (VI siempre el último).
-# Cada ventana ocupa casi todo el tramo de ese juego en el gameplay (cortes detectados + hojas de verificación), hasta 9 s.
+# Cada ventana ocupa casi todo el tramo de ese juego en el gameplay (hasta 9 s; GTA V y VI hasta 12 s), y los clips largos se aceleran (velocidades).
 # Todas comprobadas al segundo con el workflow "GTA - verificar clips" (13-12-2026). "verificar: true" = aún sin comprobar.
 # sonidos: juego -> lista de "archivo.mp3 [en=segundos] [volumen=%]" (sonidos meme de efectos-sonidos). Si un juego no
 # tiene, se pone uno de memes_por_defecto (o ninguno). en= cuenta desde el inicio de la escena de ese juego.
@@ -8,6 +8,7 @@ ajustes:
   gancho_con_voz: false         # sin voz ni texto en el gancho hasta tener el MP3 (los "hook" se guardan para entonces)
   gancho_duracion_s: 1.5        # cada uno de los 3 planos rápidos del gancho
   gancho_desplazamiento_s: 1.0  # el plano del gancho empieza 1 s dentro de la ventana de ese juego
+  velocidades: [[6.0, 1.3], [9.0, 1.4]]   # clip de más de 6 s del gameplay -> x1.3; de más de 9 s -> x1.4
   memes_en_fraccion: 0.45       # el sonido meme por defecto suena a esta fracción de la escena
   memes_por_defecto:
     gta-3: [bruh.mp3, quack-cartoon.mp3, cartoon-boing.mp3, roblox-dead-ohhh.mp3, awkward.mp3, wrong-answer.mp3]
@@ -25,8 +26,8 @@ comparaciones:
       vice-city: [15.4, 6.8]
       san-andreas: [22.8, 6.2]
       gta-4: [29.6, 9.0]
-      gta-5: [43.5, 9.0]
-      gta-6: [56.4, 8.0]
+      gta-5: [43.3, 11.5]
+      gta-6: [56.2, 8.3]
 
   - id: 002-molotov
     titulo: Lanzar un molotov
@@ -37,8 +38,8 @@ comparaciones:
       vice-city: [130.8, 8.3]
       san-andreas: [139.8, 7.8]
       gta-4: [148.3, 8.1]
-      gta-5: [157.0, 6.8]
-      gta-6: [164.5, 8.2]
+      gta-5: [156.9, 6.9]
+      gta-6: [164.4, 8.3]
     sonidos:
       gta-3: [explosion.mp3 en=1.5]
       vice-city: [explosion-2.mp3 en=1.5]
@@ -54,7 +55,7 @@ comparaciones:
       vice-city: [600.2, 3.3]
       san-andreas: [604.2, 4.2]
       gta-4: [609.0, 4.2]
-      gta-5: [614.0, 3.8]
+      gta-5: [613.9, 3.9]
       gta-6: [618.6, 6.2]
     sonidos:
       gta-3: [wrong-answer.mp3 en=1.2]
@@ -70,8 +71,8 @@ comparaciones:
       vice-city: [630.0, 4.0]
       san-andreas: [634.7, 4.3]
       gta-4: [639.7, 3.2]
-      gta-5: [643.6, 3.4]
-      gta-6: [647.8, 6.0]
+      gta-5: [643.5, 3.6]
+      gta-6: [647.6, 6.3]
 
   - id: 005-apuntar-coche
     titulo: Apuntar a un coche
@@ -82,8 +83,8 @@ comparaciones:
       vice-city: [187.3, 7.8]
       san-andreas: [195.8, 9.0]
       gta-4: [207.4, 9.0]
-      gta-5: [227.0, 7.9]
-      gta-6: [235.7, 9.0]
+      gta-5: [226.9, 8.0]
+      gta-6: [235.6, 12.0]
     sonidos:
       gta-4: [reload-gun-sound.mp3 en=2]
       gta-5: [roblox-dead-ohhh.mp3 en=3.5]
@@ -97,8 +98,8 @@ comparaciones:
       vice-city: [334.7, 9.0]
       san-andreas: [347.1, 9.0]
       gta-4: [361.8, 9.0]
-      gta-5: [378.2, 9.0]
-      gta-6: [392.8, 9.0]
+      gta-5: [378.0, 12.0]
+      gta-6: [392.6, 12.0]
     sonidos:
       gta-3: [slap-hard.mp3 en=4]
       vice-city: [minecraft-hit.mp3 en=4]
@@ -142,7 +143,7 @@ comparaciones:
       vice-city: [218.2, 4.2]
       san-andreas: [223.0, 7.4]
       gta-4: [231.4, 6.8]
-      gta-5: [239.2, 8.0]
+      gta-5: [239.2, 8.3]
       gta-6: [248.4, 6.5]
     sonidos:
       gta-6: [gunshoot-meme.mp3 en=2, oh-my-gooood.mp3 en=3.5]
@@ -201,7 +202,7 @@ comparaciones:
       vice-city: [378.2, 5.0]
       san-andreas: [384.1, 8.0]
       gta-4: [393.0, 6.7]
-      gta-5: [400.6, 9.0]
+      gta-5: [400.5, 9.6]
       gta-6: [410.8, 5.2]
     sonidos:
       gta-5: [money-sound-effect.mp3 en=3]
@@ -230,7 +231,7 @@ comparaciones:
       san-andreas: [514.8, 4.0]
       gta-4: [519.8, 8.2]
       gta-5: [528.8, 7.0]
-      gta-6: [536.7, 9.0]
+      gta-6: [536.7, 12.0]
 
   - id: 016-puente
     titulo: Cruzar el puente en coche
@@ -254,7 +255,7 @@ comparaciones:
       san-andreas: [22.2, 9.0]
       gta-4: [31.7, 8.4]
       gta-5: [41.1, 6.0]
-      gta-6: [48.0, 9.0]
+      gta-6: [48.0, 11.5]
     sonidos:
       gta-5: [slap-hard.mp3 en=3]
 
@@ -268,4 +269,4 @@ comparaciones:
       san-andreas: [465.2, 5.6]
       gta-4: [471.6, 5.0]
       gta-5: [477.1, 4.4]
-      gta-6: [482.1, 6.5]
+      gta-6: [482.1, 7.0]

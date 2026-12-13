@@ -1,41 +1,41 @@
 ARCHIVO: 001-robar-coche
 TEMA: Robar un coche en cada GTA
 FORMATO: 9:16
-DURACION: 52s
+DURACION: 42s
 
 [000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones.webm inicio=57.4 fin=58.9
+CLIP: GTA-comparaciones.webm inicio=57.2 fin=58.7
 
 [001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=44.5 fin=46.0
+CLIP: GTA-comparaciones.webm inicio=44.3 fin=45.8
 
 [003.0-004.5] GANCHO 3
 CLIP: GTA-comparaciones.webm inicio=30.6 fin=32.1
 
-[004.5-012.9] GTA III
+[004.5-011.0] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=6.1 fin=14.5
-SONIDO: bruh.mp3 en=3.8
+CLIP: GTA-comparaciones.webm inicio=6.1 fin=14.5 velocidad=1.3
+SONIDO: bruh.mp3 en=2.9
 
-[012.9-019.7] VICE CITY
+[011.0-016.2] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=15.4 fin=22.2
+CLIP: GTA-comparaciones.webm inicio=15.4 fin=22.2 velocidad=1.3
 
-[019.7-025.9] SAN ANDREAS
+[016.2-021.0] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=22.8 fin=29.0
-SONIDO: money-sound-effect.mp3 en=2.8
+CLIP: GTA-comparaciones.webm inicio=22.8 fin=29.0 velocidad=1.3
+SONIDO: money-sound-effect.mp3 en=2.2
 
-[025.9-034.9] GTA IV
+[021.0-027.9] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=29.6 fin=38.6
-SONIDO: dun-dun-duuuunnnn.mp3 en=4
+CLIP: GTA-comparaciones.webm inicio=29.6 fin=38.6 velocidad=1.3
+SONIDO: dun-dun-duuuunnnn.mp3 en=3.1
 
-[034.9-043.9] GTA V
+[027.9-036.1] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=43.5 fin=52.5
+CLIP: GTA-comparaciones.webm inicio=43.3 fin=54.8 velocidad=1.4
 
-[043.9-051.9] GTA VI
+[036.1-042.5] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=56.4 fin=64.4
-SONIDO: michaeljackson-heee.mp3 en=3.6
+CLIP: GTA-comparaciones.webm inicio=56.2 fin=64.5 velocidad=1.3
+SONIDO: michaeljackson-heee.mp3 en=2.9

@@ -67,6 +67,8 @@ def renderizar_escena(e: dict, tiempo: dict, rutas: dict, ajustes: dict, canal: 
     clip = e.get("clip")
     ruta_clip = rutas.get(clip["archivo"]) if clip else None
     sin_clip = not ruta_clip
+    vel = (clip or {}).get("velocidad", 1.0) or 1.0
+    acel = f"setpts=(PTS-STARTPTS)/{vel:g}," if abs(vel - 1.0) > 1e-3 else ""  # CLIP ... velocidad=1.3
     if sin_clip:
         entradas += ["-f", "lavfi", "-t", f"{dur}", "-i", f"color=c=0x16213e:s={W}x{H}:r={FPS}"]
         filtros.append(f"[0:v]setsar=1,format=yuv420p[b0]")
@@ -79,7 +81,7 @@ def renderizar_escena(e: dict, tiempo: dict, rutas: dict, ajustes: dict, canal: 
         entradas += ["-ss", f"{clip['inicio']}", "-i", ruta_clip]
         arriba = lay.get("clip_recorte_arriba", 0)  # el gameplay trae el título de la comparación quemado arriba: se recorta
         corte = f"crop=iw:ih*{1 - arriba:.4f}:0:ih*{arriba:.4f}," if arriba else ""
-        filtros.append(f"[0:v]fps={FPS},{corte}tpad=stop_mode=clone:stop_duration={dur + 1},split=2[ca][cb]")
+        filtros.append(f"[0:v]{acel}fps={FPS},{corte}tpad=stop_mode=clone:stop_duration={dur + 1},split=2[ca][cb]")
         filtros.append(
             f"[ca]crop=w='min(iw\\,ih*9/16)':h='min(ih\\,iw*16/9)':x='(iw-ow)*{ex}':y='(ih-oh)/2',"
             f"scale={pw}:{ph},boxblur={lay['desenfoque']}:2,scale={W}:{H}:flags=bicubic,"
@@ -92,7 +94,7 @@ def renderizar_escena(e: dict, tiempo: dict, rutas: dict, ajustes: dict, canal: 
         ex = canal.get("encuadre_x", 0.5)
         entradas += ["-ss", f"{clip['inicio']}", "-i", ruta_clip]
         filtros.append(
-            f"[0:v]fps={FPS},crop=w='min(iw\\,ih*9/16)':h='min(ih\\,iw*16/9)':x='(iw-ow)*{ex}':y='(ih-oh)/2',"
+            f"[0:v]{acel}fps={FPS},crop=w='min(iw\\,ih*9/16)':h='min(ih\\,iw*16/9)':x='(iw-ow)*{ex}':y='(ih-oh)/2',"
             f"scale={W}:{H}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration={dur + 1}[b0]")
     actual = "b0"
     if e.get("zoom"):
@@ -125,7 +127,7 @@ def renderizar_escena(e: dict, tiempo: dict, rutas: dict, ajustes: dict, canal: 
               "-t", f"{dur}", "-r", FPS, "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", salida])
     # el clip se acabó antes de tiempo: se congela el último fotograma
     if ruta_clip:
-        disponible = inspeccionar(ruta_clip)["duracion"] - clip["inicio"]
+        disponible = (inspeccionar(ruta_clip)["duracion"] - clip["inicio"]) / vel
         if disponible < dur - 0.05:
             problemas.append({"nivel": "aviso", "msg": f"Escena {e['nombre']}: el clip solo tiene {max(disponible,0):.1f}s desde inicio={clip['inicio']} "
                                                        f"y la escena dura {dur:.1f}s; se congela el último fotograma."})
@@ -265,7 +267,9 @@ def eventos_audio(plan, tiempos, voz, huecos_por_escena, rutas, aj, problemas) -
                 except Exception:
                     con_audio[ruta] = False
             if ruta and con_audio[ruta]:  # un gameplay sin pista de audio simplemente no aporta sonido
-                efectos.append({"archivo": ruta, "inicio": t["t0"], "desde": clip["inicio"], "vol": vol_clip, "max": round(t["dur"], 3)})
+                vel = clip.get("velocidad", 1.0) or 1.0
+                efectos.append({"archivo": ruta, "inicio": t["t0"], "desde": clip["inicio"], "vol": vol_clip,
+                                "max": round(t["dur"] * vel, 3), "velocidad": vel})
     return voces, efectos
 
 
@@ -289,6 +293,8 @@ def mezclar_audio(voces, efectos, musica, total: float, aj: dict, salida: Path, 
             entradas.extend(["-i", ev["archivo"]])
         ms = int(round(ev["inicio"] * 1000))
         recorte = f"atrim=0:{ev['max']},asetpts=PTS-STARTPTS," if ev.get("max") else ""
+        if abs((ev.get("velocidad") or 1.0) - 1.0) > 1e-3:
+            recorte += f"atempo={ev['velocidad']:g},"
         filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,{recorte}volume={ev['vol']:.3f},adelay={ms}|{ms}[{etiqueta}]")
         idx += 1
         return True

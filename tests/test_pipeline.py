@@ -162,6 +162,9 @@ class TestGTA(unittest.TestCase):
             for e in plan["escenas"]:  # los sonidos meme existen en Drive con ese nombre (lista de efectos-sonidos)
                 for s in e["sonidos"]:
                     self.assertIn(s["archivo"], SONIDOS_GTA, f"{c['id']} {e['nombre']}")
+            for e in plan["escenas"]:  # clips largos acelerados: la escena dura (fin - inicio) / velocidad
+                cl = e["clip"]
+                self.assertAlmostEqual(e["fin"] - e["inicio"], (cl["fin"] - cl["inicio"]) / cl.get("velocidad", 1.0), delta=0.15)
             if not voces:
                 avisos = [x for x in avisos if not x.startswith("Ninguna escena tiene VOZ")]
             self.assertEqual(avisos, [], c["id"])

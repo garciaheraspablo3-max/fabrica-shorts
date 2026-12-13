@@ -1,13 +1,13 @@
 ARCHIVO: 003-moto
 TEMA: Montar en moto en cada GTA
 FORMATO: 9:16
-DURACION: 31s
+DURACION: 30s
 
 [000.0-001.5] GANCHO 1
 CLIP: GTA-comparaciones.webm inicio=619.6 fin=621.1
 
 [001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=615.0 fin=616.5
+CLIP: GTA-comparaciones.webm inicio=614.9 fin=616.4
 
 [003.0-004.5] GANCHO 3
 CLIP: GTA-comparaciones.webm inicio=610.0 fin=611.5
@@ -32,11 +32,11 @@ JUEGO: gta-4
 CLIP: GTA-comparaciones.webm inicio=609.0 fin=613.2
 SONIDO: vine-boom.mp3 en=1.9
 
-[021.0-024.8] GTA V
+[021.0-024.9] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=614.0 fin=617.8
+CLIP: GTA-comparaciones.webm inicio=613.9 fin=617.8
 
-[024.8-031.0] GTA VI
+[024.9-029.7] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=618.6 fin=624.8
-SONIDO: anime-wowwwwww.mp3 en=2.5
+CLIP: GTA-comparaciones.webm inicio=618.6 fin=624.8 velocidad=1.3
+SONIDO: anime-wowwwwww.mp3 en=1.9

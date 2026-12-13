@@ -1,7 +1,7 @@
 ARCHIVO: 009-persecucion-policial
 TEMA: Una persecución policial en cada GTA
 FORMATO: 9:16
-DURACION: 43s
+DURACION: 37s
 
 [000.0-001.5] GANCHO 1
 CLIP: GTA-comparaciones.webm inicio=249.4 fin=250.9
@@ -21,22 +21,22 @@ SONIDO: roblox-dead-ohhh.mp3 en=2.7
 JUEGO: vice-city
 CLIP: GTA-comparaciones.webm inicio=218.2 fin=222.4
 
-[014.7-022.1] SAN ANDREAS
+[014.7-020.4] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=223.0 fin=230.4
-SONIDO: minecraft-xp.mp3 en=3.3
+CLIP: GTA-comparaciones.webm inicio=223.0 fin=230.4 velocidad=1.3
+SONIDO: minecraft-xp.mp3 en=2.6
 
-[022.1-028.9] GTA IV
+[020.4-025.6] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=231.4 fin=238.2
-SONIDO: vine-boom.mp3 en=3.1
+CLIP: GTA-comparaciones.webm inicio=231.4 fin=238.2 velocidad=1.3
+SONIDO: vine-boom.mp3 en=2.3
 
-[028.9-036.9] GTA V
+[025.6-032.0] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=239.2 fin=247.2
+CLIP: GTA-comparaciones.webm inicio=239.2 fin=247.5 velocidad=1.3
 
-[036.9-043.4] GTA VI
+[032.0-037.0] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=248.4 fin=254.9
-SONIDO: gunshoot-meme.mp3 en=2
-SONIDO: oh-my-gooood.mp3 en=3.5
+CLIP: GTA-comparaciones.webm inicio=248.4 fin=254.9 velocidad=1.3
+SONIDO: gunshoot-meme.mp3 en=1.5
+SONIDO: oh-my-gooood.mp3 en=2.7

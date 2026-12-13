@@ -1,7 +1,7 @@
 ARCHIVO: 017-sacar-conductor
 TEMA: Sacar al conductor en cada GTA
 FORMATO: 9:16
-DURACION: 54s
+DURACION: 45s
 
 [000.0-001.5] GANCHO 1
 CLIP: GTA-comparaciones-2.webm inicio=49.0 fin=50.5
@@ -12,31 +12,31 @@ CLIP: GTA-comparaciones-2.webm inicio=42.1 fin=43.6
 [003.0-004.5] GANCHO 3
 CLIP: GTA-comparaciones-2.webm inicio=32.7 fin=34.2
 
-[004.5-013.0] GTA III
+[004.5-011.0] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=3.9 fin=12.4
-SONIDO: wrong-answer.mp3 en=3.8
+CLIP: GTA-comparaciones-2.webm inicio=3.9 fin=12.4 velocidad=1.3
+SONIDO: wrong-answer.mp3 en=2.9
 
-[013.0-021.2] VICE CITY
+[011.0-017.3] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=13.2 fin=21.4
+CLIP: GTA-comparaciones-2.webm inicio=13.2 fin=21.4 velocidad=1.3
 
-[021.2-030.2] SAN ANDREAS
+[017.3-024.2] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=22.2 fin=31.2
-SONIDO: respect-gta.mp3 en=4
+CLIP: GTA-comparaciones-2.webm inicio=22.2 fin=31.2 velocidad=1.3
+SONIDO: respect-gta.mp3 en=3.1
 
-[030.2-038.6] GTA IV
+[024.2-030.7] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=31.7 fin=40.1
-SONIDO: vine-boom.mp3 en=3.8
+CLIP: GTA-comparaciones-2.webm inicio=31.7 fin=40.1 velocidad=1.3
+SONIDO: vine-boom.mp3 en=2.9
 
-[038.6-044.6] GTA V
+[030.7-036.7] GTA V
 JUEGO: gta-5
 CLIP: GTA-comparaciones-2.webm inicio=41.1 fin=47.1
 SONIDO: slap-hard.mp3 en=3
 
-[044.6-053.6] GTA VI
+[036.7-044.9] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=48.0 fin=57.0
-SONIDO: michaeljackson-heee.mp3 en=4
+CLIP: GTA-comparaciones-2.webm inicio=48.0 fin=59.5 velocidad=1.4
+SONIDO: michaeljackson-heee.mp3 en=3.7
