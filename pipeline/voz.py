@@ -17,6 +17,7 @@ import math
 import re
 import shutil
 import struct
+import subprocess
 import sys
 import wave
 from pathlib import Path
@@ -168,7 +169,11 @@ def transcribir(audio: Path, trabajo: Path) -> list[dict]:
         return json.loads(cache.read_text(encoding="utf-8"))
     from faster_whisper import WhisperModel
     modelo = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, _ = modelo.transcribe(str(audio), language="es", word_timestamps=True, beam_size=5, vad_filter=False)
+    # el audio se decodifica con ffmpeg (16 kHz mono) y se pasa ya en memoria: así no depende de la versión de PyAV
+    import numpy as np
+    crudo = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                           check=True, capture_output=True).stdout
+    segs, _ = modelo.transcribe(np.frombuffer(crudo, dtype=np.float32).copy(), language="es", word_timestamps=True, beam_size=5, vad_filter=False)
     palabras = [{"texto": w.word.strip(), "inicio": round(w.start, 3), "fin": round(w.end, 3)} for sg in segs for w in (sg.words or [])]
     (Path(trabajo) / "voz" / "transcripcion.json").write_text(json.dumps(palabras, ensure_ascii=False, indent=1), encoding="utf-8")
     return palabras
