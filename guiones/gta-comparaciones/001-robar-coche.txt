@@ -5,7 +5,7 @@ DURACION: 36s
 
 [000.0-002.0] GANCHO 1
 VOZ: ¿Cómo cambia
-CLIP: GTA-comparaciones.webm inicio=56.0 fin=58.0
+CLIP: GTA-comparaciones.webm inicio=57.5 fin=59.5
 
 [002.0-004.0] GANCHO 2
 VOZ: robar un coche
@@ -17,11 +17,11 @@ CLIP: GTA-comparaciones.webm inicio=31.0 fin=33.0
 
 [006.0-011.0] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=5.0 fin=10.0
+CLIP: GTA-comparaciones.webm inicio=5.8 fin=10.8
 
 [011.0-016.0] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=15.0 fin=20.0
+CLIP: GTA-comparaciones.webm inicio=15.5 fin=20.5
 
 [016.0-021.0] SAN ANDREAS
 JUEGO: san-andreas
@@ -37,4 +37,4 @@ CLIP: GTA-comparaciones.webm inicio=45.0 fin=50.0
 
 [031.0-036.0] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=55.0 fin=60.0
+CLIP: GTA-comparaciones.webm inicio=56.5 fin=61.5
