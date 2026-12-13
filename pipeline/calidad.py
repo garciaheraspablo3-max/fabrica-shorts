@@ -100,7 +100,7 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c(f"Primer corte a los {R['primer_corte_s']:g} s", len(pl) > 1 and abs(pl[1]["t0"] - R["primer_corte_s"]) < 0.06, f"primer corte en {pl[1]['t0'] if len(pl) > 1 else None} s")
             c(f"Solo {R['cortes_total']} cortes en todo el Short", len(pl) - 1 == R["cortes_total"], f"{len(pl) - 1} cortes en t=" + ", ".join(f"{p['t0']:g}" for p in pl[1:]) + " s", grave=False)
             zs_ = [(p["indice"], z) for p in pl for z in p["zooms"]]
-            malos = [i for i, z in zs_ if not z.get("sin_vuelta") or z["fin"] - z["inicio"] < 2.5]
+            malos = [p["indice"] for p in pl for z in p["zooms"] if not z.get("sin_vuelta") or z["fin"] < p["dur"] - 0.15 or z["fin"] - z["inicio"] < 1.5]
             c("Solo 2 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás", len(zs_) == 2 and not malos and not any(p["movimiento"].startswith("zoom") for p in pl),
               f"{len(zs_)} zooms: " + "; ".join(f"plano {i} de {z['inicio']:g} a {z['fin']:g} s hasta x{z['escala']:g}" for i, z in zs_))
             rep_m = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["movimiento"] == pl[i - 1]["movimiento"]]
