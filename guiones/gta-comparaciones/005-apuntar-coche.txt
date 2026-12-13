@@ -1,40 +1,42 @@
 ARCHIVO: 005-apuntar-coche
 TEMA: Apuntar a un coche en cada GTA
 FORMATO: 9:16
-DURACION: 38s
+DURACION: 55s
 
-[000.0-002.0] GANCHO 1
-VOZ: ¿Qué pasa si apuntas
-CLIP: GTA-comparaciones-2.webm inicio=236.8 fin=238.8
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones-2.webm inicio=236.7 fin=238.2
 
-[002.0-004.0] GANCHO 2
-VOZ: a un coche
-CLIP: GTA-comparaciones-2.webm inicio=228.0 fin=230.0
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones-2.webm inicio=228.0 fin=229.5
 
-[004.0-006.0] GANCHO 3
-VOZ: en cada GTA?
-CLIP: GTA-comparaciones-2.webm inicio=209.5 fin=211.5
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones-2.webm inicio=208.4 fin=209.9
 
-[006.0-011.5] GTA III
+[004.5-012.5] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=180.0 fin=185.5
+CLIP: GTA-comparaciones-2.webm inicio=178.6 fin=186.6
+SONIDO: quack-cartoon.mp3 en=3.6
 
-[011.5-017.5] VICE CITY
+[012.5-020.3] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=188.0 fin=194.0
+CLIP: GTA-comparaciones-2.webm inicio=187.3 fin=195.1
 
-[017.5-022.5] SAN ANDREAS
+[020.3-029.3] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=196.0 fin=201.0
+CLIP: GTA-comparaciones-2.webm inicio=195.8 fin=204.8
+SONIDO: money-sound-effect.mp3 en=4
 
-[022.5-027.5] GTA IV
+[029.3-038.3] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=208.5 fin=213.5
+CLIP: GTA-comparaciones-2.webm inicio=207.4 fin=216.4
+SONIDO: reload-gun-sound.mp3 en=2
 
-[027.5-032.5] GTA V
+[038.3-046.2] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=227.0 fin=232.0
+CLIP: GTA-comparaciones-2.webm inicio=227.0 fin=234.9
+SONIDO: roblox-dead-ohhh.mp3 en=3.5
 
-[032.5-038.0] GTA VI
+[046.2-055.2] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=235.8 fin=241.3
+CLIP: GTA-comparaciones-2.webm inicio=235.7 fin=244.7
+SONIDO: oh-my-gooood.mp3 en=4

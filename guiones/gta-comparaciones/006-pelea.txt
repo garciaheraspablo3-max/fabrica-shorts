@@ -1,40 +1,43 @@
 ARCHIVO: 006-pelea
 TEMA: Pelear en la calle en cada GTA
 FORMATO: 9:16
-DURACION: 38s
+DURACION: 58s
 
-[000.0-002.0] GANCHO 1
-VOZ: ¿Cómo cambia
-CLIP: GTA-comparaciones-2.webm inicio=393.8 fin=395.8
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones-2.webm inicio=393.8 fin=395.3
 
-[002.0-004.0] GANCHO 2
-VOZ: pelear en la calle
-CLIP: GTA-comparaciones-2.webm inicio=379.0 fin=381.0
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones-2.webm inicio=379.2 fin=380.7
 
-[004.0-006.0] GANCHO 3
-VOZ: en cada GTA?
-CLIP: GTA-comparaciones-2.webm inicio=362.8 fin=364.8
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones-2.webm inicio=362.8 fin=364.3
 
-[006.0-011.5] GTA III
+[004.5-013.5] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=324.0 fin=329.5
+CLIP: GTA-comparaciones-2.webm inicio=323.6 fin=332.6
+SONIDO: slap-hard.mp3 en=4
 
-[011.5-017.0] VICE CITY
+[013.5-022.5] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=335.0 fin=340.5
+CLIP: GTA-comparaciones-2.webm inicio=334.7 fin=343.7
+SONIDO: minecraft-hit.mp3 en=4
 
-[017.0-022.5] SAN ANDREAS
+[022.5-031.5] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=346.8 fin=352.3
+CLIP: GTA-comparaciones-2.webm inicio=347.1 fin=356.1
+SONIDO: respect-gta.mp3 en=5
 
-[022.5-027.3] GTA IV
+[031.5-040.5] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=361.8 fin=366.6
+CLIP: GTA-comparaciones-2.webm inicio=361.8 fin=370.8
+SONIDO: thud.mp3 en=4
 
-[027.3-033.3] GTA V
+[040.5-049.5] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=378.0 fin=384.0
+CLIP: GTA-comparaciones-2.webm inicio=378.2 fin=387.2
+SONIDO: slap-hard.mp3 en=4
 
-[033.3-038.3] GTA VI
+[049.5-058.5] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=392.8 fin=397.8
+CLIP: GTA-comparaciones-2.webm inicio=392.8 fin=401.8
+SONIDO: siuuuu-cr7.mp3 en=6

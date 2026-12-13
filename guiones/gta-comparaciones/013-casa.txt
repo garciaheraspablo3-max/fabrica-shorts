@@ -1,0 +1,42 @@
+ARCHIVO: 013-casa
+TEMA: La casa del protagonista en cada GTA
+FORMATO: 9:16
+DURACION: 42s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones.webm inicio=411.8 fin=413.3
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones.webm inicio=401.6 fin=403.1
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones.webm inicio=394.0 fin=395.5
+
+[004.5-008.6] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones.webm inicio=373.3 fin=377.4
+SONIDO: bruh.mp3 en=1.8
+
+[008.6-013.6] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones.webm inicio=378.2 fin=383.2
+
+[013.6-021.6] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones.webm inicio=384.1 fin=392.1
+SONIDO: respect-gta.mp3 en=3.6
+
+[021.6-028.3] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones.webm inicio=393.0 fin=399.7
+SONIDO: dun-dun-duuuunnnn.mp3 en=3
+
+[028.3-037.3] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones.webm inicio=400.6 fin=409.6
+SONIDO: money-sound-effect.mp3 en=3
+
+[037.3-042.5] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones.webm inicio=410.8 fin=416.0
+SONIDO: michaeljackson-heee.mp3 en=2.3

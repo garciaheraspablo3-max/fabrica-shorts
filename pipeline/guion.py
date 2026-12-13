@@ -27,7 +27,8 @@ CAMPOS_ESCENA = {"VOZ", "TEXTO", "CLIP", "RECORTE", "ALMANAQUE", "MEME", "SONIDO
 RE_CLAVE = re.compile(r"^\s*([A-Za-zÁÉÍÓÚáéíóú]+)\s*:\s*(.*?)\s*$")
 RE_ESCENA = re.compile(r"^\s*\[\s*(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)\s*\]\s*(.*?)\s*$")
 RE_CLIP = re.compile(r"^(?P<n>.+?)\s+inicio\s*=\s*(?P<i>\d+(?:[.,]\d+)?)\s+fin\s*=\s*(?P<f>\d+(?:[.,]\d+)?)\s*$", re.I)
-RE_SONIDO = re.compile(r"^(?P<n>.+?)(?:\s+volumen\s*=\s*(?P<v>\d+(?:[.,]\d+)?))?\s*$", re.I)
+RE_SONIDO = re.compile(r"^(?P<n>.+?)((?:\s+(?:volumen|en)\s*=\s*\d+(?:[.,]\d+)?)*)\s*$", re.I)
+RE_SONIDO_OPC = re.compile(r"(volumen|en)\s*=\s*(\d+(?:[.,]\d+)?)", re.I)
 RE_PAREN = re.compile(r"\s*\(([^)]*)\)\s*$")
 
 
@@ -107,8 +108,9 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
                 v = _limpio_recurso(valor)
                 if v:
                     mm = RE_SONIDO.match(v)
+                    opc = {k.lower(): _num(x) for k, x in RE_SONIDO_OPC.findall(mm.group(2) or "")}
                     escena["sonidos"].append({"archivo": mm.group("n").strip(),
-                                              "volumen": _num(mm.group("v")) if mm.group("v") else None})
+                                              "volumen": opc.get("volumen"), "en": opc.get("en")})
             else:
                 escena[clave.lower()] = _limpio_recurso(valor)
             if clave not in ("VOZ", "TEXTO"):
@@ -163,7 +165,8 @@ def planificar_sonidos(plan: dict, ajustes: dict) -> None:
             sfx.append({"archivo": a["zoom"][0], "cuando": "zoom", "volumen": None, "origen": "auto"})
         for s in e["sonidos"]:
             vol = s["volumen"] if s["volumen"] is not None else a["volumen_meme_por_defecto"]
-            sfx.append({"archivo": s["archivo"], "cuando": "meme" if e["meme"] else "inicio", "volumen": vol, "origen": "guion"})
+            sfx.append({"archivo": s["archivo"], "cuando": "meme" if e["meme"] else "inicio", "volumen": vol, "origen": "guion",
+                        "en": s.get("en")})
         e["sfx"] = sfx
 
 

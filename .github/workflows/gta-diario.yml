@@ -1,0 +1,68 @@
+name: GTA Comparaciones - Shorts diarios
+
+# Cada día hace los próximos Shorts de GTA que aún no están publicados (por defecto 2), uno detrás de otro,
+# en el orden de config/comparaciones-gta.yaml. Cada Short queda en su Release "gta-<id>" (como al lanzarlo a mano).
+on:
+  schedule:
+    - cron: "17 4 * * *"     # todos los días a las 04:17 UTC (05:17 en España en invierno)
+  workflow_dispatch:
+    inputs:
+      cantidad:
+        description: "Cuántos Shorts hacer ahora"
+        default: "2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gta-diario
+  cancel-in-progress: false
+
+jobs:
+  elegir:
+    runs-on: ubuntu-latest
+    outputs:
+      guiones: ${{ steps.elegir.outputs.guiones }}
+      hay: ${{ steps.elegir.outputs.hay }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Elegir los próximos guiones sin publicar
+        id: elegir
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANTIDAD: ${{ inputs.cantidad || '2' }}
+        run: |
+          R=$(python pipeline/siguientes_gta.py --cantidad "$CANTIDAD")
+          echo "$R"
+          G=$(echo "$R" | python -c "import json,sys; print(json.dumps(json.load(sys.stdin)['guiones']))")
+          P=$(echo "$R" | python -c "import json,sys; print(json.load(sys.stdin)['pendientes'])")
+          echo "guiones=$G" >> "$GITHUB_OUTPUT"
+          if [ "$G" = "[]" ]; then echo "hay=no" >> "$GITHUB_OUTPUT"; else echo "hay=si" >> "$GITHUB_OUTPUT"; fi
+          {
+            echo "### Shorts de GTA de hoy"
+            echo "Guiones: $G"
+            echo "Quedan $P comparaciones listas sin publicar (incluidas las de hoy)."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$P" -le 4 ]; then
+            echo "::warning::Quedan pocas comparaciones listas ($P): hay que añadir más a config/comparaciones-gta.yaml."
+          fi
+          if [ "$G" = "[]" ]; then
+            echo "::warning::No queda ninguna comparación sin publicar."
+          fi
+
+  short:
+    needs: elegir
+    if: needs.elegir.outputs.hay == 'si'
+    strategy:
+      fail-fast: false
+      max-parallel: 1        # uno detrás de otro: comparten la caché de Drive y PROGRESO.md
+      matrix:
+        guion: ${{ fromJson(needs.elegir.outputs.guiones) }}
+    uses: ./.github/workflows/gta.yml
+    with:
+      guion: ${{ matrix.guion }}
+    secrets: inherit

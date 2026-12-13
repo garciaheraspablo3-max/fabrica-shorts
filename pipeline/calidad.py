@@ -77,8 +77,9 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
     c("Sin fotograma negro al final", fin > 12, f"luminosidad {fin:.0f}/255")
     if montaje:
         c("Todas las escenas tienen su clip de gameplay", not montaje.get("escenas_sin_clip"), ", ".join(montaje.get("escenas_sin_clip", [])) or "sí")
-        c("Hay voz en el Short", montaje.get("voces", 0) > 0, f"{montaje.get('voces', 0)} pistas de voz")
-        c("Subtítulos generados", montaje.get("subtitulos", 0) > 0, f"{montaje.get('subtitulos', 0)} subtítulos")
+        exigir = aj.get("calidad", {}).get("exigir_voz", True)  # GTA va sin voz hasta tener el MP3
+        c("Hay voz en el Short", montaje.get("voces", 0) > 0, f"{montaje.get('voces', 0)} pistas de voz", grave=exigir)
+        c("Subtítulos generados", montaje.get("subtitulos", 0) > 0, f"{montaje.get('subtitulos', 0)} subtítulos", grave=exigir)
     return _cierre(checks, montaje, info)
 
 
