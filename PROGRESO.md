@@ -109,6 +109,11 @@ Faltan 4 recursos y hay un problema de contenido:
 - Búsqueda (`prueba-drive.yml` con `buscar_planta=jalapeño.png`, `archivo=Gameplay Jalapeño 2.mp4`): recorte del jalapeño + explosión (fila en llamas, nuevo detector por color), 1 fotograma cada 0,5 s, descartando GAME PAUSED con OCR.
   - El jalapeño solo aparece en 3 vídeos: `Gameplay Jalapeño 2.mp4` (explosiones a los 4, 14 y 32 s), `Gameplay Nivel Final.mp4` (100 s, y 72 s) y `Gameplay Techo.mp4` (13-14 s; GAME PAUSED a los 17 s).
   - No se pueden 5 vídeos distintos: se reparten sin repetir vídeo en escenas seguidas (ver `tramos/pvz/002-jalapeno.json`).
+- Borrador 002-jalapeno (✅ OK, 27,6 s; 96 % de las palabras de la voz encontradas). Mejoras hechas por el camino:
+  - `eventos` en tramos (segundo de la explosión en el vídeo de origen) y `audio.sonidos_al_evento`: los SONIDO de explosión suenan cuando se ve la explosión, y ya no se mueven (se apartan los demás sonidos).
+  - DATO 1 empieza en 96,5 s porque el plano largo del gancho (8 s) tapa sus primeros ~3 s; la explosión del Zomboss es a los 100,8 s (comprobado en el borrador).
+  - `palabra_por_archivo` en estilos.yaml: memes y sonidos en una palabra de la voz sin tocar el guion de Drive (calamardo-loco y oh-my-god en «arde», señor-cangrejo y money en «soles», FAHHH en «luego» con el meme extra patricio-tonto).
+  - Memes extra de este Short: patricio-tonto y bobesponja-tonto (el anterior usó calamardo-gigachad y bobesponja-fracasado).
 - Estilo parecido pero no igual (`config/estilos.yaml`): música `nintendo-dsi-shop-theme.opus`, resalte de subtítulos naranja, otro orden de transiciones y de desplazamientos.
 
 <!-- INFORMES -->
