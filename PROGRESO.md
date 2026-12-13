@@ -53,6 +53,15 @@ Faltan 4 recursos y hay un problema de contenido:
 - Decidir qué hacer con los recursos que faltan del guion 001 (ver arriba).
 
 ## Informes automáticos
+## Rediseño según los Shorts de referencia (borrador, sin publicar)
+
+- Analizados los 13 vídeos de `pvz/referencias/shorts-ejemplo/` (`pipeline/analisis_video.py`, workflow `prueba-drive.yml` con `analisis_referencias=true`): cortes, golpes de audio, movimiento, texto. Resultados en el Release `informes-sistema`.
+- Límite conocido: el detector de cortes de ffmpeg da ~6,6 s entre cortes con umbral 0,28 (se pierden cortes entre escenas parecidas; en nuestro borrador solo detecta 5 de 21 cortes reales) y ~0,9 s con umbral 0,05 (cuenta también animaciones de subtítulos). La cadencia real de las referencias está entre ambos.
+- Intro 0-3 s (campo `assets/campo-2300.png` aportado por el usuario, almanaque, título, recorte con pop y balanceo), plano largo 0-8 s, planos de 1-2 s, 30 transiciones distintas (una por corte), un sonido en cada corte / golpe de zoom / entrada de planta, relleno si hay >2,5 s sin sonido, 2 memes, subtítulos sin caja con Luckiest Guy (`assets/LuckiestGuy-Regular.ttf`, Google Fonts, Apache 2.0).
+- Los cortes se ajustan (±0,3 s) a los golpes fuertes de audio de `shorts-ejemplo-2` (`config/onsets_referencia.json`); en el borrador 5 de 20 cortes caen exactamente (±0,06 s) en un golpe y 10 a ±0,3 s.
+- Nota: el archivo `5871.jpg` (captura de la fuente) no está en Drive; se usa Luckiest Guy, que es la fuente que el usuario nombró.
+- Pendiente: el usuario debe aprobar el borrador antes de publicar en `pvz-001-lanzaguisantes` (no se ha tocado ese Release).
+
 <!-- INFORMES -->
 
 #### 2026-12-12 23:48 UTC
