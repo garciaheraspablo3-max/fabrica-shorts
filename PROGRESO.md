@@ -62,6 +62,25 @@ Faltan 4 recursos y hay un problema de contenido:
 - Nota: el archivo `5871.jpg` (captura de la fuente) no está en Drive; se usa Luckiest Guy, que es la fuente que el usuario nombró.
 - Pendiente: el usuario debe aprobar el borrador antes de publicar en `pvz-001-lanzaguisantes` (no se ha tocado ese Release).
 
+## Short 001 publicado y segundo Short (002) en marcha
+
+- **001-lanzaguisantes**: aprobado por el usuario y publicado (Release `pvz-001-lanzaguisantes`, 13-12-2026). Últimos cambios pedidos:
+  solo 2 zooms lentos que duran todo el plano y no vuelven atrás; desplazamientos lentos alternados con rápidos; efectos y
+  música más altos (música desde el segundo 0, sin hundirse con la voz); sin `roblox-dead-ohhh.mp3` (excluido en
+  `config/ajustes.yaml`, el guion de Drive no se ha tocado); subtítulos a mitad de pantalla tras la intro.
+- **002-lanzaguisantes-nuez**: el usuario pasó el guion por el chat (no está en Drive). Se guarda en
+  `guiones/pvz/002-lanzaguisantes-nuez.txt`; el programa lo lee de ahí solo si no está en Drive. Cambios respecto al texto
+  del usuario (anotados también en el propio archivo): ARCHIVO pasa de `001-lanzaguisantes` a `002-lanzaguisantes-nuez`
+  para no sobrescribir el Release del primero, y las líneas CLIP se eligieron (a petición suya) para que se vean el
+  lanzaguisantes, la nuez y el zombistein. VOZ, SONIDO y MEME están tal cual.
+- Clips elegidos mirando hojas de 1 fotograma por segundo (`detalle-*.png` en `informes-sistema`) y la búsqueda automática
+  de la nuez (`informe-nuez.txt`): el zombistein solo aparece en `Gameplay Nivel Final.mp4` (≈2:16–2:34, con el diablillo y la
+  señal); en ese nivel no hay lanzaguisantes ni nueces. Lanzaguisantes + nueces: `Gameplay Nivel Día.mp4`.
+- Nuevo en el programa: `CLIP: ... foco=x,y` (dónde centrar el zoom cuando lo importante no es la planta del tema);
+  `MEME: archivo t=5.2` (hora exacta del meme); el meme extra no repite uno del guion y sale con un sonido meme del guion;
+  si la voz no cabe en DURACION se acelera toda por igual (hasta +35 %; en el 002 quedó a +20 %) y las escenas con aire
+  compensan a las alargadas.
+
 <!-- INFORMES -->
 
 #### 2026-12-13 14:10 UTC
