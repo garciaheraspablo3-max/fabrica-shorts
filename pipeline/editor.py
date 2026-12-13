@@ -553,7 +553,8 @@ def mezclar_audio(voz, tiempos, plan, efectos, musica, total: float, aj: dict, s
             filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,asetpts=PTS-STARTPTS,atrim=0:{total}{norm_mus},volume={a['volumen_musica']}[mus]")
             idx += 1
             if nv:
-                filtros.append(f"[mus][vozs2]sidechaincompress=threshold={a['bajar_musica_con_voz']['umbral']}:ratio={a['bajar_musica_con_voz']['ratio']}:attack=15:release=400[musd]")
+                filtros.append(f"[mus][vozs2]sidechaincompress=threshold={a['bajar_musica_con_voz']['umbral']}:ratio={a['bajar_musica_con_voz']['ratio']}:attack=15:release=400[musd0]")
+                filtros.append("[musd0]asplit=2[musd][musst]")
                 grupos.append("musd")
             else:
                 grupos.append("mus")
@@ -566,14 +567,18 @@ def mezclar_audio(voz, tiempos, plan, efectos, musica, total: float, aj: dict, s
         cmd += ["-map", "[vozst]", "-c:a", "pcm_s16le", tmp / "stem_voz.wav"]
     if nf:
         cmd += ["-map", "[fxst]", "-c:a", "pcm_s16le", tmp / "stem_fx.wav"]
+    if musica and nv and "[musst]" in ";".join(filtros):
+        cmd += ["-map", "[musst]", "-c:a", "pcm_s16le", tmp / "stem_musica.wav"]
     ejecutar(cmd)
     out = {"archivo": salida}
-    for nombre in ("voz", "fx"):
+    for nombre in ("voz", "fx", "musica"):
         p = tmp / f"stem_{nombre}.wav"
         if p.exists():
             r = ejecutar(["ffmpeg", "-v", "info", "-i", p, "-af", "volumedetect", "-f", "null", "-"], check=False)
             m = re.search(r"max_volume:\s*(-?[\d.]+) dB", r.stderr or "")
+            mm = re.search(r"mean_volume:\s*(-?[\d.]+) dB", r.stderr or "")
             out[f"{nombre}_max_db"] = float(m.group(1)) if m else None
+            out[f"{nombre}_media_db"] = float(mm.group(1)) if mm else None
     return out
 
 

@@ -56,7 +56,7 @@ def informe_edicion(m: dict) -> str:
     for p in m.get("pausas", []):
         L.append(f"- {p['escena']} · `{p['clip']}` {p['original'][0]:.1f}–{p['original'][1]:.1f} s: {p['estado']}")
     mz = m.get("mezcla", {})
-    L += ["", f"Mezcla: pico de voz {mz.get('voz_max_db')} dB · pico de efectos tras bajar con la voz {mz.get('fx_max_db')} dB.", ""]
+    L += ["", f"Mezcla: pico de voz {mz.get('voz_max_db')} dB · pico de efectos tras bajar con la voz {mz.get('fx_max_db')} dB · volumen medio: voz {mz.get('voz_media_db')} dB, efectos {mz.get('fx_media_db')} dB, música {mz.get('musica_media_db')} dB.", ""]
     return "\n".join(L)
 
 
