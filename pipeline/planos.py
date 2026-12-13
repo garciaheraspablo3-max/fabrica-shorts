@@ -141,8 +141,8 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
             slides.append({"inicio": 0.2, "dir": "izq", "tipo": "desliza-izq", "dur": round(p["dur"] - 0.5, 2)})
             zooms.append({"inicio": 0.2, "fin": round(p["dur"] - 0.05, 2), "escala": 1.5, "centro": {"tipo": "sigue"}, "rapido": False,
                           "lento": True, "sin_vuelta": True, "implicito": True, "tipo": "zoom"})
-        elif p["indice"] in i_extra:
-            zooms.append({"inicio": 0.15, "fin": round(p["dur"] - 0.05, 2), "escala": r.get("escala_zoom_extra", 2.0), "centro": {"tipo": "planta"},
+        elif p["indice"] in i_extra:     # en encuadre general la imagen sale más pequeña: x1,9 para quedar igual de cerca
+            zooms.append({"inicio": 0.15, "fin": round(p["dur"] - 0.05, 2), "escala": round(r.get("escala_zoom_extra", 2.0) * (1.9 if enc == "general" else 1.0), 2), "centro": {"tipo": "planta"},
                           "rapido": False, "lento": True, "sin_vuelta": True, "implicito": True, "tipo": "zoom"})
         else:
             x = r["eventos_primero_s"]

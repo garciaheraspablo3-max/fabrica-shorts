@@ -38,7 +38,7 @@ TRANSICIONES = {           # nombre canÃ³nico -> filtro xfade (30 distintas: asÃ
 }
 DURACION_TRANSICION = 0.30
 
-ESCALA_MIN, ESCALA_MAX = 1.0, 2.1
+ESCALA_MIN, ESCALA_MAX = 1.0, 4.0
 
 
 def nombre_movimiento(txt: str) -> str | None:
