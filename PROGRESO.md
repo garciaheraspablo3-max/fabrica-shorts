@@ -88,6 +88,8 @@ Faltan 4 recursos y hay un problema de contenido:
 - El vídeo dura lo que dura la voz (más 0,6 s al final). Las horas `t=` del guion (sonidos y memes) se escalan a la nueva duración de cada escena; lo que cae dentro de la intro (primeros 3 s) no se mueve.
 - Sonidos de meme: arrancan saltándose el silencio inicial del archivo, para oírse justo cuando aparece el meme, y suenan 4 dB más fuertes (`audio.ganancia_memes_db`).
 - Con planos más cortos: desplazamientos de cámara cada 1,6 s (antes 2) y, si el plano del segundo zoom dura menos de 2,5 s, el zoom pasa al plano más largo del medio.
+- Nuevo en el guion: `palabra=` en MEME y SONIDO (p. ej. `MEME: calamardo-gigachad.jpg t=4.0 palabra=bestia`). Con voz grabada, el meme y su sonido salen justo cuando la voz dice esa palabra; si no se encuentra, se usa t=. En el 002 se añadió palabra= a los memes (mirar, bestia) y al bruh (jefe), porque con la hora escalada salían una frase antes.
+- Detalle conocido del 002: la voz de DATO 1 («Dispara un guisante cada…») empieza a los 5,9 s, pero el primer corte está fijado a los 8 s, así que esos 2 s de voz suenan aún sobre el plano del zombistein.
 - Voz del Short 002: el MP3 que mandó el usuario por el chat (`guión-1.mp3`), guardado como `voces/pvz/002-lanzaguisantes-nuez.mp3` (el nombre original no se cambia en ningún otro sitio).
 
 <!-- INFORMES -->
