@@ -91,6 +91,10 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
     def e_guion():
         plan, avisos = guion.construir_plan(ruta_guion.read_text(encoding="utf-8-sig"))
         plan["canal"], plan["avisos_guion"] = canal, avisos
+        sin_tramo = [e["nombre"] for e in plan["escenas"] if e.get("clip_buscar") and not e.get("clip")]
+        if sin_tramo:
+            raise SystemExit(f"Las escenas {sin_tramo} tienen 'CLIP: BUSCAR' y aún no hay tramos elegidos (tramos/{canal}/{plan['archivo']}.json). "
+                             "Primero se hace la búsqueda de la planta y se enseña la lista.")
         guardar_json(plan, trabajo / "plan.json")
         for a in avisos:
             log("AVISO:", a)

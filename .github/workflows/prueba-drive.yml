@@ -16,7 +16,7 @@ on:
         description: "Nombre de un vídeo de pvz/entrada para buscar pantallas de pausa (diagnóstico, no renderiza)"
         default: ""
       buscar_planta:
-        description: "true = buscar el lanzaguisantes en pvz/entrada con la plantilla de recortes (no renderiza)"
+        description: "true = buscar el lanzaguisantes; o el nombre de un recorte (ej. jalapeño.png) = un tramo por escena, empezando por el vídeo de 'archivo' (no renderiza)"
         default: "false"
       umbral:
         description: "Umbral de coincidencia 0-1 para la búsqueda de planta"
@@ -110,6 +110,22 @@ jobs:
           gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
           gh release upload informes-sistema salida/planta/informe-lanzaguisantes.txt salida/planta/diagnostico-lanzaguisantes.png salida/planta/tramos-lanzaguisantes.png salida/planta/plantilla-lanzaguisantes.png salida/planta/puntuaciones.json --clobber || true
 
+      - name: Buscar una planta y elegir un tramo por escena (sin renderizar)
+        if: endsWith(inputs.buscar_planta, '.png')
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GH_TOKEN: ${{ github.token }}
+          UMBRAL: ${{ inputs.umbral }}
+          RECORTE: ${{ inputs.buscar_planta }}
+          PRIMERO: ${{ inputs.archivo }}
+        run: |
+          python pipeline/buscar_planta.py --canal pvz --recorte "$RECORTE" --umbral "$UMBRAL" --cada 0.5 --min-tramo 0.5 --escenas 5 --primero "$PRIMERO" \
+            --informe informe-busqueda.txt --salida salida/busqueda 2>&1 | tee salida/busqueda-log.txt || echo "Fallo la búsqueda"
+          gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
+          gh release upload informes-sistema salida/busqueda/* salida/busqueda-log.txt --clobber || true
+          [ -f salida/comprobacion-guion.md ] && gh release upload informes-sistema salida/comprobacion-guion.md --clobber || true
+
       - name: Hojas de detalle y búsqueda de la nuez (sin renderizar)
         if: inputs.detalle != ''
         env:
@@ -146,12 +162,14 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
           GUION: ${{ inputs.guion }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python pipeline/comprobar_guion.py --canal pvz --archivo "$GUION" --salida salida/comprobacion-guion.md || echo "Faltan recursos (ver informe)"
-          cat salida/comprobacion-guion.md >> "$GITHUB_STEP_SUMMARY"
+          python pipeline/comprobar_guion.py --canal pvz --archivo "$GUION" --salida salida/comprobacion-guion.md 2>&1 | tee salida/comprobacion-guion-log.txt || echo "Faltan recursos (ver informe)"
+          cat salida/comprobacion-guion.md >> "$GITHUB_STEP_SUMMARY" || true
+          gh release upload informes-sistema salida/comprobacion-guion.md salida/comprobacion-guion-log.txt --clobber || true
 
       - name: Descargar archivo de prueba
-        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true' && inputs.detalle == ''
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta == 'false' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true' && inputs.detalle == ''
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
@@ -166,7 +184,7 @@ jobs:
           ls -l trabajo/prueba
 
       - name: Inspeccionar (ffprobe) si es vídeo
-        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true' && inputs.detalle == ''
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta == 'false' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true' && inputs.detalle == ''
         run: |
           for f in trabajo/prueba/*; do
             case "$f" in
@@ -177,7 +195,7 @@ jobs:
           [ -f salida/inspeccion.txt ] && cat salida/inspeccion.txt >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Publicar informe en el Release "informes-sistema"
-        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true' && inputs.detalle == ''
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta == 'false' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true' && inputs.detalle == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

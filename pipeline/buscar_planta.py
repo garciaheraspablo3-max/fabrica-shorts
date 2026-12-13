@@ -167,6 +167,12 @@ def hoja_evidencia(items: list[dict], rutas: dict, destino: Path, titulo: str, p
     img.save(destino)
 
 
+def _stem(recorte: str) -> str:
+    """Nombre del recorte sin extensión ni acentos (jalapeño.png -> jalapeno), para los nombres de archivo de salida."""
+    from pipeline.comun import normalizar
+    return normalizar(Path(recorte).stem)
+
+
 def mmss(s: float) -> str:
     return f"{int(s) // 60}:{s - 60 * (int(s) // 60):04.1f}"
 
@@ -183,6 +189,10 @@ def main(argv=None):
     p.add_argument("--n", type=int, default=7)
     p.add_argument("--procesos", type=int, default=4)
     p.add_argument("--local")
+    p.add_argument("--escenas", type=int, default=0, help="elegir un tramo por escena (vídeos distintos) y escribir tramos-<planta>.json")
+    p.add_argument("--primero", default="", help="vídeo con el que empezar (primera escena)")
+    p.add_argument("--ventana", type=float, default=8.0, help="duración de cada tramo elegido (s)")
+    p.add_argument("--antes", type=float, default=2.5, help="segundos antes de que aparezca la planta")
     a = p.parse_args(argv)
     c = cfg_canal(a.canal)
     fuente = abrir_fuente(a.local)
@@ -203,7 +213,7 @@ def main(argv=None):
         resultados = pool.map(procesar_video, [(r, n, tpl, msk, a.cada) for n, r in rutas.items()], chunksize=1)
     (out / "puntuaciones.json").write_text(json.dumps(resultados))
 
-    L = [f"INFORME DE BÚSQUEDA: {Path(a.recorte).stem}", "",
+    L = [f"INFORME DE BÚSQUEDA: {_stem(a.recorte)}", "",
          f"Plantilla: recursos/recortes/{a.recorte}. Método: coincidencia de plantilla (OpenCV TM_CCOEFF_NORMED con máscara) a {len(ALTURAS)} tamaños,",
          f"1 fotograma cada {a.cada:g} s, sin bordes negros, ignorando el {IGNORAR_ARRIBA:.0%} superior (barra de cartas).",
          f"Umbral de 'buena coincidencia': {a.umbral:.2f} (escala 0-1). Tramo mínimo: {a.min_tramo:g} s.", "",
@@ -235,16 +245,72 @@ def main(argv=None):
                  f"duración {t['fin']-t['inicio']:.0f} s  puntuación media {t['media']:.3f} (máx {t['maxima']:.3f}, estable {t['estable']:.0%})")
     if len(elegidos) < a.n:
         L.append(f"\nAVISO: solo hay {len(elegidos)} vídeos con tramo válido; no se llega a {a.n}.")
-    L += ["", f"Nada se ha renderizado. Hojas de evidencia: diagnostico-{Path(a.recorte).stem}.png (mejor fotograma de cada vídeo) y tramos-{Path(a.recorte).stem}.png (tramos propuestos).", ""]
+    L += ["", f"Nada se ha renderizado. Hojas de evidencia: diagnostico-{_stem(a.recorte)}.png (mejor fotograma de cada vídeo) y tramos-{_stem(a.recorte)}.png (tramos propuestos).", ""]
     (out / a.informe).write_text("\n".join(L), encoding="utf-8")
     print("\n".join(L))
     areas = {r["video"]: r["area"] for r in resultados}
-    hoja_evidencia(evidencia_top, rutas, out / f"diagnostico-{Path(a.recorte).stem}.png", "Mejor coincidencia de cada vídeo (caja roja)", tp)
+    hoja_evidencia(evidencia_top, rutas, out / f"diagnostico-{_stem(a.recorte)}.png", "Mejor coincidencia de cada vídeo (caja roja)", tp)
     if elegidos:
         hoja_evidencia([{"video": t["video"], "t": t["t_max"], "caja": t["caja_max"], "area": t["area"],
                          "texto": f"{i}. {t['video']}\n{mmss(t['inicio'])}–{mmss(t['fin'])} · media {t['media']:.3f}"} for i, t in enumerate(elegidos, 1)],
-                       rutas, out / f"tramos-{Path(a.recorte).stem}.png", "Tramos propuestos (fotograma de mejor coincidencia)", tp)
-    Image.open(tp).convert("RGBA").save(out / f"plantilla-{Path(a.recorte).stem}.png")
+                       rutas, out / f"tramos-{_stem(a.recorte)}.png", "Tramos propuestos (fotograma de mejor coincidencia)", tp)
+    Image.open(tp).convert("RGBA").save(out / f"plantilla-{_stem(a.recorte)}.png")
+    if a.escenas:
+        por_escena(resultados, rutas, a, out, tp)
+
+
+def por_escena(resultados: list[dict], rutas: dict, a, out: Path, tp: Path):
+    """Un tramo de --ventana s por escena, de vídeos distintos, empezando por --primero. Cada tramo empieza --antes s antes de
+    que aparezca la planta (para ver cómo la ponen y lo que hace) y se descarta si tiene una pantalla de pausa (OCR)."""
+    from pipeline import pausas
+    from pipeline.comun import normalizar
+    stem = _stem(a.recorte)
+    candidatos = {}
+    for r in resultados:
+        cs = []
+        for t in r.get("tramos", []):
+            ini = max(0.0, t["inicio"] - a.antes)
+            fin = min(r["duracion"], ini + a.ventana)
+            ini = max(0.0, fin - a.ventana)
+            cs.append({"video": r["video"], "inicio": round(ini, 1), "fin": round(fin, 1), "puntuacion": t["media"], "maxima": t["maxima"],
+                       "t_planta": t["inicio"], "t_max": t["t_max"], "caja": t["caja_max"], "area": r["area"]})
+        cs.sort(key=lambda c: (-c["puntuacion"], -c["maxima"]))
+        if cs:
+            candidatos[r["video"]] = cs
+    orden = sorted(candidatos, key=lambda v: (-candidatos[v][0]["puntuacion"]))
+    if a.primero:
+        pv = next((v for v in candidatos if normalizar(v) == normalizar(a.primero)), None)
+        if pv:
+            orden.remove(pv); orden.insert(0, pv)
+        else:
+            log(f"AVISO: {a.primero} no tiene ningún tramo con el {stem} por encima del umbral; se empieza por el mejor vídeo.")
+    elegidos, descartes = [], []
+    for v in orden:
+        if len(elegidos) >= a.escenas:
+            break
+        for c in candidatos[v][:6]:
+            mal = pausas.revisar_tramo(Path(rutas[v]), c["inicio"], c["fin"])
+            if mal:
+                descartes.append(f"{v} {c['inicio']:.1f}-{c['fin']:.1f} s: GAME PAUSED/menú en t={[m['t'] for m in mal][:4]}")
+                continue
+            elegidos.append(c)
+            break
+    L = [f"TRAMOS POR ESCENA ({stem}): un tramo de {a.ventana:g} s por escena, vídeos distintos, empezando {a.antes:g} s antes de que aparezca la planta.",
+         f"Puntuación = coincidencia media con el recorte {a.recorte} (0-1) mientras se ve la planta. Tramos con pantalla de pausa descartados (OCR).", ""]
+    for i, c in enumerate(elegidos, 1):
+        L.append(f"{i}. {c['video']}  inicio {c['inicio']:.1f} s  fin {c['fin']:.1f} s  puntuación {c['puntuacion']:.3f} (máx {c['maxima']:.3f}; "
+                 f"la planta aparece a los {c['t_planta']:.1f} s)")
+    if len(elegidos) < a.escenas:
+        L.append(f"\nAVISO: solo {len(elegidos)} tramos válidos para {a.escenas} escenas.")
+    if descartes:
+        L += ["", "Descartados por pausa:"] + ["  " + d for d in descartes]
+    (out / f"escenas-{stem}.txt").write_text("\n".join(L), encoding="utf-8")
+    print("\n".join(L))
+    (out / f"tramos-escenas-{stem}.json").write_text(json.dumps(elegidos, ensure_ascii=False, indent=1), encoding="utf-8")
+    if elegidos:
+        hoja_evidencia([{"video": c["video"], "t": c["t_max"], "caja": c["caja"], "area": c["area"],
+                         "texto": f"{i}. {c['video']}\n{c['inicio']:.1f}-{c['fin']:.1f} s · punt. {c['puntuacion']:.3f}"} for i, c in enumerate(elegidos, 1)],
+                       rutas, out / f"escenas-{stem}.png", f"Tramos por escena: {stem}", tp)
 
 
 if __name__ == "__main__":

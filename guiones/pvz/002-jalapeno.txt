@@ -1,0 +1,40 @@
+ARCHIVO: 002-jalapeno
+TEMA: jalapeno
+FORMATO: 9:16
+DURACION: 39s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-08] GANCHO
+VOZ: Esta planta mata a todos los zombis de una fila. En un segundo. Pero solo puedes usarla una vez.
+CLIP: BUSCAR planta=jalapeno
+SONIDO: explosion.mp3 volumen=80 t=3.3
+SONIDO: flash-bang-meme.mp3 volumen=80 t=4.4
+SONIDO: wrong-answer.mp3 volumen=70 t=5.2
+
+[08-16] DATO 1
+VOZ: Lo pones, explota y quema toda la fila de golpe. Los zombis ni se enteran. Adiós, hasta luego.
+CLIP: BUSCAR planta=jalapeno
+RECORTE: jalapeno.png
+SONIDO: whoosh.mp3 volumen=70 t=0.4
+SONIDO: explosion-2.mp3 volumen=80 t=2.2
+SONIDO: FAHHHHH.mp3 volumen=80 t=5.5
+
+[16-24] HUMOR
+VOZ: Es como pedir una pizza picante. Llega, arde todo, y a los cinco segundos ya no queda nada.
+CLIP: BUSCAR planta=jalapeno
+MEME: calamardo-loco.jpg t=3.0
+SONIDO: oh-my-gooood.mp3 volumen=80 t=3.0
+SONIDO: bobesponja-fail.mp3 volumen=70 t=6.2
+
+[24-32] DATO 2
+VOZ: El truco: no lo uses pronto. Espera a que se junten muchos zombis en la misma fila. Ahí sí, es una locura.
+CLIP: BUSCAR planta=jalapeno
+SONIDO: ddlc-select-sfx.mp3 volumen=70 t=1.5
+SONIDO: michaeljackson-heee.mp3 volumen=80 t=6.2
+
+[32-39] CIERRE
+VOZ: Si lo pones sin zombis, tiras tus soles a la basura. ¿Qué planta explico ahora?
+CLIP: BUSCAR planta=jalapeno
+MEME: señor-cangrejo-dinero.jpg t=1.5
+SONIDO: money-sound-effect.mp3 volumen=70 t=1.5
+SONIDO: iphone-notificacion.mp3 volumen=70 t=4.5 

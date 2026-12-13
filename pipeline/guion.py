@@ -94,6 +94,11 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
             if clave in ("VOZ", "TEXTO"):
                 escena[clave.lower()] = valor
                 ultimo_campo = (escena, clave.lower())
+            elif clave == "CLIP" and re.match(r"^\s*BUSCAR\b", valor, re.I):
+                # "CLIP: BUSCAR planta=jalapeno": el tramo sale de la búsqueda automática (tramos/<canal>/<ARCHIVO>.json)
+                mb = re.search(r"planta\s*=\s*(\S+)", valor, re.I)
+                escena["clip"] = None
+                escena["clip_buscar"] = mb.group(1) if mb else (plan.get("tema") or "")
             elif clave == "CLIP":
                 mm = RE_CLIP.match(valor)
                 if not mm:
@@ -203,7 +208,34 @@ def construir_plan(texto: str) -> tuple[dict, list[str]]:
     if rec and not alm:
         alm = rec   # mismo nombre de archivo en almanaque/ (p. ej. lanzaguisantes.png)
     plan["intro_recorte"], plan["intro_almanaque"] = rec, alm
+    resolver_busquedas(plan, avisos)
     return plan, avisos
+
+
+def resolver_busquedas(plan: dict, avisos: list[str]) -> None:
+    """Escenas con 'CLIP: BUSCAR planta=X': su tramo sale de tramos/<canal>/<ARCHIVO>.json (lista de {escena, video, inicio, fin}),
+    que se guarda en el repo tras enseñar al usuario la lista de la búsqueda."""
+    pend = [e for e in plan["escenas"] if e.get("clip_buscar") and not e.get("clip")]
+    if not pend:
+        return
+    from pipeline.comun import RAIZ
+    import json
+    cand = sorted((RAIZ / "tramos").glob(f"*/{plan['archivo']}.json"))
+    if not cand:
+        avisos.append(f"CLIP BUSCAR: falta tramos/<canal>/{plan['archivo']}.json (hay que hacer antes la búsqueda de la planta).")
+        return
+    tramos = json.loads(cand[0].read_text(encoding="utf-8"))
+    por_nombre = {t.get("escena"): t for t in tramos if t.get("escena")}
+    libres = [t for t in tramos if not t.get("escena")]
+    for e in pend:
+        t = por_nombre.get(e["nombre"]) or (libres.pop(0) if libres else None)
+        if not t:
+            avisos.append(f"CLIP BUSCAR de {e['nombre']}: no hay tramo en {cand[0].name}.")
+            continue
+        e["clip"] = {"archivo": t["video"], "inicio": float(t["inicio"]), "fin": float(t["fin"])}
+        if t.get("foco"):
+            e["clip"]["foco"] = t["foco"]
+        e["clip_buscado"] = {k: t[k] for k in ("puntuacion", "video") if k in t}
 
 
 def leer_guion(canal: str, archivo: str, fuente, destino: Path) -> Path:
