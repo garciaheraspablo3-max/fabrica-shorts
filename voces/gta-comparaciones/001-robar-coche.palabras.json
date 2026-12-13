@@ -155,8 +155,13 @@
   "fin": 8.74
  },
  {
-  "texto": "portabaco.",
+  "texto": "por",
   "inicio": 8.74,
+  "fin": 8.95
+ },
+ {
+  "texto": "tabaco.",
+  "inicio": 8.95,
   "fin": 9.24
  },
  {
@@ -165,7 +170,7 @@
   "fin": 9.88
  },
  {
-  "texto": "Bic",
+  "texto": "Vice",
   "inicio": 9.88,
   "fin": 10.06
  },
@@ -405,23 +410,8 @@
   "fin": 24.32
  },
  {
-  "texto": "joda",
+  "texto": "jodas!",
   "inicio": 24.32,
-  "fin": 24.52
- },
- {
-  "texto": "a",
-  "inicio": 24.52,
-  "fin": 24.7
- },
- {
-  "texto": "a",
-  "inicio": 24.7,
-  "fin": 24.84
- },
- {
-  "texto": "aas!",
-  "inicio": 24.84,
   "fin": 25.0
  },
  {
@@ -440,7 +430,7 @@
   "fin": 25.86
  },
  {
-  "texto": "Nico?",
+  "texto": "Niko?",
   "inicio": 25.86,
   "fin": 26.04
  },
@@ -476,7 +466,7 @@
  },
  {
   "texto": "En",
-  "inicio": 27.96,
+  "inicio": 28.4,
   "fin": 28.62
  },
  {
@@ -610,7 +600,7 @@
   "fin": 36.6
  },
  {
-  "texto": "Cristal",
+  "texto": "cristal",
   "inicio": 36.92,
   "fin": 37.4
  },

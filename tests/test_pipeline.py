@@ -157,8 +157,13 @@ class TestGTA(unittest.TestCase):
             self.assertEqual(len(plan["escenas"]), 9, c["id"])          # 3 del gancho + 6 juegos
             juegos = [e["juego"]["nombre"] for e in plan["escenas"] if e["juego"]]
             self.assertEqual(juegos, generar_guiones.ORDEN, c["id"])      # cronológico, GTA VI al final
-            voces = 3 if datos["ajustes"].get("gancho_con_voz", True) else 0
-            self.assertEqual(sum(1 for e in plan["escenas"] if e["voz"]), voces, c["id"])  # voz solo en el gancho (si la hay)
+            grabada = generar_guiones.leer_voz(c["id"])
+            voces = 9 if grabada else (3 if datos["ajustes"].get("gancho_con_voz", True) else 0)
+            self.assertEqual(sum(1 for e in plan["escenas"] if e["voz"]), voces, c["id"])  # voz grabada en todas; si no, solo en el gancho
+            if grabada:  # todas las palabras de la voz están en el guion, una vez y en orden, y cada juego empieza cuando se nombra
+                self.assertEqual(" ".join(e["voz"] for e in plan["escenas"]), " ".join(w["texto"] for w in grabada), c["id"])
+                for e in plan["escenas"][3:]:
+                    self.assertTrue(generar_guiones._norm(e["voz"].split()[0]) in ("en", "y"), f"{c['id']} {e['nombre']}: {e['voz'][:20]}")
             for e in plan["escenas"]:  # los sonidos meme existen en Drive con ese nombre (lista de efectos-sonidos)
                 for s in e["sonidos"]:
                     self.assertIn(s["archivo"], SONIDOS_GTA, f"{c['id']} {e['nombre']}")
@@ -168,6 +173,24 @@ class TestGTA(unittest.TestCase):
             if not voces:
                 avisos = [x for x in avisos if not x.startswith("Ninguna escena tiene VOZ")]
             self.assertEqual(avisos, [], c["id"])
+
+    def test_guion_ajustado_a_voz_grabada(self):
+        palabras, t = [], 0.0
+        texto = ("Qué pasa al robar un coche? En GTA 3 nada. En Vice City poco. En San Andreas algo. "
+                 "En GTA 4 más. En GTA 5 mucho. Y en GTA 6 todo. Fin.").split()
+        for w in texto:
+            palabras.append({"texto": w, "inicio": round(t, 2), "fin": round(t + 0.3, 2)})
+            t += 0.6 if w.endswith((".", "?")) else 0.35
+        cortes = generar_guiones.cortes_por_voz(palabras)
+        self.assertEqual(len(cortes), 6)
+        self.assertEqual(cortes, sorted(cortes))
+        c = cargar_yaml("comparaciones-gta.yaml")["comparaciones"][0]
+        aj = cargar_yaml("comparaciones-gta.yaml")["ajustes"]
+        plan, avisos = guion.construir_plan(generar_guiones.generar_con_voz(c, aj, palabras), "gta-comparaciones")
+        self.assertEqual(avisos, [])
+        for e, corte in zip(plan["escenas"][3:], cortes):
+            self.assertAlmostEqual(e["inicio"], corte, delta=0.01)
+            self.assertLessEqual(e["clip"].get("velocidad", 1.0), generar_guiones.VEL_MAX)
 
     def test_guiones_del_repositorio_estan_al_dia(self):
         datos = cargar_yaml("comparaciones-gta.yaml")

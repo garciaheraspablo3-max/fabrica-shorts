@@ -2,40 +2,50 @@ ARCHIVO: 001-robar-coche
 TEMA: Robar un coche en cada GTA
 FORMATO: 9:16
 DURACION: 42s
+# Ajustado a la voz grabada voces/gta-comparaciones/001-robar-coche.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones.webm inicio=57.2 fin=58.7
+[000.00-001.13] GANCHO 1
+VOZ: ¿Cómo ha cambiado robar un coche
+CLIP: GTA-comparaciones.webm inicio=57.20 fin=58.33
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=44.3 fin=45.8
+[001.13-002.26] GANCHO 2
+VOZ: en cada GTA en 25
+CLIP: GTA-comparaciones.webm inicio=44.30 fin=45.43
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones.webm inicio=30.6 fin=32.1
+[002.26-003.40] GANCHO 3
+VOZ: años?
+CLIP: GTA-comparaciones.webm inicio=30.60 fin=31.74
 
-[004.5-011.0] GTA III
+[003.40-009.60] GTA III
+VOZ: En GTA 3, Claude corre, abre y se va. En 2001 nadie cerraba el coche ni para ir a por tabaco.
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=6.1 fin=14.5 velocidad=1.3
-SONIDO: bruh.mp3 en=2.9
+CLIP: GTA-comparaciones.webm inicio=6.10 fin=14.47 velocidad=1.35
+SONIDO: bruh.mp3 en=2.6
 
-[011.0-016.2] VICE CITY
+[009.60-015.90] VICE CITY
+VOZ: En Vice City, Tommy hace lo mismo con camisa de vacaciones. Así parece que en lugar de robar hace turismo XD.
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=15.4 fin=22.2 velocidad=1.3
+CLIP: GTA-comparaciones.webm inicio=15.40 fin=22.20 velocidad=1.08
 
-[016.2-021.0] SAN ANDREAS
+[015.90-020.50] SAN ANDREAS
+VOZ: En San Andreas, CJ se lanza dentro como si el asiento quemara y sale derrapando.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=22.8 fin=29.0 velocidad=1.3
-SONIDO: money-sound-effect.mp3 en=2.2
+CLIP: GTA-comparaciones.webm inicio=22.80 fin=29.01 velocidad=1.35
+SONIDO: money-sound-effect.mp3 en=4.3
 
-[021.0-027.9] GTA IV
+[020.50-028.30] GTA IV
+VOZ: En GTA 4, se acuerdan de que existe cerrar con llave. ¡No me jodas! ¿Y qué hace Niko? A tomar por culo la ventanilla.
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=29.6 fin=38.6 velocidad=1.3
-SONIDO: dun-dun-duuuunnnn.mp3 en=3.1
+CLIP: GTA-comparaciones.webm inicio=29.60 fin=38.57 velocidad=1.15
+SONIDO: dun-dun-duuuunnnn.mp3 en=5.5
 
-[027.9-036.1] GTA V
+[028.30-035.10] GTA V
+VOZ: En GTA 5, Franklin va andando, forcejea un poco ya adentro. Con esa calma, el dueño hasta le da las gracias.
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=43.3 fin=54.8 velocidad=1.4
+CLIP: GTA-comparaciones.webm inicio=43.30 fin=54.18 velocidad=1.6
 
-[036.1-042.5] GTA VI
+[035.10-041.70] GTA VI
+VOZ: Y en GTA 6 ya eliges, cristal o ganzúa. 25 años para aprender a no romper nada.
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=56.2 fin=64.5 velocidad=1.3
-SONIDO: michaeljackson-heee.mp3 en=2.9
+CLIP: GTA-comparaciones.webm inicio=56.20 fin=64.52 velocidad=1.26
+SONIDO: michaeljackson-heee.mp3 en=5.6

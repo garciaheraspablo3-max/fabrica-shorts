@@ -5,12 +5,18 @@ Cada guion = una comparación = un Short, con la estructura de los Shorts de ref
   gancho (3 planos rápidos; con voz si gancho_con_voz) -> un plano por juego en orden III, Vice City, SA, IV, V -> GTA VI al final.
 Los planos de los juegos no llevan voz (solo logo, efectos, sonidos meme y música), como en las referencias.
 Sonidos meme: los de "sonidos" de cada comparación o, si no hay, uno de "memes_por_defecto" (elegido según el id).
+
+Con voz grabada (voces/gta-comparaciones/<id>.mp3 y su transcripción <id>.palabras.json, que hace el workflow
+"Transcribir voces"), el guion se ajusta a la voz: cada juego empieza justo cuando se nombra ("En GTA 3...", "En Vice City..."),
+el gancho dura lo que la pregunta del principio, y cada clip se acelera o frena para llenar su tramo de voz.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -22,6 +28,17 @@ from pipeline.comun import CONFIG, RAIZ, cargar_yaml, log
 ORDEN = ["gta-3", "vice-city", "san-andreas", "gta-4", "gta-5", "gta-6"]
 NOMBRES = {"gta-3": "GTA III", "vice-city": "VICE CITY", "san-andreas": "SAN ANDREAS", "gta-4": "GTA IV", "gta-5": "GTA V", "gta-6": "GTA VI"}
 SALIDA_DEFECTO = RAIZ / "guiones" / "gta-comparaciones"
+VOCES = RAIZ / "voces" / "gta-comparaciones"
+# cómo se nombra cada juego en la voz (palabras ya normalizadas: minúsculas, sin tildes ni signos)
+MENCIONES = {
+    "gta-3": [("gta", "3"), ("gta", "iii"), ("gta", "tres"), ("2001",)],
+    "vice-city": [("vice", "city"), ("bic", "city"), ("vais", "city"), ("vicecity",), ("city",)],
+    "san-andreas": [("andreas",), ("andres",)],
+    "gta-4": [("gta", "4"), ("gta", "iv"), ("gta", "cuatro")],
+    "gta-5": [("gta", "5"), ("gta", "v"), ("gta", "cinco")],
+    "gta-6": [("gta", "6"), ("gta", "vi"), ("gta", "seis")],
+}
+VEL_MIN, VEL_MAX = 0.8, 1.6   # con voz: el clip se frena o acelera para llenar su tramo, sin pasar de aquí
 
 
 def _t(x: float) -> str:
@@ -58,7 +75,91 @@ def sonidos_de(c: dict, juego: str, dur: float, aj: dict, vel: float = 1.0) -> l
     return [f"{pool[k]} en={en:g}"]
 
 
-def generar(c: dict, aj: dict) -> str:
+def _norm(w: str) -> str:
+    w = unicodedata.normalize("NFD", w.lower())
+    return "".join(ch for ch in w if ch.isalnum() and not unicodedata.combining(ch))
+
+
+def leer_voz(id_: str, carpeta: Path = VOCES) -> list[dict] | None:
+    p = carpeta / f"{id_}.palabras.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def cortes_por_voz(palabras: list[dict]) -> list[float]:
+    """Segundo en que empieza cada juego (orden ORDEN): la frase en la que se nombra, un poco antes."""
+    n = [_norm(w["texto"]) for w in palabras]
+    cortes, desde = [], 0
+    for juego in ORDEN:
+        hallado = None
+        for i in range(desde, len(n)):
+            if any(tuple(n[i:i + len(m)]) == m for m in MENCIONES[juego]):
+                hallado = i
+                break
+        if hallado is None:
+            raise ValueError(f"No encuentro en la voz dónde se nombra {NOMBRES[juego]} (después de la palabra {desde}).")
+        k = hallado  # se incluyen las palabras pegadas justo antes ("Y en GTA 6")
+        while k > desde and hallado - k < 3 and palabras[k]["inicio"] - palabras[k - 1]["fin"] < 0.25:
+            k -= 1
+        ini = palabras[k]["inicio"]
+        previo = palabras[k - 1]["fin"] if k > 0 else 0.0
+        cortes.append(round(max(previo, ini - 0.12), 1))
+        desde = hallado + 1
+    return cortes
+
+
+def meme_en_pausa(palabras: list[dict], a: float, b: float) -> float:
+    """Segundo (relativo a la escena a-b) de la pausa más larga de la voz en ese tramo: ahí suena el meme."""
+    dentro = [w for w in palabras if a <= w["inicio"] < b]
+    huecos = [(w2["inicio"] - w1["fin"], w1["fin"]) for w1, w2 in zip(dentro, dentro[1:])]
+    if dentro:
+        huecos.append((b - dentro[-1]["fin"], dentro[-1]["fin"]))
+    if not huecos:
+        return round((b - a) * 0.45, 1)
+    tardios = [h for h in huecos if h[1] - a >= 0.4 * (b - a)]   # mejor en la segunda mitad, tras el chiste
+    return round(max(0.0, max(tardios or huecos)[1] - a), 1)
+
+
+def generar_con_voz(c: dict, aj: dict, palabras: list[dict]) -> str:
+    cortes = cortes_por_voz(palabras)
+    fin_total = round(palabras[-1]["fin"] + 1.0, 1)
+    limites = cortes + [fin_total]
+    escenas = []
+    hook_clips = c.get("hook_clips") or ["gta-6", "gta-5", "gta-4"]
+    gd = round(cortes[0] / len(hook_clips), 2)
+    for n, juego in enumerate(hook_clips):
+        ini, dur = c["ventanas"][juego]
+        ini_g = ini + min(aj["gancho_desplazamiento_s"], max(0.0, dur - gd))
+        a, b = round(n * gd, 2), (round((n + 1) * gd, 2) if n + 1 < len(hook_clips) else cortes[0])
+        escenas.append((a, b, f"GANCHO {n + 1}", None, (ini_g, ini_g + (b - a), 1.0), []))
+    for k, juego in enumerate(ORDEN):
+        a, b = limites[k], limites[k + 1]
+        ini, dur = c["ventanas"][juego]
+        vel = round(min(VEL_MAX, max(VEL_MIN, dur / (b - a))), 2)
+        propios = c.get("sonidos") or {}
+        if juego in propios:
+            sonidos = [_escalar_en(x, vel) for x in (propios[juego] or [])]
+        else:
+            sonidos = [re.sub(r"en=[\d.]+", f"en={meme_en_pausa(palabras, a, b):g}", x) for x in sonidos_de(c, juego, b - a, aj)]
+        escenas.append((a, b, NOMBRES[juego], juego, (ini, ini + (b - a) * vel, vel), sonidos))
+    L = [f"ARCHIVO: {c['id']}", f"TEMA: {c['titulo']} en cada GTA", "FORMATO: 9:16", f"DURACION: {round(fin_total)}s",
+         f"# Ajustado a la voz grabada voces/gta-comparaciones/{c['id']}.mp3", ""]
+    for a, b, nombre, juego, (ci, cf, vel), sonidos in escenas:
+        L.append(f"[{a:06.2f}-{b:06.2f}] {nombre}")
+        texto = " ".join(w["texto"] for w in palabras if a <= w["inicio"] < b or (b == fin_total and w["inicio"] >= b))
+        if texto:
+            L.append(f"VOZ: {texto}")
+        if juego:
+            L.append(f"JUEGO: {juego}")
+        L.append(f"CLIP: {c['video']} inicio={ci:.2f} fin={cf:.2f}" + (f" velocidad={vel:g}" if vel != 1.0 else ""))
+        L.extend(f"SONIDO: {x}" for x in sonidos)
+        L.append("")
+    return "\n".join(L)
+
+
+def generar(c: dict, aj: dict, carpeta_voces: Path = VOCES) -> str:
+    palabras = leer_voz(c["id"], carpeta_voces)
+    if palabras:
+        return generar_con_voz(c, aj, palabras)
     faltan = [j for j in ORDEN if j not in c["ventanas"]]
     if faltan:
         raise ValueError(f"{c['id']}: faltan juegos {faltan} (hacen falta los 6, en este orden: {ORDEN})")

@@ -32,8 +32,12 @@ def calcular_tiempos(plan: dict, voz: dict | None, aj: dict) -> list[dict]:
     t, out = 0.0, []
     for e in plan["escenas"]:
         planificada = e["fin"] - e["inicio"]
-        dv = por_indice.get(e["indice"], {}).get("duracion", 0.0)
-        necesaria = dv + v["retraso_inicio_s"] + v["margen_final_s"] if dv else 0.0
+        ve = por_indice.get(e["indice"], {})
+        dv = ve.get("duracion", 0.0)
+        if ve.get("exacta"):   # voz grabada ya cortada a la medida de la escena: no se alarga nada
+            necesaria = min(dv, planificada)
+        else:
+            necesaria = dv + ve.get("retraso", v["retraso_inicio_s"]) + v["margen_final_s"] if dv else 0.0
         dur = max(planificada, necesaria)
         out.append({"indice": e["indice"], "t0": round(t, 3), "dur": round(dur, 3), "planificada": planificada,
                     "voz": dv, "alargada_s": round(max(0.0, dur - planificada), 3)})
@@ -155,9 +159,9 @@ def _texto_sub(txt: str, s: dict) -> str:
     txt = _limpio(txt)
     if not s.get("minusculas"):
         return txt.upper()
-    t = unicodedata.normalize("NFKD", txt.lower())
-    t = "".join(c for c in t if not unicodedata.combining(c))
-    t = re.sub(r"[^a-z0-9 ]+", "", t.replace("-", " "))
+    t = unicodedata.normalize("NFKD", txt.lower().replace("ñ", "\0"))   # la ñ se queda ("años", no "anos")
+    t = "".join(c for c in t if not unicodedata.combining(c)).replace("\0", "ñ")
+    t = re.sub(r"[^a-z0-9ñ ]+", "", t.replace("-", " "))
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -204,7 +208,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
             lineas.append(f"Dialogue: 0,{_t(t['t0'] + 0.2)},{_t(t['t0'] + t['dur'] - 0.1)},Destacado,,0,0,0,,{tx}")
             n += 1
         palabras = por_indice.get(e["indice"], {}).get("palabras", [])
-        base = t["t0"] + retraso
+        base = t["t0"] + por_indice.get(e["indice"], {}).get("retraso", retraso)
         bloques = trocear(palabras, s["max_palabras"], s["max_caracteres"])
         for b, bloque in enumerate(bloques):
             siguiente_bloque = base + bloques[b + 1][0]["inicio"] if b + 1 < len(bloques) else t["t0"] + t["dur"]
@@ -237,7 +241,7 @@ def eventos_audio(plan, tiempos, voz, huecos_por_escena, rutas, aj, problemas) -
     for e, t in zip(plan["escenas"], tiempos):
         v = por_indice.get(e["indice"])
         if v and v.get("archivo"):
-            voces.append({"archivo": v["archivo"], "inicio": t["t0"] + aj["voz"]["retraso_inicio_s"], "vol": a["volumen_voz"], "max": None})
+            voces.append({"archivo": v["archivo"], "inicio": t["t0"] + v.get("retraso", aj["voz"]["retraso_inicio_s"]), "vol": a["volumen_voz"], "max": None})
         h = huecos_por_escena.get(e["indice"], [])
         t_img = next((x["t_on"] for x in h if x["tipo"] in ("recorte", "almanaque")), None)
         t_meme = next((x["t_on"] for x in h if x["tipo"] == "meme"), None)
