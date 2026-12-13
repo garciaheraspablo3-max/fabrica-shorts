@@ -1,0 +1,43 @@
+ARCHIVO: 011-explotar-coche
+TEMA: Explotar un coche en cada GTA
+FORMATO: 9:16
+DURACION: 35s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones-2.webm inicio=170.7 fin=172.2
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones-2.webm inicio=165.5 fin=167.0
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones-2.webm inicio=155.5 fin=157.0
+
+[004.5-009.0] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones-2.webm inicio=138.2 fin=142.7
+SONIDO: explosion-minecraft.mp3 en=2
+
+[009.0-013.0] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones-2.webm inicio=144.0 fin=148.0
+SONIDO: explosion-2.mp3 en=2
+
+[013.0-017.5] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones-2.webm inicio=148.5 fin=153.0
+SONIDO: respect-gta.mp3 en=2
+
+[017.5-026.5] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones-2.webm inicio=154.5 fin=163.5
+SONIDO: explosion.mp3 en=3
+
+[026.5-031.3] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones-2.webm inicio=164.5 fin=169.3
+
+[031.3-035.3] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones-2.webm inicio=169.7 fin=173.7
+SONIDO: explosion.mp3 en=1.5
+SONIDO: anime-wowwwwww.mp3 en=2.5

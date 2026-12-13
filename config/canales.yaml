@@ -95,8 +95,14 @@ canales:
         posicion_y_relativa: 0.243   # centro del texto, justo bajo el logo
       audio:
         lufs: -9                     # los Shorts de referencia están a -8.9 LUFS (mediana)
-        volumen_musica: 0.12
+        volumen_musica: 0.30         # música de fondo (musica-fondo-shorts) bien audible mientras no hay voz
+        volumen_clip: 0.35           # sonido original del gameplay (puerta, motor, golpes) por debajo de la música
+        volumen_sfx: 0.8             # whoosh de transición y pop del logo
+        volumen_meme_por_defecto: 95 # sonidos meme (SONIDO: en el guion), % del volumen de la voz
+        pop_en_logo: true            # "pop" cuando aparece el logo de cada juego
+      calidad:
+        exigir_voz: false            # hasta tener el MP3 de la voz, el Short puede ir sin voz ni subtítulos
       duracion:
-        tolerancia_s: 2.5        # la voz alarga el gancho (~1 s) respecto a DURACION
+        tolerancia_s: 2.5            # la voz puede alargar el gancho (~1 s) respecto a DURACION
         objetivo_min: 33
         objetivo_max: 62

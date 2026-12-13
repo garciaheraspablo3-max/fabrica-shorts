@@ -1,0 +1,43 @@
+ARCHIVO: 012-saltar
+TEMA: Saltar en cada GTA
+FORMATO: 9:16
+DURACION: 30s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones-2.webm inicio=440.8 fin=442.3
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones-2.webm inicio=435.1 fin=436.6
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones-2.webm inicio=425.0 fin=426.5
+
+[004.5-008.5] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones-2.webm inicio=409.3 fin=413.3
+SONIDO: mario-jump-sound.mp3 en=1
+
+[008.5-011.5] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones-2.webm inicio=414.0 fin=417.0
+SONIDO: cartoon-boing.mp3 en=1
+
+[011.5-014.0] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones-2.webm inicio=418.5 fin=421.0
+SONIDO: money-sound-effect.mp3 en=1.1
+
+[014.0-020.0] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones-2.webm inicio=424.0 fin=430.0
+SONIDO: thud.mp3 en=2.7
+
+[020.0-025.3] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones-2.webm inicio=434.1 fin=439.4
+SONIDO: mario-jump-sound.mp3 en=1.5
+
+[025.3-030.1] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones-2.webm inicio=439.8 fin=444.6
+SONIDO: siuuuu-cr7.mp3 en=2.2

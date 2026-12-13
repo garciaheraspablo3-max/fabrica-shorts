@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       guion:
-        description: "Nombre del guion en GTA_Comparaciones/guiones (ej. 001-gta-sa-vs-gta-v.txt)"
+        description: "Nombre del guion (ej. 001-robar-coche.txt; están en guiones/gta-comparaciones del repositorio)"
         required: true
       desde:
         description: "Repetir desde una etapa (vacío = reanudar donde se quedó)"
@@ -18,6 +18,20 @@ on:
         options: [edge, piper]
       sin_release:
         description: "Solo montar y comprobar: no subir nada al Release (para pruebas)"
+        type: boolean
+        default: false
+  workflow_call:   # lo usa "GTA Comparaciones - Shorts diarios" para hacer varios seguidos
+    inputs:
+      guion:
+        type: string
+        required: true
+      desde:
+        type: string
+        default: ""
+      motor_voz:
+        type: string
+        default: edge
+      sin_release:
         type: boolean
         default: false
 
@@ -105,7 +119,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gta-trabajo
+          name: gta-trabajo-${{ inputs.guion }}
           path: |
             trabajo/gta/informe.md
             trabajo/gta/calidad.json

@@ -14,6 +14,21 @@ from pipeline import calidad, editor, fabrica, generar_guiones, guion
 from pipeline.comun import cargar_yaml
 from pipeline.drive import FuenteLocal, arbol
 
+SONIDOS_GTA = {  # GTA_Comparaciones/recursos/efectos-sonidos en Drive (árbol del 13-12-2026)
+    "FAHHHHH.mp3", "Piuww.mp3", "a-few-moments-later.mp3", "aaaaauuuuhhh.mp3", "alpha-wolf-song.mp3",
+    "anime-pop-sfx.mp3", "anime-wowwwwww.mp3", "awkward.mp3", "bobesponja-fail.mp3", "bongo-run.mp3",
+    "bruh.mp3", "calamardo-andando.mp3", "camera-shutter-sfx.mp3", "cartoon-boing.mp3", "coconut-sfx.mp3",
+    "ddlc-select-sfx.mp3", "death-note-fortnite.mp3", "dun-dun-duuuunnnn.mp3", "explosion-2.mp3", "explosion-minecraft.mp3",
+    "explosion.mp3", "flash-bang-meme.mp3", "flash-camera-sfx.mp3", "funny-whoosh-sfx.mp3", "gunshoot-meme.mp3",
+    "iphone-notificacion.mp3", "its-raining-tacos-song.mp3", "love-meeee-song.mp3", "mario-jump-sound.mp3", "michaeljackson-heee.mp3",
+    "minecraft-drop-sfx.mp3", "minecraft-eat.mp3", "minecraft-hit.mp3", "minecraft-xp.mp3", "money-sound-effect.mp3",
+    "oh-my-gooood.mp3", "pedo.mp3", "pistol-shoot-sfx.mp3", "pop-sfx.mp3", "quack-cartoon.mp3",
+    "reload-gun-sound.mp3", "respect-gta.mp3", "roblox-dead-ohhh.mp3", "roblox-sfx.mp3", "siuuuu-cr7.mp3",
+    "slap-hard.mp3", "slip-sfx.mp3", "spin-sfx.mp3", "thud.mp3", "thunder.mp3",
+    "transition-sfx.mp3", "transition.mp3", "vine-boom.mp3", "weeeeee.mp3", "what-the-hell-meme.mp3",
+    "whoosh-sfx-2.mp3", "whoosh-wind-sfx.mp3", "whoosh.mp3", "windows-xp-critical-error.mp3", "wrong-answer.mp3",
+}
+
 
 class TestGuion(unittest.TestCase):
     def test_formato_completo(self):
@@ -142,7 +157,13 @@ class TestGTA(unittest.TestCase):
             self.assertEqual(len(plan["escenas"]), 9, c["id"])          # 3 del gancho + 6 juegos
             juegos = [e["juego"]["nombre"] for e in plan["escenas"] if e["juego"]]
             self.assertEqual(juegos, generar_guiones.ORDEN, c["id"])      # cronológico, GTA VI al final
-            self.assertEqual(sum(1 for e in plan["escenas"] if e["voz"]), 3, c["id"])  # voz solo en el gancho
+            voces = 3 if datos["ajustes"].get("gancho_con_voz", True) else 0
+            self.assertEqual(sum(1 for e in plan["escenas"] if e["voz"]), voces, c["id"])  # voz solo en el gancho (si la hay)
+            for e in plan["escenas"]:  # los sonidos meme existen en Drive con ese nombre (lista de efectos-sonidos)
+                for s in e["sonidos"]:
+                    self.assertIn(s["archivo"], SONIDOS_GTA, f"{c['id']} {e['nombre']}")
+            if not voces:
+                avisos = [x for x in avisos if not x.startswith("Ninguna escena tiene VOZ")]
             self.assertEqual(avisos, [], c["id"])
 
     def test_guiones_del_repositorio_estan_al_dia(self):

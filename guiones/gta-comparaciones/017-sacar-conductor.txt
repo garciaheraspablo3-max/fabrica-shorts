@@ -1,0 +1,42 @@
+ARCHIVO: 017-sacar-conductor
+TEMA: Sacar al conductor en cada GTA
+FORMATO: 9:16
+DURACION: 50s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones-2.webm inicio=49.5 fin=51.0
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones-2.webm inicio=42.3 fin=43.8
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones-2.webm inicio=31.0 fin=32.5
+
+[004.5-013.5] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones-2.webm inicio=3.9 fin=12.9
+SONIDO: wrong-answer.mp3 en=4
+
+[013.5-018.5] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones-2.webm inicio=13.4 fin=18.4
+
+[018.5-027.5] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones-2.webm inicio=18.5 fin=27.5
+SONIDO: respect-gta.mp3 en=4
+
+[027.5-034.5] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones-2.webm inicio=30.0 fin=37.0
+SONIDO: vine-boom.mp3 en=3.1
+
+[034.5-041.0] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones-2.webm inicio=41.3 fin=47.8
+SONIDO: slap-hard.mp3 en=3
+
+[041.0-050.0] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones-2.webm inicio=48.5 fin=57.5
+SONIDO: michaeljackson-heee.mp3 en=4

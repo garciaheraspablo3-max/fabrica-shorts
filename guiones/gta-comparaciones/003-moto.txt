@@ -1,40 +1,42 @@
 ARCHIVO: 003-moto
 TEMA: Montar en moto en cada GTA
 FORMATO: 9:16
-DURACION: 30s
+DURACION: 32s
 
-[000.0-002.0] GANCHO 1
-VOZ: ¿Cómo cambia
-CLIP: GTA-comparaciones.webm inicio=619.8 fin=621.8
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones.webm inicio=619.7 fin=621.2
 
-[002.0-004.0] GANCHO 2
-VOZ: montar en moto
-CLIP: GTA-comparaciones.webm inicio=614.8 fin=616.8
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones.webm inicio=615.0 fin=616.5
 
-[004.0-006.0] GANCHO 3
-VOZ: en cada GTA?
-CLIP: GTA-comparaciones.webm inicio=609.9 fin=611.9
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones.webm inicio=610.1 fin=611.6
 
-[006.0-010.8] GTA III
+[004.5-009.3] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=594.7 fin=599.5
+CLIP: GTA-comparaciones.webm inicio=594.8 fin=599.6
+SONIDO: wrong-answer.mp3 en=1.2
 
-[010.8-014.0] VICE CITY
+[009.3-012.9] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=600.4 fin=603.6
+CLIP: GTA-comparaciones.webm inicio=600.3 fin=603.9
+SONIDO: weeeeee.mp3 en=1
 
-[014.0-017.7] SAN ANDREAS
+[012.9-017.1] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=604.2 fin=607.9
+CLIP: GTA-comparaciones.webm inicio=604.4 fin=608.6
+SONIDO: minecraft-xp.mp3 en=1.9
 
-[017.7-021.5] GTA IV
+[017.1-021.5] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=608.9 fin=612.7
+CLIP: GTA-comparaciones.webm inicio=609.1 fin=613.5
+SONIDO: vine-boom.mp3 en=2
 
-[021.5-025.1] GTA V
+[021.5-025.3] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=613.8 fin=617.4
+CLIP: GTA-comparaciones.webm inicio=614.0 fin=617.8
 
-[025.1-030.3] GTA VI
+[025.3-031.8] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=618.8 fin=624.0
+CLIP: GTA-comparaciones.webm inicio=618.7 fin=625.2
+SONIDO: anime-wowwwwww.mp3 en=2.5

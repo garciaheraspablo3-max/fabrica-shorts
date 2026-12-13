@@ -247,9 +247,25 @@ def eventos_audio(plan, tiempos, voz, huecos_por_escena, rutas, aj, problemas) -
             rel = {"transicion": -0.12, "zoom": 0.0, "imagen": t_img, "meme": t_meme, "inicio": 0.3, "logo": 0.05}.get(c, 0.0)
             if rel is None:
                 rel = 0.3
+            if s.get("en") is not None:  # SONIDO: x.mp3 en=2.5 -> a los 2,5 s de empezar la escena
+                rel = min(float(s["en"]), max(0.0, t["dur"] - 0.3))
             vol = a["volumen_voz"] * s["volumen"] / 100 if s["volumen"] is not None else a["volumen_sfx"]
             efectos.append({"archivo": ruta, "inicio": max(0.0, t["t0"] + rel), "vol": vol,
                             "max": None if s["origen"] == "guion" else a["sfx_max_s"]})
+    # sonido original del gameplay (coches, golpes...) por debajo de la música, si el canal lo pide
+    vol_clip = a.get("volumen_clip", 0) or 0
+    if vol_clip > 0:
+        con_audio: dict[str, bool] = {}
+        for e, t in zip(plan["escenas"], tiempos):
+            clip = e.get("clip")
+            ruta = rutas.get(clip["archivo"]) if clip else None
+            if ruta and ruta not in con_audio:
+                try:
+                    con_audio[ruta] = inspeccionar(ruta)["audio"] is not None
+                except Exception:
+                    con_audio[ruta] = False
+            if ruta and con_audio[ruta]:  # un gameplay sin pista de audio simplemente no aporta sonido
+                efectos.append({"archivo": ruta, "inicio": t["t0"], "desde": clip["inicio"], "vol": vol_clip, "max": round(t["dur"], 3)})
     return voces, efectos
 
 
@@ -267,7 +283,10 @@ def mezclar_audio(voces, efectos, musica, total: float, aj: dict, salida: Path, 
         except Exception as ex:
             problemas.append({"nivel": "error", "msg": f"Audio no utilizable {Path(ev['archivo']).name}: {ex}"})
             return False
-        entradas.extend(["-i", ev["archivo"]])
+        if ev.get("desde") is not None:  # tramo de un archivo largo (sonido del propio gameplay)
+            entradas.extend(["-ss", f"{ev['desde']}", "-t", f"{ev['max']}", "-i", ev["archivo"]])
+        else:
+            entradas.extend(["-i", ev["archivo"]])
         ms = int(round(ev["inicio"] * 1000))
         recorte = f"atrim=0:{ev['max']},asetpts=PTS-STARTPTS," if ev.get("max") else ""
         filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,{recorte}volume={ev['vol']:.3f},adelay={ms}|{ms}[{etiqueta}]")
@@ -290,7 +309,9 @@ def mezclar_audio(voces, efectos, musica, total: float, aj: dict, salida: Path, 
             idx += 1
             if nv:
                 filtros.append("[voz]asplit=2[vozm][vozs]")
-                filtros.append("[mus][vozs]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=400[musd]")
+                # la voz se alarga con silencio hasta el final: si no, la música se cortaría donde acaba la última frase
+                filtros.append(f"[vozs]apad,atrim=0:{total}[vozsc]")
+                filtros.append("[mus][vozsc]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=400[musd]")
                 grupos.append("musd")
             else:
                 grupos.append("mus")

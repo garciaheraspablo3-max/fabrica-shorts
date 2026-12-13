@@ -1,0 +1,41 @@
+ARCHIVO: 010-conducir
+TEMA: Conducir por la ciudad en cada GTA
+FORMATO: 9:16
+DURACION: 36s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones-2.webm inicio=125.9 fin=127.4
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones-2.webm inicio=119.0 fin=120.5
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones-2.webm inicio=111.0 fin=112.5
+
+[004.5-007.7] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones-2.webm inicio=95.9 fin=99.1
+SONIDO: awkward.mp3 en=1.4
+
+[007.7-013.1] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones-2.webm inicio=99.6 fin=105.0
+
+[013.1-016.6] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones-2.webm inicio=105.5 fin=109.0
+SONIDO: respect-gta.mp3 en=1.6
+
+[016.6-024.1] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones-2.webm inicio=110.0 fin=117.5
+SONIDO: thud.mp3 en=3.4
+
+[024.1-030.5] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones-2.webm inicio=118.0 fin=124.4
+
+[030.5-035.7] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones-2.webm inicio=124.9 fin=130.1
+SONIDO: anime-wowwwwww.mp3 en=2.3

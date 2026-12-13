@@ -1,40 +1,41 @@
 ARCHIVO: 007-derrape
 TEMA: Humo al derrapar en cada GTA
 FORMATO: 9:16
-DURACION: 40s
+DURACION: 49s
 
-[000.0-002.0] GANCHO 1
-VOZ: ¿Cómo cambia
-CLIP: GTA-comparaciones-2.webm inicio=312.8 fin=314.8
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones-2.webm inicio=313.1 fin=314.6
 
-[002.0-004.0] GANCHO 2
-VOZ: el humo al derrapar
-CLIP: GTA-comparaciones-2.webm inicio=305.7 fin=307.7
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones-2.webm inicio=305.9 fin=307.4
 
-[004.0-006.0] GANCHO 3
-VOZ: en cada GTA?
-CLIP: GTA-comparaciones-2.webm inicio=297.0 fin=299.0
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones-2.webm inicio=297.1 fin=298.6
 
-[006.0-012.0] GTA III
+[004.5-013.5] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=266.0 fin=272.0
+CLIP: GTA-comparaciones-2.webm inicio=265.4 fin=274.4
+SONIDO: awkward.mp3 en=4
 
-[012.0-017.5] VICE CITY
+[013.5-020.1] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=279.6 fin=285.1
+CLIP: GTA-comparaciones-2.webm inicio=279.7 fin=286.3
 
-[017.5-023.5] SAN ANDREAS
+[020.1-028.7] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=287.0 fin=293.0
+CLIP: GTA-comparaciones-2.webm inicio=286.9 fin=295.5
+SONIDO: minecraft-xp.mp3 en=3.9
 
-[023.5-029.5] GTA IV
+[028.7-036.9] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=296.0 fin=302.0
+CLIP: GTA-comparaciones-2.webm inicio=296.1 fin=304.3
+SONIDO: spin-sfx.mp3 en=2
 
-[029.5-035.0] GTA V
+[036.9-043.5] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=304.7 fin=310.2
+CLIP: GTA-comparaciones-2.webm inicio=304.9 fin=311.5
 
-[035.0-039.5] GTA VI
+[043.5-049.1] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=311.8 fin=316.3
+CLIP: GTA-comparaciones-2.webm inicio=312.1 fin=317.7
+SONIDO: oh-my-gooood.mp3 en=2.5

@@ -1,9 +1,19 @@
 # Una comparación = un Short. De aquí sale cada guion (pipeline/generar_guiones.py -> guiones/gta-comparaciones/*.txt).
 # ventanas: juego -> [segundo de inicio en el gameplay, duración]. Orden fijo: III, Vice City, SA, IV, V, VI (VI siempre el último).
-# Ventanas comprobadas al segundo con el workflow "GTA - verificar clips" (cada una cae dentro de su juego, con ~0,3 s de margen).
+# Cada ventana ocupa casi todo el tramo de ese juego en el gameplay (cortes detectados + hojas de verificación), hasta 9 s.
+# "verificar: true" = ventanas aproximadas, aún sin comprobar al segundo con el workflow "GTA - verificar clips".
+# sonidos: juego -> lista de "archivo.mp3 [en=segundos] [volumen=%]" (sonidos meme de efectos-sonidos). Si un juego no
+# tiene, se pone uno de memes_por_defecto (o ninguno). en= cuenta desde el inicio de la escena de ese juego.
 ajustes:
-  gancho_duracion_s: 2.0      # cada uno de los 3 planos del gancho
+  gancho_con_voz: false         # sin voz ni texto en el gancho hasta tener el MP3 (los "hook" se guardan para entonces)
+  gancho_duracion_s: 1.5        # cada uno de los 3 planos rápidos del gancho
   gancho_desplazamiento_s: 1.0  # el plano del gancho empieza 1 s dentro de la ventana de ese juego
+  memes_en_fraccion: 0.45       # el sonido meme por defecto suena a esta fracción de la escena
+  memes_por_defecto:
+    gta-3: [bruh.mp3, quack-cartoon.mp3, cartoon-boing.mp3, roblox-dead-ohhh.mp3, awkward.mp3, wrong-answer.mp3]
+    san-andreas: [respect-gta.mp3, money-sound-effect.mp3, minecraft-xp.mp3]
+    gta-4: [vine-boom.mp3, dun-dun-duuuunnnn.mp3, thud.mp3]
+    gta-6: [anime-wowwwwww.mp3, oh-my-gooood.mp3, siuuuu-cr7.mp3, michaeljackson-heee.mp3]
 
 comparaciones:
   - id: 001-robar-coche
@@ -11,94 +21,263 @@ comparaciones:
     hook: ["¿Cómo cambia", "robar un coche", "en cada GTA?"]
     video: GTA-comparaciones.webm
     ventanas:
-      gta-3: [5.8, 5.0]
-      vice-city: [15.5, 5.0]
-      san-andreas: [23.0, 5.0]
-      gta-4: [30.0, 5.0]
-      gta-5: [45.0, 5.0]
-      gta-6: [56.5, 5.0]
+      gta-3: [6.1, 8.4]
+      vice-city: [15.4, 6.8]
+      san-andreas: [22.8, 6.2]
+      gta-4: [29.6, 9.0]
+      gta-5: [43.5, 9.0]
+      gta-6: [56.4, 8.0]
 
   - id: 002-molotov
     titulo: Lanzar un molotov
     hook: ["¿Qué pasa si lanzas", "un molotov", "en cada GTA?"]
     video: GTA-comparaciones.webm
     ventanas:
-      gta-3: [120.6, 5.0]
-      vice-city: [130.6, 5.0]
-      san-andreas: [139.6, 5.0]
-      gta-4: [148.0, 5.0]
-      gta-5: [156.8, 5.0]
-      gta-6: [164.8, 5.0]
+      gta-3: [121.1, 9.0]
+      vice-city: [130.8, 8.3]
+      san-andreas: [139.8, 7.8]
+      gta-4: [148.3, 8.1]
+      gta-5: [157.0, 6.8]
+      gta-6: [164.5, 8.5]
+    sonidos:
+      gta-3: [explosion.mp3 en=1.5]
+      vice-city: [explosion-2.mp3 en=1.5]
+      gta-4: [flash-bang-meme.mp3 en=3]
+      gta-6: [explosion.mp3 en=4, oh-my-gooood.mp3 en=5.5]
 
   - id: 003-moto
     titulo: Montar en moto
     hook: ["¿Cómo cambia", "montar en moto", "en cada GTA?"]
     video: GTA-comparaciones.webm
     ventanas:
-      gta-3: [594.7, 4.8]
-      vice-city: [600.4, 3.2]
-      san-andreas: [604.2, 3.7]
-      gta-4: [608.9, 3.8]
-      gta-5: [613.8, 3.6]
-      gta-6: [618.8, 5.2]
+      gta-3: [594.8, 4.8]
+      vice-city: [600.3, 3.6]
+      san-andreas: [604.4, 4.2]
+      gta-4: [609.1, 4.4]
+      gta-5: [614.0, 3.8]
+      gta-6: [618.7, 6.5]
+    sonidos:
+      gta-3: [wrong-answer.mp3 en=1.2]
+      vice-city: [weeeeee.mp3 en=1]
+      gta-6: [anime-wowwwwww.mp3 en=2.5]
 
   - id: 004-paseo-nocturno
     titulo: Caminar de noche
     hook: ["¿Cómo cambia", "caminar de noche", "en cada GTA?"]
     video: GTA-comparaciones.webm
     ventanas:
-      gta-3: [625.4, 3.5]
-      vice-city: [629.5, 4.0]
-      san-andreas: [634.7, 4.0]
-      gta-4: [639.7, 3.0]
-      gta-5: [643.7, 3.0]
-      gta-6: [647.8, 5.5]
+      gta-3: [625.8, 3.7]
+      vice-city: [630.0, 4.0]
+      san-andreas: [634.7, 4.3]
+      gta-4: [639.7, 3.2]
+      gta-5: [643.6, 3.4]
+      gta-6: [647.8, 6.0]
 
   - id: 005-apuntar-coche
     titulo: Apuntar a un coche
     hook: ["¿Qué pasa si apuntas", "a un coche", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
     ventanas:
-      gta-3: [180.0, 5.5]
-      vice-city: [188.0, 6.0]
-      san-andreas: [196.0, 5.0]
-      gta-4: [208.5, 5.0]
-      gta-5: [227.0, 5.0]
-      gta-6: [235.8, 5.5]
+      gta-3: [178.6, 8.0]
+      vice-city: [187.3, 7.8]
+      san-andreas: [195.8, 9.0]
+      gta-4: [207.4, 9.0]
+      gta-5: [227.0, 7.9]
+      gta-6: [235.7, 9.0]
+    sonidos:
+      gta-4: [reload-gun-sound.mp3 en=2]
+      gta-5: [roblox-dead-ohhh.mp3 en=3.5]
 
   - id: 006-pelea
     titulo: Pelear en la calle
     hook: ["¿Cómo cambia", "pelear en la calle", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
     ventanas:
-      gta-3: [324.0, 5.5]
-      vice-city: [335.0, 5.5]
-      san-andreas: [346.8, 5.5]
-      gta-4: [361.8, 4.8]
-      gta-5: [378.0, 6.0]
-      gta-6: [392.8, 5.0]
+      gta-3: [323.6, 9.0]
+      vice-city: [334.7, 9.0]
+      san-andreas: [347.1, 9.0]
+      gta-4: [361.8, 9.0]
+      gta-5: [378.2, 9.0]
+      gta-6: [392.8, 9.0]
+    sonidos:
+      gta-3: [slap-hard.mp3 en=4]
+      vice-city: [minecraft-hit.mp3 en=4]
+      san-andreas: [respect-gta.mp3 en=5]
+      gta-5: [slap-hard.mp3 en=4]
+      gta-6: [siuuuu-cr7.mp3 en=6]
 
   - id: 007-derrape
     titulo: Humo al derrapar
     hook: ["¿Cómo cambia", "el humo al derrapar", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
     ventanas:
-      gta-3: [266.0, 6.0]
-      vice-city: [279.6, 5.5]
-      san-andreas: [287.0, 6.0]
-      gta-4: [296.0, 6.0]
-      gta-5: [304.7, 5.5]
-      gta-6: [311.8, 4.5]
+      gta-3: [265.4, 9.0]
+      vice-city: [279.7, 6.6]
+      san-andreas: [286.9, 8.6]
+      gta-4: [296.1, 8.2]
+      gta-5: [304.9, 6.6]
+      gta-6: [312.1, 5.6]
+    sonidos:
+      gta-3: [awkward.mp3 en=4]
+      gta-4: [spin-sfx.mp3 en=2]
 
   - id: 008-agua
     titulo: Meterse en el agua
     hook: ["¿Qué pasa si te metes", "en el agua", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
-    hook_clips: [gta-5, gta-4, gta-3]   # la ventana de VI dura <2 s
+    hook_clips: [gta-5, gta-4, gta-3]   # la ventana de VI es corta
     ventanas:
-      gta-3: [495.7, 4.6]
-      vice-city: [501.7, 3.6]
-      san-andreas: [506.7, 3.6]
-      gta-4: [511.7, 3.6]
-      gta-5: [516.7, 4.6]
-      gta-6: [522.6, 1.9]
+      gta-3: [495.6, 5.8]
+      vice-city: [501.9, 3.9]
+      san-andreas: [506.5, 4.9]
+      gta-4: [512.0, 4.5]
+      gta-5: [517.0, 4.9]
+      gta-6: [522.4, 2.6]
+
+  # ---- Nuevas (tiempos aproximados sacados de las hojas cada 5 s y de los cortes de escena) ----
+  - id: 009-persecucion-policial
+    titulo: Una persecución policial
+    hook: ["¿Cómo cambia", "huir de la policía", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    verificar: true
+    ventanas:
+      gta-3: [210.2, 5.3]
+      vice-city: [218.5, 3.5]
+      san-andreas: [223.5, 4.5]
+      gta-4: [230.0, 6.0]
+      gta-5: [239.5, 6.0]
+      gta-6: [248.9, 5.0]
+    sonidos:
+      gta-6: [gunshoot-meme.mp3 en=2, oh-my-gooood.mp3 en=3.5]
+
+  - id: 010-conducir
+    titulo: Conducir por la ciudad
+    hook: ["¿Cómo cambia", "conducir", "en cada GTA?"]
+    video: GTA-comparaciones-2.webm
+    verificar: true
+    ventanas:
+      gta-3: [95.9, 3.2]
+      vice-city: [99.6, 5.4]
+      san-andreas: [105.5, 3.5]
+      gta-4: [110.0, 7.5]
+      gta-5: [118.0, 6.4]
+      gta-6: [124.9, 5.2]
+
+  - id: 011-explotar-coche
+    titulo: Explotar un coche
+    hook: ["¿Qué pasa si explotas", "un coche", "en cada GTA?"]
+    video: GTA-comparaciones-2.webm
+    verificar: true
+    ventanas:
+      gta-3: [138.2, 4.5]
+      vice-city: [144.0, 4.0]
+      san-andreas: [148.5, 4.5]
+      gta-4: [154.5, 9.0]
+      gta-5: [164.5, 4.8]
+      gta-6: [169.7, 4.0]
+    sonidos:
+      gta-3: [explosion-minecraft.mp3 en=2]
+      vice-city: [explosion-2.mp3 en=2]
+      gta-4: [explosion.mp3 en=3]
+      gta-6: [explosion.mp3 en=1.5, anime-wowwwwww.mp3 en=2.5]
+
+  - id: 012-saltar
+    titulo: Saltar
+    hook: ["¿Cómo cambia", "saltar", "en cada GTA?"]
+    video: GTA-comparaciones-2.webm
+    verificar: true
+    ventanas:
+      gta-3: [409.3, 4.0]
+      vice-city: [414.0, 3.0]
+      san-andreas: [418.5, 2.5]
+      gta-4: [424.0, 6.0]
+      gta-5: [434.1, 5.3]
+      gta-6: [439.8, 4.8]
+    sonidos:
+      gta-3: [mario-jump-sound.mp3 en=1]
+      vice-city: [cartoon-boing.mp3 en=1]
+      gta-5: [mario-jump-sound.mp3 en=1.5]
+
+  - id: 013-casa
+    titulo: La casa del protagonista
+    hook: ["¿Cómo cambia", "la casa del protagonista", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    verificar: true
+    ventanas:
+      gta-3: [373.4, 4.7]
+      vice-city: [378.7, 5.0]
+      san-andreas: [384.3, 8.2]
+      gta-4: [393.1, 7.0]
+      gta-5: [400.7, 9.0]
+      gta-6: [411.0, 3.5]
+    sonidos:
+      gta-5: [money-sound-effect.mp3 en=3]
+
+  - id: 014-tienda
+    titulo: Entrar en una tienda
+    hook: ["¿Cómo cambia", "entrar en una tienda", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    verificar: true
+    ventanas:
+      gta-3: [468.9, 4.5]
+      vice-city: [474.6, 3.2]
+      san-andreas: [478.3, 5.0]
+      gta-4: [483.8, 5.3]
+      gta-5: [489.6, 4.7]
+      gta-6: [494.8, 4.5]
+    sonidos:
+      gta-5: [money-sound-effect.mp3 en=2]
+
+  - id: 015-subir-coche
+    titulo: Subirse al coche
+    hook: ["¿Cómo cambia", "subirse al coche", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    verificar: true
+    ventanas:
+      gta-3: [501.5, 6.0]
+      vice-city: [509.6, 4.8]
+      san-andreas: [515.0, 3.8]
+      gta-4: [520.0, 8.5]
+      gta-5: [529.1, 5.0]
+      gta-6: [536.9, 9.0]
+
+  - id: 016-puente
+    titulo: Cruzar el puente en coche
+    hook: ["¿Cómo cambia", "cruzar el puente", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    verificar: true
+    ventanas:
+      gta-3: [334.0, 8.0]
+      vice-city: [345.0, 3.5]
+      san-andreas: [349.2, 5.0]
+      gta-4: [355.4, 4.4]
+      gta-5: [360.0, 7.3]
+      gta-6: [367.9, 5.0]
+
+  - id: 017-sacar-conductor
+    titulo: Sacar al conductor
+    hook: ["¿Qué pasa si sacas", "al conductor", "en cada GTA?"]
+    video: GTA-comparaciones-2.webm
+    verificar: true
+    ventanas:
+      gta-3: [3.9, 9.0]
+      vice-city: [13.4, 5.0]
+      san-andreas: [18.5, 9.0]
+      gta-4: [30.0, 7.0]
+      gta-5: [41.3, 6.5]
+      gta-6: [48.5, 9.0]
+    sonidos:
+      gta-5: [slap-hard.mp3 en=3]
+
+  - id: 018-mapa
+    titulo: Abrir el mapa
+    hook: ["¿Cómo cambia", "el mapa", "en cada GTA?"]
+    video: GTA-comparaciones-2.webm
+    verificar: true
+    ventanas:
+      gta-3: [446.6, 4.4]
+      vice-city: [451.6, 9.0]
+      san-andreas: [462.5, 6.2]
+      gta-4: [469.9, 4.5]
+      gta-5: [474.0, 3.0]
+      gta-6: [477.4, 9.0]

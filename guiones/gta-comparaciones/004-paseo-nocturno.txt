@@ -3,38 +3,39 @@ TEMA: Caminar de noche en cada GTA
 FORMATO: 9:16
 DURACION: 29s
 
-[000.0-002.0] GANCHO 1
-VOZ: ¿Cómo cambia
-CLIP: GTA-comparaciones.webm inicio=648.8 fin=650.8
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones.webm inicio=648.8 fin=650.3
 
-[002.0-004.0] GANCHO 2
-VOZ: caminar de noche
-CLIP: GTA-comparaciones.webm inicio=644.7 fin=646.7
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones.webm inicio=644.6 fin=646.1
 
-[004.0-006.0] GANCHO 3
-VOZ: en cada GTA?
-CLIP: GTA-comparaciones.webm inicio=640.7 fin=642.7
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones.webm inicio=640.7 fin=642.2
 
-[006.0-009.5] GTA III
+[004.5-008.2] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=625.4 fin=628.9
+CLIP: GTA-comparaciones.webm inicio=625.8 fin=629.5
+SONIDO: awkward.mp3 en=1.7
 
-[009.5-013.5] VICE CITY
+[008.2-012.2] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=629.5 fin=633.5
+CLIP: GTA-comparaciones.webm inicio=630.0 fin=634.0
 
-[013.5-017.5] SAN ANDREAS
+[012.2-016.5] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=634.7 fin=638.7
+CLIP: GTA-comparaciones.webm inicio=634.7 fin=639.0
+SONIDO: minecraft-xp.mp3 en=1.9
 
-[017.5-020.5] GTA IV
+[016.5-019.7] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=639.7 fin=642.7
+CLIP: GTA-comparaciones.webm inicio=639.7 fin=642.9
+SONIDO: vine-boom.mp3 en=1.4
 
-[020.5-023.5] GTA V
+[019.7-023.1] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=643.7 fin=646.7
+CLIP: GTA-comparaciones.webm inicio=643.6 fin=647.0
 
-[023.5-029.0] GTA VI
+[023.1-029.1] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=647.8 fin=653.3
+CLIP: GTA-comparaciones.webm inicio=647.8 fin=653.8
+SONIDO: michaeljackson-heee.mp3 en=2.7
