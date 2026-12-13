@@ -135,9 +135,38 @@ def sintetizar(texto: str, base: Path, aj: dict, motor: str) -> tuple[Path, list
     raise RuntimeError("No se pudo generar la voz. " + " | ".join(errores))
 
 
+def _pct(v: str) -> int:
+    m = re.match(r"^([+-]?\d+)%$", str(v).strip())
+    return int(m.group(1)) if m else 0
+
+
 def generar(plan: dict, trabajo: Path, motor: str | None = None) -> dict:
-    aj = cargar_ajustes()["voz"]
+    """Voz de cada escena. Si con la velocidad normal la voz no cabe en la duración del guion, se repite TODO a una
+    velocidad un poco mayor (la misma para todas las escenas, para que suene igual), hasta velocidad_max."""
+    aj = dict(cargar_ajustes()["voz"])
     motor = motor or aj["motor"]
+    out = _generar(plan, trabajo, motor, aj)
+    objetivo = plan.get("duracion")
+    if objetivo and motor == "edge":
+        n = sum(1 for e in out["escenas"] if e["archivo"])
+        disponible = objetivo - 0.3 - n * (aj["retraso_inicio_s"] + aj["margen_final_s"])
+        for _ in range(2):
+            total = sum(e["duracion"] for e in out["escenas"])
+            if total <= disponible or disponible <= 0:
+                break
+            base = _pct(aj["velocidad"])
+            nueva = min(int(aj.get("velocidad_max", "+35%").strip("%+")), base + int(math.ceil((total / disponible - 1) * 100 * (1 + base / 100))) + 3)
+            if nueva <= base:
+                break
+            log(f"  La voz dura {total:.1f} s y en {objetivo:g} s solo caben {disponible:.1f} s de voz: se repite toda a velocidad +{nueva}% (antes {aj['velocidad']}).")
+            aj["velocidad"] = f"+{nueva}%"
+            out = _generar(plan, trabajo, motor, aj)
+    out["velocidad"] = aj["velocidad"]
+    guardar_json(out, Path(trabajo) / "voz.json")
+    return out
+
+
+def _generar(plan: dict, trabajo: Path, motor: str, aj: dict) -> dict:
     destino = Path(trabajo) / "voz"
     destino.mkdir(parents=True, exist_ok=True)
     out = {"motor": motor, "escenas": []}
@@ -151,8 +180,7 @@ def generar(plan: dict, trabajo: Path, motor: str | None = None) -> dict:
         out["escenas"].append({"indice": e["indice"], "archivo": str(archivo), "duracion": round(dur, 3),
                                "palabras": _alinear(texto, eventos, dur), "motor": usado,
                                "tiempos_reales": bool(eventos and len(eventos) == len(palabras_de(texto)))})
-        log(f"  Escena {e['indice']+1} {e['nombre']}: voz {dur:.2f}s ({usado})")
-    guardar_json(out, Path(trabajo) / "voz.json")
+        log(f"  Escena {e['indice']+1} {e['nombre']}: voz {dur:.2f}s ({usado}, velocidad {aj['velocidad']})")
     return out
 
 

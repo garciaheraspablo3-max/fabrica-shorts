@@ -16,6 +16,7 @@ voz:
   motor: edge                # edge | piper | prueba (prueba solo para tests, voz sintética)
   voz_edge: es-ES-AlvaroNeural
   velocidad: "+0%"
+  velocidad_max: "+35%"       # si la voz no cabe en la DURACION del guion, se acelera toda por igual hasta este límite
   tono: "+0Hz"
   piper_modelo: es_ES-davefx-medium
   retraso_inicio_s: 0.15     # la voz empieza un poco después del inicio de la escena

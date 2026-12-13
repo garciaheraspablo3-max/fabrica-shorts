@@ -39,8 +39,25 @@ def calcular_tiempos(plan: dict, voz: dict | None, aj: dict) -> list[dict]:
             dur = max(dur, float(aj.get("ritmo", {}).get("primer_corte_s", 0)))   # plano largo inicial
         cola = camara.DURACION_TRANSICION if e["indice"] < len(plan["escenas"]) - 1 else 0.0
         out.append({"indice": e["indice"], "t0": round(t, 3), "dur": round(dur, 3), "cola": cola, "planificada": planificada,
-                    "voz": dv, "alargada_s": round(max(0.0, dur - planificada), 3)})
+                    "voz": dv, "alargada_s": round(max(0.0, dur - planificada), 3), "necesaria": necesaria})
         t += dur
+    # si unas escenas se alargaron, las que tienen aire de sobra (su voz acaba antes) se acortan para no pasar de DURACION
+    exceso = t - (plan.get("duracion") or t)
+    minimo_primera = float(aj.get("ritmo", {}).get("primer_corte_s", 0))
+    for x in sorted(out, key=lambda x: -(x["dur"] - max(x["necesaria"], 3.5))):
+        if exceso <= 0.01:
+            break
+        suelo = max(x["necesaria"], 3.5, minimo_primera if x["indice"] == 0 else 0.0)
+        quita = min(exceso, max(0.0, x["dur"] - suelo))
+        if quita > 0:
+            x["dur"] = round(x["dur"] - quita, 3)
+            x["acortada_s"] = round(quita, 3)
+            exceso -= quita
+    t = 0.0
+    for x in out:
+        x["t0"] = round(t, 3)
+        x["alargada_s"] = round(max(0.0, x["dur"] - x["planificada"]), 3)
+        t += x["dur"]
     return out
 
 
