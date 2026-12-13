@@ -74,6 +74,43 @@ con su título quemado arriba ("STEAL CAR", "FIGHT"…) y el logo del juego abaj
 ## Informes automáticos
 <!-- INFORMES -->
 
+#### 2026-12-13 17:44 UTC
+
+### gta-001-robar-coche: ⚠️ REVISAR
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/gta/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±2.5 s de 52 s | ✅ | 51.90 s |
+| Duración entre 33 y 62 s (objetivo del canal) | ✅ | 51.90 s |
+| El audio no está en silencio | ✅ | volumen medio -15.3 dB, máximo -0.3 dB |
+| El audio no satura | ✅ | máximo -0.3 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 88/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 108/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ⚠️ | 0 pistas de voz |
+| Subtítulos generados | ⚠️ | 0 subtítulos |
+
+**Recursos que faltaban (se usó un fallback):**
+- Falta LOGO 'gta-vice-city-logo.png' (escena VICE CITY); se usa el fallback.
+
+**Avisos:**
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+
+- Escenas: 9 · duración montada: 51.9 s · voz: edge
+
+Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/gta-001-robar-coche
+
+
 #### 2026-12-13 17:08 UTC
 
 ### gta-001-robar-coche: ⚠️ REVISAR
