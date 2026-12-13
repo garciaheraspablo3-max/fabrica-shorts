@@ -1,0 +1,63 @@
+name: GTA - verificar clips de los guiones
+
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Un guion concreto (ej. 001-robar-coche.txt). Vacío = todos los de guiones/gta-comparaciones/"
+        default: ""
+      nombre_informe:
+        description: "Nombre del archivo en el Release"
+        default: "verificacion-clips"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verificar-clips
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+
+      - name: Recuperar caché de Drive
+        uses: actions/cache@v4
+        with:
+          path: .cache/drive
+          key: drive-${{ github.run_id }}
+          restore-keys: drive-
+
+      - name: Verificar clips
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GUION: ${{ inputs.guion }}
+        run: python pipeline/verificar_clips.py --canal gta-comparaciones --guion "$GUION" --salida salida/verificacion
+
+      - name: Empaquetar y publicar en el Release "informes-sistema"
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOMBRE: ${{ inputs.nombre_informe }}
+        run: |
+          [ -d salida/verificacion/hojas ] || exit 0
+          rm -rf salida/verificacion/descargas salida/verificacion/tmp salida/verificacion/tmp2
+          (cd salida && zip -qr "$NOMBRE.zip" verificacion)
+          gh release view informes-sistema >/dev/null 2>&1 || \
+            gh release create informes-sistema --title "informes-sistema" --notes "Informes automáticos del sistema." --prerelease
+          gh release upload informes-sistema "salida/$NOMBRE.zip" --clobber

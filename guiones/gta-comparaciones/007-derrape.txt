@@ -1,0 +1,40 @@
+ARCHIVO: 007-derrape
+TEMA: Humo al derrapar en cada GTA
+FORMATO: 9:16
+DURACION: 31s
+
+[000.0-002.0] GANCHO 1
+VOZ: ¿Cómo cambia
+CLIP: GTA-comparaciones-2.webm inicio=311.0 fin=313.0
+
+[002.0-004.0] GANCHO 2
+VOZ: el humo al derrapar
+CLIP: GTA-comparaciones-2.webm inicio=305.4 fin=307.4
+
+[004.0-006.0] GANCHO 3
+VOZ: en cada GTA?
+CLIP: GTA-comparaciones-2.webm inicio=296.0 fin=298.0
+
+[006.0-011.0] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones-2.webm inicio=266.0 fin=271.0
+
+[011.0-013.5] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones-2.webm inicio=279.8 fin=282.3
+
+[013.5-018.5] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones-2.webm inicio=285.0 fin=290.0
+
+[018.5-023.5] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones-2.webm inicio=295.0 fin=300.0
+
+[023.5-026.0] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones-2.webm inicio=304.9 fin=307.4
+
+[026.0-031.0] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones-2.webm inicio=310.0 fin=315.0

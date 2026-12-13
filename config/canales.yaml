@@ -72,6 +72,7 @@ canales:
         banda_alto_relativo: 0.60
         desenfoque: 7                # fuerza del fondo difuminado
         oscurecer_fondo: 0.06
+        clip_recorte_arriba: 0.17    # los gameplays de GTA traen el título ("STEAL CAR") quemado arriba: se recorta ese 17 %
         logo_juego:                  # logo del juego (JUEGO:) arriba, centrado
           caja_ancho_relativo: 0.36
           caja_alto_relativo: 0.19

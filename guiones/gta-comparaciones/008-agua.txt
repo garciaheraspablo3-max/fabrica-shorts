@@ -1,0 +1,40 @@
+ARCHIVO: 008-agua
+TEMA: Meterse en el agua en cada GTA
+FORMATO: 9:16
+DURACION: 18s
+
+[000.0-002.0] GANCHO 1
+VOZ: ¿Qué pasa si te metes
+CLIP: GTA-comparaciones-2.webm inicio=520.0 fin=522.0
+
+[002.0-004.0] GANCHO 2
+VOZ: en el agua
+CLIP: GTA-comparaciones-2.webm inicio=515.0 fin=517.0
+
+[004.0-006.0] GANCHO 3
+VOZ: en cada GTA?
+CLIP: GTA-comparaciones-2.webm inicio=510.0 fin=512.0
+
+[006.0-008.0] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones-2.webm inicio=495.0 fin=497.0
+
+[008.0-010.0] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones-2.webm inicio=500.0 fin=502.0
+
+[010.0-012.0] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones-2.webm inicio=505.0 fin=507.0
+
+[012.0-014.0] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones-2.webm inicio=510.0 fin=512.0
+
+[014.0-016.0] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones-2.webm inicio=515.0 fin=517.0
+
+[016.0-018.0] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones-2.webm inicio=520.0 fin=522.0

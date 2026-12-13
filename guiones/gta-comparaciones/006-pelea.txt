@@ -1,0 +1,40 @@
+ARCHIVO: 006-pelea
+TEMA: Pelear en la calle en cada GTA
+FORMATO: 9:16
+DURACION: 36s
+
+[000.0-002.0] GANCHO 1
+VOZ: ¿Cómo cambia
+CLIP: GTA-comparaciones-2.webm inicio=391.0 fin=393.0
+
+[002.0-004.0] GANCHO 2
+VOZ: pelear en la calle
+CLIP: GTA-comparaciones-2.webm inicio=381.0 fin=383.0
+
+[004.0-006.0] GANCHO 3
+VOZ: en cada GTA?
+CLIP: GTA-comparaciones-2.webm inicio=361.0 fin=363.0
+
+[006.0-011.0] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones-2.webm inicio=325.0 fin=330.0
+
+[011.0-016.0] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones-2.webm inicio=335.0 fin=340.0
+
+[016.0-021.0] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones-2.webm inicio=345.0 fin=350.0
+
+[021.0-026.0] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones-2.webm inicio=360.0 fin=365.0
+
+[026.0-031.0] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones-2.webm inicio=380.0 fin=385.0
+
+[031.0-036.0] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones-2.webm inicio=390.0 fin=395.0

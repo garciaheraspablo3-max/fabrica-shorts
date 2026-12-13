@@ -1,0 +1,40 @@
+ARCHIVO: 004-paseo-nocturno
+TEMA: Caminar de noche en cada GTA
+FORMATO: 9:16
+DURACION: 22s
+
+[000.0-002.0] GANCHO 1
+VOZ: ¿Cómo cambia
+CLIP: GTA-comparaciones.webm inicio=650.0 fin=652.0
+
+[002.0-004.0] GANCHO 2
+VOZ: caminar de noche
+CLIP: GTA-comparaciones.webm inicio=645.2 fin=647.2
+
+[004.0-006.0] GANCHO 3
+VOZ: en cada GTA?
+CLIP: GTA-comparaciones.webm inicio=640.5 fin=642.5
+
+[006.0-009.7] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones.webm inicio=625.8 fin=629.5
+
+[009.7-012.7] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones.webm inicio=630.2 fin=633.2
+
+[012.7-015.7] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones.webm inicio=635.0 fin=638.0
+
+[015.7-018.2] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones.webm inicio=640.0 fin=642.5
+
+[018.2-020.4] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones.webm inicio=645.0 fin=647.2
+
+[020.4-022.2] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones.webm inicio=650.0 fin=651.8

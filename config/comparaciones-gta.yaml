@@ -1,0 +1,108 @@
+# Una comparación = un Short. De aquí sale cada guion (pipeline/generar_guiones.py -> guiones/gta-comparaciones/*.txt).
+# ventanas: juego -> [segundo de inicio en el gameplay, duración]. Orden fijo: III, Vice City, SA, IV, V, VI (VI siempre el último).
+# Medido a partir de los dos gameplays (análisis de fotogramas cada 5 s). "verificar" marca las ventanas aún sin comprobar al segundo.
+ajustes:
+  gancho_duracion_s: 2.0      # cada uno de los 3 planos del gancho
+  gancho_desplazamiento_s: 1.0  # el plano del gancho empieza 1 s dentro de la ventana de ese juego
+
+comparaciones:
+  - id: 001-robar-coche
+    titulo: Robar un coche
+    hook: ["¿Cómo cambia", "robar un coche", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [5.0, 5.0]
+      vice-city: [15.0, 5.0]
+      san-andreas: [23.0, 5.0]
+      gta-4: [30.0, 5.0]
+      gta-5: [45.0, 5.0]
+      gta-6: [55.0, 5.0]
+
+  - id: 002-molotov
+    titulo: Lanzar un molotov
+    hook: ["¿Qué pasa si lanzas", "un molotov", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [120.0, 5.0]
+      vice-city: [130.0, 5.0]
+      san-andreas: [140.0, 5.0]
+      gta-4: [148.2, 2.5]
+      gta-5: [155.0, 5.0]
+      gta-6: [165.0, 5.0]
+
+  - id: 003-moto
+    titulo: Montar en moto
+    hook: ["¿Cómo cambia", "montar en moto", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    verificar: true
+    ventanas:
+      gta-3: [595.0, 3.8]
+      vice-city: [600.0, 3.8]
+      san-andreas: [604.5, 4.0]
+      gta-4: [609.2, 4.2]
+      gta-5: [614.0, 2.2]
+      gta-6: [620.0, 4.0]
+
+  - id: 004-paseo-nocturno
+    titulo: Caminar de noche
+    hook: ["¿Cómo cambia", "caminar de noche", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    verificar: true
+    ventanas:
+      gta-3: [625.8, 3.7]
+      vice-city: [630.2, 3.0]
+      san-andreas: [635.0, 3.0]
+      gta-4: [640.0, 2.5]
+      gta-5: [645.0, 2.2]
+      gta-6: [650.0, 1.8]
+
+  - id: 005-apuntar-coche
+    titulo: Apuntar a un coche
+    hook: ["¿Qué pasa si apuntas", "a un coche", "en cada GTA?"]
+    video: GTA-comparaciones-2.webm
+    verificar: true
+    ventanas:
+      gta-3: [180.0, 5.0]
+      vice-city: [190.0, 2.5]
+      san-andreas: [195.0, 5.0]
+      gta-4: [205.0, 5.0]
+      gta-5: [225.0, 5.0]
+      gta-6: [235.0, 5.0]
+
+  - id: 006-pelea
+    titulo: Pelear en la calle
+    hook: ["¿Cómo cambia", "pelear en la calle", "en cada GTA?"]
+    video: GTA-comparaciones-2.webm
+    ventanas:
+      gta-3: [325.0, 5.0]
+      vice-city: [335.0, 5.0]
+      san-andreas: [345.0, 5.0]
+      gta-4: [360.0, 5.0]
+      gta-5: [380.0, 5.0]
+      gta-6: [390.0, 5.0]
+
+  - id: 007-derrape
+    titulo: Humo al derrapar
+    hook: ["¿Cómo cambia", "el humo al derrapar", "en cada GTA?"]
+    video: GTA-comparaciones-2.webm
+    verificar: true
+    ventanas:
+      gta-3: [266.0, 5.0]
+      vice-city: [279.8, 2.5]
+      san-andreas: [285.0, 5.0]
+      gta-4: [295.0, 5.0]
+      gta-5: [304.9, 2.5]
+      gta-6: [310.0, 5.0]
+
+  - id: 008-agua
+    titulo: Meterse en el agua
+    hook: ["¿Qué pasa si te metes", "en el agua", "en cada GTA?"]
+    video: GTA-comparaciones-2.webm
+    verificar: true
+    ventanas:
+      gta-3: [495.0, 2.0]
+      vice-city: [500.0, 2.0]
+      san-andreas: [505.0, 2.0]
+      gta-4: [510.0, 2.0]
+      gta-5: [515.0, 2.0]
+      gta-6: [520.0, 2.0]

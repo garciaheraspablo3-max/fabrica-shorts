@@ -77,7 +77,9 @@ def renderizar_escena(e: dict, tiempo: dict, rutas: dict, ajustes: dict, canal: 
         bh, by = int(H * lay["banda_alto_relativo"]) // 2 * 2, int(H * lay["banda_y_relativa"])
         pw, ph = max(2, W // 8), max(2, H // 8)
         entradas += ["-ss", f"{clip['inicio']}", "-i", ruta_clip]
-        filtros.append(f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration={dur + 1},split=2[ca][cb]")
+        arriba = lay.get("clip_recorte_arriba", 0)  # el gameplay trae el título de la comparación quemado arriba: se recorta
+        corte = f"crop=iw:ih*{1 - arriba:.4f}:0:ih*{arriba:.4f}," if arriba else ""
+        filtros.append(f"[0:v]fps={FPS},{corte}tpad=stop_mode=clone:stop_duration={dur + 1},split=2[ca][cb]")
         filtros.append(
             f"[ca]crop=w='min(iw\\,ih*9/16)':h='min(ih\\,iw*16/9)':x='(iw-ow)*{ex}':y='(ih-oh)/2',"
             f"scale={pw}:{ph},boxblur={lay['desenfoque']}:2,scale={W}:{H}:flags=bicubic,"

@@ -1,0 +1,40 @@
+ARCHIVO: 002-molotov
+TEMA: Lanzar un molotov en cada GTA
+FORMATO: 9:16
+DURACION: 34s
+
+[000.0-002.0] GANCHO 1
+VOZ: ¿Qué pasa si lanzas
+CLIP: GTA-comparaciones.webm inicio=166.0 fin=168.0
+
+[002.0-004.0] GANCHO 2
+VOZ: un molotov
+CLIP: GTA-comparaciones.webm inicio=156.0 fin=158.0
+
+[004.0-006.0] GANCHO 3
+VOZ: en cada GTA?
+CLIP: GTA-comparaciones.webm inicio=148.7 fin=150.7
+
+[006.0-011.0] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones.webm inicio=120.0 fin=125.0
+
+[011.0-016.0] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones.webm inicio=130.0 fin=135.0
+
+[016.0-021.0] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones.webm inicio=140.0 fin=145.0
+
+[021.0-023.5] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones.webm inicio=148.2 fin=150.7
+
+[023.5-028.5] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones.webm inicio=155.0 fin=160.0
+
+[028.5-033.5] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones.webm inicio=165.0 fin=170.0

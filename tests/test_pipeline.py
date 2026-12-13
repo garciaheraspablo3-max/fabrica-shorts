@@ -10,7 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import material_prueba
-from pipeline import calidad, editor, fabrica, guion
+from pipeline import calidad, editor, fabrica, generar_guiones, guion
+from pipeline.comun import cargar_yaml
 from pipeline.drive import FuenteLocal, arbol
 
 
@@ -132,6 +133,27 @@ class TestGTA(unittest.TestCase):
         montaje = json.loads((trabajo / "montaje.json").read_text())
         self.assertEqual(montaje["logos_de_juego"], 6)  # un logo por cada escena con JUEGO
         self.assertTrue(montaje["musica"])             # música elegida de musica-fondo-shorts/
+
+    def test_guiones_generados_son_validos(self):
+        datos = cargar_yaml("comparaciones-gta.yaml")
+        self.assertGreaterEqual(len(datos["comparaciones"]), 8)
+        for c in datos["comparaciones"]:
+            plan, avisos = guion.construir_plan(generar_guiones.generar(c, datos["ajustes"]), "gta-comparaciones")
+            self.assertEqual(len(plan["escenas"]), 9, c["id"])          # 3 del gancho + 6 juegos
+            juegos = [e["juego"]["nombre"] for e in plan["escenas"] if e["juego"]]
+            self.assertEqual(juegos, generar_guiones.ORDEN, c["id"])      # cronológico, GTA VI al final
+            self.assertEqual(sum(1 for e in plan["escenas"] if e["voz"]), 3, c["id"])  # voz solo en el gancho
+            self.assertEqual(avisos, [], c["id"])
+
+    def test_guiones_del_repositorio_estan_al_dia(self):
+        datos = cargar_yaml("comparaciones-gta.yaml")
+        for c in datos["comparaciones"]:
+            ruta = Path(__file__).resolve().parent.parent / "guiones" / "gta-comparaciones" / f"{c['id']}.txt"
+            self.assertEqual(ruta.read_text(encoding="utf-8"), generar_guiones.generar(c, datos["ajustes"]), f"{c['id']}: regenera con generar_guiones.py")
+
+    def test_guion_se_lee_del_repositorio_si_no_esta_en_drive(self):
+        ruta = guion.leer_guion("gta-comparaciones", "001-robar-coche.txt", FuenteLocal(self.drive), self.tmp / "g")
+        self.assertTrue(ruta.exists())
 
     def test_arbol_gta_sin_carpetas_inesperadas(self):
         _, raros = arbol(FuenteLocal(self.drive))
