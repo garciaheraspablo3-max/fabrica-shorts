@@ -1,0 +1,128 @@
+name: GTA Comparaciones - generar un Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      guion:
+        description: "Nombre del guion en GTA_Comparaciones/guiones (ej. 001-gta-sa-vs-gta-v.txt)"
+        required: true
+      desde:
+        description: "Repetir desde una etapa (vacío = reanudar donde se quedó)"
+        type: choice
+        default: ""
+        options: ["", guion, recursos, voz, montaje, calidad, release]
+      motor_voz:
+        description: "Motor de voz"
+        type: choice
+        default: edge
+        options: [edge, piper]
+      sin_release:
+        description: "Solo montar y comprobar: no subir nada al Release (para pruebas)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Un solo montaje por guion a la vez; guiones distintos pueden ir en paralelo.
+concurrency:
+  group: gta-${{ inputs.guion }}
+  cancel-in-progress: false
+
+env:
+  CANAL: gta-comparaciones
+  TRABAJO: trabajo/gta
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60   # los gameplays de entrada son vídeos largos (.webm): la descarga y el recorte tardan más que en PvZ
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+          ffmpeg -hide_banner -version | head -1
+
+      - name: Recuperar caché de Drive (no se vuelven a bajar los vídeos largos si no cambiaron)
+        uses: actions/cache@v4
+        with:
+          path: .cache/drive
+          key: drive-${{ github.run_id }}
+          restore-keys: drive-
+
+      - name: Comprobar Drive (carpetas del canal y guion)
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GUION: ${{ inputs.guion }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_ACCOUNT_JSON" ] || [ -z "$GOOGLE_DRIVE_FOLDER_ID" ]; then
+            echo "::error::Faltan los secretos GOOGLE_SERVICE_ACCOUNT_JSON y/o GOOGLE_DRIVE_FOLDER_ID en el repositorio."
+            exit 1
+          fi
+          mkdir -p salida
+          python pipeline/drive.py arbol --salida salida/arbol-drive.md
+          # Solo nos interesa lo de GTA_Comparaciones; el árbol completo queda en el informe de la prueba de Drive.
+          { echo "### Drive: GTA_Comparaciones"; grep -i -E "GTA_Comparaciones|^\s*[-*]" salida/arbol-drive.md | head -80; } >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Generar el Short
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GH_TOKEN: ${{ github.token }}
+          GUION: ${{ inputs.guion }}
+          DESDE: ${{ inputs.desde }}
+          MOTOR: ${{ inputs.motor_voz }}
+          SIN_RELEASE: ${{ inputs.sin_release }}
+        run: |
+          ARGS=("$CANAL" --guion "$GUION" --motor-voz "$MOTOR" --trabajo "$TRABAJO" --registrar-progreso)
+          if [ -n "$DESDE" ]; then ARGS+=(--desde "$DESDE"); fi
+          if [ "$SIN_RELEASE" = "true" ]; then ARGS+=(--sin-release); fi
+          python pipeline/fabrica.py "${ARGS[@]}"
+
+      - name: Informe en el resumen del workflow
+        if: always()
+        run: |
+          [ -f "$TRABAJO/informe.md" ] && cat "$TRABAJO/informe.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Guardar informe y vídeo como artefacto (por si algo falla)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gta-trabajo
+          path: |
+            trabajo/gta/informe.md
+            trabajo/gta/calidad.json
+            trabajo/gta/montaje.json
+            trabajo/gta/plan.json
+            trabajo/gta/voz.json
+            trabajo/gta/recursos.json
+            trabajo/gta/short.mp4
+            trabajo/gta/*.mp4
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Guardar el informe en PROGRESO.md
+        if: always()
+        run: |
+          if ! git diff --quiet PROGRESO.md; then
+            git config user.name "fabrica-shorts[bot]"
+            git config user.email "actions@users.noreply.github.com"
+            git add PROGRESO.md
+            git commit -m "Informe automático del Short GTA ${{ inputs.guion }}"
+            for intento in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" || true
+              git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+              sleep $((intento * 3))
+            done
+            echo "No se pudo guardar en PROGRESO.md (el informe está en el resumen y en el artefacto)"
+          fi
