@@ -394,6 +394,7 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
             if not ruta:
                 continue
             an = sx["ancla"]
+            fijo_ev = False
             if an == "inicio":
                 rel, motivo = 0.3, "justo después del corte de entrada de la escena"
             elif an == "imagen":
@@ -410,6 +411,7 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
                     if rel_ev:
                         rel = min(rel_ev, key=lambda r_: abs(r_ - rel))
                         motivo, cerca = f"con la explosión que se ve en el vídeo (t={rel:g})", ["explosión"]
+                        fijo_ev = True
                 if not cerca:
                     avisos.append(f"Escena {e['nombre']}: el sonido {sx['archivo']} con t={rel:g} no coincide con ningún corte, zoom, desplazamiento o meme.")
             else:
@@ -417,6 +419,8 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
             vol = a["volumen_voz"] * sx["volumen"] / 100 * a["escala_sfx_guion"] if sx["volumen"] is not None else a["volumen_sfx"]
             añadir(sx["archivo"], ruta, e["nombre"], t["t0"] + rel, vol, sx["volumen"], "guion", motivo, 0, None)
             efectos[-1]["t_escena"] = round(rel, 3)
+            if fijo_ev:
+                efectos[-1]["fijo"] = True
     # 2) sonido meme exacto para cada meme (el del guion si ya lo tiene)
     k_m = 0
     for c in sorted((c for c in capas if c["tipo"] == "meme"), key=lambda c: c["t_on"]):
@@ -435,14 +439,20 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
         añadir(nombre, ruta, c.get("escena", "extra"), c["t_on"], a["volumen_sfx"], None, "auto", f"sonido meme: empieza justo cuando aparece el meme {c['archivo']}", 0, a["sfx_max_s"], meme=c["archivo"])
         _sonido_meme(efectos[-1])
     # 2b) los sonidos del guion tampoco quedan casi juntos: el segundo se retrasa hasta separacion_sonidos_s (salvo los de un meme)
-    prev = None
-    for o in sorted((o for o in efectos if o["origen"] == "guion"), key=lambda o: o["inicio"]):
-        if prev is not None and not o.get("meme") and o["inicio"] - prev["inicio"] < r["separacion_sonidos_s"] - 0.01:
-            nuevo = prev["inicio"] + r["separacion_sonidos_s"]
-            o["arranque"] = round(o["arranque"] + nuevo - o["inicio"], 3)
-            o["motivo"] += f" · retrasado {nuevo - o['inicio']:.2f} s para no pisar a {prev['nombre']}"
-            o["inicio"] = round(nuevo, 3)
-        prev = o
+    #     Los que van con algo que se ve (explosión, meme) no se mueven nunca: se mueven los demás.
+    sep_g = r["separacion_sonidos_s"]
+    colocados = [o for o in efectos if o["origen"] == "guion" and (o.get("meme") or o.get("fijo"))]
+    for o in sorted((o for o in efectos if o["origen"] == "guion" and not (o.get("meme") or o.get("fijo"))), key=lambda o: o["inicio"]):
+        choca = True
+        while choca:
+            otro = next((p_ for p_ in sorted(colocados, key=lambda p_: p_["inicio"]) if abs(o["inicio"] - p_["inicio"]) < sep_g - 0.01), None)
+            choca = otro is not None
+            if choca:
+                nuevo = otro["inicio"] + sep_g
+                o["arranque"] = round(o["arranque"] + nuevo - o["inicio"], 3)
+                o["motivo"] += f" · retrasado {nuevo - o['inicio']:.2f} s para no pisar a {otro['nombre']}"
+                o["inicio"] = round(nuevo, 3)
+        colocados.append(o)
     # 3) automáticos por prioridad, descartando los que quedarían demasiado juntos a otro ya colocado
     sep = r["separacion_sonidos_s"]
     descartados = []
