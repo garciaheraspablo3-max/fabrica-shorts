@@ -99,6 +99,18 @@ Faltan 4 recursos y hay un problema de contenido:
 - Detalle conocido del 002: la voz de DATO 1 («Dispara un guisante cada…») empieza a los 5,9 s, pero el primer corte está fijado a los 8 s, así que esos 2 s de voz suenan aún sobre el plano del zombistein.
 - Voz del Short 002: el MP3 que mandó el usuario por el chat (`guión-1.mp3`), guardado como `voces/pvz/002-lanzaguisantes-nuez.mp3` (el nombre original no se cambia en ningún otro sitio).
 
+## Short 002 del lanzaguisantes publicado · nuevo guion 002-jalapeno
+
+- El usuario dio el visto bueno al Short 002 (lanzaguisantes y nuez) y lo subió a su canal: publicado en el Release `pvz-002-lanzaguisantes-nuez` (pvz.yml con publicar=true).
+- Nuevo guion `002-jalapeno.txt` (está en Drive; copia en `guiones/pvz/`). Su ARCHIVO también empieza por 002, como el anterior: no se cambia (el Release es distinto, `pvz-002-jalapeno`).
+- Voz: `voces/pvz/002-jalapeno.mp3` (el MP3 que mandó el usuario, «jalapeño.mp3», 27,2 s).
+- RECORTE pide `jalapeno.png`; en Drive se llama `jalapeño.png`: se usa tal cual (no se renombra), el buscador lo encuentra por nombre normalizado.
+- `CLIP: BUSCAR planta=jalapeno` (nuevo): el tramo de cada escena sale de `tramos/<canal>/<ARCHIVO>.json`, que se guarda tras enseñar la lista al usuario.
+- Búsqueda (`prueba-drive.yml` con `buscar_planta=jalapeño.png`, `archivo=Gameplay Jalapeño 2.mp4`): recorte del jalapeño + explosión (fila en llamas, nuevo detector por color), 1 fotograma cada 0,5 s, descartando GAME PAUSED con OCR.
+  - El jalapeño solo aparece en 3 vídeos: `Gameplay Jalapeño 2.mp4` (explosiones a los 4, 14 y 32 s), `Gameplay Nivel Final.mp4` (100 s, y 72 s) y `Gameplay Techo.mp4` (13-14 s; GAME PAUSED a los 17 s).
+  - No se pueden 5 vídeos distintos: se reparten sin repetir vídeo en escenas seguidas (ver `tramos/pvz/002-jalapeno.json`).
+- Estilo parecido pero no igual (`config/estilos.yaml`): música `nintendo-dsi-shop-theme.opus`, resalte de subtítulos naranja, otro orden de transiciones y de desplazamientos.
+
 <!-- INFORMES -->
 
 #### 2026-12-13 18:31 UTC
