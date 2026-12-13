@@ -192,7 +192,7 @@ def construir_capas(plan: dict, tiempos: list[dict], rutas: dict, aj: dict, tota
         # sin hora: si una escena sin meme tiene en el guion un sonido "de meme" (bruh, oh my god...), el meme sale justo con él
         sin_meme = [(e, t) for e, t in zip(esc, tiempos) if not e.get("meme") and t["t0"] >= it["duracion_s"] and e["nombre"] not in usadas_extra]
         cand = [(t["t0"] + t_escalado(sx["t"], t, sx.get("palabra")), e["nombre"]) for e, t in reversed(sin_meme) for sx in e["sfx"]
-                if sx.get("ancla") == "t" and sx["archivo"] in me["sonidos"] and t_escalado(sx["t"], t, sx.get("palabra")) <= t["dur"] - 1.0]
+                if sx.get("ancla") == "t" and sx["archivo"] in me["sonidos"] and t_escalado(sx["t"], t, sx.get("palabra")) <= t["dur"] - 0.5]
         if cand:
             ini, de_esc = cand[0]
             usadas_extra.add(de_esc)
