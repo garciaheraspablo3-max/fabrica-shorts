@@ -11,12 +11,14 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import sys
 from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from pipeline.comun import RAIZ
 from pipeline.comun import canal as cfg_canal
 from pipeline.comun import cargar_ajustes, guardar_json, log, normalizar, salir_con_error
 
@@ -195,8 +197,14 @@ def construir_plan(texto: str, canal: str | None = None) -> tuple[dict, list[str
 def leer_guion(canal: str, archivo: str, fuente, destino: Path) -> Path:
     c = cfg_canal(canal)
     ruta = fuente.descargar(f"{c['carpeta']}/{c['guiones']}", archivo, destino)
+    if not ruta:  # no está en Drive: se busca en guiones/<canal>/ del repositorio (los guiones generados viven ahí)
+        local = RAIZ / "guiones" / canal / archivo
+        if local.exists():
+            destino.mkdir(parents=True, exist_ok=True)
+            ruta = destino / archivo
+            shutil.copy2(local, ruta)
     if not ruta:
-        salir_con_error(f"No existe el guion {archivo} en {c['carpeta']}/{c['guiones']}.")
+        salir_con_error(f"No existe el guion {archivo} en {c['carpeta']}/{c['guiones']} (Drive) ni en guiones/{canal}/ (repositorio).")
     return ruta
 
 

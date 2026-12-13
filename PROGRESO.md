@@ -47,6 +47,14 @@ Fuente: workflow `analizar-referencias.yml` (informe en el Release `informes-sis
 - El año (2001, 2002…) se escribe bajo cada logo con `layout.logo_juego.anio` (los PNG de Drive no lo llevan).
 - **Pendiente**: pantalla partida del gancho, punch-ins automáticos, voz con el MP3 del usuario (hoy edge-tts), subtítulos a partir del audio del MP3, 
 
+## Gameplays de GTA (analizados)
+Dos vídeos largos (1920x1080, 60 fps): `GTA-comparaciones.webm` (11,5 min) y `GTA-comparaciones-2.webm` (9 min). Son recopilaciones: cada sección es una comparación
+con su título quemado arriba ("STEAL CAR", "FIGHT"…) y el logo del juego abajo a la derecha; dentro de cada sección salen los juegos en orden III, Vice City, SA, IV, V, VI
+(unos 4-8 s cada uno) y, a veces, una cuadrícula con los 6. El editor recorta el 17 % superior (`clip_recorte_arriba`) y el encuadre central deja fuera logo y minimapa.
+- Comparaciones y ventanas de tiempo: `config/comparaciones-gta.yaml` -> `python pipeline/generar_guiones.py` -> `guiones/gta-comparaciones/*.txt` (una comparación = un Short).
+- Los guiones se leen de Drive y, si no están, de `guiones/<canal>/` del repositorio (nunca se escribe en Drive).
+- Las ventanas marcadas `verificar: true` están por comprobar al segundo: workflow **GTA - verificar clips de los guiones**.
+
 ## Formato del guion GTA (campos nuevos)
 `JUEGO: san-andreas` en cada escena (acepta `sa`, `gta-4`, `4`, `gta-vi`… o el nombre del PNG) pone el logo de ese juego arriba. Cabecera opcional `MUSICA: wii-party-soundtrack.opus`.
 

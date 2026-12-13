@@ -1,0 +1,40 @@
+ARCHIVO: 003-moto
+TEMA: Montar en moto en cada GTA
+FORMATO: 9:16
+DURACION: 28s
+
+[000.0-002.0] GANCHO 1
+VOZ: ¿Cómo cambia
+CLIP: GTA-comparaciones.webm inicio=621.0 fin=623.0
+
+[002.0-004.0] GANCHO 2
+VOZ: montar en moto
+CLIP: GTA-comparaciones.webm inicio=614.2 fin=616.2
+
+[004.0-006.0] GANCHO 3
+VOZ: en cada GTA?
+CLIP: GTA-comparaciones.webm inicio=610.2 fin=612.2
+
+[006.0-009.8] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones.webm inicio=595.0 fin=598.8
+
+[009.8-013.6] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones.webm inicio=600.0 fin=603.8
+
+[013.6-017.6] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones.webm inicio=604.5 fin=608.5
+
+[017.6-021.8] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones.webm inicio=609.2 fin=613.4
+
+[021.8-024.0] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones.webm inicio=614.0 fin=616.2
+
+[024.0-028.0] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones.webm inicio=620.0 fin=624.0
