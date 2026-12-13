@@ -102,11 +102,12 @@ canales:
         pop_en_logo: true            # "pop" cuando aparece el logo de cada juego
         # Cada sonido se nivela respecto a la voz (dB de volumen medio): da igual lo fuerte que venga grabado el archivo.
         niveles_db:
-          musica: -7                 # música de fondo bien presente (el usuario la quiere alta)
+          musica: -4                 # música de fondo bien presente (el usuario la quiere alta)
           transicion: -13            # whoosh entre planos: suave, que no tape la voz
           pop: -14                   # pop del logo
           meme: -3                   # sonidos meme: casi como la voz
         pico_max_db: 4               # ningún efecto pasa de este pico respecto a la voz media (evita los "fortísimos")
+        zoom_sin_transicion: true    # el whoosh del zoom del gancho solo en el primer plano (no encima de cada transición)
         ducking_ratio: 2.5           # bajada suave de la música cuando hablas (antes 10 = casi muda)
         # transiciones todas distintas en orden (los 3 planos del gancho llevan tres sonidos diferentes)
         transiciones: [whoosh.mp3, spin-sfx.mp3, transition.mp3, whoosh-wind-sfx.mp3, funny-whoosh-sfx.mp3, whoosh-sfx-2.mp3, transition-sfx.mp3]
