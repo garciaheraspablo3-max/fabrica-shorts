@@ -77,6 +77,9 @@ canales:
           caja_alto_relativo: 0.19
           y_relativa: 0.03
           aparicion_s: 0.12
+          anio: true             # los PNG de logos no llevan el año: se escribe debajo (blanco, borde negro)
+          anio_tamano: 56
+          anio_borde: 6
       subtitulos:
         fuente: Lilita One            # gruesa y redondeada, parecida a la de las referencias (la instala el workflow)
         tamano: 112

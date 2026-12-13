@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 import textwrap
 import unicodedata
@@ -302,9 +303,52 @@ def mezclar_audio(voces, efectos, musica, total: float, aj: dict, salida: Path, 
     return salida
 
 
+# --------------------------------------------------------------- logo + año ---
+def _ruta_fuente(nombre: str) -> str | None:
+    try:
+        r = subprocess.run(["fc-match", "-f", "%{file}|%{family}", nombre], capture_output=True, text=True)
+        ruta, _, fam = (r.stdout or "").partition("|")
+        if ruta and nombre.lower() in fam.lower():
+            return ruta
+    except OSError:
+        pass
+    return next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",) if Path(f).exists()), None)
+
+
+def logo_con_anio(ruta: str, anio, destino: Path, aj: dict) -> Path:
+    """Logo del juego con el año escrito debajo (los PNG de Drive no lo llevan): blanco, grueso, con borde negro."""
+    from PIL import Image, ImageDraw, ImageFont
+    v, lay = aj["video"], aj["layout"]["logo_juego"]
+    caja_w, caja_h = int(v["ancho"] * lay["caja_ancho_relativo"]), int(v["alto"] * lay["caja_alto_relativo"])
+    tam, borde = lay.get("anio_tamano", 56), lay.get("anio_borde", 6)
+    fuente_ruta = _ruta_fuente(aj["subtitulos"]["fuente"])
+    try:
+        fuente = ImageFont.truetype(fuente_ruta, tam) if fuente_ruta else ImageFont.load_default()
+    except OSError:
+        fuente = ImageFont.load_default()
+    logo = Image.open(ruta).convert("RGBA")
+    alto_anio = int(tam * 1.2) + borde if anio else 0
+    logo.thumbnail((caja_w, max(10, caja_h - alto_anio)), Image.LANCZOS)
+    lienzo = Image.new("RGBA", (caja_w, logo.height + alto_anio), (0, 0, 0, 0))
+    lienzo.paste(logo, ((caja_w - logo.width) // 2, 0), logo)
+    if anio:
+        d = ImageDraw.Draw(lienzo)
+        d.text((caja_w // 2, logo.height + alto_anio // 2), str(anio), font=fuente, anchor="mm", fill=(255, 255, 255, 255),
+               stroke_width=borde, stroke_fill=(0, 0, 0, 255))
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    lienzo.save(destino)
+    return destino
+
+
 # ------------------------------------------------------------------- montaje ---
 POS_LOGO = {("superior", "derecha"): "W-w-{m}:{m}", ("superior", "izquierda"): "{m}:{m}",
             ("inferior", "derecha"): "W-w-{m}:H-h-{m}", ("inferior", "izquierda"): "{m}:H-h-{m}"}
+
+
+def _alto_imagen(ruta: str) -> int:
+    from PIL import Image
+    with Image.open(ruta) as im:
+        return im.height
 
 
 def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict:
@@ -365,10 +409,13 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
             continue
         cw, ch = int(v["ancho"] * lay["caja_ancho_relativo"]), int(v["alto"] * lay["caja_alto_relativo"])
         t0, t1 = t["t0"], t["t0"] + t["dur"]
+        if lay.get("anio") and e["juego"].get("anio"):
+            ruta = str(logo_con_anio(ruta, e["juego"]["anio"], tmp / f"logo_{e['indice']:02d}.png", aj))
+            ch = _alto_imagen(ruta)  # la imagen ya viene al tamaño de la caja (ancho) y con el año debajo
         entradas += ["-loop", "1", "-framerate", str(v["fps"]), "-t", f"{total}", "-i", ruta]
         cadena.append(f"[{n_in}:v]scale={cw}:{ch}:force_original_aspect_ratio=decrease,format=rgba,"
                       f"fade=t=in:st={t0}:d={lay['aparicion_s']}:alpha=1[lj{n_in}]")
-        cadena.append(f"[{ultimo}][lj{n_in}]overlay=x=(W-w)/2:y={int(v['alto'] * lay['y_relativa'])}+({ch}-h)/2:"
+        cadena.append(f"[{ultimo}][lj{n_in}]overlay=x=(W-w)/2:y={int(v['alto'] * lay['y_relativa'])}:"
                       f"enable='between(t,{t0},{t1})'[vj{n_in}]")
         ultimo = f"vj{n_in}"
         n_in += 1

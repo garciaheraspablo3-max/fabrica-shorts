@@ -44,7 +44,8 @@ Fuente: workflow `analizar-referencias.yml` (informe en el Release `informes-sis
   (justo bajo el logo). Sin palabra resaltada. Una variante usa mayúsculas de colores (verde/cian).
 - **Audio**: muy alto, **-8,9 LUFS**; efectos de sonido ~0,4 por segundo (la mitad coincide con un corte); voz activa ~28 % del tiempo; música de fondo. Uno de los 9 es solo música.
 - Implementado en `config/canales.yaml` (bloque `ajustes` del canal) y `pipeline/editor.py` (modo `banda`, logo por escena con `JUEGO:`, subtítulos sin resalte).
-- **Pendiente**: pantalla partida del gancho, punch-ins automáticos, voz con el MP3 del usuario (hoy edge-tts), subtítulos a partir del audio del MP3, logo `gta-vice-city-stories-logo.png` (no existe en Drive).
+- El año (2001, 2002…) se escribe bajo cada logo con `layout.logo_juego.anio` (los PNG de Drive no lo llevan).
+- **Pendiente**: pantalla partida del gancho, punch-ins automáticos, voz con el MP3 del usuario (hoy edge-tts), subtítulos a partir del audio del MP3, 
 
 ## Formato del guion GTA (campos nuevos)
 `JUEGO: san-andreas` en cada escena (acepta `sa`, `gta-4`, `4`, `gta-vi`… o el nombre del PNG) pone el logo de ese juego arriba. Cabecera opcional `MUSICA: wii-party-soundtrack.opus`.
