@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import material_prueba
-from pipeline import calidad, fabrica, guion
+from pipeline import calidad, editor, fabrica, guion
 from pipeline.drive import FuenteLocal, arbol
 
 
@@ -98,6 +98,44 @@ class TestPunteaPunta(unittest.TestCase):
     def test_arbol_avisa_de_nombres(self):
         lineas, raros = arbol(FuenteLocal(self.drive))
         self.assertTrue(any("GTA_Comparaciones/recursos" in r for r in raros))  # faltan carpetas en el material de prueba
+
+
+class TestGTA(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        cls.drive = material_prueba.crear_gta(cls.tmp / "drive")
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_juegos_y_alias(self):
+        plan, avisos = guion.construir_plan(material_prueba.GUION_GTA, "gta-comparaciones")
+        juegos = [e["juego"]["logo"] if e["juego"] else None for e in plan["escenas"]]
+        self.assertEqual(juegos, [None, "gta-3-logo.png", "gta-vice-city-logo.png", "gta-san-andreas-logo.png",
+                                  "gta-4-logo.png", "gta-5-logo.png", "gta-6-logo.png"])
+        self.assertEqual(plan["escenas"][3]["juego"]["anio"], 2004)
+        self.assertFalse(any("no es un juego conocido" in a for a in avisos))
+
+    def test_estilo_subtitulos_gta(self):
+        s = {"minusculas": True}
+        self.assertEqual(editor._texto_sub("¿Qué pasa en el océano?", s), "que pasa en el oceano")
+        self.assertEqual(editor._texto_sub("¿Qué pasa?", {}), "¿QUÉ PASA?")  # PvZ no cambia
+
+    def test_short_gta_completo(self):
+        trabajo = self.tmp / "gta"
+        codigo = fabrica.ejecutar_short("gta-comparaciones", "001-avion-gta.txt", trabajo, str(self.drive), "prueba", True, None, False)
+        self.assertEqual(codigo, 0)
+        res = json.loads((trabajo / "calidad.json").read_text())
+        self.assertEqual(res["estado"], "ok", res)
+        montaje = json.loads((trabajo / "montaje.json").read_text())
+        self.assertEqual(montaje["logos_de_juego"], 6)  # un logo por cada escena con JUEGO
+        self.assertTrue(montaje["musica"])             # música elegida de musica-fondo-shorts/
+
+    def test_arbol_gta_sin_carpetas_inesperadas(self):
+        _, raros = arbol(FuenteLocal(self.drive))
+        self.assertFalse(any("GTA_Comparaciones/recursos" in r for r in raros), raros)
 
 
 if __name__ == "__main__":

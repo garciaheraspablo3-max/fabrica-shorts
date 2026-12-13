@@ -4,8 +4,8 @@ Uso:
   python pipeline/guion.py --canal pvz --archivo 001-lanzaguisantes.txt [--local DIR_TIPO_DRIVE] [--trabajo trabajo/001]
   python pipeline/guion.py --canal pvz --archivo 001-lanzaguisantes.txt --texto guion.txt   # leer un .txt ya descargado
 
-Formato aceptado: ver README. Cabecera (ARCHIVO, TEMA, FORMATO, DURACION, LOGO) y escenas
-"[00-04] NOMBRE" con VOZ, TEXTO, CLIP, RECORTE, ALMANAQUE, MEME y SONIDO.
+Formato aceptado: ver README. Cabecera (ARCHIVO, TEMA, FORMATO, DURACION, LOGO, MUSICA) y escenas
+"[00-04] NOMBRE" con VOZ, TEXTO, CLIP, RECORTE, ALMANAQUE, MEME, SONIDO y JUEGO (GTA: logo del juego arriba).
 """
 from __future__ import annotations
 
@@ -20,8 +20,8 @@ if __package__ in (None, ""):
 from pipeline.comun import canal as cfg_canal
 from pipeline.comun import cargar_ajustes, guardar_json, log, normalizar, salir_con_error
 
-CABECERA = {"ARCHIVO", "TEMA", "FORMATO", "DURACION", "LOGO"}
-CAMPOS_ESCENA = {"VOZ", "TEXTO", "CLIP", "RECORTE", "ALMANAQUE", "MEME", "SONIDO"}
+CABECERA = {"ARCHIVO", "TEMA", "FORMATO", "DURACION", "LOGO", "MUSICA"}
+CAMPOS_ESCENA = {"VOZ", "TEXTO", "CLIP", "RECORTE", "ALMANAQUE", "MEME", "SONIDO", "JUEGO"}
 RE_CLAVE = re.compile(r"^\s*([A-Za-zÁÉÍÓÚáéíóú]+)\s*:\s*(.*?)\s*$")
 RE_ESCENA = re.compile(r"^\s*\[\s*(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)\s*\]\s*(.*?)\s*$")
 RE_CLIP = re.compile(r"^(?P<n>.+?)\s+inicio\s*=\s*(?P<i>\d+(?:[.,]\d+)?)\s+fin\s*=\s*(?P<f>\d+(?:[.,]\d+)?)\s*$", re.I)
@@ -48,7 +48,7 @@ def _posicion_logo(aclaracion: str) -> dict:
 def parsear(texto: str) -> tuple[dict, list[str]]:
     """Devuelve (plan, avisos). Lanza ValueError con mensajes claros si el guion no es utilizable."""
     avisos: list[str] = []
-    plan: dict = {"archivo": None, "tema": None, "formato": "9:16", "duracion": None, "logo": None, "escenas": []}
+    plan: dict = {"archivo": None, "tema": None, "formato": "9:16", "duracion": None, "logo": None, "musica": None, "escenas": []}
     escena: dict | None = None
     ultimo_campo: tuple[dict, str] | None = None  # para líneas de continuación de VOZ/TEXTO
     texto = texto.lstrip("﻿")
@@ -62,7 +62,7 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
             if fin <= ini:
                 raise ValueError(f"Línea {n}: la escena [{m.group(1)}-{m.group(2)}] termina antes de empezar.")
             escena = {"indice": len(plan["escenas"]), "inicio": ini, "fin": fin, "nombre": m.group(3) or f"ESCENA{len(plan['escenas'])+1}",
-                      "voz": "", "texto": "", "clip": None, "recorte": None, "almanaque": None, "meme": None, "sonidos": []}
+                      "voz": "", "texto": "", "clip": None, "recorte": None, "almanaque": None, "meme": None, "juego": None, "sonidos": []}
             plan["escenas"].append(escena)
             ultimo_campo = None
             continue
@@ -81,6 +81,8 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
                 if not mm:
                     raise ValueError(f"Línea {n}: DURACION no válida: {valor!r} (ejemplo: 38s)")
                 plan["duracion"] = _num(mm.group(1))
+            elif clave == "MUSICA":
+                plan["musica"] = _limpio_recurso(valor)
             elif clave == "LOGO":
                 paren = RE_PAREN.search(valor)
                 nombre = RE_PAREN.sub("", valor).strip()
@@ -152,6 +154,9 @@ def planificar_sonidos(plan: dict, ajustes: dict) -> None:
         if e["recorte"] or e["almanaque"]:
             sfx.append({"archivo": a["recorte_ficha"][p_i % len(a["recorte_ficha"])], "cuando": "imagen", "volumen": None, "origen": "auto"})
             p_i += 1
+        elif e.get("juego") and a.get("pop_en_logo", False):
+            sfx.append({"archivo": a["recorte_ficha"][p_i % len(a["recorte_ficha"])], "cuando": "logo", "volumen": None, "origen": "auto"})
+            p_i += 1
         if e["zoom"]:
             sfx.append({"archivo": a["zoom"][0], "cuando": "zoom", "volumen": None, "origen": "auto"})
         for s in e["sonidos"]:
@@ -160,9 +165,30 @@ def planificar_sonidos(plan: dict, ajustes: dict) -> None:
         e["sfx"] = sfx
 
 
-def construir_plan(texto: str) -> tuple[dict, list[str]]:
+def resolver_juego(valor: str, juegos: dict) -> dict | None:
+    """JUEGO: san-andreas | sa | gta-6 | 6 | archivo.png -> {"nombre", "logo", "anio"} (None si no se reconoce)."""
+    n = normalizar(valor)
+    for nombre, j in (juegos or {}).items():
+        if n in {nombre, *map(lambda x: normalizar(str(x)), j.get("alias", []))} or n == normalizar(j["logo"]):
+            return {"nombre": nombre, "logo": j["logo"], "anio": j.get("anio")}
+    return None
+
+
+def construir_plan(texto: str, canal: str | None = None) -> tuple[dict, list[str]]:
     plan, avisos = parsear(texto)
-    planificar_sonidos(plan, cargar_ajustes())
+    juegos = cfg_canal(canal).get("juegos", {}) if canal else {}
+    for e in plan["escenas"]:
+        if not e.get("juego"):
+            continue
+        j = resolver_juego(e["juego"], juegos)
+        if j:
+            e["juego"] = j
+        elif e["juego"].lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+            e["juego"] = {"nombre": e["juego"], "logo": e["juego"], "anio": None}
+        else:
+            avisos.append(f"Escena {e['nombre']}: JUEGO {e['juego']!r} no es un juego conocido; se busca un logo con ese nombre.")
+            e["juego"] = {"nombre": e["juego"], "logo": e["juego"], "anio": None}
+    planificar_sonidos(plan, cargar_ajustes(canal))
     return plan, avisos
 
 
@@ -190,7 +216,7 @@ def main(argv=None):
         from pipeline.drive import abrir_fuente
         ruta = leer_guion(a.canal, a.archivo, abrir_fuente(a.local), trabajo)
     try:
-        plan, avisos = construir_plan(ruta.read_text(encoding="utf-8-sig"))
+        plan, avisos = construir_plan(ruta.read_text(encoding="utf-8-sig"), a.canal)
     except ValueError as e:
         salir_con_error(f"Guion no válido ({a.archivo}): {e}")
     plan["canal"] = a.canal

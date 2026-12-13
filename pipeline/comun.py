@@ -19,8 +19,21 @@ def cargar_yaml(nombre: str) -> dict:
         return yaml.safe_load(f)
 
 
-def cargar_ajustes() -> dict:
-    return cargar_yaml("ajustes.yaml")
+def _fusionar(base: dict, extra: dict) -> dict:
+    """Mezcla recursiva: los valores de `extra` sustituyen a los de `base`."""
+    out = dict(base)
+    for k, v in (extra or {}).items():
+        out[k] = _fusionar(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def cargar_ajustes(canal_nombre: str | None = None) -> dict:
+    """Ajustes comunes; si se da un canal, se le aplican encima los de su bloque `ajustes:` en canales.yaml."""
+    aj = cargar_yaml("ajustes.yaml")
+    if canal_nombre:
+        extra = cargar_canales()["canales"].get(canal_nombre, {}).get("ajustes", {})
+        aj = _fusionar(aj, extra)
+    return aj
 
 
 def cargar_canales() -> dict:
