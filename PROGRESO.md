@@ -81,6 +81,15 @@ Faltan 4 recursos y hay un problema de contenido:
   si la voz no cabe en DURACION se acelera toda por igual (hasta +35 %; en el 002 quedó a +20 %) y las escenas con aire
   compensan a las alargadas.
 
+## Voz grabada por el usuario (desde el Short 002)
+
+- Si en el repo existe `voces/<canal>/<ARCHIVO>.mp3` (o .wav/.m4a), el Short usa esa voz en vez de la voz sintética.
+- La voz se transcribe con Whisper (gratis y local, modelo `small`, en GitHub Actions) y se alinea palabra a palabra con el guion: así salen los subtítulos sincronizados y se corta la voz por escenas. Si se reconoce menos del 60 % de las palabras del guion, el Short se para con un error (probablemente el audio no corresponde a ese guion).
+- El vídeo dura lo que dura la voz (más 0,6 s al final). Las horas `t=` del guion (sonidos y memes) se escalan a la nueva duración de cada escena; lo que cae dentro de la intro (primeros 3 s) no se mueve.
+- Sonidos de meme: arrancan saltándose el silencio inicial del archivo, para oírse justo cuando aparece el meme, y suenan 4 dB más fuertes (`audio.ganancia_memes_db`).
+- Con planos más cortos: desplazamientos de cámara cada 1,6 s (antes 2) y, si el plano del segundo zoom dura menos de 2,5 s, el zoom pasa al plano más largo del medio.
+- Voz del Short 002: el MP3 que mandó el usuario por el chat (`guión-1.mp3`), guardado como `voces/pvz/002-lanzaguisantes-nuez.mp3` (el nombre original no se cambia en ningún otro sitio).
+
 <!-- INFORMES -->
 
 #### 2026-12-13 14:23 UTC
