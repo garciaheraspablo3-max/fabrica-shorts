@@ -63,3 +63,42 @@ con su título quemado arriba ("STEAL CAR", "FIGHT"…) y el logo del juego abaj
 
 ## Informes automáticos
 <!-- INFORMES -->
+
+#### 2026-12-13 17:01 UTC
+
+### gta-001-robar-coche: ❌ FALLO (no se sube)
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/gta/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 36 s | ❌ | 37.27 s |
+| Duración entre 33 y 62 s (objetivo del canal) | ✅ | 37.27 s |
+| El audio no está en silencio | ✅ | volumen medio -20.1 dB, máximo -0.7 dB |
+| El audio no satura | ✅ | máximo -0.7 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 88/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 87/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 3 pistas de voz |
+| Subtítulos generados | ✅ | 3 subtítulos |
+
+**Recursos que faltaban (se usó un fallback):**
+- Falta LOGO 'gta-vice-city-logo.png' (escena VICE CITY); se usa el fallback.
+
+**Avisos:**
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+
+- Escenas alargadas porque la voz no cabía: GANCHO 1 (+0.3 s), GANCHO 2 (+0.5 s), GANCHO 3 (+0.4 s)
+
+- Escenas: 9 · duración montada: 37.3 s · voz: edge
+
+No se sube al Release porque falló la calidad.
+
