@@ -67,7 +67,15 @@ jobs:
           ARGS=(pvz --prerelease --guion "$GUION" --motor-voz "$MOTOR" --trabajo "trabajo/pvz" --registrar-progreso)
           if [ -n "$DESDE" ]; then ARGS+=(--desde "$DESDE"); fi
           if [ "$PUBLICAR" != "true" ]; then ARGS+=(--borrador); fi
-          python pipeline/fabrica.py "${ARGS[@]}"
+          mkdir -p trabajo
+          set +e
+          python pipeline/fabrica.py "${ARGS[@]}" 2>&1 | tee trabajo/log-pvz.txt
+          CODIGO=${PIPESTATUS[0]}
+          # el registro (sin secretos) se sube al Release de informes para poder leerlo aunque falle
+          tail -n 150 trabajo/log-pvz.txt > trabajo/log-pvz-final.txt
+          gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
+          gh release upload informes-sistema trabajo/log-pvz-final.txt --clobber || true
+          exit $CODIGO
 
       - name: Informe en el resumen del workflow
         if: always()
