@@ -126,10 +126,35 @@ def construir_capas(plan: dict, tiempos: list[dict], rutas: dict, aj: dict, tota
     capas.append({"tipo": "intro-campo", "archivo": str(RAIZ / it["fondo"]), "t_on": 0.0, "t_off": it["duracion_s"]})
     if recorte:   # la planta de la intro (un único pop al inicio); no se vuelve a dibujar ningún recorte durante el vídeo
         capas.append({"tipo": "intro-recorte", "archivo": recorte, "t_on": it["recorte_desde_s"], "t_off": it["duracion_s"]})
-    memes = [(e["meme"], e["nombre"]) for e in esc if e.get("meme")]
-    for nombre in me["extra"][: me["cuantos_extra"]]:
-        memes.append((nombre, None))
-    for (nombre, de_escena), frac in zip(memes, me["momentos"]):
+    memes = [(e["meme"], e["nombre"], e.get("meme_t")) for e in esc if e.get("meme")]
+    del_guion = {m[0] for m in memes}
+    extras = [x for x in me["extra"] if x not in del_guion][: me["cuantos_extra"]]   # nunca el mismo meme dos veces
+    for nombre in extras:
+        memes.append((nombre, None, None))
+    libres = list(me["momentos"])
+    con_hora = {de for _, de, tt in memes if tt is not None}
+    usadas_extra = set()
+    for nombre, de_escena, t_guion in memes[: len(me["momentos"])]:
+        if t_guion is not None and de_escena:      # hora exacta del guion (t= dentro de la escena)
+            t = next(t for e, t in zip(esc, tiempos) if e["nombre"] == de_escena)
+            ini = round(t["t0"] + t_guion, 2)
+            fin = round(min(ini + me["duracion_s"], total - 0.1), 2)
+            capas.append({"tipo": "meme", "archivo": nombre, "t_on": ini, "t_off": fin, "escena": de_escena, "extra": False, "hora_guion": t_guion})
+            continue
+        # sin hora: si una escena sin meme tiene en el guion un sonido "de meme" (bruh, oh my god...), el meme sale justo con él
+        sin_meme = [(e, t) for e, t in zip(esc, tiempos) if not e.get("meme") and t["t0"] >= it["duracion_s"] and e["nombre"] not in usadas_extra]
+        cand = [(t["t0"] + sx["t"], e["nombre"]) for e, t in reversed(sin_meme) for sx in e["sfx"]
+                if sx.get("ancla") == "t" and sx["archivo"] in me["sonidos"] and sx["t"] <= t["dur"] - 1.0]
+        if cand:
+            ini, de_esc = cand[0]
+            usadas_extra.add(de_esc)
+            ini = round(ini, 2)
+            fin = round(min(ini + me["duracion_s"], total - 0.1), 2)
+            capas.append({"tipo": "meme", "archivo": nombre, "t_on": ini, "t_off": fin, "escena": de_esc, "extra": True})
+            continue
+        # si no, el primer momento libre que no caiga en una escena que ya tiene su meme con hora
+        frac = next((f for f in libres if not any(t["t0"] <= f * total < t["t0"] + t["dur"] for e, t in zip(esc, tiempos) if e["nombre"] in con_hora)), libres[0])
+        libres.remove(frac)
         ini = round(frac * total, 2)
         fin = round(min(ini + me["duracion_s"], total - 0.1), 2)
         # cae dentro de la escena indicada por el guion si es posible

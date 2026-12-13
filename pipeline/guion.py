@@ -149,6 +149,14 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
                 if not m:
                     raise ValueError(f"Línea {n}: TRANSICION desconocida {valor!r}. Opciones: " + ", ".join(camara.TRANSICIONES))
                 escena["transicion"] = m
+            elif clave == "MEME":     # "MEME: archivo.jpg t=5.2" -> el meme aparece a los 5,2 s de la escena
+                v = _limpio_recurso(valor)
+                kv = {k.lower(): x for k, x in RE_CLAVEVALOR.findall(v or "")}
+                escena["meme"] = RE_CLAVEVALOR.split(v)[0].strip() if v else None
+                try:
+                    escena["meme_t"] = _num(kv["t"]) if "t" in kv else None
+                except ValueError:
+                    raise ValueError(f"Línea {n}: MEME con t no numérico: {valor!r}")
             else:
                 escena[clave.lower()] = _limpio_recurso(valor)
             if clave not in ("VOZ", "TEXTO"):
@@ -197,8 +205,12 @@ def construir_plan(texto: str) -> tuple[dict, list[str]]:
 def leer_guion(canal: str, archivo: str, fuente, destino: Path) -> Path:
     c = cfg_canal(canal)
     ruta = fuente.descargar(f"{c['carpeta']}/{c['guiones']}", archivo, destino)
-    if not ruta:
-        salir_con_error(f"No existe el guion {archivo} en {c['carpeta']}/{c['guiones']}.")
+    if not ruta:   # guion que el usuario pasó por el chat: copia literal en el repositorio (guiones/<canal>/)
+        repo = Path(__file__).resolve().parent.parent / "guiones" / canal / archivo
+        if repo.exists():
+            log(f"El guion {archivo} no está en Drive ({c['carpeta']}/{c['guiones']}); se usa la copia del repositorio guiones/{canal}/{archivo}.")
+            return repo
+        salir_con_error(f"No existe el guion {archivo} en {c['carpeta']}/{c['guiones']} ni en guiones/{canal}/ del repositorio.")
     return ruta
 
 
