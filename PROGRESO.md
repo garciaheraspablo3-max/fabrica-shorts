@@ -93,6 +93,40 @@ La música baja poco cuando se habla (`ducking_ratio: 2.5`). Las transiciones va
 ## Informes automáticos
 <!-- INFORMES -->
 
+#### 2026-12-13 20:15 UTC
+
+### gta-001-robar-coche: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/gta/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±2.5 s de 42 s | ✅ | 41.70 s |
+| Duración entre 33 y 62 s (objetivo del canal) | ✅ | 41.70 s |
+| El audio no está en silencio | ✅ | volumen medio -14.9 dB, máximo -0.2 dB |
+| El audio no satura | ✅ | máximo -0.2 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 89/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 107/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 9 pistas de voz |
+| Subtítulos generados | ✅ | 51 subtítulos |
+
+**Avisos:**
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+
+- Escenas: 9 · duración montada: 41.7 s · voz: grabada
+
+Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/gta-001-robar-coche
+
+
 #### 2026-12-13 20:09 UTC
 
 ### gta-001-robar-coche: ✅ OK
