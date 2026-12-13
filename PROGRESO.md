@@ -64,6 +64,132 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-13 14:10 UTC
+
+### pvz-002-lanzaguisantes-nuez: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| La pista de vídeo dura lo mismo que el audio (sin congelarse ni cortarse) | ✅ | vídeo 39.00 s, total 39.00 s |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 39 s | ✅ | 39.00 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ✅ | 39.00 s |
+| El audio no está en silencio | ✅ | volumen medio -16.1 dB, máximo -0.8 dB |
+| El audio no satura | ✅ | máximo -0.8 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 103/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 108/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 86 subtítulos |
+| Ningún tramo usa una pantalla de pausa/menú | ✅ | 5 tramos revisados con OCR |
+| OCR del vídeo final sin 'GAME PAUSED' | ✅ | 0 fotogramas con pausa (revisado cada 0,5 s) |
+| Primer corte a los 8 s | ✅ | primer corte en 8 s |
+| Solo 7 cortes en todo el Short | ✅ | 7 cortes en t=8, 12.317, 16.634, 20.634, 24.634, 31.206, 35.103 s |
+| Solo 2 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás | ✅ | 2 zooms: plano 0 de 3 a 7.95 s hasta x1.5; plano 4 de 0.2 a 3.95 s hasta x1.5 |
+| Cada plano con movimiento distinto del anterior | ✅ | 8 planos sin repetir seguidos |
+| Encuadres alternados (nunca el mismo en planos seguidos) | ✅ | general / acercamiento / lateral alternados |
+| Solo 7 transiciones distintas en todo el Short | ✅ | 7 distintas (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom) en 7 cortes con transición |
+| Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales) | ✅ | ninguna repite en menos de 6 cortes |
+| Desplazamientos de cámara en vez de cortes | ✅ | 2 zooms y 12 desplazamientos (7 lentos; 9 a la izquierda, 3 a la derecha) |
+| Un sonido en cada corte, en su instante | ⚠️ | 7 cortes; sin sonido en planos [1, 2] |
+| Ningún par de sonidos a menos de 0.7 s (salvo el de un meme) | ✅ | 23 sonidos; separación mínima 1.00 s |
+| Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo | ✅ | golpe medido en 23 efectos |
+| Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca) | ✅ | 0 golpes de zoom |
+| La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer | ✅ | entrada a 0.1 s; sin recortes de la planta durante el vídeo |
+| 2 o 3 memes por Short | ✅ | 3 memes: calamardo-tonto.jpg 21.83-24.33 s, calamardo-gigachad.jpg 28.63-31.13 s, bobesponja-fracasado.jpg 36.11-38.61 s |
+| Memes en x=0, y=-550 desde el centro de la pantalla | ✅ | calamardo-tonto.jpg: centro [540, 410] (0, -550), tamaño [688, 519]; calamardo-gigachad.jpg: centro [540, 410] (0, -550), tamaño [521, 519]; bobesponja-fracasado.jpg: centro [540, 410] (0, -550), tamaño [292, 519] |
+| Cada meme dispara su sonido en el mismo instante | ✅ | calamardo-tonto.jpg → windows-xp-critical-error.mp3 a 21.834 s; calamardo-gigachad.jpg → siuuuu-cr7.mp3 a 28.634 s; bobesponja-fracasado.jpg → bruh.mp3 a 36.106 s |
+| Sin texto principal (nada encima del logo) | ✅ | no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro |
+| Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta) | ✅ | subtítulos centrados en y=960 (intro y=1470); título del almanaque en y=None, debajo de la tarjeta |
+| Ningún subtítulo con caja de fondo | ✅ | 2 estilos, todos con solo borde negro (fuente Luckiest Guy) |
+| Cada sonido tiene su hora exacta | ✅ | 23 sonidos con hora |
+| La música de fondo está en la mezcla, desde el segundo 0 hasta el final | ✅ | sí (volumen 0.3) |
+| Los efectos no tapan la voz | ⚠️ | pico efectos -3.7 dB, pico voz -7.1 dB |
+
+**Avisos:**
+- Escena GANCHO: el sonido dun-dun-duuuunnnn.mp3 con t=5.6 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 1: el sonido minecraft-hit.mp3 con t=0.6 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 1: el sonido slap-hard.mp3 con t=4.8 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 2: el sonido thud.mp3 con t=2.5 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena CIERRE: el sonido minecraft-xp.mp3 con t=2.4 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena CIERRE: el sonido iphone-notificacion.mp3 con t=6 no coincide con ningún corte, zoom, desplazamiento o meme.
+- 8 efectos descartados por quedar a menos de 0.7 s de otro: transition-sfx.mp3 a 8.00 s (corte a plano 1 (deslizar-izquierda), en el instante del corte); whoosh-wind-sfx.mp3 a 12.32 s (corte a plano 2 (circulo), en el instante del corte); transition.mp3 a 3.00 s (fin de la intro: aparece el gameplay); whoosh.mp3 a 9.00 s (desplazamiento rápido a la izquierda (plano 1)); transition.mp3 a 13.32 s (desplazamiento rápido a la izquierda (plano 2)); transition-sfx.mp3 a 20.83 s (desplazamiento rápido a la izquierda (plano 4)); whoosh-wind-sfx.mp3 a 27.63 s (desplazamiento rápido a la izquierda (plano 5)); whoosh-wind-sfx.mp3 a 36.10 s (desplazamiento rápido a la izquierda (plano 7))
+
+- Escenas alargadas porque la voz no cabía: DATO 1 (+0.6 s), CIERRE (+0.8 s)
+
+**Planos (8; plano largo inicial y luego un corte cada 1-2 s):**
+
+| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento base | Eventos de cámara (s dentro del plano) | Transición de entrada |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 | 8.00 | GANCHO | `Gameplay Nivel Final.mp4` 139.0–147.4 s | acercamiento | quieta | zoom 3 | — |
+| 1 | 8.00 | 4.32 | DATO 1 | `Gameplay Nivel Día.mp4` 1.0–5.7 s | general | paneo-izq | desplazamiento izq. 1; desplazamiento der. 3 | deslizar-izquierda |
+| 2 | 12.32 | 4.32 | DATO 1 | `Gameplay Nivel Día.mp4` 5.3–10.0 s | lateral | quieta | desplazamiento izq. 1; desplazamiento izq. 3 | circulo |
+| 3 | 16.63 | 4.00 | HUMOR | `Gameplay Nivel Final.mp4` 147.0–151.4 s | acercamiento | paneo | desplazamiento izq. 1; desplazamiento der. 3 | pixelar |
+| 4 | 20.63 | 4.00 | HUMOR | `Gameplay Nivel Final.mp4` 151.0–155.4 s | general | quieta | zoom 0.2; desplazamiento izq. 0.2 | barrido |
+| 5 | 24.63 | 6.57 | DATO 2 | `Gameplay Nivel Día.mp4` 16.0–23.0 s | lateral | paneo-izq | desplazamiento izq. 1; desplazamiento izq. 3; desplazamiento izq. 5 | zoom |
+| 6 | 31.21 | 3.90 | CIERRE | `Gameplay Nivel Piscina2.mp4` 10.0–14.3 s | acercamiento | quieta | desplazamiento der. 1 | deslizar-derecha |
+| 7 | 35.10 | 3.90 | CIERRE | `Gameplay Nivel Piscina2.mp4` 13.9–17.8 s | general | paneo | desplazamiento izq. 1 | disolver |
+
+Transiciones distintas usadas: **7** (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom).
+
+**Capas de imagen (hora exacta en el vídeo):**
+
+| Capa | Archivo | Desde | Hasta | Posición |
+|---|---|---|---|---|
+| intro-campo | campo-2300.png | 0.00 s | 3.00 s |  |
+| intro-recorte | lanzaguisantes.png | 0.10 s | 3.00 s |  |
+| meme | calamardo-tonto.jpg | 21.83 s | 24.33 s | centro [540, 410] = (0, -550) desde el centro; tamaño [688, 519]; esquina sup. izq. [196, 151] |
+| meme | calamardo-gigachad.jpg | 28.63 s | 31.13 s | centro [540, 410] = (0, -550) desde el centro; tamaño [521, 519]; esquina sup. izq. [280, 151] |
+| meme | bobesponja-fracasado.jpg | 36.11 s | 38.61 s | centro [540, 410] = (0, -550) desde el centro; tamaño [292, 519]; esquina sup. izq. [394, 151] |
+
+**Sonidos (23; hora exacta desde el inicio de su escena y del vídeo):**
+
+| Escena | Sonido | t escena | instante de la acción | arranque del archivo | golpe del sonido (s en el archivo, tipo) | Vol. guion | Motivo |
+|---|---|---|---|---|---|---|---|
+| INTRO | pop-sfx.mp3 | 0.10 s | 0.10 s | 0.05 s | 0.05 s (seco) | auto | la planta entra con un pop grande (intro) |
+| GANCHO | vine-boom.mp3 | 3.00 s | 3.00 s | 2.48 s | 0.52 s (whoosh) | 90.0 | hora fijada en el guion (t=3); coincide con zoom |
+| GANCHO | dun-dun-duuuunnnn.mp3 | 5.60 s | 5.60 s | 4.90 s | 0.70 s (whoosh) | 80.0 | hora fijada en el guion (t=5.6); NO coincide con ninguna acción |
+| DATO 1 | minecraft-hit.mp3 | 0.60 s | 8.60 s | 8.48 s | 0.12 s (seco) | 70.0 | hora fijada en el guion (t=0.6); NO coincide con ninguna acción |
+| DATO 1 | whoosh-sfx-2.mp3 | 3.00 s | 11.00 s | 10.99 s | 0.01 s (seco) | auto | desplazamiento rápido a la derecha (plano 1) |
+| DATO 1 | slap-hard.mp3 | 4.80 s | 12.80 s | 12.65 s | 0.15 s (seco) | 70.0 | hora fijada en el guion (t=4.8); NO coincide con ninguna acción |
+| DATO 1 | transition-sfx.mp3 | 7.32 s | 15.32 s | 14.92 s | 0.40 s (seco) | auto | desplazamiento rápido a la izquierda (plano 2) |
+| HUMOR | whoosh.mp3 | 0.00 s | 16.63 s | 16.38 s | 0.25 s (seco) | auto | corte a plano 3 (pixelar), en el instante del corte |
+| HUMOR | whoosh-sfx-2.mp3 | 1.00 s | 17.63 s | 17.62 s | 0.01 s (seco) | auto | desplazamiento rápido a la izquierda (plano 3) |
+| HUMOR | whoosh-wind-sfx.mp3 | 3.00 s | 19.63 s | 19.52 s | 0.11 s (seco) | auto | desplazamiento rápido a la derecha (plano 3) |
+| HUMOR | transition.mp3 | 4.00 s | 20.63 s | 20.34 s | 0.29 s (seco) | auto | corte a plano 4 (barrido), en el instante del corte |
+| HUMOR | windows-xp-critical-error.mp3 | 5.20 s | 21.83 s | 21.83 s | 0.01 s (seco) | 80.0 | hora fijada en el guion (t=5.2); coincide con entrada de meme · sonido meme de calamardo-tonto.jpg |
+| DATO 2 | whoosh.mp3 | 0.00 s | 24.63 s | 24.38 s | 0.25 s (seco) | auto | corte a plano 5 (zoom), en el instante del corte |
+| DATO 2 | whoosh-sfx-2.mp3 | 1.00 s | 25.63 s | 25.62 s | 0.01 s (seco) | auto | desplazamiento rápido a la izquierda (plano 5) |
+| DATO 2 | thud.mp3 | 2.50 s | 27.13 s | 27.10 s | 0.03 s (seco) | 70.0 | hora fijada en el guion (t=2.5); NO coincide con ninguna acción |
+| DATO 2 | siuuuu-cr7.mp3 | 4.00 s | 28.63 s | 28.63 s | 0.01 s (seco) | 80.0 | hora fijada en el guion (t=4); coincide con entrada de meme · sonido meme de calamardo-gigachad.jpg |
+| DATO 2 | transition.mp3 | 5.00 s | 29.63 s | 29.34 s | 0.29 s (seco) | auto | desplazamiento rápido a la izquierda (plano 5) |
+| CIERRE | transition-sfx.mp3 | 0.00 s | 31.21 s | 30.81 s | 0.40 s (seco) | auto | corte a plano 6 (deslizar-derecha), en el instante del corte |
+| CIERRE | whoosh.mp3 | 1.00 s | 32.21 s | 31.96 s | 0.25 s (seco) | auto | desplazamiento rápido a la derecha (plano 6) |
+| CIERRE | minecraft-xp.mp3 | 2.40 s | 33.61 s | 33.10 s | 0.51 s (whoosh) | 70.0 | hora fijada en el guion (t=2.4); NO coincide con ninguna acción |
+| CIERRE | whoosh-sfx-2.mp3 | 3.90 s | 35.10 s | 35.09 s | 0.01 s (seco) | auto | corte a plano 7 (disolver), en el instante del corte |
+| CIERRE | bruh.mp3 | 4.90 s | 36.11 s | 36.11 s | 0.11 s (seco) | 90.0 | hora fijada en el guion (t=4.9); coincide con desplazamiento · sonido meme de bobesponja-fracasado.jpg |
+| CIERRE | iphone-notificacion.mp3 | 6.00 s | 37.21 s | 37.18 s | 0.03 s (seco) | 70.0 | hora fijada en el guion (t=6); NO coincide con ninguna acción |
+
+**Revisión de pausas/menús (OCR) en cada tramo:**
+
+- GANCHO · `Gameplay Nivel Final.mp4` 139.0–147.6 s: sin pausa
+- DATO 1 · `Gameplay Nivel Día.mp4` 1.0–10.2 s: sin pausa
+- HUMOR · `Gameplay Nivel Final.mp4` 147.0–155.6 s: sin pausa
+- DATO 2 · `Gameplay Nivel Día.mp4` 16.0–23.2 s: sin pausa
+- CIERRE · `Gameplay Nivel Piscina2.mp4` 10.0–18.1 s: sin pausa
+
+Mezcla: pico de voz -7.1 dB · pico de efectos tras bajar con la voz -3.7 dB.
+
+- Escenas: 5 · duración montada: 39.0 s · voz: edge
+
+BORRADOR (no publicado en el Release del Short): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-13 13:51 UTC
 
 ### pvz-002-lanzaguisantes-nuez: ❌ FALLO (no se sube)
