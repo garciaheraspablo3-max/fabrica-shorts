@@ -36,17 +36,62 @@ canales:
   gta-comparaciones:
     nombre: GTA Comparaciones
     carpeta: GTA_Comparaciones
-    entrada: entrada        # los 2 vídeos largos (.webm)
+    entrada: entrada        # los vídeos largos de gameplay (.webm)
     guiones: guiones
+    # Carpetas reales de Drive dentro de GTA_Comparaciones/recursos/
     recursos:
-      logo: logo
-      memes: memes
-      sonidos: sonidos
+      logos: logos
+      sonidos: efectos-sonidos
+      musica: musica-fondo-shorts
     campo_a_carpeta:
       CLIP: entrada
-      LOGO: logo
-      MEME: memes
+      LOGO: logos
       SONIDO: sonidos
-    musica_prefijos: [musica, music]
+    # Música de fondo: cualquier archivo de musica-fondo-shorts/ (se elige uno según el guion, o MUSICA: nombre en la cabecera)
+    musica_carpeta: musica
+    musica_prefijos: []
     encuadre_x: 0.5
     prefijo_release: gta
+
+    # JUEGO: en cada escena -> logo (en recursos/logos) y año. Se acepta el nombre largo, el corto o el número.
+    juegos:
+      gta-3:                 {logo: gta-3-logo.png,                 anio: 2001, alias: [gta3, gta-iii, iii, "3"]}
+      vice-city:             {logo: gta-vice-city-logo.png,         anio: 2002, alias: [vc, gta-vice-city]}
+      san-andreas:           {logo: gta-san-andreas-logo.png,       anio: 2004, alias: [sa, gta-san-andreas]}
+      liberty-city-stories:  {logo: gta-liberty-city-stories-logo.png, anio: 2005, alias: [lcs]}
+      vice-city-stories:     {logo: gta-vice-city-stories-logo.png, anio: 2006, alias: [vcs]}
+      gta-4:                 {logo: gta-4-logo.png,                 anio: 2008, alias: [gta4, gta-iv, iv, "4"]}
+      gta-5:                 {logo: gta-5-logo.png,                 anio: 2013, alias: [gta5, gta-v, v, "5"]}
+      gta-6:                 {logo: gta-6-logo.png,                 anio: 2026, alias: [gta6, gta-vi, vi, "6"]}
+
+    # Estilo medido en los 9 Shorts de referencia (ver "Receta de estilo" en PROGRESO.md). Se aplica encima de ajustes.yaml.
+    ajustes:
+      layout:
+        modo: banda                  # banda = gameplay nítido en el centro + el mismo clip desenfocado de fondo | completo = recorte 9:16
+        banda_y_relativa: 0.20       # la banda nítida va de 0.20 a 0.80 de la altura
+        banda_alto_relativo: 0.60
+        desenfoque: 7                # fuerza del fondo difuminado
+        oscurecer_fondo: 0.06
+        logo_juego:                  # logo del juego (JUEGO:) arriba, centrado
+          caja_ancho_relativo: 0.36
+          caja_alto_relativo: 0.19
+          y_relativa: 0.03
+          aparicion_s: 0.12
+      subtitulos:
+        fuente: Lilita One            # gruesa y redondeada, parecida a la de las referencias (la instala el workflow)
+        tamano: 112
+        grosor_borde: 9
+        sombra: 0
+        color_texto: "#FFFFFF"
+        color_borde: "#000000"
+        resalte: false               # no hay palabra activa en amarillo: se ve el bloque entero
+        minusculas: true             # "que pasa", sin tildes ni signos
+        max_palabras: 3
+        max_caracteres: 18
+        posicion_y_relativa: 0.243   # centro del texto, justo bajo el logo
+      audio:
+        lufs: -9                     # los Shorts de referencia están a -8.9 LUFS (mediana)
+        volumen_musica: 0.12
+      duracion:
+        objetivo_min: 33
+        objetivo_max: 62

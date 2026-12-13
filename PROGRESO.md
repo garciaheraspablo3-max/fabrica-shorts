@@ -30,6 +30,25 @@
 - Subtítulos: ASS quemados, 3 palabras como máximo, palabra activa en amarillo, sincronizados con los tiempos de edge-tts (si no los da, se reparten por longitud de palabra).
 - Los scripts se pueden ejecutar por separado; `pipeline/fabrica.py` los encadena y reanuda por etapas (`estado.json`).
 
+## Receta de estilo GTA Comparaciones (medida en 9 Shorts de referencia)
+Fuente: workflow `analizar-referencias.yml` (informe en el Release `informes-sistema`). Valores = medianas.
+- **Duración** 33-62 s (mediana 39 s). Resolución de referencia 720x1280.
+- **Estructura**: gancho de 3-4 s sin logo (frase partida en 3 trozos de 1-3 palabras, un corte por trozo) → una escena por juego en orden cronológico
+  (GTA III 2001, Vice City 2002, San Andreas 2004, [LCS 2005, VCS 2006], IV 2008, V 2013) → **GTA VI siempre al final**, más larga (a menudo 2-4 planos).
+  La misma acción en cada juego. Algunos arrancan con pantalla partida (dos juegos apilados) y a veces hay un fotograma negro breve con el logo de VI.
+- **Ritmo**: plano mediano 3,1 s (0,28 cortes/s); entre 1,5 y 4,8 s según el Short. Hay "punch-ins" (mismo clip a distintos zooms) en las escenas de VI.
+- **Maquetación**: gameplay nítido en banda central (de 0,20 a 0,80 de la altura, casi cuadrada) y el mismo clip recortado 9:16 y desenfocado de fondo.
+  Algunos Shorts usan el clip a pantalla completa.
+- **Logo del juego** (con el año) arriba y centrado, ~0,36 del ancho, de 0,03 a 0,22 de la altura. En el gancho, a veces solo el emblema (VI, V, SA).
+- **Subtítulos**: blanco, muy gruesos y redondeados, borde negro, **minúsculas sin tildes ni signos** ("que pasa"), 1-3 palabras, centrados a ~0,24 de la altura
+  (justo bajo el logo). Sin palabra resaltada. Una variante usa mayúsculas de colores (verde/cian).
+- **Audio**: muy alto, **-8,9 LUFS**; efectos de sonido ~0,4 por segundo (la mitad coincide con un corte); voz activa ~28 % del tiempo; música de fondo. Uno de los 9 es solo música.
+- Implementado en `config/canales.yaml` (bloque `ajustes` del canal) y `pipeline/editor.py` (modo `banda`, logo por escena con `JUEGO:`, subtítulos sin resalte).
+- **Pendiente**: pantalla partida del gancho, punch-ins automáticos, voz con el MP3 del usuario (hoy edge-tts), subtítulos a partir del audio del MP3, logo `gta-vice-city-stories-logo.png` (no existe en Drive).
+
+## Formato del guion GTA (campos nuevos)
+`JUEGO: san-andreas` en cada escena (acepta `sa`, `gta-4`, `4`, `gta-vi`… o el nombre del PNG) pone el logo de ese juego arriba. Cabecera opcional `MUSICA: wii-party-soundtrack.opus`.
+
 ## Qué hago yo a mano
 - Fusionar la Pull Request en `main` (una vez) para poder lanzar los workflows.
 

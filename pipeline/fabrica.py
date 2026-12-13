@@ -66,7 +66,7 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
         guardar_json(estado, trabajo / "estado.json")
 
     def e_guion():
-        plan, avisos = guion.construir_plan(ruta_guion.read_text(encoding="utf-8-sig"))
+        plan, avisos = guion.construir_plan(ruta_guion.read_text(encoding="utf-8-sig"), canal)
         plan["canal"], plan["avisos_guion"] = canal, avisos
         guardar_json(plan, trabajo / "plan.json")
         for a in avisos:
@@ -86,7 +86,7 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
     paso("montaje", lambda: editor.montar(trabajo, salida, canal))
 
     montaje = leer_json(trabajo / "montaje.json")
-    res = calidad.comprobar(salida, plan["duracion"], trabajo, montaje)
+    res = calidad.comprobar(salida, plan["duracion"], trabajo, montaje, canal)
     guardar_json(res, trabajo / "calidad.json")
     titulo = f"{cfg['prefijo_release']}-{slug(plan['archivo'])}"
     md = calidad.a_markdown(res, titulo)

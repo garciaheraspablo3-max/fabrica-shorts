@@ -35,8 +35,8 @@ def _volumen(video: Path) -> tuple[float | None, float | None]:
     return (float(m.group(1)) if m else None, float(x.group(1)) if x else None)
 
 
-def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje: dict | None = None) -> dict:
-    aj = cargar_ajustes()
+def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje: dict | None = None, canal: str | None = None) -> dict:
+    aj = cargar_ajustes(canal)
     V = aj["video"]
     checks: list[dict] = []
 
@@ -63,7 +63,8 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
         tol = aj["duracion"]["tolerancia_s"]
         c(f"Duración dentro de ±{tol:g} s de {duracion_guion:g} s", abs(info["duracion"] - duracion_guion) <= tol,
           f"{info['duracion']:.2f} s")
-    c("Duración entre 30 y 45 s (objetivo del canal)", aj["duracion"]["objetivo_min"] <= info["duracion"] <= aj["duracion"]["objetivo_max"],
+    dmin, dmax = aj["duracion"]["objetivo_min"], aj["duracion"]["objetivo_max"]
+    c(f"Duración entre {dmin:g} y {dmax:g} s (objetivo del canal)", dmin <= info["duracion"] <= dmax,
       f"{info['duracion']:.2f} s", grave=False)
     if a:
         media, maxv = _volumen(video)
@@ -116,7 +117,7 @@ def main(argv=None):
     trabajo = Path(a.trabajo)
     plan = leer_json(trabajo / "plan.json") if (trabajo / "plan.json").exists() else {}
     montaje = leer_json(trabajo / "montaje.json") if (trabajo / "montaje.json").exists() else None
-    res = comprobar(Path(a.video), a.duracion or plan.get("duracion"), trabajo, montaje)
+    res = comprobar(Path(a.video), a.duracion or plan.get("duracion"), trabajo, montaje, plan.get("canal"))
     guardar_json(res, trabajo / "calidad.json")
     md = a_markdown(res, plan.get("archivo", Path(a.video).stem))
     (trabajo / "calidad.md").write_text(md, encoding="utf-8")

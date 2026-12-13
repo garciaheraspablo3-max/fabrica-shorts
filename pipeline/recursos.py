@@ -6,6 +6,7 @@ Escribe trabajo/recursos.json con las rutas locales, los errores y los avisos.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import sys
 from pathlib import Path
 
@@ -13,9 +14,10 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from pipeline.comun import canal as cfg_canal
-from pipeline.comun import guardar_json, leer_json, log
+from pipeline.comun import guardar_json, leer_json, log, normalizar
 
 EXT_IMAGEN = (".png", ".jpg", ".jpeg", ".webp")
+EXT_AUDIO = (".mp3", ".opus", ".ogg", ".wav", ".m4a", ".aac", ".flac")
 
 
 def _rutas_candidatas(c: dict, campo: str) -> list[str]:
@@ -52,6 +54,8 @@ def necesidades(plan: dict) -> list[tuple[str, str, str, str]]:
     if plan.get("logo"):
         out.append(("LOGO", plan["logo"]["archivo"], "cabecera", "error"))
     for e in plan["escenas"]:
+        if e.get("juego"):
+            out.append(("LOGO", e["juego"]["logo"], e["nombre"], "error"))
         if e.get("clip"):
             out.append(("CLIP", e["clip"]["archivo"], e["nombre"], "error"))
         for campo in ("recorte", "almanaque", "meme"):
@@ -83,17 +87,28 @@ def resolver(plan: dict, canal: str, fuente, trabajo: Path) -> dict:
     # música de fondo opcional
     musica = None
     try:
-        sonidos = f"{c['carpeta']}/recursos/{c['recursos']['sonidos']}"
-        for it in fuente.listar(sonidos):
-            if not it["is_dir"] and any(it["name"].lower().startswith(pref) for pref in c.get("musica_prefijos", [])):
-                p = fuente.descargar(sonidos, it["name"], destino)
-                if p:
-                    musica = str(p)
-                    break
+        clave = c.get("musica_carpeta", "sonidos")
+        carpeta = f"{c['carpeta']}/recursos/{c['recursos'][clave]}"
+        prefijos = [x.lower() for x in c.get("musica_prefijos", [])]
+        cand = sorted((it for it in fuente.listar(carpeta)
+                       if not it["is_dir"] and it["name"].lower().endswith(EXT_AUDIO)
+                       and (not prefijos or any(it["name"].lower().startswith(pref) for pref in prefijos))),
+                      key=lambda it: it["name"].lower())
+        elegido = None
+        pedida = plan.get("musica")
+        if pedida:
+            elegido = next((it for it in cand if it["name"] == pedida or normalizar(it["name"]) == normalizar(pedida)), None)
+            if not elegido:
+                avisos.append(f"MUSICA {pedida!r} no está en {carpeta}; se elige otra.")
+        if not elegido and cand:  # sin petición: la primera (PvZ) o una repartida según el guion (GTA, para variar entre Shorts)
+            elegido = cand[int(hashlib.sha1(str(plan.get("archivo")).encode()).hexdigest(), 16) % len(cand)] if "musica_carpeta" in c else cand[0]
+        if elegido:
+            p = fuente.descargar(carpeta, elegido["name"], destino)
+            musica = str(p) if p else None
     except (FileNotFoundError, KeyError):
         pass
     if not musica:
-        avisos.append("No hay música de fondo (archivo que empiece por 'musica' en sonidos/); el Short irá sin ella.")
+        avisos.append("No hay música de fondo (carpeta de música del canal); el Short irá sin ella.")
     res = {"rutas": rutas, "musica": musica, "errores": errores, "avisos": avisos + list(fuente.avisos)}
     guardar_json(res, Path(trabajo) / "recursos.json")
     return res

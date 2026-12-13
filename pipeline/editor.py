@@ -7,8 +7,10 @@ Escribe el MP4 (H.264 + AAC, 1080x1920, 30 fps) y trabajo/montaje.json con tiemp
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import textwrap
+import unicodedata
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -67,6 +69,22 @@ def renderizar_escena(e: dict, tiempo: dict, rutas: dict, ajustes: dict, canal: 
     if sin_clip:
         entradas += ["-f", "lavfi", "-t", f"{dur}", "-i", f"color=c=0x16213e:s={W}x{H}:r={FPS}"]
         filtros.append(f"[0:v]setsar=1,format=yuv420p[b0]")
+    elif ajustes.get("layout", {}).get("modo") == "banda":
+        # gameplay nítido en una banda central + el mismo clip, recortado 9:16 y desenfocado, rellenando todo el fondo
+        lay = ajustes["layout"]
+        ex = canal.get("encuadre_x", 0.5)
+        bh, by = int(H * lay["banda_alto_relativo"]) // 2 * 2, int(H * lay["banda_y_relativa"])
+        pw, ph = max(2, W // 8), max(2, H // 8)
+        entradas += ["-ss", f"{clip['inicio']}", "-i", ruta_clip]
+        filtros.append(f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration={dur + 1},split=2[ca][cb]")
+        filtros.append(
+            f"[ca]crop=w='min(iw\\,ih*9/16)':h='min(ih\\,iw*16/9)':x='(iw-ow)*{ex}':y='(ih-oh)/2',"
+            f"scale={pw}:{ph},boxblur={lay['desenfoque']}:2,scale={W}:{H}:flags=bicubic,"
+            f"eq=brightness=-{lay['oscurecer_fondo']}:saturation=1.1,setsar=1[fondo]")
+        filtros.append(
+            f"[cb]crop=w='min(iw\\,ih*{W}/{bh})':h='min(ih\\,iw*{bh}/{W})':x='(iw-ow)*{ex}':y='(ih-oh)/2',"
+            f"scale={W}:{bh}:flags=lanczos,setsar=1[banda]")
+        filtros.append(f"[fondo][banda]overlay=0:{by}:format=auto,format=yuv420p[b0]")
     else:
         ex = canal.get("encuadre_x", 0.5)
         entradas += ["-ss", f"{clip['inicio']}", "-i", ruta_clip]
@@ -127,6 +145,17 @@ def _limpio(s: str) -> str:
     return s.replace("{", "(").replace("}", ")").replace("\\", "").replace("\n", " ")
 
 
+def _texto_sub(txt: str, s: dict) -> str:
+    """Estilo del texto: GTA = minúsculas, sin tildes ni signos ("¿Qué pasa?" -> "que pasa"); PvZ = MAYÚSCULAS."""
+    txt = _limpio(txt)
+    if not s.get("minusculas"):
+        return txt.upper()
+    t = unicodedata.normalize("NFKD", txt.lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    t = re.sub(r"[^a-z0-9 ]+", "", t.replace("-", " "))
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def trocear(palabras: list[dict], max_pal: int, max_car: int) -> list[list[dict]]:
     bloques, actual = [], []
     for w in palabras:
@@ -153,7 +182,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: Voz,{s['fuente']},{s['tamano']},{_ass_color(s['color_texto'])},{_ass_color(s['color_resalte'])},{_ass_color(s['color_borde'])},&H80000000,-1,0,0,0,100,100,0,0,1,{s['grosor_borde']},3,2,60,60,{s['margen_inferior']},1
+Style: Voz,{s['fuente']},{s['tamano']},{_ass_color(s['color_texto'])},{_ass_color(s['color_resalte'])},{_ass_color(s['color_borde'])},&H80000000,{0 if s.get('minusculas') else -1},0,0,0,100,100,0,0,1,{s['grosor_borde']},{s.get('sombra', 3)},2,60,60,{s['margen_inferior']},1
 Style: Destacado,{s['fuente']},{d['tamano']},{_ass_color(d['color_texto'])},{_ass_color(d['color_texto'])},{_ass_color(d['color_caja'])},{_ass_color(d['color_caja'])},-1,0,0,0,100,100,0,0,3,16,0,8,{d['margen_lateral']},{d['margen_lateral']},{d['margen_superior']},1
 
 [Events]
@@ -162,6 +191,8 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
     lineas, n = [], 0
     por_indice = {e["indice"]: e for e in (voz or {}).get("escenas", [])}
     retraso = aj["voz"]["retraso_inicio_s"]
+    resalte = s.get("resalte", True)
+    pos = f"{{\\an5\\pos({W // 2},{int(H * s['posicion_y_relativa'])})}}" if s.get("posicion_y_relativa") else ""
     for e, t in zip(plan["escenas"], tiempos):
         if e.get("texto", "").strip():
             tx = "\\N".join(textwrap.wrap(_limpio(e["texto"]).upper(), d["max_caracteres"]))
@@ -172,14 +203,22 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
         bloques = trocear(palabras, s["max_palabras"], s["max_caracteres"])
         for b, bloque in enumerate(bloques):
             siguiente_bloque = base + bloques[b + 1][0]["inicio"] if b + 1 < len(bloques) else t["t0"] + t["dur"]
+            if not resalte:  # un solo subtítulo por bloque (como los Shorts de referencia): aparece entero y se queda hasta el siguiente
+                txt = _texto_sub(" ".join(x["texto"] for x in bloque), s)
+                if txt:
+                    ini = base + bloque[0]["inicio"]
+                    fin = min(max(base + bloque[-1]["fin"] + 0.12, ini + 0.3), siguiente_bloque)
+                    lineas.append(f"Dialogue: 1,{_t(ini)},{_t(fin)},Voz,,0,0,0,,{pos}{txt}")
+                    n += 1
+                continue
             for k, w in enumerate(bloque):
                 ini = base + w["inicio"]
                 fin = base + bloque[k + 1]["inicio"] if k + 1 < len(bloque) else min(base + w["fin"] + 0.12, siguiente_bloque)
                 partes = []
                 for j, x in enumerate(bloque):
-                    txt = _limpio(x["texto"]).upper()
+                    txt = _texto_sub(x["texto"], s)
                     partes.append(f"{{\\c{_ass_color(s['color_resalte'])}}}{txt}{{\\c{_ass_color(s['color_texto'])}}}" if j == k else txt)
-                lineas.append(f"Dialogue: 1,{_t(ini)},{_t(fin)},Voz,,0,0,0,,{' '.join(partes)}")
+                lineas.append(f"Dialogue: 1,{_t(ini)},{_t(fin)},Voz,,0,0,0,,{pos}{' '.join(partes)}")
                 n += 1
     return cab + "\n".join(lineas) + "\n", n
 
@@ -202,7 +241,7 @@ def eventos_audio(plan, tiempos, voz, huecos_por_escena, rutas, aj, problemas) -
             if not ruta:
                 continue
             c = s["cuando"]
-            rel = {"transicion": -0.12, "zoom": 0.0, "imagen": t_img, "meme": t_meme, "inicio": 0.3}.get(c, 0.0)
+            rel = {"transicion": -0.12, "zoom": 0.0, "imagen": t_img, "meme": t_meme, "inicio": 0.3, "logo": 0.05}.get(c, 0.0)
             if rel is None:
                 rel = 0.3
             vol = a["volumen_voz"] * s["volumen"] / 100 if s["volumen"] is not None else a["volumen_sfx"]
@@ -269,8 +308,8 @@ POS_LOGO = {("superior", "derecha"): "W-w-{m}:{m}", ("superior", "izquierda"): "
 
 
 def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict:
-    aj = cargar_ajustes()
     plan = leer_json(trabajo / "plan.json")
+    aj = cargar_ajustes(canal_nombre or plan.get("canal"))
     voz = leer_json(trabajo / "voz.json") if (trabajo / "voz.json").exists() else None
     res = leer_json(trabajo / "recursos.json") if (trabajo / "recursos.json").exists() else {"rutas": {}, "errores": [], "avisos": [], "musica": None}
     canal = cfg_canal(canal_nombre or plan.get("canal", "pvz"))
@@ -317,9 +356,26 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
         cadena.append(f"[1:v]scale={int(v['ancho'] * aj['logo']['ancho_relativo'])}:-1,format=rgba[lg]")
         cadena.append(f"[0:v][lg]overlay={pos}[vl]")
         ultimo = "vl"
+    n_in = 2 if ruta_logo else 1
+    lay = aj.get("layout", {}).get("logo_juego")
+    logos_juego = 0
+    for e, t in zip(plan["escenas"], tiempos):  # logo del juego (JUEGO:) arriba y centrado, solo durante su escena
+        ruta = rutas.get(e["juego"]["logo"]) if e.get("juego") and lay else None
+        if not ruta:
+            continue
+        cw, ch = int(v["ancho"] * lay["caja_ancho_relativo"]), int(v["alto"] * lay["caja_alto_relativo"])
+        t0, t1 = t["t0"], t["t0"] + t["dur"]
+        entradas += ["-loop", "1", "-framerate", str(v["fps"]), "-t", f"{total}", "-i", ruta]
+        cadena.append(f"[{n_in}:v]scale={cw}:{ch}:force_original_aspect_ratio=decrease,format=rgba,"
+                      f"fade=t=in:st={t0}:d={lay['aparicion_s']}:alpha=1[lj{n_in}]")
+        cadena.append(f"[{ultimo}][lj{n_in}]overlay=x=(W-w)/2:y={int(v['alto'] * lay['y_relativa'])}+({ch}-h)/2:"
+                      f"enable='between(t,{t0},{t1})'[vj{n_in}]")
+        ultimo = f"vj{n_in}"
+        n_in += 1
+        logos_juego += 1
     cadena.append(f"[{ultimo}]ass=filename={ass}[vf]")
     entradas += ["-i", audio]
-    idx_audio = 2 if ruta_logo else 1
+    idx_audio = n_in
     salida.parent.mkdir(parents=True, exist_ok=True)
     ejecutar(["ffmpeg", "-y", "-v", "error", *entradas, "-filter_complex", ";".join(cadena), "-map", "[vf]", "-map", f"{idx_audio}:a",
               "-r", v["fps"], "-c:v", "libx264", "-preset", v["preset"], "-crf", v["crf"], "-pix_fmt", "yuv420p",
@@ -327,7 +383,7 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
 
     info = {"salida": str(salida), "duracion_montaje": total, "duracion_guion": plan["duracion"],
             "tiempos": tiempos, "subtitulos": n_subs, "escenas_sin_clip": [e["nombre"] for e, x in zip(plan["escenas"], escenas) if x["sin_clip"]],
-            "logo_aplicado": bool(ruta_logo), "efectos_de_sonido": len(efectos), "voces": len(voces),
+            "logo_aplicado": bool(ruta_logo), "logos_de_juego": logos_juego, "efectos_de_sonido": len(efectos), "voces": len(voces),
             "musica": bool(res.get("musica")), "problemas": problemas}
     guardar_json(info, trabajo / "montaje.json")
     log(f"MP4 creado: {salida} ({salida.stat().st_size/1e6:.1f} MB), {len(problemas)} problemas/avisos")

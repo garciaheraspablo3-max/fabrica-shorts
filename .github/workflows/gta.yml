@@ -52,6 +52,13 @@ jobs:
           pip install -r requirements.txt
           ffmpeg -hide_banner -version | head -1
 
+      - name: Instalar la fuente de los subtítulos (Lilita One)
+        run: |
+          mkdir -p ~/.fonts
+          curl -fsSL -o ~/.fonts/LilitaOne-Regular.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/lilitaone/LilitaOne-Regular.ttf"
+          fc-cache -f
+          fc-list | grep -i "Lilita One" || { echo "::error::No se instaló Lilita One (los subtítulos saldrían con otra fuente)"; exit 1; }
+
       - name: Recuperar caché de Drive (no se vuelven a bajar los vídeos largos si no cambiaron)
         uses: actions/cache@v4
         with:
