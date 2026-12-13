@@ -101,10 +101,10 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c(f"Solo {R['cortes_total']} cortes en todo el Short", len(pl) - 1 == R["cortes_total"], f"{len(pl) - 1} cortes en t=" + ", ".join(f"{p['t0']:g}" for p in pl[1:]) + " s", grave=False)
             zs_ = [(p["indice"], z) for p in pl for z in p["zooms"]]
             malos = [p["indice"] for p in pl for z in p["zooms"] if not z.get("sin_vuelta") or z["fin"] < p["dur"] - 0.15 or z["fin"] - z["inicio"] < 1.5]
-            nz_max = 2 + int(aj["ritmo"].get("zooms_extra", 0)) if "ritmo" in aj else 2
+            nz_max = 2 + int(aj["ritmo"].get("zooms_extra", 0)) + int(bool(aj["ritmo"].get("zoom_ultimo_plano"))) if "ritmo" in aj else 2
             c(f"Entre 2 y {nz_max} zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás", 2 <= len(zs_) <= nz_max and not malos and not any(p["movimiento"].startswith("zoom") for p in pl),
               f"{len(zs_)} zooms: " + "; ".join(f"plano {i} de {z['inicio']:g} a {z['fin']:g} s hasta x{z['escala']:g}" for i, z in zs_))
-            rep_m = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["movimiento"] == pl[i - 1]["movimiento"]]
+            rep_m = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["movimiento"] == pl[i - 1]["movimiento"] and not p["zooms"] and not pl[i - 1]["zooms"]]   # un zoom ya es un movimiento distinto
             c("Cada plano con movimiento distinto del anterior", not rep_m, f"repetidos en planos {rep_m}" if rep_m else f"{len(pl)} planos sin repetir seguidos")
             rep_e = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["encuadre"] == pl[i - 1]["encuadre"]]
             c("Encuadres alternados (nunca el mismo en planos seguidos)", not rep_e, f"repetidos en planos {rep_e}" if rep_e else "general / acercamiento / lateral alternados")

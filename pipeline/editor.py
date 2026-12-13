@@ -493,6 +493,13 @@ def mezclar_audio(voz, tiempos, plan, efectos, musica, total: float, aj: dict, s
             ev["ajuste_db"] = float(ajuste_db)
         ms = int(round(ev.get("arranque", ev["inicio"]) * 1000))
         recorte = f"atrim=0:{ev['max']},asetpts=PTS-STARTPTS," if ev.get("max") else ""
+        fd = (a.get("fundido_por_sonido") or {}).get(Path(ev["archivo"]).name)
+        if fd:     # sonido largo: se corta y se apaga poco a poco (fundido de salida)
+            dura, fs = float(fd["dura_s"]), float(fd["fundido_s"])
+            if ev.get("max"):
+                dura = min(dura, float(ev["max"]))
+            recorte = f"atrim=0:{dura},asetpts=PTS-STARTPTS,afade=t=out:st={max(0.0, dura - fs):.3f}:d={fs},"
+            ev["fundido"] = {"dura_s": dura, "fundido_s": fs}
         filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,{recorte}volume={ev['vol']:.3f},adelay={ms}|{ms}[{etiqueta}]")
         idx += 1
         return True

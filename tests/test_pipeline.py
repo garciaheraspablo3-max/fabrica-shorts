@@ -41,9 +41,9 @@ class TestGuion(unittest.TestCase):
         self.assertEqual((P[0]["t0"], P[0]["dur"], P[1]["t0"]), (0, 8, 8))          # plano largo de 0 a 8 s
         self.assertEqual(len(P) - 1, 7)                                               # solo 7 cortes
         self.assertAlmostEqual(sum(p["dur"] for p in P), 39, 2)
-        self.assertTrue(all(a["movimiento"] != b["movimiento"] for a, b in zip(P, P[1:])))
+        self.assertTrue(all(a["movimiento"] != b["movimiento"] or a["zooms"] or b["zooms"] for a, b in zip(P, P[1:])))   # un zoom ya es un movimiento distinto
         zz = [z for p in P for z in p["zooms"]]
-        self.assertTrue(2 <= len(zz) <= 4)                                            # 2 zooms + hasta 2 extra, lentos y sin volver atrás
+        self.assertTrue(2 <= len(zz) <= 5)                                            # 2 zooms + hasta 2 extra + el último plano, lentos y sin volver atrás
         self.assertTrue(all(z["sin_vuelta"] and z["fin"] - z["inicio"] >= 1.5 for z in zz))
         self.assertFalse(any(p["movimiento"].startswith("zoom") for p in P))
         tr = [p["transicion"] for p in P[1:]]

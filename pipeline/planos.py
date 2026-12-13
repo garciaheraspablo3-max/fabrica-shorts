@@ -133,6 +133,10 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
             if q["largo"] or q["dur"] < 2.5 or any(abs(q["indice"] - j) <= 1 for j in i_extra + [i_z2]):
                 continue
             i_extra.append(q["indice"])
+        if r.get("zoom_ultimo_plano") and len(planos) > 1 and not planos[-1]["largo"] and planos[-1]["indice"] != i_z2:
+            i_extra.append(planos[-1]["indice"])     # el último clip: zoom lento hasta una planta en vez de desplazamientos (pedido del usuario)
+        if p["indice"] in i_extra:
+            mov = "quieta"        # sin paneo: solo el zoom, que la cámara no se desplace
         if p["largo"]:      # zoom lento hacia la planta desde que acaba la intro hasta el final del plano
             ini = float(aj["intro"]["duracion_s"])
             zooms.append({"inicio": ini, "fin": round(p["dur"] - 0.05, 2), "escala": 1.5, "centro": {"tipo": "planta"}, "rapido": False,

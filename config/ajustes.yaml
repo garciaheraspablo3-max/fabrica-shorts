@@ -59,6 +59,7 @@ ritmo:
   plano_zoom_2: 4
   zooms_extra: 2             # planos que cambian sus desplazamientos por un zoom lento hasta la planta, muy de cerca y sin volver
   escala_zoom_extra: 2.0
+  zoom_ultimo_plano: true    # el último clip también: zoom lento hasta una planta, sin desplazamientos
   max_golpes: 2
   plano_largo_movimiento: quieta   # el plano largo lleva el zoom lento 1
   plano_largo_eventos: [5.4]        # un zoom suave a mitad del plano largo (tras la intro)
@@ -110,7 +111,8 @@ audio:
   volumen_musica: 0.50      # antes 0.30 (el usuario la pidió más alta); suena desde el segundo 0 hasta el final
   bajar_musica_con_voz: {umbral: 0.05, ratio: 2.0}   # la música ya no se hunde cuando habla la voz
   bajar_efectos_con_voz: {umbral: 0.12, ratio: 2}    # antes 0.015 y 8: con la voz del usuario los efectos casi desaparecían
-  ajuste_por_sonido_db: {dun-dun-duuuunnnn.mp3: -4, siuuuu-cr7.mp3: -2.5}   # pedido del usuario: un poco más bajos
+  fundido_por_sonido: {dun-dun-duuuunnnn.mp3: {dura_s: 2.2, fundido_s: 1.2}}   # muy largo: se corta a 2,2 s apagándose en el último 1,2 s
+  ajuste_por_sonido_db: {dun-dun-duuuunnnn.mp3: -4, siuuuu-cr7.mp3: -4.5}   # pedido del usuario: un poco más bajos
   ganancia_memes_db: 6                               # los sonidos de los memes, algo más fuertes que el resto de efectos
   sonidos_excluidos: [roblox-dead-ohhh.mp3]          # SONIDO del guion que no se usa (pedido por el usuario)
   sfx_max_s: 2.5
