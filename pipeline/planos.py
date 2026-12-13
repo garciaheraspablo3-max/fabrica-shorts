@@ -15,7 +15,7 @@ from pathlib import Path
 from pipeline import camara
 from pipeline.comun import RAIZ
 
-MOV_CON_TRANSICION = ["zoom-salida", "quieta", "paneo", "zoom-entrada"]
+MOV_CON_TRANSICION = ["zoom-lento", "zoom-salida", "quieta", "zoom-entrada", "paneo"]
 MOV_CORTE_SECO = ["zoom-lento", "desliza-der", "zoom-lento", "desliza-izq"]   # sin transición: zoom lento o desplazamiento rápido
 DURACION_CORTE_SECO = 0.034        # un solo fotograma: corte directo
 
@@ -49,74 +49,69 @@ def _onsets(aj: dict) -> list[float]:
 
 
 def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
+    """Solo 'cortes_total' cortes: los de cambio de escena y, hasta llegar a 7, la mitad de los planos más largos.
+    Dentro de cada plano hay eventos de cámara (zoom, golpe de zoom, desplazamiento a izquierda/derecha)."""
     r = aj["ritmo"]
     onsets = _onsets(aj)
-    bordes: list[tuple[float, float, dict, dict]] = []   # (t0, dur, escena, tiempo)
-    for e, t in zip(plan["escenas"], tiempos):
-        ini, fin = t["t0"], t["t0"] + t["dur"]
-        if e["indice"] == 0:
-            primero = min(r["primer_corte_s"], t["dur"])
-            bordes.append((ini, primero, e, t))
-            ini += primero
-        if fin - ini < 0.05:
-            continue
-        sub = _trocear(fin - ini, r["corte_min_s"], r["corte_max_s"])
-        # cortes internos: se ajustan al golpe de audio más cercano si cabe en 1-2 s
-        marcas, acc = [], ini
-        for d in sub[:-1]:
-            acc += d
-            marcas.append(acc)
-        ajust, previo = [], ini
-        for i, m in enumerate(marcas):
-            cand = [o for o in onsets if abs(o - m) <= r["tolerancia_onset_s"]]
-            nuevo = min(cand, key=lambda o: abs(o - m)) if cand else m
-            sig = marcas[i + 1] if i + 1 < len(marcas) else fin
-            if not (r["corte_min_s"] <= nuevo - previo <= r["corte_max_s"] and r["corte_min_s"] <= sig - nuevo <= r["corte_max_s"] + 0.25):
-                nuevo = m
-            ajust.append((round(nuevo, 3), nuevo != m))
-            previo = nuevo
-        pts = [ini] + [a for a, _ in ajust] + [fin]
-        for i, (a, b) in enumerate(zip(pts, pts[1:])):
-            bordes.append((a, round(b - a, 3), e, t))
+    fin_total = tiempos[-1]["t0"] + tiempos[-1]["dur"]
+    cortes = [r["primer_corte_s"]] + [t["t0"] for t in tiempos[1:] if t["t0"] > r["primer_corte_s"] + 0.5]
+    cortes = sorted(set(round(c, 3) for c in cortes))
+    while len(cortes) < r["cortes_total"]:      # parte por la mitad el plano más largo (nunca el plano largo inicial)
+        pts = [0.0] + cortes + [fin_total]
+        i = max(range(1, len(pts) - 1), key=lambda k: pts[k + 1] - pts[k]) if len(pts) > 2 else 0
+        mid = (pts[i] + pts[i + 1]) / 2
+        cand = [o for o in onsets if abs(o - mid) <= r["tolerancia_onset_s"]]
+        cortes.append(round(min(cand, key=lambda o: abs(o - mid)) if cand else mid, 3))
+        cortes.sort()
+    cortes = cortes[: max(r["cortes_total"], len(cortes))]
+    pts = [0.0] + cortes + [round(fin_total, 3)]
     planos = []
-    for i, (t0, dur, e, t) in enumerate(bordes):
-        planos.append({"indice": i, "escena": e["nombre"], "escena_indice": e["indice"], "t0": round(t0, 3), "dur": round(dur, 3),
+    for i, (a_, b_) in enumerate(zip(pts, pts[1:])):
+        e = next(e for e, t in zip(plan["escenas"], tiempos) if t["t0"] - 1e-6 <= a_ < t["t0"] + t["dur"] - 1e-6)
+        t = next(t for t in tiempos if t["indice"] == e["indice"])
+        planos.append({"indice": i, "escena": e["nombre"], "escena_indice": e["indice"], "t0": round(a_, 3), "dur": round(b_ - a_, 3),
                        "t0_escena": t["t0"], "largo": i == 0})
-    # --- movimientos / encuadres / transiciones sin repetir
-    golpes_en = set(r["golpes_en_planos"][: camara.MAX_GOLPES])
-    prev_m, prev_e = None, None
-    k_m = {"t": 0, "s": 0}
-    n_corte = 0
-    orden_t = list(r["transiciones"])               # solo 7 en todo el Short
-    k_t = 0
+    # --- movimiento base / encuadre / transición: sin repetir; una transición distinta en cada corte (las 7)
+    prev_m, prev_e, k_m = None, None, 0
+    orden_t = list(r["transiciones"])
+    ciclo, k_ev, golpes = list(r["eventos_ciclo"]), 0, 0
     for p in planos:
-        if p["indice"] == 0:
-            tr, seco = None, False
-        else:
-            n_corte += 1
-            seco = n_corte % r["corte_seco_cada"] == 0
-            tr = None if seco else orden_t[k_t % len(orden_t)]
-            k_t += 0 if seco else 1
+        p["transicion"] = None if p["indice"] == 0 else orden_t[(p["indice"] - 1) % len(orden_t)]
+        p["corte_seco"] = False
         if p["largo"]:
             mov = r["plano_largo_movimiento"]
-        elif p["indice"] in golpes_en and p["dur"] >= 1.0 and not seco:
-            mov = "golpe"
         else:
-            lista, clave = (MOV_CORTE_SECO, "s") if seco else (MOV_CON_TRANSICION, "t")
-            mov = lista[k_m[clave] % len(lista)]
-            k_m[clave] += 1
+            mov = MOV_CON_TRANSICION[k_m % len(MOV_CON_TRANSICION)]
+            k_m += 1
             while mov == prev_m:
-                mov = lista[k_m[clave] % len(lista)]
-                k_m[clave] += 1
-        enc = camara.ENCUADRES[len([q for q in planos if "encuadre" in q]) % 3]
-        k = 0
-        while enc == prev_e:
-            k += 1
-            enc = camara.ENCUADRES[(len([q for q in planos if "encuadre" in q]) + k) % 3]
-        zooms = []
-        if mov == "golpe":
-            zooms = [{"inicio": 0.12, "fin": min(0.55, p["dur"] - 0.3), "escala": 1.2, "centro": {"tipo": "planta"}, "rapido": True, "implicito": True}]
-        p.update(movimiento=mov, encuadre=enc, transicion=tr, corte_seco=seco, zooms=zooms)
+                mov = MOV_CON_TRANSICION[k_m % len(MOV_CON_TRANSICION)]
+                k_m += 1
+        enc = camara.ENCUADRES[p["indice"] % 3]
+        if enc == prev_e:
+            enc = camara.ENCUADRES[(p["indice"] + 1) % 3]
+        # eventos de cámara dentro del plano
+        tiempos_ev = r["plano_largo_eventos"] if p["largo"] else []
+        if not p["largo"]:
+            x = r["eventos_primero_s"]
+            while x <= p["dur"] - 1.0:
+                tiempos_ev.append(round(x, 2))
+                x += r["eventos_cada_s"]
+        zooms, slides = [], []
+        for x in tiempos_ev:
+            tipo = "zoom" if p["largo"] else ciclo[k_ev % len(ciclo)]
+            k_ev += 0 if p["largo"] else 1
+            if tipo == "golpe":
+                if golpes >= r["max_golpes"]:
+                    tipo = "zoom"
+                else:
+                    golpes += 1
+            if tipo == "golpe":
+                zooms.append({"inicio": x, "fin": round(x + 0.4, 2), "escala": 1.2, "centro": {"tipo": "planta"}, "rapido": True, "implicito": True, "tipo": "golpe"})
+            elif tipo == "zoom":
+                zooms.append({"inicio": x, "fin": round(x + 0.9, 2), "escala": 1.15, "centro": {"tipo": "planta"}, "rapido": False, "implicito": True, "tipo": "zoom"})
+            else:
+                slides.append({"inicio": x, "dir": tipo.split("-")[1], "tipo": tipo})
+        p.update(movimiento=mov, encuadre=enc, zooms=zooms, slides=slides)
         prev_m, prev_e = mov, enc
     return planos
 
@@ -129,21 +124,8 @@ def construir_capas(plan: dict, tiempos: list[dict], rutas: dict, aj: dict, tota
     recorte = next((e["recorte"] for e in esc if e.get("recorte")), None) or plan.get("intro_recorte")
     almanaque = next((e["almanaque"] for e in esc if e.get("almanaque")), None) or plan.get("intro_almanaque")
     capas.append({"tipo": "intro-campo", "archivo": str(RAIZ / it["fondo"]), "t_on": 0.0, "t_off": it["duracion_s"]})
-    if almanaque:
-        capas.append({"tipo": "intro-almanaque", "archivo": almanaque, "t_on": 0.0, "t_off": it["almanaque_hasta_s"]})
-    if recorte:
+    if recorte:   # la planta de la intro (un único pop al inicio); no se vuelve a dibujar ningún recorte durante el vídeo
         capas.append({"tipo": "intro-recorte", "archivo": recorte, "t_on": it["recorte_desde_s"], "t_off": it["duracion_s"]})
-    lado = 1
-    for e, t in zip(esc, tiempos):
-        fin_escena = t["t0"] + t["dur"]
-        for campo in ("recorte", "almanaque"):
-            if e.get(campo):
-                ini = t["t0"] + 0.5
-                if ini < it["duracion_s"]:
-                    continue   # en la intro la planta ya entra con su propio pop (1,5 s): no se duplica
-                capas.append({"tipo": "recorte", "archivo": e[campo], "t_on": round(ini, 3), "t_off": round(min(ini + rp["duracion_max_s"], fin_escena - 0.05), 3),
-                              "lado": lado, "escena": e["nombre"]})
-                lado = -lado
     memes = [(e["meme"], e["nombre"]) for e in esc if e.get("meme")]
     for nombre in me["extra"][: me["cuantos_extra"]]:
         memes.append((nombre, None))
@@ -168,10 +150,11 @@ def construir_capas(plan: dict, tiempos: list[dict], rutas: dict, aj: dict, tota
 
 
 def sfx_automaticos(planos: list[dict], capas: list[dict], aj: dict, total: float) -> list[dict]:
-    """Efectos con hora exacta: cada corte, cada golpe de zoom, la intro, la entrada de planta y de memes."""
+    """Candidatos a efecto con el instante de la acción y una prioridad (menor = más importante). El editor los alinea con el
+    'golpe' real de cada sonido y descarta los que quedarían demasiado juntos a otro."""
     a = aj["audio"]
     ev = []
-    nt = npop = 0
+    nt = 0
 
     def trans():
         nonlocal nt
@@ -179,26 +162,24 @@ def sfx_automaticos(planos: list[dict], capas: list[dict], aj: dict, total: floa
         nt += 1
         return f
 
-    ev.append({"archivo": trans(), "t": 0.0, "motivo": "aparece el almanaque (inicio de la intro)", "escena": "INTRO"})
     for c in capas:
         if c["tipo"] == "intro-recorte":
-            ev.append({"archivo": a["recorte_ficha"][0], "t": c["t_on"], "motivo": "el recorte de la planta entra con un pop (intro)", "escena": "INTRO"})
+            ev.append({"archivo": a["recorte_ficha"][0], "t": c["t_on"], "prio": 1, "tipo": "pop", "motivo": "la planta entra con un pop grande (intro)", "escena": "INTRO"})
         if c["tipo"] == "intro-campo":
-            ev.append({"archivo": trans(), "t": round(c["t_off"] - 0.05, 3), "motivo": "fin de la intro: aparece el gameplay", "escena": "INTRO"})
-        if c["tipo"] == "recorte":
-            npop += 1
-            ev.append({"archivo": a["recorte_ficha"][npop % len(a["recorte_ficha"])], "t": c["t_on"], "motivo": f"entrada con pop de {c['archivo']}", "escena": c["escena"]})
+            ev.append({"archivo": trans(), "t": round(c["t_off"], 3), "prio": 3, "tipo": "whoosh", "motivo": "fin de la intro: aparece el gameplay", "escena": "INTRO"})
     for p in planos:
         if p["indice"] > 0:
-            nombre = p["transicion"] or "corte directo"
-            ev.append({"archivo": trans(), "t": round(p["t0"] - 0.05, 3), "motivo": f"corte a plano {p['indice']} ({nombre}), justo en el instante del corte", "escena": p["escena"]})
+            ev.append({"archivo": trans(), "t": round(p["t0"], 3), "prio": 2, "tipo": "whoosh", "motivo": f"corte a plano {p['indice']} ({p['transicion']}), en el instante del corte", "escena": p["escena"]})
         for z in p["zooms"]:
-            ev.append({"archivo": a["zoom"][0], "t": round(p["t0"] + z["inicio"], 3), "motivo": f"golpe de zoom del plano {p['indice']}", "escena": p["escena"]})
+            if z.get("tipo") == "golpe":
+                ev.append({"archivo": a["zoom"][0], "t": round(p["t0"] + z["inicio"], 3), "prio": 3, "tipo": "golpe", "motivo": f"golpe de zoom del plano {p['indice']}", "escena": p["escena"]})
+        for sl in p["slides"]:
+            ev.append({"archivo": trans(), "t": round(p["t0"] + sl["inicio"], 3), "prio": 4, "tipo": "whoosh", "motivo": f"desplazamiento rápido a la {'izquierda' if sl['dir'] == 'izq' else 'derecha'} (plano {p['indice']})", "escena": p["escena"]})
     return ev
 
 
 def rellenar_huecos(horas: list[float], aj: dict, total: float) -> list[dict]:
-    """Si pasan más de hueco_sonido_max_s sin ningún sonido, añade uno de relleno en mitad del hueco."""
+    """Si pasan más de hueco_sonido_max_s sin ningún sonido, añade uno de relleno en mitad del hueco (zoom suave o similar)."""
     mx = aj["ritmo"]["hueco_sonido_max_s"]
     rell, i = [], 0
     pts = sorted(set(horas) | {0.0, total})
@@ -212,7 +193,7 @@ def rellenar_huecos(horas: list[float], aj: dict, total: float) -> list[dict]:
                 for j in range(1, n + 1):
                     t = round(a + (b - a) * j / (n + 1), 3)
                     rell.append({"archivo": aj["audio"]["relleno"][i % len(aj["audio"]["relleno"])], "t": t,
-                                 "motivo": f"relleno: habría {b - a:.1f} s sin ningún sonido", "escena": "—"})
+                                 "prio": 9, "tipo": "pop", "motivo": f"relleno: habría {b - a:.1f} s sin ningún sonido", "escena": "—"})
                     i += 1
                     pts.append(t)
                 cambio = True

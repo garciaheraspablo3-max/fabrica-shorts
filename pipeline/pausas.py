@@ -21,11 +21,11 @@ if __package__ in (None, ""):
 from pipeline.comun import ejecutar, log
 from pipeline.inspeccion import inspeccionar
 
-PALABRAS = re.compile(r"game\s*pau|paused|pause|back\s*to\s*game|resume|main\s*menu|restart\s*level|reanudar|pausa|volver\s*al\s*juego", re.I)
+PALABRAS = re.compile(r"game\s*pau|paused|pause|back\s*to\s*game|resume|main\s*menu|restart\s*level|reanudar|pausa|volver\s*al\s*juego|music\s*vol|s[o0]un[dp]\s*fx|difficult|dificultad|langua|opciones|options", re.I)   # incluye el menú de opciones (Language / Music Volume / Sound FX / Difficulty)
 
 
-def _ocr(png: Path) -> str:
-    r = subprocess.run(["tesseract", str(png), "stdout", "--psm", "6", "-l", "eng"], capture_output=True, text=True)
+def _ocr(png: Path, psm: int = 6) -> str:
+    r = subprocess.run(["tesseract", str(png), "stdout", "--psm", str(psm), "-l", "eng"], capture_output=True, text=True)
     return (r.stdout or "").strip()
 
 
@@ -35,17 +35,51 @@ def comprobar_disponible():
 
 
 def muestrear(video: Path, inicio: float, fin: float, paso: float = 0.5) -> list[dict]:
-    """Devuelve [{'t': s, 'pausa': bool, 'texto': str}] para cada fotograma muestreado entre inicio y fin."""
+    """Devuelve [{'t': s, 'pausa': bool, 'texto': str}] para cada fotograma muestreado entre inicio y fin.
+    Dos lecturas por fotograma: zona central con contraste (cuadro de pausa) y fotograma completo (menús a un lado)."""
     comprobar_disponible()
     out = []
     with tempfile.TemporaryDirectory() as tmp:
-        ejecutar(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(inicio, 0):.2f}", "-t", f"{max(fin - inicio, paso):.2f}", "-i", video,
-                  "-vf", f"fps=1/{paso},scale=1280:-2,crop=iw*0.7:ih*0.6:iw*0.15:ih*0.2,eq=contrast=1.4,format=gray",
-                  f"{tmp}/f_%05d.png"])
-        for i, f in enumerate(sorted(Path(tmp).glob("f_*.png"))):
-            txt = _ocr(f)
-            out.append({"t": round(inicio + i * paso, 2), "pausa": bool(PALABRAS.search(txt)), "texto": txt[:60].replace("\n", " ")})
+        d1, d2 = Path(tmp) / "c", Path(tmp) / "f"
+        d1.mkdir(); d2.mkdir()
+        t = f"{max(fin - inicio, paso):.2f}"
+        ejecutar(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(inicio, 0):.2f}", "-t", t, "-i", video,
+                  "-vf", f"fps=1/{paso},scale=1280:-2,crop=iw*0.7:ih*0.6:iw*0.15:ih*0.2,eq=contrast=1.4,format=gray", f"{d1}/f_%05d.png"])
+        ejecutar(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(inicio, 0):.2f}", "-t", t, "-i", video,
+                  "-vf", f"fps=1/{paso},scale=1280:-2,format=gray", f"{d2}/f_%05d.png"])
+        for i, (f1, f2) in enumerate(zip(sorted(d1.glob("f_*.png")), sorted(d2.glob("f_*.png")))):
+            txt = _ocr(f1)
+            hit = bool(PALABRAS.search(txt))
+            if not hit:
+                txt2 = _ocr(f2, 11)
+                if PALABRAS.search(txt2):
+                    hit, txt = True, txt2
+            out.append({"t": round(inicio + i * paso, 2), "pausa": hit, "texto": txt[:60].replace("\n", " ")})
     return out
+
+
+def segmentos_limpios(video: Path, minimo: float = 1.5, margen: float = 0.6) -> list[list[float]]:
+    """Trozos del vídeo sin ninguna pantalla de pausa/menú (con margen), de al menos 'minimo' segundos."""
+    dur = inspeccionar(video)["duracion"]
+    flagged = sorted(m["t"] for m in muestrear(video, 0, dur, 0.5) if m["pausa"])
+    malos, ini = [], None
+    for t in flagged:     # agrupa fotogramas marcados contiguos
+        if ini is None:
+            ini = fin = t
+        elif t - fin <= 1.0:
+            fin = t
+        else:
+            malos.append((ini, fin)); ini = fin = t
+    if ini is not None:
+        malos.append((ini, fin))
+    segs, cur = [], 0.0
+    for a, b in malos:
+        if a - margen - cur >= minimo:
+            segs.append([round(cur, 2), round(a - margen, 2)])
+        cur = b + margen + 0.5
+    if dur - cur >= minimo:
+        segs.append([round(cur, 2), round(dur, 2)])
+    return segs
 
 
 def revisar_tramo(video: Path, inicio: float, fin: float) -> list[dict]:

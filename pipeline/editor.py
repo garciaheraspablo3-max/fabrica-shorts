@@ -73,6 +73,22 @@ def geometria(encuadre: str, aw: int, ah: int, planta: dict | None, ex: float, W
     return f, centro
 
 
+def inicio_fuente(ci: dict, desplazamiento: float, largo: float) -> float:
+    """Segundo del clip donde empieza un plano. Sin pausas: continuo desde el inicio de la escena. Si el clip tenía pantallas de
+    pausa/menú, solo se usan sus trozos limpios (ci['segmentos']), repartidos entre los planos."""
+    segs = ci.get("segmentos")
+    if not segs:
+        return round(ci["inicio"] + desplazamiento, 3)
+    total = sum(b - a for a, b in segs)
+    pos = desplazamiento % total
+    for a, b in segs:
+        if pos <= b - a + 1e-9:
+            ini = a + pos
+            return round(max(a, min(ini, b - largo)), 3)
+        pos -= b - a
+    return round(segs[0][0], 3)
+
+
 def renderizar_plano(p: dict, e: dict, ci: dict, rutas: dict, ajustes: dict, canal: dict, destino: Path, problemas: list) -> dict:
     """Un plano = un trozo continuo del clip de la escena, con su encuadre y su movimiento de cámara. Sin superposiciones (van al final)."""
     W, H, FPS = ajustes["video"]["ancho"], ajustes["video"]["alto"], ajustes["video"]["fps"]
@@ -91,11 +107,11 @@ def renderizar_plano(p: dict, e: dict, ci: dict, rutas: dict, ajustes: dict, can
     else:
         aw, ah, ax, ay = ci["area"]
         area = ci["area"]
-        inicio = round(ci["inicio"] + (p["t0"] - p["t0_escena"]), 3)
+        inicio = inicio_fuente(ci, p["t0"] - p["t0_escena"], largo + 0.5)
         entradas += ["-ss", f"{inicio}", "-t", f"{largo + 0.5:.3f}", "-i", ruta_clip]
         geo, centro_planta = geometria(p["encuadre"], aw, ah, ci.get("planta"), canal.get("encuadre_x", 0.5), W, H)
         filtros.append(f"[0:v]fps={FPS},tpad=stop_mode=clone:stop_duration={largo + 1},crop={aw}:{ah}:{ax}:{ay},{geo}[base]")
-    cam = camara.filtro_camara(largo, p["movimiento"], p["zooms"], centro_planta, FPS, W, H)
+    cam = camara.filtro_camara(largo, p["movimiento"], p["zooms"], centro_planta, FPS, W, H, slides=p.get("slides"))
     filtros.append(f"[base]{cam}[cam]" if cam else "[base]null[cam]")
     filtros.append("[cam]format=yuv420p[v]")
     salida = destino / f"plano_{p['indice']:02d}.mp4"
@@ -131,17 +147,13 @@ def capa_filtro(k: int, c: dict, aj: dict, ruta: str, W: int, H: int, fps: int) 
                 f"overlay=0:0:enable='between(t,{t_on},{t_off})':eof_action=pass")
     iw, ih = _tam(ruta)
     esc_exit = "1"
-    if tipo == "intro-almanaque":
-        bw = it["almanaque_ancho"]; bh = bw * ih / iw
-        s = "1"      # la tarjeta aparece quieta: el único pop de la intro es el de la planta
-        cx, cy, fy, offx = W / 2, it["almanaque_centro_y"], "0", "0"
-    elif tipo == "intro-recorte":
+    if tipo == "intro-recorte":
         bh = it["recorte_alto"]; bw = bh * iw / ih
         e0, e1, e2 = it["pop_escala"]
         d, d1 = it["pop_s"], it.get("pop_subida_s", it["pop_s"] * 0.4)
         s = f"if(lt({u},{d1:.3f}),{e0}+({e1}-{e0})*{u}/{d1:.3f},if(lt({u},{d}),{e1}-({e1}-{e2})*({u}-{d1:.3f})/{d - d1:.3f},{e2}))"
         cx, cy = W / 2, it["recorte_centro_y"]
-        fy = f"{it['flotar_px']}*sin(2*PI*{u}/{it['flotar_periodo_s']})"
+        fy = f"if(gt({u},{d}),{it['flotar_px']}*sin(2*PI*({u}-{d})/{it['flotar_periodo_s']}),0)"      # flota DESPUÉS del pop, no durante
         offx = "0"
     elif tipo == "recorte":
         bh = rp["alto"]; bw = bh * iw / ih
@@ -218,8 +230,7 @@ def _ajustar(texto: str, tam: int, aj: dict, maximo: float) -> str:
 
 
 def generar_ass(plan: dict, tiempos: list[dict], voz: dict | None, aj: dict, y_titulo: int) -> tuple[str, int, dict]:
-    """Sin cajas de fondo y SIN texto principal (nada encima del logo). Intro (0-3 s): título del almanaque DEBAJO de la tarjeta y
-    subtítulos pequeños bajo la planta, que se revelan con un pop; desde 3 s: subtítulos gruesos con borde negro al 76 % de la altura."""
+    """Sin cajas de fondo y SIN texto principal (nada encima del logo). Intro (0-3 s): subtítulos bajo la planta, que se revelan con un pop; desde 3 s: subtítulos gruesos con borde negro al 76 % de la altura."""
     s, it = aj["subtitulos"], aj["intro"]
     W, H = aj["video"]["ancho"], aj["video"]["alto"]
     fin_intro = it["duracion_s"]
@@ -233,23 +244,21 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
 Style: Voz,{s['fuente']},{s['tamano']},{_ass_color(s['color_texto'])},{_ass_color(s['color_resalte'])},{_ass_color(s['color_borde'])},&H00000000,0,0,0,0,100,100,0,0,1,{s['grosor_borde']},0,5,60,60,0,1
-Style: Intro,{s['fuente']},{it['sub_tamano']},{_ass_color(s['color_texto'])},{_ass_color(s['color_resalte'])},{_ass_color(s['color_borde'])},&H00000000,0,0,0,0,100,100,0,0,1,8,0,5,60,60,0,1
-Style: Titulo,{s['fuente']},130,{_ass_color(s['color_texto'])},{_ass_color(s['color_resalte'])},{_ass_color(s['color_borde'])},&H00000000,0,0,0,0,100,100,2,0,1,10,0,5,40,40,0,1
+Style: Intro,{s['fuente']},{it['sub_tamano']},{_ass_color(s['color_texto'])},{_ass_color(s['color_resalte'])},{_ass_color(s['color_borde'])},&H00000000,0,0,0,0,100,100,0,0,1,10,0,5,60,60,0,1
 
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """
     lineas, n = [], 0
-    lineas.append(f"Dialogue: 1,{_t(0.0)},{_t(it['almanaque_hasta_s'])},Titulo,,0,0,0,,{{\\an5\\pos({W // 2},{y_titulo})}}{it['titulo']}")
     por_indice = {e["indice"]: e for e in (voz or {}).get("escenas", [])}
     retraso = aj["voz"]["retraso_inicio_s"]
-    palabras_intro, palabras_resto, resumen = [], [], {"intro_palabras": 0, "textos": [], "titulo": {"texto": it["titulo"], "x": W // 2, "y": y_titulo}}
+    palabras_intro, palabras_resto, resumen = [], [], {"intro_palabras": 0, "textos": []}
     for e, t in zip(plan["escenas"], tiempos):
         base = t["t0"] + retraso
         for w in por_indice.get(e["indice"], {}).get("palabras", []):
             (palabras_intro if base + w["inicio"] < fin_intro else palabras_resto).append({"texto": w["texto"], "ini": base + w["inicio"], "fin": base + w["fin"], "escena": e["indice"]})
     # --- intro: palabra a palabra (máquina de escribir con pop), franja pequeña bajo la planta
-    bloques = trocear([{"texto": w["texto"], "inicio": w["ini"], "fin": w["fin"]} for w in palabras_intro], 4, 20)
+    bloques = trocear([{"texto": w["texto"], "inicio": w["ini"], "fin": w["fin"]} for w in palabras_intro], 3, 14)
     for b, bloque in enumerate(bloques):
         for k, w in enumerate(bloque):
             ini = w["inicio"]
@@ -286,15 +295,51 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 
 
 # -------------------------------------------------------------------- audio ---
+_GOLPES: dict = {}
+
+
+def analizar_golpe(ruta: str) -> dict:
+    """'Escucha' un efecto (envolvente de volumen cada 10 ms) y dice dónde está su golpe: 'inicio' del ataque y 'pico' (el momento más fuerte).
+    Los efectos que crecen despacio (whoosh) se alinean por el pico; los secos (pop, bruh...) por el ataque."""
+    if ruta in _GOLPES:
+        return _GOLPES[ruta]
+    import subprocess
+    import numpy as np
+    p = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ruta), "-vn", "-ac", "1", "-ar", "16000", "-t", "4", "-f", "f32le", "-"], capture_output=True)
+    y = np.abs(np.frombuffer(p.stdout, np.float32))
+    res = {"ataque": 0.0, "pico": 0.0, "ancla": 0.0, "duracion": len(y) / 16000, "tipo": "seco"}
+    if len(y) > 800:
+        n = len(y) // 160
+        env = y[: n * 160].reshape(n, 160).max(axis=1)
+        env = np.convolve(env, np.ones(3) / 3, mode="same")
+        mx = float(env.max())
+        if mx > 1e-4:
+            ataque = int(np.argmax(env >= 0.3 * mx)) / 100
+            pico = int(np.argmax(env)) / 100
+            lento = pico - ataque > 0.25
+            res.update(ataque=round(ataque, 2), pico=round(pico, 2), tipo="whoosh" if lento else "seco",
+                       ancla=round(min(pico, 0.7) if lento else ataque, 2))
+    _GOLPES[ruta] = res
+    return res
+
+
 def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[list[dict], list[dict]]:
-    """Hora exacta de cada efecto (s del vídeo final) y la acción con la que coincide: SONIDO del guion + automáticos
-    (cada corte, golpes de zoom, intro, entrada de la planta y de memes) + relleno si hay más de 2,5 s sin sonido."""
-    a = aj["audio"]
+    """Cada efecto con (1) el instante de la acción, (2) el 'golpe' del propio sonido medido (se escucha su envolvente) y (3) el arranque del
+    archivo para que su golpe caiga justo en la acción. Dos efectos nunca quedan a menos de separacion_sonidos_s (salvo el de un meme)."""
+    a, r = aj["audio"], aj["ritmo"]
     efectos, avisos = [], []
-    acciones = [("corte", p["t0"]) for p in planos if p["indice"] > 0] + [("golpe de zoom", p["t0"] + z["inicio"]) for p in planos for z in p["zooms"]] \
-        + [(f"entrada de {c['tipo']}", c["t_on"]) for c in capas]
+    acciones = [("corte", p["t0"]) for p in planos if p["indice"] > 0] + [(f"{z.get('tipo', 'zoom')}", p["t0"] + z["inicio"]) for p in planos for z in p["zooms"]] \
+        + [("desplazamiento", p["t0"] + sl["inicio"]) for p in planos for sl in p["slides"]] + [(f"entrada de {c['tipo']}", c["t_on"]) for c in capas]
+
+    def añadir(nombre, ruta, escena, instante, vol, vol_guion, origen, motivo, prio, max_s, meme=None):
+        g = analizar_golpe(ruta)
+        efectos.append({"archivo": ruta, "nombre": nombre, "escena": escena, "inicio": round(instante, 3), "arranque": round(max(0.0, instante - g["ancla"]), 3),
+                        "golpe_en_archivo": g["ancla"], "tipo_golpe": g["tipo"], "t_escena": 0.0, "vol": vol, "volumen_guion": vol_guion, "origen": origen,
+                        "motivo": motivo, "max": max_s, "normalizar": True, "prio": prio, **({"meme": meme} if meme else {})})
+
+    # 1) SONIDO del guion
     for e, t in zip(plan["escenas"], tiempos):
-        imagenes = [c["t_on"] - t["t0"] for c in capas if c.get("escena") == e["nombre"] and c["tipo"] in ("recorte", "meme")]
+        imagenes = [c["t_on"] - t["t0"] for c in capas if c.get("escena") == e["nombre"] and c["tipo"] == "meme"]
         for sx in e["sfx"]:
             ruta = rutas.get(sx["archivo"])
             if not ruta:
@@ -304,21 +349,20 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
                 rel, motivo = 0.3, "justo después del corte de entrada de la escena"
             elif an == "imagen":
                 rel = imagenes[0] if imagenes else 0.5
-                motivo = "coincide con la aparición del recorte/ficha/meme"
+                motivo = "coincide con la aparición del meme" if imagenes else "0,5 s tras el inicio de la escena"
             elif an == "t":
                 rel = sx["t"]
                 cerca = [n for n, x in acciones if abs(t["t0"] + rel - x) <= 0.3]
-                motivo = f"hora fijada en el guion (t={rel:g}); " + (f"coincide con {cerca[0]}" if cerca else "NO coincide con ningún corte, golpe de zoom ni entrada de imagen")
+                motivo = f"hora fijada en el guion (t={rel:g}); " + (f"coincide con {cerca[0]}" if cerca else "NO coincide con ninguna acción")
                 if not cerca:
-                    avisos.append(f"Escena {e['nombre']}: el sonido {sx['archivo']} con t={rel:g} no coincide con ningún corte, golpe de zoom o entrada de imagen.")
+                    avisos.append(f"Escena {e['nombre']}: el sonido {sx['archivo']} con t={rel:g} no coincide con ningún corte, zoom, desplazamiento o meme.")
             else:
                 rel, motivo = max(0.3, t["dur"] - 1.2), "cerca del final de la escena"
             vol = a["volumen_voz"] * sx["volumen"] / 100 * a["escala_sfx_guion"] if sx["volumen"] is not None else a["volumen_sfx"]
-            efectos.append({"archivo": ruta, "nombre": sx["archivo"], "escena": e["nombre"], "inicio": max(0.0, round(t["t0"] + rel, 3)),
-                            "t_escena": round(rel, 3), "vol": vol, "volumen_guion": sx["volumen"], "origen": "guion", "motivo": motivo,
-                            "max": None, "normalizar": True})
-    # --- cada meme dispara su sonido meme en el mismo instante en que aparece (hora exacta, sin desplazarse)
-    memes_sonido, k_m = [], 0
+            añadir(sx["archivo"], ruta, e["nombre"], t["t0"] + rel, vol, sx["volumen"], "guion", motivo, 0, None)
+            efectos[-1]["t_escena"] = round(rel, 3)
+    # 2) sonido meme exacto para cada meme (el del guion si ya lo tiene)
+    k_m = 0
     for c in sorted((c for c in capas if c["tipo"] == "meme"), key=lambda c: c["t_on"]):
         propio = next((o for o in efectos if o["origen"] == "guion" and abs(o["inicio"] - c["t_on"]) < 0.02), None)
         if propio:
@@ -331,28 +375,31 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
         if not ruta:
             avisos.append(f"Falta el sonido meme {nombre!r} para el meme {c['archivo']}.")
             continue
-        efectos.append({"archivo": ruta, "nombre": nombre, "escena": c.get("escena", "extra"), "inicio": round(c["t_on"], 3), "t_escena": 0.0,
-                        "vol": a["volumen_sfx"], "volumen_guion": None, "origen": "auto", "meme": c["archivo"],
-                        "motivo": f"sonido meme: aparece el meme {c['archivo']} (mismo instante)", "max": a["sfx_max_s"], "normalizar": True})
-    auto = sfx_automaticos(planos, capas, aj, total)
-    auto += rellenar_huecos([x["inicio"] for x in efectos] + [x["t"] for x in auto], aj, total)
-    por_escena = {e["nombre"]: t for e, t in zip(plan["escenas"], tiempos)}
-    for x in sorted(auto, key=lambda x: x["t"]):
+        añadir(nombre, ruta, c.get("escena", "extra"), c["t_on"], a["volumen_sfx"], None, "auto", f"sonido meme: aparece el meme {c['archivo']} (su golpe cae en ese instante)", 0, a["sfx_max_s"], meme=c["archivo"])
+    # 3) automáticos por prioridad, descartando los que quedarían demasiado juntos a otro ya colocado
+    sep = r["separacion_sonidos_s"]
+    descartados = []
+    cand = sfx_automaticos(planos, capas, aj, total)
+    for x in sorted(cand, key=lambda x: (x["prio"], x["t"])):
         ruta = rutas.get(x["archivo"])
         if not ruta:
             avisos.append(f"Falta el sonido automático {x['archivo']!r} ({x['motivo']}).")
             continue
-        ini = max(0.0, x["t"])
-        while any(abs(ini - o["inicio"]) < 0.06 for o in efectos):     # dos efectos no arrancan a la vez
-            ini += 0.18
-            x = {**x, "motivo": x["motivo"] + " (desplazado 0,18 s para no solaparse con otro efecto)"}
-        t0 = por_escena.get(x["escena"], {"t0": 0.0})["t0"]
-        efectos.append({"archivo": ruta, "nombre": x["archivo"], "escena": x["escena"], "inicio": round(ini, 3), "t_escena": round(ini - t0, 3),
-                        "vol": a["volumen_sfx"], "volumen_guion": None, "origen": "auto", "motivo": x["motivo"], "max": a["sfx_max_s"], "normalizar": True})
+        if any(abs(x["t"] - o["inicio"]) < sep for o in efectos):
+            descartados.append(f"{x['archivo']} a {x['t']:.2f} s ({x['motivo']})")
+            continue
+        añadir(x["archivo"], ruta, x["escena"], x["t"], a["volumen_sfx"], None, "auto", x["motivo"], x["prio"], a["sfx_max_s"])
+    # 4) relleno si queda un hueco largo
+    for x in rellenar_huecos([o["inicio"] for o in efectos], aj, total):
+        ruta = rutas.get(x["archivo"])
+        if ruta:
+            añadir(x["archivo"], ruta, x["escena"], x["t"], a["volumen_sfx"], None, "auto", x["motivo"], 9, a["sfx_max_s"])
+    por_escena = {e["nombre"]: t for e, t in zip(plan["escenas"], tiempos)}
     for x in efectos:
-        if x.get("meme") and x["t_escena"] == 0.0:
-            x["t_escena"] = round(x["inicio"] - por_escena.get(x["escena"], {"t0": 0.0})["t0"], 3)
+        x["t_escena"] = round(x["inicio"] - por_escena.get(x["escena"], {"t0": 0.0})["t0"], 3)
     efectos.sort(key=lambda x: x["inicio"])
+    if descartados:
+        avisos.append(f"{len(descartados)} efectos descartados por quedar a menos de {sep:g} s de otro: " + "; ".join(descartados[:12]))
     return efectos, avisos
 
 
@@ -380,7 +427,7 @@ def mezclar_audio(voz, tiempos, plan, efectos, musica, total: float, aj: dict, s
             if mm:
                 ev["vol"] = ev["vol"] * 10 ** ((a["pico_sfx_db"] - float(mm.group(1))) / 20)
                 ev["pico_antes_db"] = float(mm.group(1))
-        ms = int(round(ev["inicio"] * 1000))
+        ms = int(round(ev.get("arranque", ev["inicio"]) * 1000))
         recorte = f"atrim=0:{ev['max']},asetpts=PTS-STARTPTS," if ev.get("max") else ""
         filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,{recorte}volume={ev['vol']:.3f},adelay={ms}|{ms}[{etiqueta}]")
         idx += 1
@@ -490,13 +537,7 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
             lh = int(lw * im.height / im.width)
     y_texto = m + lh + 28
 
-    y_titulo = aj["intro"]["almanaque_centro_y"] + 600 + aj["intro"]["titulo_separacion"]   # si no hay tarjeta
-    ruta_alm = rutas.get(plan.get("intro_almanaque") or "")
-    if ruta_alm:
-        iw_, ih_ = _tam(ruta_alm)
-        y_titulo = int(aj["intro"]["almanaque_centro_y"] + aj["intro"]["almanaque_ancho"] * ih_ / iw_ / 2 + aj["intro"]["titulo_separacion"])
-    y_titulo = min(y_titulo, int(H * 0.80))
-    ass_txt, n_subs, ass_info = generar_ass(plan, tiempos, voz, aj, y_titulo)
+    ass_txt, n_subs, ass_info = generar_ass(plan, tiempos, voz, aj, 0)
     ass = tmp / "subtitulos.ass"
     ass.write_text(ass_txt, encoding="utf-8")
 
@@ -507,7 +548,7 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
         elif rutas.get(c["archivo"]):
             capas.append({**c, "archivo": rutas[c["archivo"]]})
         else:
-            problemas.append({"nivel": "error" if c["tipo"] in ("intro-almanaque", "intro-recorte") else "aviso",
+            problemas.append({"nivel": "error" if c["tipo"] == "intro-recorte" else "aviso",
                               "msg": f"Falta la imagen {c['archivo']!r} ({c['tipo']}); no se dibuja."})
     nombres = {v: k for k, v in rutas.items()}
     capas_info = [{**c, "archivo": nombres.get(c["archivo"], Path(c["archivo"]).name)} for c in capas]
@@ -578,13 +619,13 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
             "escenas_sin_clip": sin_clip,
             "escenas_info": esc_info,
             "planos": [{"indice": pl["indice"], "escena": pl["escena"], "t0": pl["t0"], "dur": pl["dur"], "clip": x["clip"], "tramo": x["tramo"],
-                        "area_juego": x["area"], "encuadre": pl["encuadre"], "movimiento": pl["movimiento"], "zooms": pl["zooms"],
+                        "area_juego": x["area"], "encuadre": pl["encuadre"], "movimiento": pl["movimiento"], "zooms": pl["zooms"], "slides": pl["slides"],
                         "centro_planta_lienzo": x["centro_planta"], "transicion_entrada": pl["transicion"], "corte_seco": pl["corte_seco"]} for pl, x in zip(planos, renders)],
             "capas": capas_info,
-            "sonidos": [{k: ef[k] for k in ("escena", "nombre", "t_escena", "inicio", "volumen_guion", "origen", "motivo")} | ({"meme": ef["meme"]} if ef.get("meme") else {}) | {"ganancia": round(ef["vol"], 3)} for ef in efectos],
+            "sonidos": [{k: ef[k] for k in ("escena", "nombre", "t_escena", "inicio", "arranque", "golpe_en_archivo", "tipo_golpe", "volumen_guion", "origen", "motivo")} | ({"meme": ef["meme"]} if ef.get("meme") else {}) | {"ganancia": round(ef["vol"], 3)} for ef in efectos],
             "mezcla": {k: v_ for k, v_ in mezcla.items() if k != "archivo"},
             "pausas": clips.get("pausas", []),
-            "logo_aplicado": bool(ruta_logo), "texto_principal": False, "y_titulo_almanaque": y_titulo,
+            "logo_aplicado": bool(ruta_logo), "texto_principal": False,
             "transiciones_usadas": sorted({p_["transicion"] for p_ in planos if p_["transicion"]}),
             "y_subtitulos": aj["subtitulos"]["y_centro"], "y_subtitulos_intro": aj["intro"]["sub_y"], "fuente": aj["subtitulos"]["fuente"],
             "efectos_de_sonido": len(efectos), "voces": len([1 for e in (voz or {}).get("escenas", []) if e.get("archivo")]),

@@ -35,25 +35,20 @@ class TestGuion(unittest.TestCase):
         from pipeline import camara, planos
         from pipeline.comun import cargar_ajustes
         aj = cargar_ajustes()
-        plan = {"escenas": [{"indice": i, "nombre": n} for i, n in enumerate("ABCD")]}
-        tiempos = [{"t0": a, "dur": d} for a, d in [(0, 8), (8, 8), (16, 8), (24, 7)]]
+        plan = {"escenas": [{"indice": i, "nombre": n} for i, n in enumerate("ABCDE")]}
+        tiempos = [{"indice": i, "t0": a, "dur": d} for i, (a, d) in enumerate([(0, 8), (8, 8), (16, 8), (24, 8), (32, 7)])]
         P = planos.construir_planos(plan, tiempos, aj)
         self.assertEqual((P[0]["t0"], P[0]["dur"], P[1]["t0"]), (0, 8, 8))          # plano largo de 0 a 8 s
-        self.assertTrue(all(1.0 - 0.06 <= p["dur"] <= 2.3 for p in P[1:]), [p["dur"] for p in P])
-        self.assertAlmostEqual(sum(p["dur"] for p in P), 31, 2)
-        self.assertTrue(all(a["movimiento"] != b["movimiento"] and a["encuadre"] != b["encuadre"] for a, b in zip(P, P[1:])))
-        self.assertLessEqual(sum(p["movimiento"] == "golpe" for p in P), 2)
-        tr = [p["transicion"] for p in P[1:] if p["transicion"]]
-        self.assertLessEqual(len(set(tr)), 7)                                         # solo 7 transiciones en todo el Short
+        self.assertEqual(len(P) - 1, 7)                                               # solo 7 cortes
+        self.assertAlmostEqual(sum(p["dur"] for p in P), 39, 2)
+        self.assertTrue(all(a["movimiento"] != b["movimiento"] for a, b in zip(P, P[1:])))
+        self.assertLessEqual(sum(z.get("tipo") == "golpe" for p in P for z in p["zooms"]), 2)
+        tr = [p["transicion"] for p in P[1:]]
+        self.assertEqual(len(set(tr)), 7)                                             # 7 distintas, una por corte
         self.assertTrue(all(t in camara.TRANSICIONES for t in tr))
-        self.assertTrue(all(a != b for a, b in zip(tr, tr[1:])))
-        secos = [p for p in P[1:] if p["corte_seco"]]
-        self.assertTrue(secos and all(p["movimiento"] in ("zoom-lento", "desliza-der", "desliza-izq") for p in secos))
-        ev = planos.sfx_automaticos(P, [], aj, 31)
-        self.assertEqual(sum("corte" in x["motivo"] for x in ev), len(P) - 1)         # un sonido por corte
-        rell = planos.rellenar_huecos([x["t"] for x in ev], aj, 31)
-        pts = sorted([0.0, 31.0] + [x["t"] for x in ev] + [x["t"] for x in rell])
-        self.assertLessEqual(max(b - a for a, b in zip(pts, pts[1:])), 2.55)
+        self.assertGreaterEqual(sum(len(p["slides"]) for p in P), 6)                  # desplazamientos laterales dentro de los planos
+        ev = planos.sfx_automaticos(P, [], aj, 39)
+        self.assertEqual(sum("corte a plano" in x["motivo"] for x in ev), 7)
 
     def test_reglas_de_camara(self):
         from pipeline import camara

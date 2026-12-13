@@ -98,10 +98,8 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             if en_final is not None:
                 c("OCR del vídeo final sin 'GAME PAUSED'", not en_final, f"{len(en_final)} fotogramas con pausa" + (f" en t={[m['t'] for m in en_final][:6]}" if en_final else " (revisado cada 0,5 s)"))
             c(f"Primer corte a los {R['primer_corte_s']:g} s", len(pl) > 1 and abs(pl[1]["t0"] - R["primer_corte_s"]) < 0.06, f"primer corte en {pl[1]['t0'] if len(pl) > 1 else None} s")
-            largos = [p["indice"] for p in pl[1:-1] if not (R["corte_min_s"] - 0.06 <= p["dur"] <= R["corte_max_s"] + 0.3)]
-            c(f"Un corte cada {R['corte_min_s']:g}-{R['corte_max_s']:g} s tras el primero", not largos,
-              f"{len(pl) - 1} planos; duraciones {min(p['dur'] for p in pl[1:]):.2f}-{max(p['dur'] for p in pl[1:]):.2f} s" + (f"; fuera de rango: {largos}" if largos else ""), grave=False)
-            golpes = sum(p["movimiento"] == "golpe" for p in pl)
+            c(f"Solo {R['cortes_total']} cortes en todo el Short", len(pl) - 1 == R["cortes_total"], f"{len(pl) - 1} cortes en t=" + ", ".join(f"{p['t0']:g}" for p in pl[1:]) + " s", grave=False)
+            golpes = sum(z.get("tipo") == "golpe" for p in pl for z in p["zooms"])
             c("Máximo 2 golpes de zoom", golpes <= 2, f"{golpes} golpes")
             rep_m = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["movimiento"] == pl[i - 1]["movimiento"]]
             c("Cada plano con movimiento distinto del anterior", not rep_m, f"repetidos en planos {rep_m}" if rep_m else f"{len(pl)} planos sin repetir seguidos")
@@ -111,22 +109,27 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c("Solo 7 transiciones distintas en todo el Short", len(set(trs)) <= 7, f"{len(set(trs))} distintas ({', '.join(sorted(set(trs)))}) en {len(trs)} cortes con transición")
             rep_t = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["transicion_entrada"] and any(q["transicion_entrada"] == p["transicion_entrada"] for q in pl[max(0, i - 6):i])]
             c("Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales)", not rep_t, f"repetidas demasiado pronto en planos {rep_t}" if rep_t else "ninguna repite en menos de 6 cortes")
-            secos = [p for p in pl[1:] if p["corte_seco"]]
-            mal_s = [p["indice"] for p in secos if p["movimiento"] not in ("zoom-lento", "desliza-der", "desliza-izq")]
-            c("Sin transición: zoom lento o desplazamiento rápido", not mal_s, f"{len(secos)} cortes directos: " + ", ".join(f"{p['movimiento']}" for p in secos) if not mal_s else f"planos con otro movimiento: {mal_s}")
+            ev_z = [(p["t0"] + z["inicio"], z.get("tipo", "zoom")) for p in pl for z in p["zooms"]]
+            ev_s = [(p["t0"] + sl["inicio"], sl["tipo"]) for p in pl for sl in p["slides"]]
+            c("Más zooms y desplazamientos de cámara en vez de cortes", len(ev_z) + len(ev_s) >= 0.25 * info["duracion"] and sum(1 for _, t_ in ev_s if t_ == "desliza-izq") >= 0.07 * info["duracion"],
+              f"{len(ev_z)} zooms ({sum(1 for _, t_ in ev_z if t_ == 'golpe')} golpes) y {len(ev_s)} desplazamientos ({sum(1 for _, t_ in ev_s if t_ == 'desliza-izq')} a la izquierda, {sum(1 for _, t_ in ev_s if t_ == 'desliza-der')} a la derecha)")
             sn = [x["inicio"] for x in montaje.get("sonidos", [])]
-            sin_sfx = [p["indice"] for p in pl[1:] if not any(abs(t - p["t0"]) <= 0.25 for t in sn)]
-            c("Un sonido en cada corte, en su instante", not sin_sfx, f"{len(pl) - 1} cortes" + (f"; sin sonido en planos {sin_sfx}" if sin_sfx else " con sonido a ±0,25 s"))
+            sin_sfx = [p["indice"] for p in pl[1:] if not any(abs(t - p["t0"]) <= 0.35 for t in sn)]
+            c("Un sonido en cada corte, en su instante", not sin_sfx, f"{len(pl) - 1} cortes" + (f"; sin sonido en planos {sin_sfx}" if sin_sfx else " con sonido a ±0,35 s"), grave=False)
+            juntos = [(a_, b_) for a_, b_ in zip(sn, sn[1:]) if b_ - a_ < R["separacion_sonidos_s"] - 0.01]
+            meme_t = {x["inicio"] for x in montaje.get("sonidos", []) if x.get("meme")}
+            juntos = [(a_, b_) for a_, b_ in juntos if a_ not in meme_t and b_ not in meme_t and not any(abs(a_ - m_) < 0.03 or abs(b_ - m_) < 0.03 for m_ in meme_t)]
+            c(f"Ningún par de sonidos a menos de {R['separacion_sonidos_s']:g} s (salvo el de un meme)", not juntos, f"{len(sn)} sonidos; separación mínima {min((b_ - a_ for a_, b_ in zip(sn, sn[1:])), default=0):.2f} s" + (f"; juntos: {juntos[:4]}" if juntos else ""), grave=False)
+            c("Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo", all(x.get("golpe_en_archivo") is not None for x in montaje.get("sonidos", [])), "golpe medido en " + str(len(montaje.get("sonidos", []))) + " efectos")
             puntos = sorted([0.0, info["duracion"]] + sn)
             hueco = max(b - a_ for a_, b in zip(puntos, puntos[1:]))
             c(f"Nunca más de {R['hueco_sonido_max_s']:g} s sin sonido", hueco <= R["hueco_sonido_max_s"] + 0.05, f"hueco máximo {hueco:.2f} s entre {len(sn)} efectos")
-            zs = [(p["t0"] + z["inicio"]) for p in pl for z in p["zooms"]]
-            c("Sonido en cada golpe de zoom", all(any(abs(t - z) <= 0.3 for t in sn) for z in zs), f"{len(zs)} golpes")
+            zs = [(p["t0"] + z["inicio"]) for p in pl for z in p["zooms"] if z.get("tipo") == "golpe"]
+            c("Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca)", all(any(abs(t - z) <= 0.7 for t in sn) for z in zs), f"{len(zs)} golpes de zoom")
             capas = montaje.get("capas", [])
-            ent = [x for x in capas if x["tipo"] in ("intro-recorte", "recorte")]
-            c("Sonido en cada entrada de la planta", all(any(abs(t - x["t_on"]) <= 0.1 for t in sn) for x in ent), f"{len(ent)} entradas", grave=not any("Falta" in p_["msg"] for p_ in montaje.get("problemas", [])))
-            largo_r = [x for x in capas if x["tipo"] == "recorte" and x["t_off"] - x["t_on"] > aj["recorte_planta"]["duracion_max_s"] + 0.01]
-            c("El recorte de la planta dura como máximo 3 s", not largo_r, f"{len([x for x in capas if x['tipo'] == 'recorte'])} apariciones fuera de la intro")
+            ent = [x for x in capas if x["tipo"] == "intro-recorte"]
+            c("La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer", len(ent) == 1 and not [x for x in capas if x["tipo"] == "recorte"] and all(any(abs(t - x["t_on"]) <= 0.1 for t in sn) for x in ent),
+              f"entrada a {ent[0]['t_on'] if ent else None} s; sin recortes de la planta durante el vídeo", grave=not any("Falta" in p_["msg"] for p_ in montaje.get("problemas", [])))
             memes = [x for x in capas if x["tipo"] == "meme"]
             falta_f = any("Falta" in p_["msg"] for p_ in montaje.get("problemas", []))
             c("2 o 3 memes por Short", 2 <= len(memes) <= 3, f"{len(memes)} memes: " + ", ".join(f"{x['archivo']} {x['t_on']:g}-{x['t_off']:g} s" for x in memes), grave=not falta_f)

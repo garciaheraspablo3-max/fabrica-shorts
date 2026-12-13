@@ -24,46 +24,44 @@ voz:
 subtitulos:                  # sin caja de fondo en ningún subtítulo (letra gruesa con borde negro, como las referencias)
   fuente: Luckiest Guy       # assets/LuckiestGuy-Regular.ttf (Google Fonts, licencia Apache 2.0)
   carpeta_fuentes: assets
-  tamano: 135                # +35 % respecto a la versión anterior (100)
+  tamano: 165                # más grandes (antes 135; al principio 100)
   ancho_max_px: 960          # si un bloque no cabe, se reduce solo su tamaño
   color_texto: "#FFFFFF"
   color_resalte: "#FFE600"   # palabra que se está diciendo
   color_borde: "#000000"
   grosor_borde: 12
   max_palabras: 2
-  max_caracteres: 13
+  max_caracteres: 11
   y_centro: 1460             # 76 % de la altura: donde están los subtítulos en las referencias (66-87 %)
 
-intro:                       # primeros 3 s
+intro:                       # primeros 3 s: campo vacío y la planta entra con UN pop grande; después solo flota
   duracion_s: 3.0
   fondo: assets/campo-2300.png
-  titulo: ALMANAQUE
-  titulo_separacion: 90      # el título va DEBAJO de la tarjeta
-  almanaque_hasta_s: 1.5
-  almanaque_ancho: 800
-  almanaque_centro_y: 860
-  recorte_desde_s: 1.5
+  recorte_desde_s: 0.1
   recorte_alto: 760
   recorte_centro_y: 1000
-  pop_escala: [0.5, 1.12, 1.0]  # un único pop: sube de golpe y se asienta
-  pop_subida_s: 0.10
-  pop_s: 0.28
+  pop_escala: [0.3, 1.3, 1.0]   # un único pop grande: sube de golpe y se asienta
+  pop_subida_s: 0.12
+  pop_s: 0.32
   flotar_px: 8
   flotar_periodo_s: 1.5
-  sub_y: 1700                # franja pequeña debajo de la planta
-  sub_tamano: 84               # +35 % (antes 62)
+  sub_y: 1470                # justo debajo de la planta (la planta acaba hacia y=1380)
+  sub_tamano: 125
 
 ritmo:
-  primer_corte_s: 8          # plano largo de 0 a 8 s
-  corte_min_s: 1.0           # después, un corte cada 1-2 s
-  corte_max_s: 2.0
-  golpes_en_planos: [3, 9]   # posiciones (0 = plano largo inicial) con golpe de zoom (máximo 2 por Short)
-  plano_largo_movimiento: paneo     # lento: se mide en el informe
-  transiciones: [deslizar-izquierda, circulo, pixelar, barrido, zoom, deslizar-derecha, disolver]   # solo 7 en todo el Short
-  corte_seco_cada: 2         # cada 2.º corte no lleva transición (corte directo con zoom lento o desplazamiento rápido)
+  primer_corte_s: 8          # plano largo de 0 a 8 s (3 s de intro + gameplay con paneo lento)
+  cortes_total: 7            # solo 7 cortes en todo el Short; el resto del movimiento son zooms y desplazamientos de cámara
+  transiciones: [deslizar-izquierda, circulo, pixelar, barrido, zoom, deslizar-derecha, disolver]   # una distinta en cada uno de los 7 cortes
+  eventos_cada_s: 2.0        # dentro de cada plano: un zoom o desplazamiento de cámara cada ~2 s
+  eventos_primero_s: 1.0
+  eventos_ciclo: [desliza-izq, zoom, desliza-der, desliza-izq, zoom, golpe]
+  max_golpes: 2
+  plano_largo_movimiento: paneo     # lento
+  plano_largo_eventos: [5.4]        # un zoom suave a mitad del plano largo (tras la intro)
   referencia_onsets: config/onsets_referencia.json
   tolerancia_onset_s: 0.3
-  hueco_sonido_max_s: 2.5    # como mínimo un sonido cada 2-3 s
+  hueco_sonido_max_s: 3.0    # como mínimo un sonido cada 2-3 s
+  separacion_sonidos_s: 0.7  # dos efectos nunca más juntos que esto (salvo el sonido de un meme)
 
 recorte_planta:              # cada vez que aparece (fuera de la intro)
   escala_inicial: 0.6

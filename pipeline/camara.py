@@ -184,10 +184,11 @@ def _suave(u):
     return u * u * (3 - 2 * u)
 
 
-def trayectoria(dur: float, movimiento: str, zooms: list[dict], centro_planta: tuple[float, float] | None, fps: int = 30):
+def trayectoria(dur: float, movimiento: str, zooms: list[dict], centro_planta: tuple[float, float] | None, fps: int = 30, slides: list[dict] | None = None):
     """Muestras por fotograma de (zoom, cx, cy) sobre el lienzo 1080x1920 normalizado (0-1)."""
     n = int(round(dur * fps)) + 2
     base_c = centro_planta or (0.5, 0.5)
+    slides = sorted(slides or [], key=lambda x: x["inicio"])
     zs, cxs, cys = [], [], []
     for i in range(n):
         t = i / fps
@@ -207,6 +208,15 @@ def trayectoria(dur: float, movimiento: str, zooms: list[dict], centro_planta: t
             z = _lerp(1.0, 1.16, _suave(u)); cx, cy = base_c
         elif movimiento == "zoom-salida":
             z = _lerp(1.18, 1.0, _suave(u)); cx, cy = base_c
+        if slides:      # desplazamientos laterales rápidos (≈0,5 s) entre un borde y otro, con el plano ya ampliado
+            z = max(z, 1.22)
+            a_, b_ = 0.5 / z, 1 - 0.5 / z
+            cx = b_ if slides[0]["dir"] == "izq" else a_
+            for sl in slides:
+                destino = a_ if sl["dir"] == "izq" else b_
+                origen = b_ if sl["dir"] == "izq" else a_
+                if t >= sl["inicio"]:
+                    cx = _lerp(origen, destino, _suave((t - sl["inicio"]) / 0.5))
         for ev in zooms:
             ini, fin, esc = ev["inicio"], ev["fin"], max(ESCALA_MIN, min(ESCALA_MAX, ev["escala"]))
             ataque, suelta = (0.10, 0.45) if ev.get("rapido") else (0.45, 0.45)
@@ -242,9 +252,9 @@ def expr_lineal(valores: list[float], paso: int = 3) -> str:
     return "+".join(trozos)
 
 
-def filtro_camara(dur: float, movimiento: str, zooms: list[dict], centro_planta, fps: int, ancho: int, alto: int, sobremuestreo: float = 1.5):
+def filtro_camara(dur: float, movimiento: str, zooms: list[dict], centro_planta, fps: int, ancho: int, alto: int, sobremuestreo: float = 1.5, slides: list[dict] | None = None):
     """Devuelve el fragmento de filtro (de [base] a [cam]) o None si la cámara no se mueve."""
-    zs, cxs, cys = trayectoria(dur, movimiento, zooms, centro_planta, fps)
+    zs, cxs, cys = trayectoria(dur, movimiento, zooms, centro_planta, fps, slides)
     if max(zs) - 1.0 < 1e-4 and max(cxs) - min(cxs) < 1e-6:
         return None
     z, cx, cy = expr_lineal(zs, 2), expr_lineal(cxs, 3), expr_lineal(cys, 3)

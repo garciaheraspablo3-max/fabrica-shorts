@@ -41,12 +41,14 @@ def revisar(plan: dict, voz: dict | None, rutas: dict, canal: str, fuente, traba
         log("Sin plantilla de planta (recortes/<TEMA>.png): los zooms se centran en el encuadre.")
 
     out = {"escenas": {}, "pausas": [], "errores": [], "plantilla": nombre_pl if ruta_pl else None}
+    segmentos = None
     for e, t in zip(plan["escenas"], tiempos):
         clip = e.get("clip")
         ruta = rutas.get(clip["archivo"]) if clip else None
         if not ruta:
             continue
         ruta = Path(ruta)
+        segmentos = None
         factor = 0.5 if e.get("movimiento") == "lenta" else 1.0
         largo = round((t["dur"] + t["cola"]) * factor + 0.3, 2)
         ini = clip["inicio"]
@@ -63,16 +65,23 @@ def revisar(plan: dict, voz: dict | None, rutas: dict, canal: str, fuente, traba
                 reg.update(nuevo=[ini, fin], estado=f"pausa detectada en t={[m['t'] for m in mal][:6]}; tramo cambiado a {ini:.0f}-{fin:.0f} s"
                            + ("" if alt.get("planta_visible", True) else " (sin comprobar que se vea la planta)"))
             else:
-                reg["estado"] = (f"pausa detectada (t={[m['t'] for m in mal][:6]}, texto leído {mal[0]['texto']!r}) y NO se encontró otro tramo limpio "
-                                 f"de {largo:.1f} s en el vídeo ({dur_video:.1f} s)")
-                out["errores"].append(f"Escena {e['nombre']}: el tramo de {clip['archivo']} tiene pantalla de pausa y no se encontró otro limpio.")
+                segs = pausas.segmentos_limpios(ruta)
+                if sum(b - a for a, b in segs) >= 3.0:   # no cabe una ventana entera: se usan los trozos limpios y se reparten entre los planos
+                    segmentos = segs
+                    ini = min(segs, key=lambda s_: abs(s_[0] - ini))[0]
+                    reg.update(nuevo=[ini, ini], estado=f"pausa/menú detectado (t={[m['t'] for m in mal][:6]}, texto {mal[0]['texto']!r}); "
+                               f"se descarta y se usan solo los trozos limpios {segs}")
+                else:
+                    reg["estado"] = (f"pausa detectada (t={[m['t'] for m in mal][:6]}, texto leído {mal[0]['texto']!r}) y NO se encontró material limpio "
+                                     f"suficiente en el vídeo ({dur_video:.1f} s)")
+                    out["errores"].append(f"Escena {e['nombre']}: el tramo de {clip['archivo']} tiene pantalla de pausa y no se encontró material limpio.")
         out["pausas"].append(reg)
         area = area_util(ruta, ini)
         pos = None
         if plantillas is not None:
             from pipeline import planta
             pos = planta.localizar(ruta, ini, min(largo, dur_video - ini), plantillas, area)
-        out["escenas"][str(e["indice"])] = {"archivo": clip["archivo"], "inicio": ini, "area": list(area), "planta": pos}
+        out["escenas"][str(e["indice"])] = {"archivo": clip["archivo"], "inicio": ini, "area": list(area), "planta": pos, "segmentos": segmentos}
         log(f"  {e['nombre']}: {clip['archivo']} {ini:.1f}s · {reg['estado']} · área {list(area)} · planta {pos}")
     guardar_json(out, Path(trabajo) / "clips.json")
     return out

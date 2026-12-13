@@ -62,8 +62,6 @@ def necesidades(plan: dict) -> list[tuple[str, str, str, str]]:
             out.append(("SONIDO", s["archivo"], e["nombre"], "error" if s["origen"] == "guion" else "aviso"))
     aj = cargar_ajustes()
     a = aj["audio"]
-    if plan.get("intro_almanaque") and not any(e.get("almanaque") for e in plan["escenas"]):
-        out.append(("ALMANAQUE", plan["intro_almanaque"], "intro", "error"))
     for nombre in aj["memes"]["extra"][: aj["memes"]["cuantos_extra"]]:
         out.append(("MEME", nombre, "meme extra", "aviso"))
     automaticos = a["transiciones"] + a["recorte_ficha"] + a["zoom"] + a["relleno"] + aj["memes"]["sonidos"]
