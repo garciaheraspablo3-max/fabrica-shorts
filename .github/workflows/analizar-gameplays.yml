@@ -1,0 +1,94 @@
+name: GTA - analizar gameplays (para escribir guiones)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ruta:
+        description: "Carpeta de Drive con los gameplays"
+        default: "GTA_Comparaciones/entrada"
+      archivo:
+        description: "Solo este vídeo (vacío = todos los de la carpeta)"
+        default: ""
+      paso:
+        description: "Segundos entre fotogramas (5 = visión general; 1 o 0.5 para afinar un tramo)"
+        default: "5"
+      desde:
+        description: "Empezar en el segundo (0 = inicio)"
+        default: "0"
+      hasta:
+        description: "Terminar en el segundo (0 = final)"
+        default: "0"
+      nombre_informe:
+        description: "Nombre del archivo en el Release (para no pisar análisis anteriores)"
+        default: "analisis-gameplays"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analizar-gameplays
+  cancel-in-progress: false
+
+jobs:
+  analizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -r requirements.txt
+
+      - name: Recuperar caché de Drive (los gameplays pesan 250-300 MB)
+        uses: actions/cache@v4
+        with:
+          path: .cache/drive
+          key: drive-${{ github.run_id }}
+          restore-keys: drive-
+
+      - name: Analizar gameplays
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          RUTA: ${{ inputs.ruta }}
+          ARCHIVO: ${{ inputs.archivo }}
+          PASO: ${{ inputs.paso }}
+          DESDE: ${{ inputs.desde }}
+          HASTA: ${{ inputs.hasta }}
+        run: |
+          python pipeline/analisis_gameplay.py --ruta "$RUTA" --archivo "$ARCHIVO" --paso "$PASO" --desde "$DESDE" --hasta "$HASTA" --salida salida/gameplay
+
+      - name: Resumen en el workflow
+        if: always()
+        run: |
+          [ -f salida/gameplay/resumen.md ] && cat salida/gameplay/resumen.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Empaquetar y publicar en el Release "informes-sistema"
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOMBRE: ${{ inputs.nombre_informe }}
+        run: |
+          [ -d salida/gameplay ] || exit 0
+          rm -rf salida/gameplay/descargas
+          (cd salida && zip -qr "$NOMBRE.zip" gameplay)
+          gh release view informes-sistema >/dev/null 2>&1 || \
+            gh release create informes-sistema --title "informes-sistema" --notes "Informes automáticos del sistema." --prerelease
+          gh release upload informes-sistema "salida/$NOMBRE.zip" --clobber
+
+      - name: Guardar como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analisis-gameplays
+          path: salida/gameplay
+          if-no-files-found: ignore
+          retention-days: 14
