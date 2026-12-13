@@ -7,7 +7,7 @@
 |---|---|
 | 1 Base (Drive + inspección + workflow de prueba) | Código listo. **Pendiente de probar con Drive real** (los workflows solo se pueden lanzar desde `main`). |
 | 2 PvZ de punta a punta | Código listo y probado en local con material sintético (9 tests OK). **Falta el Short real desde Drive en un Release.** |
-| 3 GTA paso A | Sin empezar |
+| 3 GTA paso A | Workflow `gta.yml` creado (mismo pipeline que PvZ, canal `gta-comparaciones`). Falta analizar los Shorts de referencia (workflow `analizar-referencias.yml` + `pipeline/analisis_referencias.py`, ya escritos y probados en local) y ajustar la edición a su estilo. |
 | 4 GTA paso B | Sin empezar |
 | 5 Pulido | Sin empezar |
 

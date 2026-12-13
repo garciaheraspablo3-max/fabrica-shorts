@@ -1,0 +1,90 @@
+name: GTA - analizar Shorts de referencia
+
+on:
+  workflow_dispatch:
+    inputs:
+      ruta:
+        description: "Carpeta de Drive con los Shorts de referencia (se recorre entera, subcarpetas incluidas)"
+        default: "GTA_Comparaciones/referencias"
+      maximo:
+        description: "Máximo de vídeos a analizar"
+        default: "25"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analizar-referencias
+  cancel-in-progress: false
+
+jobs:
+  analizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Recuperar caché de Drive
+        uses: actions/cache@v4
+        with:
+          path: .cache/drive
+          key: drive-${{ github.run_id }}
+          restore-keys: drive-
+
+      - name: Árbol de Drive (para ver dónde están las referencias)
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: |
+          mkdir -p salida
+          python pipeline/drive.py arbol --salida salida/arbol-drive.md
+          python pipeline/drive.py listar --ruta "${{ inputs.ruta }}" || true
+
+      - name: Analizar los Shorts de referencia
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          RUTA: ${{ inputs.ruta }}
+          MAXIMO: ${{ inputs.maximo }}
+        run: python pipeline/analisis_referencias.py --ruta "$RUTA" --max "$MAXIMO" --salida salida/analisis
+
+      - name: Resumen en el workflow
+        if: always()
+        run: |
+          [ -f salida/analisis/resumen.md ] && cat salida/analisis/resumen.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Empaquetar (sin los vídeos descargados)
+        if: always()
+        run: |
+          rm -rf salida/analisis/descargas salida/analisis/tmp
+          cd salida && zip -qr analisis-referencias.zip analisis arbol-drive.md || true
+
+      - name: Guardar como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analisis-referencias
+          path: salida/analisis-referencias.zip
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Publicar en el Release "informes-sistema"
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f salida/analisis-referencias.zip ] || exit 0
+          gh release view informes-sistema >/dev/null 2>&1 || \
+            gh release create informes-sistema --title "informes-sistema" --notes "Informes automáticos del sistema." --prerelease
+          gh release upload informes-sistema salida/analisis-referencias.zip --clobber
