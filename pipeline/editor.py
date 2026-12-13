@@ -304,7 +304,8 @@ def volumen_nivelado(archivo, tipo: str, ref_db: float, a: dict, factor: float =
     if media < -80:
         return 0.0
     g = ref_db + niveles[tipo] - media
-    g = min(g, ref_db + a.get("pico_max_db", 6.0) - pico)
+    if tipo != "musica":  # la música es continua: su pico lo controla el limitador final, no se limita aquí
+        g = min(g, ref_db + a.get("pico_max_db", 6.0) - pico)
     g = max(-40.0, min(15.0, g))
     return round(10 ** (g / 20) * factor, 4)
 
