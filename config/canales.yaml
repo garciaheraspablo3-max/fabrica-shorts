@@ -110,7 +110,11 @@ canales:
         zoom_sin_transicion: true    # el whoosh del zoom del gancho solo en el primer plano (no encima de cada transición)
         ducking_ratio: 2.5           # bajada suave de la música cuando hablas (antes 10 = casi muda)
         # transiciones todas distintas en orden (los 3 planos del gancho llevan tres sonidos diferentes)
-        transiciones: [whoosh.mp3, spin-sfx.mp3, transition.mp3, whoosh-wind-sfx.mp3, funny-whoosh-sfx.mp3, whoosh-sfx-2.mp3, transition-sfx.mp3]
+        # 8 distintas = una por corte, sin repetir ninguna en el Short (funny-whoosh queda solo para el zoom del gancho)
+        transiciones: [whoosh.mp3, spin-sfx.mp3, transition.mp3, whoosh-wind-sfx.mp3, Piuww.mp3, whoosh-sfx-2.mp3, transition-sfx.mp3, flash-camera-sfx.mp3]
+        recorte_ficha: [pop-sfx.mp3, anime-pop-sfx.mp3, ddlc-select-sfx.mp3]   # pop del logo, rotando entre tres
+        meme_max_s: 2.2              # memes largos (dun dun duuun...) se cortan aquí
+        meme_fundido_s: 0.9          # con un fundido de salida de este tiempo
       calidad:
         exigir_voz: false            # hasta tener el MP3 de la voz, el Short puede ir sin voz ni subtítulos
       duracion:

@@ -81,7 +81,7 @@ con su título quemado arriba ("STEAL CAR", "FIGHT"…) y el logo del juego abaj
 ## Volúmenes GTA (nivelados)
 Cada sonido se mide (volumen medio) y se ajusta respecto a la voz con `audio.niveles_db` de canales.yaml:
 música -4 dB, transición -13, pop del logo -14, meme -3, y ningún pico más de 4 dB por encima de la voz media.
-La música baja poco cuando se habla (`ducking_ratio: 2.5`). Las transiciones van en un orden sin repetir y el whoosh del zoom del gancho solo suena en el primer plano.
+La música baja poco cuando se habla (`ducking_ratio: 2.5`). Hay 8 transiciones distintas (una por corte, ninguna repetida), los memes largos se cortan a 2,2 s con fundido de 0,9 s, y el whoosh del zoom del gancho solo suena en el primer plano.
 
 ## Formato del guion GTA (campos nuevos)
 `JUEGO: san-andreas` en cada escena (acepta `sa`, `gta-4`, `4`, `gta-vi`… o el nombre del PNG) pone el logo de ese juego arriba. Cabecera opcional `MUSICA: wii-party-soundtrack.opus`.

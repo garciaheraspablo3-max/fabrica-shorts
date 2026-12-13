@@ -258,7 +258,8 @@ def eventos_audio(plan, tiempos, voz, huecos_por_escena, rutas, aj, problemas) -
             vol = a["volumen_voz"] * s["volumen"] / 100 if s["volumen"] is not None else a["volumen_sfx"]
             tipo = "meme" if s["origen"] == "guion" else ("pop" if c in ("logo", "imagen") else "transicion")
             factor = (s["volumen"] / a.get("volumen_meme_por_defecto", 100)) if (tipo == "meme" and s["volumen"] is not None) else 1.0
-            efectos.append({"archivo": ruta, "inicio": max(0.0, t["t0"] + rel), "vol": vol, "tipo": tipo, "factor": factor,
+            fundido = {"fundido_s": a.get("meme_fundido_s", 0.8), "max_fundido": a["meme_max_s"]} if (tipo == "meme" and a.get("meme_max_s")) else {}
+            efectos.append({"archivo": ruta, "inicio": max(0.0, t["t0"] + rel), "vol": vol, "tipo": tipo, "factor": factor, **fundido,
                             "max": None if s["origen"] == "guion" else a["sfx_max_s"]})
     # sonido original del gameplay (coches, golpes...) por debajo de la música, si el canal lo pide
     vol_clip = a.get("volumen_clip", 0) or 0
@@ -340,7 +341,14 @@ def mezclar_audio(voces, efectos, musica, total: float, aj: dict, salida: Path, 
         else:
             entradas.extend(["-i", ev["archivo"]])
         ms = int(round(ev["inicio"] * 1000))
+        if ev.get("fundido_s") and ev.get("desde") is None:   # meme largo: se corta y se apaga poco a poco
+            dur = inspeccionar(ev["archivo"])["duracion"] or 0
+            if dur > ev["max_fundido"]:
+                ev = {**ev, "max": ev["max_fundido"]}
+                f = min(ev["fundido_s"], ev["max_fundido"] / 2)
+                ev["_fade"] = f"afade=t=out:st={ev['max_fundido'] - f:.2f}:d={f:.2f},"
         recorte = f"atrim=0:{ev['max']},asetpts=PTS-STARTPTS," if ev.get("max") else ""
+        recorte += ev.get("_fade", "")
         if abs((ev.get("velocidad") or 1.0) - 1.0) > 1e-3:
             recorte += f"atempo={ev['velocidad']:g},"
         filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,{recorte}volume={ev['vol']:.3f},adelay={ms}|{ms}[{etiqueta}]")
