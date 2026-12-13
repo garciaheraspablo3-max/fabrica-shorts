@@ -115,6 +115,7 @@ Faltan 4 recursos y hay un problema de contenido:
   - `palabra_por_archivo` en estilos.yaml: memes y sonidos en una palabra de la voz sin tocar el guion de Drive (calamardo-loco y oh-my-god en «arde», señor-cangrejo y money en «soles», FAHHH en «luego» con el meme extra patricio-tonto).
   - Memes extra de este Short: patricio-tonto y bobesponja-tonto (el anterior usó calamardo-gigachad y bobesponja-fracasado).
 - Ronda de audio del jalapeño (usuario: música inaudible, voz más alta): la voz se normaliza a -16 LUFS (`voz_lufs`) y la música a -17 LUFS antes de `volumen_musica` (`musica_lufs`), así no depende de lo alto que venga cada MP3 o canción; la música baja menos con la voz (ratio 1.5) y los efectos normales algo más bajos (`volumen_sfx` 1.1, `escala_sfx_guion` 1.2; los de meme igual).
+- Medición nueva en el informe (volumen medio de voz, efectos y música por separado): con los ajustes anteriores los efectos (media -14,6 dB) sonaban más que la voz (-19 dB) y la música quedaba a -26,5 dB, enterrada. Se bajan los efectos (`pico_sfx_db` -8, `volumen_sfx` 0.9, `escala_sfx_guion` 1.0; los memes siguen +6 dB sobre el resto) y se sube la música (`volumen_musica` 0.85).
 - Estilo parecido pero no igual (`config/estilos.yaml`): música `nintendo-dsi-shop-theme.opus`, resalte de subtítulos naranja, otro orden de transiciones y de desplazamientos.
 
 <!-- INFORMES -->
