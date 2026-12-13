@@ -120,7 +120,7 @@ jobs:
           RECORTE: ${{ inputs.buscar_planta }}
           PRIMERO: ${{ inputs.archivo }}
         run: |
-          python pipeline/buscar_planta.py --canal pvz --recorte "$RECORTE" --umbral "$UMBRAL" --cada 0.5 --min-tramo 0.5 --escenas 5 --primero "$PRIMERO" \
+          python pipeline/buscar_planta.py --canal pvz --recorte "$RECORTE" --umbral "$UMBRAL" --cada 0.5 --min-tramo 0.5 --escenas 5 --primero "$PRIMERO" --fuego 0.35 \
             --informe informe-busqueda.txt --salida salida/busqueda 2>&1 | tee salida/busqueda-log.txt || echo "Fallo la búsqueda"
           gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
           gh release upload informes-sistema salida/busqueda/* salida/busqueda-log.txt --clobber || true

@@ -73,6 +73,27 @@ def puntuar_frame(frame: np.ndarray, plantillas) -> tuple[float, tuple]:
     return mejor, donde
 
 
+def fuego_en_fila(frame: np.ndarray) -> tuple[float, int]:
+    """Fracción del ancho del campo cubierta por llamas en la franja horizontal (una fila de césped) que más tiene.
+    La explosión del jalapeño quema una fila entera: llamas amarillas/naranjas muy brillantes de lado a lado."""
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
+    m = ((h >= 3) & (h <= 30) & (s >= 140) & (v >= 225)).astype(np.uint8)
+    H, W = m.shape
+    y0 = int(H * IGNORAR_ARRIBA)
+    x0, x1 = int(W * 0.12), int(W * 0.97)
+    alto = max(8, (H - y0) // 6)
+    mejor, fila = 0.0, -1
+    for y in range(y0, H - alto, alto // 2):
+        banda = m[y:y + alto, x0:x1]
+        cols = (banda.sum(axis=0) >= max(2, alto * 0.12))
+        # columnas con llama agrupadas en bloques de 8 px para no premiar puntos sueltos
+        n = cols[: len(cols) // 8 * 8].reshape(-1, 8).any(axis=1).mean()
+        if n > mejor:
+            mejor, fila = float(n), y
+    return mejor, fila
+
+
 def procesar_video(args) -> dict:
     ruta, nombre, tpl, msk, cada = args
     info = inspeccionar(ruta)
@@ -97,7 +118,8 @@ def procesar_video(args) -> dict:
             break
         frame = np.frombuffer(buf, np.uint8).reshape(hh, ANCHO, 3)
         s, d = puntuar_frame(frame, plantillas)
-        muestras.append({"t": round(n * cada, 2), "s": round(s, 4), "caja": d})
+        f, fb = fuego_en_fila(frame)
+        muestras.append({"t": round(n * cada, 2), "s": round(s, 4), "caja": d, "f": round(f, 3), "fila": fb})
         n += 1
     p.wait()
     return {"video": nombre, "duracion": dur, "area": [w, h, x, y], "muestras": muestras}
@@ -193,6 +215,8 @@ def main(argv=None):
     p.add_argument("--primero", default="", help="vídeo con el que empezar (primera escena)")
     p.add_argument("--ventana", type=float, default=8.0, help="duración de cada tramo elegido (s)")
     p.add_argument("--antes", type=float, default=2.5, help="segundos antes de que aparezca la planta")
+    p.add_argument("--fuego", type=float, default=0.0, help="si >0: también busca explosiones (fila en llamas) con esta cobertura mínima (0-1)")
+    p.add_argument("--antes-fuego", type=float, default=3.0, help="segundos antes de la explosión")
     a = p.parse_args(argv)
     c = cfg_canal(a.canal)
     fuente = abrir_fuente(a.local)
@@ -273,7 +297,28 @@ def por_escena(resultados: list[dict], rutas: dict, a, out: Path, tp: Path):
             fin = min(r["duracion"], ini + a.ventana)
             ini = max(0.0, fin - a.ventana)
             cs.append({"video": r["video"], "inicio": round(ini, 1), "fin": round(fin, 1), "puntuacion": t["media"], "maxima": t["maxima"],
-                       "t_planta": t["inicio"], "t_max": t["t_max"], "caja": t["caja_max"], "area": r["area"]})
+                       "t_planta": t["inicio"], "t_max": t["t_max"], "caja": t["caja_max"], "area": r["area"], "tipo": "planta (recorte)"})
+        # explosiones: fotogramas con una fila de llamas muy por encima de lo normal en ese vídeo
+        fs = [m.get("f", 0.0) for m in r["muestras"]]
+        base = float(np.median(fs)) if fs else 0.0
+        picos = [m for m in r["muestras"] if m.get("f", 0) - base >= a.fuego] if a.fuego > 0 else []
+        grupos = []
+        for m in picos:
+            if grupos and m["t"] - grupos[-1][-1]["t"] <= 1.5:
+                grupos[-1].append(m)
+            else:
+                grupos.append([m])
+        for g in grupos:
+            top = max(g, key=lambda m: m["f"])
+            t_exp = g[0]["t"]
+            ini = max(0.0, t_exp - a.antes_fuego)
+            fin = min(r["duracion"], ini + a.ventana)
+            ini = max(0.0, fin - a.ventana)
+            # si el recorte del jalapeño se vio justo antes, mejor (es la planta y no otra explosión)
+            antes = [m["s"] for m in r["muestras"] if t_exp - 3.0 <= m["t"] <= t_exp]
+            cs.append({"video": r["video"], "inicio": round(ini, 1), "fin": round(fin, 1), "puntuacion": round(min(1.0, top["f"] - base), 3),
+                       "maxima": round(max(antes, default=0.0), 3), "t_planta": None, "t_explosion": t_exp, "t_max": top["t"],
+                       "caja": [0, max(0, top["fila"]), ANCHO, 60], "area": r["area"], "tipo": "explosión (fila en llamas)"})
         cs.sort(key=lambda c: (-c["puntuacion"], -c["maxima"]))
         if cs:
             candidatos[r["video"]] = cs
@@ -298,8 +343,9 @@ def por_escena(resultados: list[dict], rutas: dict, a, out: Path, tp: Path):
     L = [f"TRAMOS POR ESCENA ({stem}): un tramo de {a.ventana:g} s por escena, vídeos distintos, empezando {a.antes:g} s antes de que aparezca la planta.",
          f"Puntuación = coincidencia media con el recorte {a.recorte} (0-1) mientras se ve la planta. Tramos con pantalla de pausa descartados (OCR).", ""]
     for i, c in enumerate(elegidos, 1):
-        L.append(f"{i}. {c['video']}  inicio {c['inicio']:.1f} s  fin {c['fin']:.1f} s  puntuación {c['puntuacion']:.3f} (máx {c['maxima']:.3f}; "
-                 f"la planta aparece a los {c['t_planta']:.1f} s)")
+        cuando = (f"la planta aparece a los {c['t_planta']:.1f} s" if c.get("t_planta") is not None
+                  else f"la fila arde a los {c['t_explosion']:.1f} s; recorte antes: {c['maxima']:.3f}")
+        L.append(f"{i}. {c['video']}  inicio {c['inicio']:.1f} s  fin {c['fin']:.1f} s  puntuación {c['puntuacion']:.3f} · {c.get('tipo', '')} ({cuando})")
     if len(elegidos) < a.escenas:
         L.append(f"\nAVISO: solo {len(elegidos)} tramos válidos para {a.escenas} escenas.")
     if descartes:
