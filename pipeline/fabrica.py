@@ -111,10 +111,17 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
     paso("montaje", lambda: editor.montar(trabajo, salida, canal))
 
     montaje = leer_json(trabajo / "montaje.json")
-    res = calidad.comprobar(salida, plan["duracion"], trabajo, montaje)
+    voz_json = leer_json(trabajo / "voz.json")
+    objetivo = plan["duracion"]
+    if voz_json.get("motor") == "usuario":    # con la voz del usuario el Short dura lo que su voz (más 0,6 s de aire)
+        objetivo = round(voz_json["duracion_total"] + 0.6, 2)
+    res = calidad.comprobar(salida, objetivo, trabajo, montaje)
     guardar_json(res, trabajo / "calidad.json")
     titulo = f"{cfg['prefijo_release']}-{slug(plan['archivo'])}"
     md = calidad.a_markdown(res, titulo)
+    if voz_json.get("motor") == "usuario":
+        md += (f"\n- Voz: la grabada por el usuario (`{voz_json['archivo_usuario']}`), cortada por escenas; se encontró el "
+               f"{voz_json['palabras_encontradas']:.0%} de las palabras del guion en el audio. El Short dura lo que la voz ({objetivo:g} s).\n")
     largas = [f"{plan['escenas'][t['indice']]['nombre']} (+{t['alargada_s']:.1f} s)" for t in montaje["tiempos"] if t["alargada_s"] > 0.05]
     if largas:
         md += f"\n- Escenas alargadas porque la voz no cabía: {', '.join(largas)}\n"

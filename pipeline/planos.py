@@ -15,6 +15,16 @@ from pathlib import Path
 from pipeline import camara
 from pipeline.comun import RAIZ
 
+
+def t_escalado(t_guion: float, tiempo: dict) -> float:
+    """Hora t= del guion dentro de su escena, llevada a la duración real de la escena (voz del usuario)."""
+    f = tiempo.get("fijo_s")
+    if f is not None:
+        if t_guion <= f:
+            return t_guion
+        return f + (t_guion - f) * (tiempo["dur"] - f) / max(tiempo["planificada"] - f, 0.1)
+    return t_guion * tiempo.get("escala_t", 1.0)
+
 MOV_CON_TRANSICION = ["paneo-izq", "quieta", "paneo", "quieta"]   # sin zooms de base: los zooms son solo los 2 lentos de cada Short
 MOV_CORTE_SECO = ["zoom-lento", "desliza-der", "zoom-lento", "desliza-izq"]   # sin transición: zoom lento o desplazamiento rápido
 DURACION_CORTE_SECO = 0.034        # un solo fotograma: corte directo
@@ -94,6 +104,9 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
         # el resto son desplazamientos laterales (uno de cada dos, lento y largo)
         zooms, slides = [], []
         i_z2 = min(r.get("plano_zoom_2", 4), len(planos) - 1)
+        if planos[i_z2]["dur"] < 2.5:     # plano demasiado corto para un zoom lento: el más largo de los del medio
+            medio = [q for q in planos[2:-1] if not q["largo"]] or planos[1:]
+            i_z2 = max(medio, key=lambda q: q["dur"])["indice"]
         if p["largo"]:      # zoom lento hacia la planta desde que acaba la intro hasta el final del plano
             ini = float(aj["intro"]["duracion_s"])
             zooms.append({"inicio": ini, "fin": round(p["dur"] - 0.05, 2), "escala": 1.5, "centro": {"tipo": "planta"}, "rapido": False,
@@ -137,14 +150,14 @@ def construir_capas(plan: dict, tiempos: list[dict], rutas: dict, aj: dict, tota
     for nombre, de_escena, t_guion in memes[: len(me["momentos"])]:
         if t_guion is not None and de_escena:      # hora exacta del guion (t= dentro de la escena)
             t = next(t for e, t in zip(esc, tiempos) if e["nombre"] == de_escena)
-            ini = round(t["t0"] + t_guion, 2)
+            ini = round(t["t0"] + t_escalado(t_guion, t), 2)
             fin = round(min(ini + me["duracion_s"], total - 0.1), 2)
             capas.append({"tipo": "meme", "archivo": nombre, "t_on": ini, "t_off": fin, "escena": de_escena, "extra": False, "hora_guion": t_guion})
             continue
         # sin hora: si una escena sin meme tiene en el guion un sonido "de meme" (bruh, oh my god...), el meme sale justo con él
         sin_meme = [(e, t) for e, t in zip(esc, tiempos) if not e.get("meme") and t["t0"] >= it["duracion_s"] and e["nombre"] not in usadas_extra]
-        cand = [(t["t0"] + sx["t"], e["nombre"]) for e, t in reversed(sin_meme) for sx in e["sfx"]
-                if sx.get("ancla") == "t" and sx["archivo"] in me["sonidos"] and sx["t"] <= t["dur"] - 1.0]
+        cand = [(t["t0"] + t_escalado(sx["t"], t), e["nombre"]) for e, t in reversed(sin_meme) for sx in e["sfx"]
+                if sx.get("ancla") == "t" and sx["archivo"] in me["sonidos"] and t_escalado(sx["t"], t) <= t["dur"] - 1.0]
         if cand:
             ini, de_esc = cand[0]
             usadas_extra.add(de_esc)

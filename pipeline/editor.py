@@ -16,7 +16,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from pipeline import camara
-from pipeline.planos import construir_capas, construir_planos, rellenar_huecos, sfx_automaticos
+from pipeline.planos import t_escalado, construir_capas, construir_planos, rellenar_huecos, sfx_automaticos
 from pipeline.comun import canal as cfg_canal
 from pipeline.comun import cargar_ajustes, ejecutar, guardar_json, leer_json, log
 from pipeline.inspeccion import area_util, inspeccionar
@@ -25,10 +25,30 @@ PUNTUACION = (".", ",", ";", ":", "!", "?", "…")
 
 
 # ------------------------------------------------------------------ tiempos ---
+
 def calcular_tiempos(plan: dict, voz: dict | None, aj: dict) -> list[dict]:
     """Duración real de cada escena. Si la voz no cabe, se alarga el corte del clip (la voz no se toca)."""
     v = aj["voz"]
     por_indice = {e["indice"]: e for e in (voz or {}).get("escenas", [])}
+    if (voz or {}).get("motor") == "usuario":
+        # voz grabada por el usuario: el vídeo sigue a la voz, sin huecos (cada escena dura lo que su trozo de voz).
+        # Las horas t= del guion (sonidos, memes) se escalan a la nueva duración de su escena.
+        t, out = 0.0, []
+        n = len(plan["escenas"])
+        intro_s = float(aj.get("intro", {}).get("duracion_s", 3.0))
+        for k, e in enumerate(plan["escenas"]):
+            planificada = e["fin"] - e["inicio"]
+            dur = por_indice.get(e["indice"], {}).get("duracion", 0.0) or planificada
+            if k == n - 1:
+                dur += 0.6      # un poco de aire al final
+            out.append({"indice": e["indice"], "t0": round(t, 3), "dur": round(dur, 3), "cola": camara.DURACION_TRANSICION if k < n - 1 else 0.0,
+                        "planificada": planificada, "voz": por_indice.get(e["indice"], {}).get("duracion", 0.0),
+                        "alargada_s": 0.0, "necesaria": dur, "escala_t": round(dur / planificada, 4) if planificada else 1.0})
+            if k == 0 and planificada > intro_s + 0.5 and dur > intro_s + 0.5:
+                # la intro (campo + planta) dura lo mismo siempre: lo que el guion pone dentro de ella no se mueve
+                out[-1]["fijo_s"] = intro_s
+            t += dur
+        return out
     t, out = 0.0, []
     for e in plan["escenas"]:
         planificada = e["fin"] - e["inicio"]
@@ -268,7 +288,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """
     lineas, n = [], 0
     por_indice = {e["indice"]: e for e in (voz or {}).get("escenas", [])}
-    retraso = aj["voz"]["retraso_inicio_s"]
+    retraso = 0.0 if (voz or {}).get("motor") == "usuario" else aj["voz"]["retraso_inicio_s"]
     palabras_intro, palabras_resto, resumen = [], [], {"intro_palabras": 0, "textos": []}
     for e, t in zip(plan["escenas"], tiempos):
         base = t["t0"] + retraso
@@ -354,6 +374,14 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
                         "golpe_en_archivo": g["ancla"], "tipo_golpe": g["tipo"], "t_escena": 0.0, "vol": vol, "volumen_guion": vol_guion, "origen": origen,
                         "motivo": motivo, "max": max_s, "normalizar": True, "prio": prio, **({"meme": meme} if meme else {})})
 
+    def _sonido_meme(o):
+        """El sonido de un meme se oye justo cuando aparece la imagen (se salta el silencio inicial del archivo) y más fuerte."""
+        at = analizar_golpe(o["archivo"])["ataque"]
+        o["arranque"] = round(max(0.0, o["inicio"] - at), 3)
+        o["golpe_en_archivo"] = at
+        o["vol"] = o["vol"] * 10 ** (a.get("ganancia_memes_db", 0) / 20)
+        o["motivo"] += f" · se oye justo al aparecer (silencio inicial de {at:.2f} s saltado) y +{a.get('ganancia_memes_db', 0):g} dB"
+
     # 1) SONIDO del guion
     for e, t in zip(plan["escenas"], tiempos):
         imagenes = [c["t_on"] - t["t0"] for c in capas if c.get("escena") == e["nombre"] and c["tipo"] == "meme"]
@@ -371,7 +399,7 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
                 rel = imagenes[0] if imagenes else 0.5
                 motivo = "coincide con la aparición del meme" if imagenes else "0,5 s tras el inicio de la escena"
             elif an == "t":
-                rel = sx["t"]
+                rel = round(t_escalado(sx["t"], t), 3)
                 cerca = [n for n, x in acciones if abs(t["t0"] + rel - x) <= 0.3]
                 motivo = f"hora fijada en el guion (t={rel:g}); " + (f"coincide con {cerca[0]}" if cerca else "NO coincide con ninguna acción")
                 if not cerca:
@@ -388,7 +416,7 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
         if propio:
             propio["motivo"] += f" · sonido meme de {c['archivo']}"
             propio["meme"] = c["archivo"]
-            propio["arranque"] = propio["inicio"]
+            _sonido_meme(propio)
             continue
         nombre = aj["memes"]["sonidos"][k_m % len(aj["memes"]["sonidos"])]
         k_m += 1
@@ -397,7 +425,7 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
             avisos.append(f"Falta el sonido meme {nombre!r} para el meme {c['archivo']}.")
             continue
         añadir(nombre, ruta, c.get("escena", "extra"), c["t_on"], a["volumen_sfx"], None, "auto", f"sonido meme: empieza justo cuando aparece el meme {c['archivo']}", 0, a["sfx_max_s"], meme=c["archivo"])
-        efectos[-1]["arranque"] = efectos[-1]["inicio"]
+        _sonido_meme(efectos[-1])
     # 2b) los sonidos del guion tampoco quedan casi juntos: el segundo se retrasa hasta separacion_sonidos_s (salvo los de un meme)
     prev = None
     for o in sorted((o for o in efectos if o["origen"] == "guion"), key=lambda o: o["inicio"]):
@@ -437,7 +465,7 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
 def mezclar_audio(voz, tiempos, plan, efectos, musica, total: float, aj: dict, salida: Path, problemas: list, tmp: Path) -> dict:
     a = aj["audio"]
     por_indice = {e["indice"]: e for e in (voz or {}).get("escenas", [])}
-    voces = [{"archivo": por_indice[e["indice"]]["archivo"], "inicio": t["t0"] + aj["voz"]["retraso_inicio_s"], "vol": a["volumen_voz"], "max": None}
+    voces = [{"archivo": por_indice[e["indice"]]["archivo"], "inicio": t["t0"] + (0.0 if (voz or {}).get("motor") == "usuario" else aj["voz"]["retraso_inicio_s"]), "vol": a["volumen_voz"], "max": None}
              for e, t in zip(plan["escenas"], tiempos) if por_indice.get(e["indice"], {}).get("archivo")]
     entradas = ["-f", "lavfi", "-t", f"{total}", "-i", "anullsrc=r=48000:cl=stereo"]
     filtros = ["[0:a]aformat=sample_rates=48000:channel_layouts=stereo[base]"]

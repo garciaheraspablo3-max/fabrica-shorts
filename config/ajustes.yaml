@@ -53,8 +53,8 @@ ritmo:
   primer_corte_s: 8          # plano largo de 0 a 8 s (3 s de intro + gameplay con paneo lento)
   cortes_total: 7            # solo 7 cortes en todo el Short; el resto del movimiento son zooms y desplazamientos de cámara
   transiciones: [deslizar-izquierda, circulo, pixelar, barrido, zoom, deslizar-derecha, disolver]   # una distinta en cada uno de los 7 cortes
-  eventos_cada_s: 2.0        # dentro de cada plano: un zoom o desplazamiento de cámara cada ~2 s
-  eventos_primero_s: 1.0
+  eventos_cada_s: 1.6        # dentro de cada plano: un desplazamiento de cámara cada ~1,6 s (2 en un plano de 3 s)
+  eventos_primero_s: 0.7
   eventos_ciclo: [desliza-izq, desliza-der, desliza-izq, desliza-izq]   # solo desplazamientos; los zooms son 2 por Short (ver planos.py)
   plano_zoom_2: 4
   max_golpes: 2
@@ -107,6 +107,7 @@ audio:
   volumen_meme_por_defecto: 60   # % del volumen de la voz si SONIDO no indica volumen=
   volumen_musica: 0.30      # antes 0.141; suena desde el segundo 0 hasta el final
   bajar_musica_con_voz: {umbral: 0.05, ratio: 2.5}   # la música ya no se hunde cuando habla la voz
+  ganancia_memes_db: 4                               # los sonidos de los memes, algo más fuertes que el resto de efectos
   sonidos_excluidos: [roblox-dead-ohhh.mp3]          # SONIDO del guion que no se usa (pedido por el usuario)
   sfx_max_s: 2.5
   lufs: -14

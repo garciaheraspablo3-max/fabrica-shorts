@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import math
 import re
 import shutil
@@ -140,7 +141,112 @@ def _pct(v: str) -> int:
     return int(m.group(1)) if m else 0
 
 
+# ------------------------------------------------------- voz grabada por el usuario ---
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def _norm(w: str) -> str:
+    import unicodedata
+    w = unicodedata.normalize("NFD", w.lower())
+    return "".join(c for c in w if c.isalnum() and not unicodedata.combining(c))
+
+
+def voz_del_usuario(plan: dict) -> Path | None:
+    """MP3/WAV con la voz que el usuario quiere para este guion: voces/<canal>/<ARCHIVO>.(mp3|wav|m4a) del repositorio."""
+    for ext in ("mp3", "wav", "m4a"):
+        p = RAIZ / "voces" / plan.get("canal", "pvz") / f"{plan['archivo']}.{ext}"
+        if p.exists():
+            return p
+    return None
+
+
+def transcribir(audio: Path, trabajo: Path) -> list[dict]:
+    """Palabras con su segundo exacto (Whisper 'small', gratis y local; el modelo se descarga la primera vez).
+    Si existe <audio>.palabras.json se usa esa transcripción ya hecha."""
+    cache = audio.with_suffix(".palabras.json")
+    if cache.exists():
+        return json.loads(cache.read_text(encoding="utf-8"))
+    from faster_whisper import WhisperModel
+    modelo = WhisperModel("small", device="cpu", compute_type="int8")
+    segs, _ = modelo.transcribe(str(audio), language="es", word_timestamps=True, beam_size=5, vad_filter=False)
+    palabras = [{"texto": w.word.strip(), "inicio": round(w.start, 3), "fin": round(w.end, 3)} for sg in segs for w in (sg.words or [])]
+    (Path(trabajo) / "voz" / "transcripcion.json").write_text(json.dumps(palabras, ensure_ascii=False, indent=1), encoding="utf-8")
+    return palabras
+
+
+def alinear_con_guion(textos: list[str], reconocidas: list[dict], dur_audio: float) -> tuple[list[list[dict]], float]:
+    """Asigna a cada palabra del guion (de cada escena) su tiempo en el audio. Devuelve (palabras por escena, fracción reconocida)."""
+    import difflib
+    guion = [(i, w) for i, t in enumerate(textos) for w in palabras_de(t)]
+    g = [_norm(w) for _, w in guion]
+    r = [_norm(x["texto"]) for x in reconocidas]
+    mapa = {}
+    for a, b, n in difflib.SequenceMatcher(None, g, r, autojunk=False).get_matching_blocks():
+        for k in range(n):
+            mapa[a + k] = b + k
+    tiempos = [None] * len(guion)
+    for gi, ri in mapa.items():
+        tiempos[gi] = (reconocidas[ri]["inicio"], reconocidas[ri]["fin"])
+    # palabras no reconocidas: se reparten entre las vecinas que sí
+    k = 0
+    while k < len(guion):
+        if tiempos[k] is not None:
+            k += 1
+            continue
+        j = k
+        while j < len(guion) and tiempos[j] is None:
+            j += 1
+        ini = tiempos[k - 1][1] if k > 0 else 0.0
+        fin = tiempos[j][0] if j < len(guion) else dur_audio
+        paso = max(0.05, (fin - ini) / (j - k))
+        for q in range(k, j):
+            tiempos[q] = (round(ini + (q - k) * paso, 3), round(ini + (q - k + 1) * paso, 3))
+        k = j
+    por_escena = [[] for _ in textos]
+    for (i, w), (a, b) in zip(guion, tiempos):
+        por_escena[i].append({"texto": w, "inicio": a, "fin": b})
+    return por_escena, (len(mapa) / len(guion) if guion else 0.0)
+
+
+def generar_con_voz_usuario(plan: dict, trabajo: Path, audio: Path) -> dict:
+    destino = Path(trabajo) / "voz"
+    destino.mkdir(parents=True, exist_ok=True)
+    dur_audio = inspeccionar(audio)["duracion"]
+    reconocidas = transcribir(audio, trabajo)
+    escenas = [e for e in plan["escenas"]]
+    por_escena, frac = alinear_con_guion([e["voz"] for e in escenas], reconocidas, dur_audio)
+    log(f"  Voz del usuario {audio.name} ({dur_audio:.1f} s): {len(reconocidas)} palabras reconocidas; {frac:.0%} de las palabras del guion encontradas.")
+    if frac < 0.6:
+        raise SystemExit(f"La voz {audio.name} no coincide con el texto del guion (solo se encontró el {frac:.0%} de las palabras). "
+                         "Revisa que sea el audio de este guion.")
+    inicios = [ws[0]["inicio"] if ws else None for ws in por_escena]
+    out = {"motor": "usuario", "archivo_usuario": str(audio.relative_to(RAIZ)), "palabras_encontradas": round(frac, 3), "escenas": []}
+    for k, (e, ws) in enumerate(zip(escenas, por_escena)):
+        if not ws:
+            out["escenas"].append({"indice": e["indice"], "archivo": None, "duracion": 0.0, "palabras": [], "motor": None})
+            continue
+        a = 0.0 if k == 0 else max(0.0, inicios[k] - 0.06)
+        sig = next((x for x in inicios[k + 1:] if x is not None), None)
+        b = (sig - 0.06) if sig is not None else min(dur_audio, ws[-1]["fin"] + 0.35)
+        archivo = destino / f"voz_{e['indice']:02d}.wav"
+        ejecutar(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", audio, "-ar", "48000", archivo])
+        rel = [{"texto": w["texto"], "inicio": round(max(0.0, w["inicio"] - a), 3), "fin": round(max(0.05, w["fin"] - a), 3)} for w in ws]
+        out["escenas"].append({"indice": e["indice"], "archivo": str(archivo), "duracion": round(b - a, 3), "palabras": rel, "motor": "usuario",
+                               "tiempos_reales": True, "tramo_en_audio": [round(a, 3), round(b, 3)]})
+        log(f"  Escena {e['indice']+1} {e['nombre']}: voz del usuario {a:.2f}-{b:.2f} s ({b - a:.2f} s)")
+    out["duracion_total"] = round(sum(x["duracion"] for x in out["escenas"]), 3)
+    guardar_json(out, Path(trabajo) / "voz.json")
+    return out
+
+
 def generar(plan: dict, trabajo: Path, motor: str | None = None) -> dict:
+    propia = voz_del_usuario(plan)
+    if propia:      # el usuario pasó su propia voz para este guion: se usa esa (no se genera ninguna)
+        return generar_con_voz_usuario(plan, trabajo, propia)
+    return _generar_tts(plan, trabajo, motor)
+
+
+def _generar_tts(plan: dict, trabajo: Path, motor: str | None = None) -> dict:
     """Voz de cada escena. Si con la velocidad normal la voz no cabe en la duración del guion, se repite TODO a una
     velocidad un poco mayor (la misma para todas las escenas, para que suene igual), hasta velocidad_max."""
     aj = dict(cargar_ajustes()["voz"])
