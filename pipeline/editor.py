@@ -494,22 +494,27 @@ def mezclar_audio(voz, tiempos, plan, efectos, musica, total: float, aj: dict, s
         return True
 
     nv = [f"v{i}" for i, ev in enumerate(voces) if agregar(ev, f"v{i}")]
-    nf = [f"f{i}" for i, ev in enumerate(efectos) if agregar(ev, f"f{i}")]
+    nf_todos = [(f"f{i}", bool(ev.get("meme"))) for i, ev in enumerate(efectos) if agregar(ev, f"f{i}")]
+    nf = [x for x, m in nf_todos if not m]
+    nm = [x for x, m in nf_todos if m]       # sonidos de meme: no bajan con la voz (se tienen que oír)
     grupos = ["base"]
-    usos_voz = ["vozm", "vozst"] + (["vozs1"] if nf else []) + (["vozs2"] if (musica and nv) else [])
+    usos_voz = ["vozm", "vozst"] + (["vozs1"] if (nf and nv) else []) + (["vozs2"] if (musica and nv) else [])
     if nv:
         filtros.append("".join(f"[{x}]" for x in nv) + f"amix=inputs={len(nv)}:normalize=0:duration=longest[voz]")
         filtros.append(f"[voz]asplit={len(usos_voz)}" + "".join(f"[{u}]" for u in usos_voz))
         grupos.append("vozm")
-    if nf:
-        filtros.append("".join(f"[{x}]" for x in nf) + f"amix=inputs={len(nf)}:normalize=0:duration=longest[fx]")
-        if nv:   # los efectos bajan solos cuando habla la voz
-            filtros.append("[fx][vozs1]sidechaincompress=threshold=0.015:ratio=8:attack=5:release=250:makeup=1[fxd]")
-            filtros.append("[fxd]asplit=2[fxm][fxst]")
-            grupos.append("fxm")
-        else:
-            filtros.append("[fx]asplit=2[fxm][fxst]")
-            grupos.append("fxm")
+    if nf or nm:
+        bj = a.get("bajar_efectos_con_voz", {"umbral": 0.015, "ratio": 8})
+        if nf:
+            filtros.append("".join(f"[{x}]" for x in nf) + f"amix=inputs={len(nf)}:normalize=0:duration=longest[fx]")
+            if nv:   # los efectos bajan un poco cuando habla la voz
+                filtros.append(f"[fx][vozs1]sidechaincompress=threshold={bj['umbral']}:ratio={bj['ratio']}:attack=5:release=250:makeup=1[fxd]")
+            else:
+                filtros.append("[fx]anull[fxd]")
+        partes = (["fxd"] if nf else []) + nm
+        filtros.append("".join(f"[{x}]" for x in partes) + f"amix=inputs={len(partes)}:normalize=0:duration=longest[fxt]")
+        filtros.append("[fxt]asplit=2[fxm][fxst]")
+        grupos.append("fxm")
     if musica:
         try:
             inspeccionar(musica)

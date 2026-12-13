@@ -43,7 +43,7 @@ class TestGuion(unittest.TestCase):
         self.assertAlmostEqual(sum(p["dur"] for p in P), 39, 2)
         self.assertTrue(all(a["movimiento"] != b["movimiento"] for a, b in zip(P, P[1:])))
         zz = [z for p in P for z in p["zooms"]]
-        self.assertEqual(len(zz), 2)                                                  # solo 2 zooms, lentos y sin volver atrás
+        self.assertTrue(2 <= len(zz) <= 4)                                            # 2 zooms + hasta 2 extra, lentos y sin volver atrás
         self.assertTrue(all(z["sin_vuelta"] and z["fin"] - z["inicio"] >= 1.5 for z in zz))
         self.assertFalse(any(p["movimiento"].startswith("zoom") for p in P))
         tr = [p["transicion"] for p in P[1:]]

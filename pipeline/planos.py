@@ -124,6 +124,15 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
         if planos[i_z2]["dur"] < 2.5:     # plano demasiado corto para un zoom lento: el más largo de los del medio
             medio = [q for q in planos[2:-1] if not q["largo"]] or planos[1:]
             i_z2 = max(medio, key=lambda q: q["dur"])["indice"]
+        # zooms extra (pedido del usuario): en vez de desplazamientos, zoom lento hasta la planta muy de cerca, sin volver atrás.
+        # Se eligen los planos más largos, sin tocar al plano 0 ni al del segundo zoom, y nunca dos seguidos.
+        i_extra = []
+        for q in sorted(planos[1:], key=lambda q: -q["dur"]):
+            if len(i_extra) >= r.get("zooms_extra", 0):
+                break
+            if q["largo"] or q["dur"] < 2.5 or any(abs(q["indice"] - j) <= 1 for j in i_extra + [i_z2]):
+                continue
+            i_extra.append(q["indice"])
         if p["largo"]:      # zoom lento hacia la planta desde que acaba la intro hasta el final del plano
             ini = float(aj["intro"]["duracion_s"])
             zooms.append({"inicio": ini, "fin": round(p["dur"] - 0.05, 2), "escala": 1.5, "centro": {"tipo": "planta"}, "rapido": False,
@@ -132,6 +141,9 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
             slides.append({"inicio": 0.2, "dir": "izq", "tipo": "desliza-izq", "dur": round(p["dur"] - 0.5, 2)})
             zooms.append({"inicio": 0.2, "fin": round(p["dur"] - 0.05, 2), "escala": 1.5, "centro": {"tipo": "sigue"}, "rapido": False,
                           "lento": True, "sin_vuelta": True, "implicito": True, "tipo": "zoom"})
+        elif p["indice"] in i_extra:
+            zooms.append({"inicio": 0.15, "fin": round(p["dur"] - 0.05, 2), "escala": r.get("escala_zoom_extra", 2.0), "centro": {"tipo": "planta"},
+                          "rapido": False, "lento": True, "sin_vuelta": True, "implicito": True, "tipo": "zoom"})
         else:
             x = r["eventos_primero_s"]
             while x <= p["dur"] - 1.0:

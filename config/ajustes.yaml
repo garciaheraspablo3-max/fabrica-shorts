@@ -57,6 +57,8 @@ ritmo:
   eventos_primero_s: 0.7
   eventos_ciclo: [desliza-izq, desliza-der, desliza-izq, desliza-izq]   # solo desplazamientos; los zooms son 2 por Short (ver planos.py)
   plano_zoom_2: 4
+  zooms_extra: 2             # planos que cambian sus desplazamientos por un zoom lento hasta la planta, muy de cerca y sin volver
+  escala_zoom_extra: 2.0
   max_golpes: 2
   plano_largo_movimiento: quieta   # el plano largo lleva el zoom lento 1
   plano_largo_eventos: [5.4]        # un zoom suave a mitad del plano largo (tras la intro)
@@ -101,13 +103,14 @@ zoom:
 
 audio:
   volumen_voz: 1.0
-  volumen_sfx: 1.0           # efectos automáticos (transiciones, pop, zoom)
-  pico_sfx_db: -6            # cada efecto se normaliza a este pico (antes -9)
-  escala_sfx_guion: 1.0      # los SONIDO del guion: volumen% x esto (además bajan solos cuando habla la voz)
+  volumen_sfx: 1.4           # efectos automáticos (transiciones, pop, zoom)
+  pico_sfx_db: -3            # cada efecto se normaliza a este pico (antes -6; el usuario pidió más volumen)
+  escala_sfx_guion: 1.5      # los SONIDO del guion: volumen% x esto (además bajan solos cuando habla la voz)
   volumen_meme_por_defecto: 60   # % del volumen de la voz si SONIDO no indica volumen=
   volumen_musica: 0.30      # antes 0.141; suena desde el segundo 0 hasta el final
   bajar_musica_con_voz: {umbral: 0.05, ratio: 2.5}   # la música ya no se hunde cuando habla la voz
-  ganancia_memes_db: 4                               # los sonidos de los memes, algo más fuertes que el resto de efectos
+  bajar_efectos_con_voz: {umbral: 0.12, ratio: 2}    # antes 0.015 y 8: con la voz del usuario los efectos casi desaparecían
+  ganancia_memes_db: 6                               # los sonidos de los memes, algo más fuertes que el resto de efectos
   sonidos_excluidos: [roblox-dead-ohhh.mp3]          # SONIDO del guion que no se usa (pedido por el usuario)
   sfx_max_s: 2.5
   lufs: -14
