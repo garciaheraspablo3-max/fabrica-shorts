@@ -30,6 +30,9 @@ on:
       guion:
         description: "Si se indica (ej. 001-lanzaguisantes.txt), comprueba ese guion de pvz sin renderizar"
         default: ""
+      detalle:
+        description: "Vídeos de pvz/entrada separados por ';' para hojas de fotogramas grandes (1 por s) + búsqueda de la nuez"
+        default: ""
 
 permissions:
   contents: write
@@ -107,6 +110,20 @@ jobs:
           gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
           gh release upload informes-sistema salida/planta/informe-lanzaguisantes.txt salida/planta/diagnostico-lanzaguisantes.png salida/planta/tramos-lanzaguisantes.png salida/planta/plantilla-lanzaguisantes.png salida/planta/puntuaciones.json --clobber || true
 
+      - name: Hojas de detalle y búsqueda de la nuez (sin renderizar)
+        if: inputs.detalle != ''
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          GH_TOKEN: ${{ github.token }}
+          VIDEOS: ${{ inputs.detalle }}
+        run: |
+          gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
+          python pipeline/hoja_detalle.py --canal pvz --videos "$VIDEOS" --salida salida/detalle
+          gh release upload informes-sistema salida/detalle/*.png --clobber
+          python pipeline/buscar_planta.py --canal pvz --recorte nuez.png --informe informe-nuez.txt --umbral 0.65 --min-tramo 4 --salida salida/nuez || echo "Fallo la búsqueda de la nuez"
+          gh release upload informes-sistema salida/nuez/informe-nuez.txt salida/nuez/diagnostico-nuez.png salida/nuez/tramos-nuez.png --clobber || true
+
       - name: Analizar vídeos de referencia
         if: inputs.analisis_referencias == 'true'
         env:
@@ -134,7 +151,7 @@ jobs:
           cat salida/comprobacion-guion.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Descargar archivo de prueba
-        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true'
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true' && inputs.detalle == ''
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
@@ -149,7 +166,7 @@ jobs:
           ls -l trabajo/prueba
 
       - name: Inspeccionar (ffprobe) si es vídeo
-        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true'
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true' && inputs.detalle == ''
         run: |
           for f in trabajo/prueba/*; do
             case "$f" in
@@ -160,7 +177,7 @@ jobs:
           [ -f salida/inspeccion.txt ] && cat salida/inspeccion.txt >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Publicar informe en el Release "informes-sistema"
-        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true'
+        if: inputs.hojas_entrada != 'true' && inputs.buscar_planta != 'true' && inputs.pausas_video == '' && inputs.analisis_referencias != 'true' && inputs.detalle == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -235,16 +235,16 @@ def main(argv=None):
                  f"duración {t['fin']-t['inicio']:.0f} s  puntuación media {t['media']:.3f} (máx {t['maxima']:.3f}, estable {t['estable']:.0%})")
     if len(elegidos) < a.n:
         L.append(f"\nAVISO: solo hay {len(elegidos)} vídeos con tramo válido; no se llega a {a.n}.")
-    L += ["", "Nada se ha renderizado. Hojas de evidencia: diagnostico-lanzaguisantes.png (mejor fotograma de cada vídeo) y tramos-lanzaguisantes.png (tramos propuestos).", ""]
+    L += ["", f"Nada se ha renderizado. Hojas de evidencia: diagnostico-{Path(a.recorte).stem}.png (mejor fotograma de cada vídeo) y tramos-{Path(a.recorte).stem}.png (tramos propuestos).", ""]
     (out / a.informe).write_text("\n".join(L), encoding="utf-8")
     print("\n".join(L))
     areas = {r["video"]: r["area"] for r in resultados}
-    hoja_evidencia(evidencia_top, rutas, out / "diagnostico-lanzaguisantes.png", "Mejor coincidencia de cada vídeo (caja roja)", tp)
+    hoja_evidencia(evidencia_top, rutas, out / f"diagnostico-{Path(a.recorte).stem}.png", "Mejor coincidencia de cada vídeo (caja roja)", tp)
     if elegidos:
         hoja_evidencia([{"video": t["video"], "t": t["t_max"], "caja": t["caja_max"], "area": t["area"],
                          "texto": f"{i}. {t['video']}\n{mmss(t['inicio'])}–{mmss(t['fin'])} · media {t['media']:.3f}"} for i, t in enumerate(elegidos, 1)],
-                       rutas, out / "tramos-lanzaguisantes.png", "Tramos propuestos (fotograma de mejor coincidencia)", tp)
-    Image.open(tp).convert("RGBA").save(out / "plantilla-lanzaguisantes.png")
+                       rutas, out / f"tramos-{Path(a.recorte).stem}.png", "Tramos propuestos (fotograma de mejor coincidencia)", tp)
+    Image.open(tp).convert("RGBA").save(out / f"plantilla-{Path(a.recorte).stem}.png")
 
 
 if __name__ == "__main__":
