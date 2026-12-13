@@ -487,6 +487,10 @@ def mezclar_audio(voz, tiempos, plan, efectos, musica, total: float, aj: dict, s
             if mm:
                 ev["vol"] = ev["vol"] * 10 ** ((a["pico_sfx_db"] - float(mm.group(1))) / 20)
                 ev["pico_antes_db"] = float(mm.group(1))
+        ajuste_db = (a.get("ajuste_por_sonido_db") or {}).get(Path(ev["archivo"]).name)
+        if ajuste_db:     # sonidos concretos que el usuario pidió más bajos o más altos
+            ev["vol"] = ev["vol"] * 10 ** (float(ajuste_db) / 20)
+            ev["ajuste_db"] = float(ajuste_db)
         ms = int(round(ev.get("arranque", ev["inicio"]) * 1000))
         recorte = f"atrim=0:{ev['max']},asetpts=PTS-STARTPTS," if ev.get("max") else ""
         filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,{recorte}volume={ev['vol']:.3f},adelay={ms}|{ms}[{etiqueta}]")

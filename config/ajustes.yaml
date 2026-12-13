@@ -107,9 +107,10 @@ audio:
   pico_sfx_db: -3            # cada efecto se normaliza a este pico (antes -6; el usuario pidió más volumen)
   escala_sfx_guion: 1.5      # los SONIDO del guion: volumen% x esto (además bajan solos cuando habla la voz)
   volumen_meme_por_defecto: 60   # % del volumen de la voz si SONIDO no indica volumen=
-  volumen_musica: 0.30      # antes 0.141; suena desde el segundo 0 hasta el final
-  bajar_musica_con_voz: {umbral: 0.05, ratio: 2.5}   # la música ya no se hunde cuando habla la voz
+  volumen_musica: 0.50      # antes 0.30 (el usuario la pidió más alta); suena desde el segundo 0 hasta el final
+  bajar_musica_con_voz: {umbral: 0.05, ratio: 2.0}   # la música ya no se hunde cuando habla la voz
   bajar_efectos_con_voz: {umbral: 0.12, ratio: 2}    # antes 0.015 y 8: con la voz del usuario los efectos casi desaparecían
+  ajuste_por_sonido_db: {dun-dun-duuuunnnn.mp3: -4, siuuuu-cr7.mp3: -2.5}   # pedido del usuario: un poco más bajos
   ganancia_memes_db: 6                               # los sonidos de los memes, algo más fuertes que el resto de efectos
   sonidos_excluidos: [roblox-dead-ohhh.mp3]          # SONIDO del guion que no se usa (pedido por el usuario)
   sfx_max_s: 2.5
