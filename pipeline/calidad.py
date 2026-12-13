@@ -123,7 +123,8 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c("Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo", all(x.get("golpe_en_archivo") is not None for x in montaje.get("sonidos", [])), "golpe medido en " + str(len(montaje.get("sonidos", []))) + " efectos")
             puntos = sorted([0.0, info["duracion"]] + sn)
             hueco = max(b - a_ for a_, b in zip(puntos, puntos[1:]))
-            c(f"Nunca más de {R['hueco_sonido_max_s']:g} s sin sonido", hueco <= R["hueco_sonido_max_s"] + 0.05, f"hueco máximo {hueco:.2f} s entre {len(sn)} efectos")
+            if R["hueco_sonido_max_s"] < 50:
+              c(f"Nunca más de {R['hueco_sonido_max_s']:g} s sin sonido", hueco <= R["hueco_sonido_max_s"] + 0.05, f"hueco máximo {hueco:.2f} s entre {len(sn)} efectos")
             zs = [(p["t0"] + z["inicio"]) for p in pl for z in p["zooms"] if z.get("tipo") == "golpe"]
             c("Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca)", all(any(abs(t - z) <= 0.7 for t in sn) for z in zs), f"{len(zs)} golpes de zoom")
             capas = montaje.get("capas", [])

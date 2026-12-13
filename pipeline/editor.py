@@ -368,6 +368,7 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
         if propio:
             propio["motivo"] += f" · sonido meme de {c['archivo']}"
             propio["meme"] = c["archivo"]
+            propio["arranque"] = propio["inicio"]
             continue
         nombre = aj["memes"]["sonidos"][k_m % len(aj["memes"]["sonidos"])]
         k_m += 1
@@ -375,7 +376,8 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
         if not ruta:
             avisos.append(f"Falta el sonido meme {nombre!r} para el meme {c['archivo']}.")
             continue
-        añadir(nombre, ruta, c.get("escena", "extra"), c["t_on"], a["volumen_sfx"], None, "auto", f"sonido meme: aparece el meme {c['archivo']} (su golpe cae en ese instante)", 0, a["sfx_max_s"], meme=c["archivo"])
+        añadir(nombre, ruta, c.get("escena", "extra"), c["t_on"], a["volumen_sfx"], None, "auto", f"sonido meme: empieza justo cuando aparece el meme {c['archivo']}", 0, a["sfx_max_s"], meme=c["archivo"])
+        efectos[-1]["arranque"] = efectos[-1]["inicio"]
     # 2b) los sonidos del guion tampoco quedan casi juntos: el segundo se retrasa hasta separacion_sonidos_s (salvo los de un meme)
     prev = None
     for o in sorted((o for o in efectos if o["origen"] == "guion"), key=lambda o: o["inicio"]):

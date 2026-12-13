@@ -60,7 +60,7 @@ ritmo:
   plano_largo_eventos: [5.4]        # un zoom suave a mitad del plano largo (tras la intro)
   referencia_onsets: config/onsets_referencia.json
   tolerancia_onset_s: 0.3
-  hueco_sonido_max_s: 3.0    # como mínimo un sonido cada 2-3 s
+  hueco_sonido_max_s: 99     # sin sonidos de relleno: solo suenan efectos que responden a una acción (corte, zoom, desplazamiento, meme)
   separacion_sonidos_s: 0.7  # dos efectos nunca más juntos que esto (salvo el sonido de un meme)
 
 recorte_planta:              # cada vez que aparece (fuera de la intro)

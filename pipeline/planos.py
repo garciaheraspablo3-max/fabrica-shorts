@@ -51,6 +51,7 @@ def _onsets(aj: dict) -> list[float]:
 def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
     """Solo 'cortes_total' cortes: los de cambio de escena y, hasta llegar a 7, la mitad de los planos más largos.
     Dentro de cada plano hay eventos de cámara (zoom, golpe de zoom, desplazamiento a izquierda/derecha)."""
+    n_z = n_s = 0
     r = aj["ritmo"]
     onsets = _onsets(aj)
     fin_total = tiempos[-1]["t0"] + tiempos[-1]["dur"]
@@ -108,9 +109,15 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
             if tipo == "golpe":
                 zooms.append({"inicio": x, "fin": round(x + 0.4, 2), "escala": 1.2, "centro": {"tipo": "planta"}, "rapido": True, "implicito": True, "tipo": "golpe"})
             elif tipo == "zoom":
-                zooms.append({"inicio": x, "fin": round(x + 0.9, 2), "escala": 1.15, "centro": {"tipo": "planta"}, "rapido": False, "implicito": True, "tipo": "zoom"})
+                n_z += 1
+                if n_z % 2:     # zoom lento y mucho más cercano
+                    zooms.append({"inicio": x, "fin": round(x + min(1.4, p["dur"] - x - 0.3), 2), "escala": 1.5, "centro": {"tipo": "planta"}, "rapido": False, "lento": True, "implicito": True, "tipo": "zoom"})
+                else:
+                    zooms.append({"inicio": x, "fin": round(x + 0.9, 2), "escala": 1.3, "centro": {"tipo": "planta"}, "rapido": False, "implicito": True, "tipo": "zoom"})
             else:
-                slides.append({"inicio": x, "dir": tipo.split("-")[1], "tipo": tipo})
+                n_s += 1
+                largo_s = n_s % 2 == 1     # uno de cada dos: desplazamiento lento y largo (1,5 s); el otro rápido (0,5 s)
+                slides.append({"inicio": x, "dir": tipo.split("-")[1], "tipo": tipo, "dur": round(min(1.5, p["dur"] - x - 0.2), 2) if largo_s else 0.5})
         p.update(movimiento=mov, encuadre=enc, zooms=zooms, slides=slides)
         prev_m, prev_e = mov, enc
     return planos

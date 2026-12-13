@@ -37,7 +37,7 @@ TRANSICIONES = {           # nombre canÃ³nico -> filtro xfade (30 distintas: asÃ
 }
 DURACION_TRANSICION = 0.30
 
-ESCALA_MIN, ESCALA_MAX = 1.0, 1.2
+ESCALA_MIN, ESCALA_MAX = 1.0, 1.6
 
 
 def nombre_movimiento(txt: str) -> str | None:
@@ -216,10 +216,10 @@ def trayectoria(dur: float, movimiento: str, zooms: list[dict], centro_planta: t
                 destino = a_ if sl["dir"] == "izq" else b_
                 origen = b_ if sl["dir"] == "izq" else a_
                 if t >= sl["inicio"]:
-                    cx = _lerp(origen, destino, _suave((t - sl["inicio"]) / 0.5))
+                    cx = _lerp(origen, destino, _suave((t - sl["inicio"]) / sl.get("dur", 0.5)))
         for ev in zooms:
             ini, fin, esc = ev["inicio"], ev["fin"], max(ESCALA_MIN, min(ESCALA_MAX, ev["escala"]))
-            ataque, suelta = (0.10, 0.45) if ev.get("rapido") else (0.45, 0.45)
+            ataque, suelta = (0.10, 0.45) if ev.get("rapido") else ((0.9, 0.7) if ev.get("lento") else (0.45, 0.45))
             if ini - 1e-9 <= t <= fin + suelta:
                 w = _suave((t - ini) / ataque) if t < fin else 1 - _suave((t - fin) / suelta)
             else:
@@ -233,7 +233,7 @@ def trayectoria(dur: float, movimiento: str, zooms: list[dict], centro_planta: t
                 ex, ey = 0.5, 0.5
             z = z * (1 + (esc - 1) * w)
             cx, cy = _lerp(cx, ex, w), _lerp(cy, ey, w)
-        zs.append(min(z, 1.3)); cxs.append(cx); cys.append(cy)
+        zs.append(min(z, ESCALA_MAX)); cxs.append(cx); cys.append(cy)
     return zs, cxs, cys
 
 
