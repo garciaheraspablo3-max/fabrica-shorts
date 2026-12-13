@@ -97,5 +97,6 @@ canales:
         lufs: -9                     # los Shorts de referencia están a -8.9 LUFS (mediana)
         volumen_musica: 0.12
       duracion:
+        tolerancia_s: 2.5        # la voz alarga el gancho (~1 s) respecto a DURACION
         objetivo_min: 33
         objetivo_max: 62
