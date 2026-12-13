@@ -4,39 +4,39 @@ FORMATO: 9:16
 DURACION: 42s
 
 [000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones.webm inicio=412.0 fin=413.5
+CLIP: GTA-comparaciones.webm inicio=411.8 fin=413.3
 
 [001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=401.7 fin=403.2
+CLIP: GTA-comparaciones.webm inicio=401.6 fin=403.1
 
 [003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones.webm inicio=394.1 fin=395.6
+CLIP: GTA-comparaciones.webm inicio=394.0 fin=395.5
 
-[004.5-009.2] GTA III
+[004.5-008.6] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=373.4 fin=378.1
-SONIDO: bruh.mp3 en=2.1
+CLIP: GTA-comparaciones.webm inicio=373.3 fin=377.4
+SONIDO: bruh.mp3 en=1.8
 
-[009.2-014.2] VICE CITY
+[008.6-013.6] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=378.7 fin=383.7
+CLIP: GTA-comparaciones.webm inicio=378.2 fin=383.2
 
-[014.2-022.4] SAN ANDREAS
+[013.6-021.6] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=384.3 fin=392.5
-SONIDO: respect-gta.mp3 en=3.7
+CLIP: GTA-comparaciones.webm inicio=384.1 fin=392.1
+SONIDO: respect-gta.mp3 en=3.6
 
-[022.4-029.4] GTA IV
+[021.6-028.3] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=393.1 fin=400.1
-SONIDO: dun-dun-duuuunnnn.mp3 en=3.1
+CLIP: GTA-comparaciones.webm inicio=393.0 fin=399.7
+SONIDO: dun-dun-duuuunnnn.mp3 en=3
 
-[029.4-038.4] GTA V
+[028.3-037.3] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=400.7 fin=409.7
+CLIP: GTA-comparaciones.webm inicio=400.6 fin=409.6
 SONIDO: money-sound-effect.mp3 en=3
 
-[038.4-041.9] GTA VI
+[037.3-042.5] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=411.0 fin=414.5
-SONIDO: michaeljackson-heee.mp3 en=1.6
+CLIP: GTA-comparaciones.webm inicio=410.8 fin=416.0
+SONIDO: michaeljackson-heee.mp3 en=2.3

@@ -1,7 +1,7 @@
 ARCHIVO: 002-molotov
 TEMA: Lanzar un molotov en cada GTA
 FORMATO: 9:16
-DURACION: 53s
+DURACION: 52s
 
 [000.0-001.5] GANCHO 1
 CLIP: GTA-comparaciones.webm inicio=165.5 fin=167.0
@@ -12,32 +12,32 @@ CLIP: GTA-comparaciones.webm inicio=158.0 fin=159.5
 [003.0-004.5] GANCHO 3
 CLIP: GTA-comparaciones.webm inicio=149.3 fin=150.8
 
-[004.5-013.5] GTA III
+[004.5-013.3] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=121.1 fin=130.1
+CLIP: GTA-comparaciones.webm inicio=121.1 fin=129.9
 SONIDO: explosion.mp3 en=1.5
 
-[013.5-021.8] VICE CITY
+[013.3-021.6] VICE CITY
 JUEGO: vice-city
 CLIP: GTA-comparaciones.webm inicio=130.8 fin=139.1
 SONIDO: explosion-2.mp3 en=1.5
 
-[021.8-029.6] SAN ANDREAS
+[021.6-029.4] SAN ANDREAS
 JUEGO: san-andreas
 CLIP: GTA-comparaciones.webm inicio=139.8 fin=147.6
 SONIDO: money-sound-effect.mp3 en=3.5
 
-[029.6-037.7] GTA IV
+[029.4-037.5] GTA IV
 JUEGO: gta-4
 CLIP: GTA-comparaciones.webm inicio=148.3 fin=156.4
 SONIDO: flash-bang-meme.mp3 en=3
 
-[037.7-044.5] GTA V
+[037.5-044.3] GTA V
 JUEGO: gta-5
 CLIP: GTA-comparaciones.webm inicio=157.0 fin=163.8
 
-[044.5-053.0] GTA VI
+[044.3-052.5] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=164.5 fin=173.0
+CLIP: GTA-comparaciones.webm inicio=164.5 fin=172.7
 SONIDO: explosion.mp3 en=4
 SONIDO: oh-my-gooood.mp3 en=5.5

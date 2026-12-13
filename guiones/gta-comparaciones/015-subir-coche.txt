@@ -1,41 +1,41 @@
 ARCHIVO: 015-subir-coche
 TEMA: Subirse al coche en cada GTA
 FORMATO: 9:16
-DURACION: 42s
+DURACION: 45s
 
 [000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones.webm inicio=537.9 fin=539.4
+CLIP: GTA-comparaciones.webm inicio=537.7 fin=539.2
 
 [001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=530.1 fin=531.6
+CLIP: GTA-comparaciones.webm inicio=529.8 fin=531.3
 
 [003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones.webm inicio=521.0 fin=522.5
+CLIP: GTA-comparaciones.webm inicio=520.8 fin=522.3
 
-[004.5-010.5] GTA III
+[004.5-011.5] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=501.5 fin=507.5
-SONIDO: quack-cartoon.mp3 en=2.7
+CLIP: GTA-comparaciones.webm inicio=501.3 fin=508.3
+SONIDO: quack-cartoon.mp3 en=3.1
 
-[010.5-015.3] VICE CITY
+[011.5-016.5] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=509.6 fin=514.4
+CLIP: GTA-comparaciones.webm inicio=509.3 fin=514.3
 
-[015.3-019.1] SAN ANDREAS
+[016.5-020.5] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=515.0 fin=518.8
-SONIDO: money-sound-effect.mp3 en=1.7
+CLIP: GTA-comparaciones.webm inicio=514.8 fin=518.8
+SONIDO: money-sound-effect.mp3 en=1.8
 
-[019.1-027.6] GTA IV
+[020.5-028.7] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=520.0 fin=528.5
-SONIDO: vine-boom.mp3 en=3.8
+CLIP: GTA-comparaciones.webm inicio=519.8 fin=528.0
+SONIDO: vine-boom.mp3 en=3.7
 
-[027.6-032.6] GTA V
+[028.7-035.7] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=529.1 fin=534.1
+CLIP: GTA-comparaciones.webm inicio=528.8 fin=535.8
 
-[032.6-041.6] GTA VI
+[035.7-044.7] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=536.9 fin=545.9
+CLIP: GTA-comparaciones.webm inicio=536.7 fin=545.7
 SONIDO: michaeljackson-heee.mp3 en=4

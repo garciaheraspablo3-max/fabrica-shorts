@@ -1,42 +1,42 @@
 ARCHIVO: 009-persecucion-policial
 TEMA: Una persecución policial en cada GTA
 FORMATO: 9:16
-DURACION: 35s
+DURACION: 43s
 
 [000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones.webm inicio=249.9 fin=251.4
+CLIP: GTA-comparaciones.webm inicio=249.4 fin=250.9
 
 [001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=240.5 fin=242.0
+CLIP: GTA-comparaciones.webm inicio=240.2 fin=241.7
 
 [003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones.webm inicio=231.0 fin=232.5
+CLIP: GTA-comparaciones.webm inicio=232.4 fin=233.9
 
-[004.5-009.8] GTA III
+[004.5-010.5] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=210.2 fin=215.5
-SONIDO: roblox-dead-ohhh.mp3 en=2.4
+CLIP: GTA-comparaciones.webm inicio=211.3 fin=217.3
+SONIDO: roblox-dead-ohhh.mp3 en=2.7
 
-[009.8-013.3] VICE CITY
+[010.5-014.7] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=218.5 fin=222.0
+CLIP: GTA-comparaciones.webm inicio=218.2 fin=222.4
 
-[013.3-017.8] SAN ANDREAS
+[014.7-022.1] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=223.5 fin=228.0
-SONIDO: minecraft-xp.mp3 en=2
+CLIP: GTA-comparaciones.webm inicio=223.0 fin=230.4
+SONIDO: minecraft-xp.mp3 en=3.3
 
-[017.8-023.8] GTA IV
+[022.1-028.9] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=230.0 fin=236.0
-SONIDO: vine-boom.mp3 en=2.7
+CLIP: GTA-comparaciones.webm inicio=231.4 fin=238.2
+SONIDO: vine-boom.mp3 en=3.1
 
-[023.8-029.8] GTA V
+[028.9-036.9] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=239.5 fin=245.5
+CLIP: GTA-comparaciones.webm inicio=239.2 fin=247.2
 
-[029.8-034.8] GTA VI
+[036.9-043.4] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=248.9 fin=253.9
+CLIP: GTA-comparaciones.webm inicio=248.4 fin=254.9
 SONIDO: gunshoot-meme.mp3 en=2
 SONIDO: oh-my-gooood.mp3 en=3.5

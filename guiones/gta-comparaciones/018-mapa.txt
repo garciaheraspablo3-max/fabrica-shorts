@@ -1,41 +1,41 @@
 ARCHIVO: 018-mapa
 TEMA: Abrir el mapa en cada GTA
 FORMATO: 9:16
-DURACION: 41s
+DURACION: 38s
 
 [000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones-2.webm inicio=478.4 fin=479.9
+CLIP: GTA-comparaciones-2.webm inicio=483.1 fin=484.6
 
 [001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones-2.webm inicio=475.0 fin=476.5
+CLIP: GTA-comparaciones-2.webm inicio=478.1 fin=479.6
 
 [003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones-2.webm inicio=470.9 fin=472.4
+CLIP: GTA-comparaciones-2.webm inicio=472.6 fin=474.1
 
-[004.5-008.9] GTA III
+[004.5-009.8] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=446.6 fin=451.0
-SONIDO: roblox-dead-ohhh.mp3 en=2
+CLIP: GTA-comparaciones-2.webm inicio=451.4 fin=456.7
+SONIDO: roblox-dead-ohhh.mp3 en=2.4
 
-[008.9-017.9] VICE CITY
+[009.8-016.9] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=451.6 fin=460.6
+CLIP: GTA-comparaciones-2.webm inicio=457.3 fin=464.4
 
-[017.9-024.1] SAN ANDREAS
+[016.9-022.5] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=462.5 fin=468.7
-SONIDO: minecraft-xp.mp3 en=2.8
+CLIP: GTA-comparaciones-2.webm inicio=465.2 fin=470.8
+SONIDO: minecraft-xp.mp3 en=2.5
 
-[024.1-028.6] GTA IV
+[022.5-027.5] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=469.9 fin=474.4
-SONIDO: dun-dun-duuuunnnn.mp3 en=2
+CLIP: GTA-comparaciones-2.webm inicio=471.6 fin=476.6
+SONIDO: dun-dun-duuuunnnn.mp3 en=2.2
 
-[028.6-031.6] GTA V
+[027.5-031.9] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=474.0 fin=477.0
+CLIP: GTA-comparaciones-2.webm inicio=477.1 fin=481.5
 
-[031.6-040.6] GTA VI
+[031.9-038.4] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=477.4 fin=486.4
-SONIDO: anime-wowwwwww.mp3 en=4
+CLIP: GTA-comparaciones-2.webm inicio=482.1 fin=488.6
+SONIDO: anime-wowwwwww.mp3 en=2.9

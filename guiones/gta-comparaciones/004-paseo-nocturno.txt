@@ -12,30 +12,30 @@ CLIP: GTA-comparaciones.webm inicio=644.6 fin=646.1
 [003.0-004.5] GANCHO 3
 CLIP: GTA-comparaciones.webm inicio=640.7 fin=642.2
 
-[004.5-008.2] GTA III
+[004.5-007.9] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=625.8 fin=629.5
-SONIDO: awkward.mp3 en=1.7
+CLIP: GTA-comparaciones.webm inicio=625.7 fin=629.1
+SONIDO: awkward.mp3 en=1.5
 
-[008.2-012.2] VICE CITY
+[007.9-011.9] VICE CITY
 JUEGO: vice-city
 CLIP: GTA-comparaciones.webm inicio=630.0 fin=634.0
 
-[012.2-016.5] SAN ANDREAS
+[011.9-016.2] SAN ANDREAS
 JUEGO: san-andreas
 CLIP: GTA-comparaciones.webm inicio=634.7 fin=639.0
 SONIDO: minecraft-xp.mp3 en=1.9
 
-[016.5-019.7] GTA IV
+[016.2-019.4] GTA IV
 JUEGO: gta-4
 CLIP: GTA-comparaciones.webm inicio=639.7 fin=642.9
 SONIDO: vine-boom.mp3 en=1.4
 
-[019.7-023.1] GTA V
+[019.4-022.8] GTA V
 JUEGO: gta-5
 CLIP: GTA-comparaciones.webm inicio=643.6 fin=647.0
 
-[023.1-029.1] GTA VI
+[022.8-028.8] GTA VI
 JUEGO: gta-6
 CLIP: GTA-comparaciones.webm inicio=647.8 fin=653.8
 SONIDO: michaeljackson-heee.mp3 en=2.7

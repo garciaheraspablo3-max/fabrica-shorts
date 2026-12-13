@@ -1,41 +1,41 @@
 ARCHIVO: 008-agua
 TEMA: Meterse en el agua en cada GTA
 FORMATO: 9:16
-DURACION: 31s
+DURACION: 32s
 
 [000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones-2.webm inicio=518.0 fin=519.5
+CLIP: GTA-comparaciones-2.webm inicio=523.2 fin=524.7
 
 [001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones-2.webm inicio=513.0 fin=514.5
+CLIP: GTA-comparaciones-2.webm inicio=517.9 fin=519.4
 
 [003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones-2.webm inicio=496.6 fin=498.1
+CLIP: GTA-comparaciones-2.webm inicio=512.9 fin=514.4
 
-[004.5-010.3] GTA III
+[004.5-010.1] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=495.6 fin=501.4
-SONIDO: awkward.mp3 en=2.6
+CLIP: GTA-comparaciones-2.webm inicio=495.5 fin=501.1
+SONIDO: awkward.mp3 en=2.5
 
-[010.3-014.2] VICE CITY
+[010.1-014.0] VICE CITY
 JUEGO: vice-city
 CLIP: GTA-comparaciones-2.webm inicio=501.9 fin=505.8
 
-[014.2-019.1] SAN ANDREAS
+[014.0-018.8] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=506.5 fin=511.4
+CLIP: GTA-comparaciones-2.webm inicio=506.4 fin=511.2
 SONIDO: respect-gta.mp3 en=2.2
 
-[019.1-023.6] GTA IV
+[018.8-023.1] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=512.0 fin=516.5
-SONIDO: thud.mp3 en=2
+CLIP: GTA-comparaciones-2.webm inicio=511.9 fin=516.2
+SONIDO: thud.mp3 en=1.9
 
-[023.6-028.5] GTA V
+[023.1-027.8] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=517.0 fin=521.9
+CLIP: GTA-comparaciones-2.webm inicio=516.9 fin=521.6
 
-[028.5-031.1] GTA VI
+[027.8-031.7] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=522.4 fin=525.0
-SONIDO: anime-wowwwwww.mp3 en=1.2
+CLIP: GTA-comparaciones-2.webm inicio=522.2 fin=526.1
+SONIDO: anime-wowwwwww.mp3 en=1.8

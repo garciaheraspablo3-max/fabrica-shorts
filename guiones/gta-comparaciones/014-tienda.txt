@@ -1,42 +1,42 @@
 ARCHIVO: 014-tienda
 TEMA: Entrar en una tienda en cada GTA
 FORMATO: 9:16
-DURACION: 32s
+DURACION: 31s
 
 [000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones.webm inicio=495.8 fin=497.3
+CLIP: GTA-comparaciones.webm inicio=495.4 fin=496.9
 
 [001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=490.6 fin=492.1
+CLIP: GTA-comparaciones.webm inicio=490.4 fin=491.9
 
 [003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones.webm inicio=484.8 fin=486.3
+CLIP: GTA-comparaciones.webm inicio=484.6 fin=486.1
 
-[004.5-009.0] GTA III
+[004.5-008.1] GTA III
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=468.9 fin=473.4
-SONIDO: cartoon-boing.mp3 en=2
+CLIP: GTA-comparaciones.webm inicio=471.2 fin=474.8
+SONIDO: cartoon-boing.mp3 en=1.6
 
-[009.0-012.2] VICE CITY
+[008.1-010.6] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=474.6 fin=477.8
+CLIP: GTA-comparaciones.webm inicio=475.1 fin=477.6
 
-[012.2-017.2] SAN ANDREAS
+[010.6-015.7] SAN ANDREAS
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=478.3 fin=483.3
-SONIDO: respect-gta.mp3 en=2.2
+CLIP: GTA-comparaciones.webm inicio=478.0 fin=483.1
+SONIDO: respect-gta.mp3 en=2.3
 
-[017.2-022.5] GTA IV
+[015.7-020.9] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=483.8 fin=489.1
-SONIDO: vine-boom.mp3 en=2.4
+CLIP: GTA-comparaciones.webm inicio=483.6 fin=488.8
+SONIDO: vine-boom.mp3 en=2.3
 
-[022.5-027.2] GTA V
+[020.9-025.3] GTA V
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=489.6 fin=494.3
+CLIP: GTA-comparaciones.webm inicio=489.4 fin=493.8
 SONIDO: money-sound-effect.mp3 en=2
 
-[027.2-031.7] GTA VI
+[025.3-030.7] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=494.8 fin=499.3
-SONIDO: anime-wowwwwww.mp3 en=2
+CLIP: GTA-comparaciones.webm inicio=494.4 fin=499.8
+SONIDO: anime-wowwwwww.mp3 en=2.4
