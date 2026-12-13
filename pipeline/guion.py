@@ -167,7 +167,8 @@ def planificar_sonidos(plan: dict, ajustes: dict) -> None:
         elif e.get("juego") and a.get("pop_en_logo", False):
             sfx.append({"archivo": a["recorte_ficha"][p_i % len(a["recorte_ficha"])], "cuando": "logo", "volumen": None, "origen": "auto"})
             p_i += 1
-        if e["zoom"]:
+        con_transicion = any(x["cuando"] == "transicion" for x in sfx)
+        if e["zoom"] and not (con_transicion and a.get("zoom_sin_transicion")):  # GTA: un solo sonido por corte
             sfx.append({"archivo": a["zoom"][0], "cuando": "zoom", "volumen": None, "origen": "auto"})
         for s in e["sonidos"]:
             vol = s["volumen"] if s["volumen"] is not None else a["volumen_meme_por_defecto"]
