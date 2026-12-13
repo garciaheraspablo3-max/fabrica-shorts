@@ -1,7 +1,7 @@
 ARCHIVO: 018-mapa
 TEMA: Abrir el mapa en cada GTA
 FORMATO: 9:16
-DURACION: 38s
+DURACION: 36s
 
 [000.0-001.5] GANCHO 1
 CLIP: GTA-comparaciones-2.webm inicio=483.1 fin=484.6
@@ -17,25 +17,25 @@ JUEGO: gta-3
 CLIP: GTA-comparaciones-2.webm inicio=451.4 fin=456.7
 SONIDO: roblox-dead-ohhh.mp3 en=2.4
 
-[009.8-016.9] VICE CITY
+[009.8-015.3] VICE CITY
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=457.3 fin=464.4
+CLIP: GTA-comparaciones-2.webm inicio=457.3 fin=464.4 velocidad=1.3
 
-[016.9-022.5] SAN ANDREAS
+[015.3-020.9] SAN ANDREAS
 JUEGO: san-andreas
 CLIP: GTA-comparaciones-2.webm inicio=465.2 fin=470.8
 SONIDO: minecraft-xp.mp3 en=2.5
 
-[022.5-027.5] GTA IV
+[020.9-025.9] GTA IV
 JUEGO: gta-4
 CLIP: GTA-comparaciones-2.webm inicio=471.6 fin=476.6
 SONIDO: dun-dun-duuuunnnn.mp3 en=2.2
 
-[027.5-031.9] GTA V
+[025.9-030.3] GTA V
 JUEGO: gta-5
 CLIP: GTA-comparaciones-2.webm inicio=477.1 fin=481.5
 
-[031.9-038.4] GTA VI
+[030.3-035.7] GTA VI
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=482.1 fin=488.6
-SONIDO: anime-wowwwwww.mp3 en=2.9
+CLIP: GTA-comparaciones-2.webm inicio=482.1 fin=489.1 velocidad=1.3
+SONIDO: anime-wowwwwww.mp3 en=2.4

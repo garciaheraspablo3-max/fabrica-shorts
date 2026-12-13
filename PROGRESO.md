@@ -62,7 +62,9 @@ con su título quemado arriba ("STEAL CAR", "FIGHT"…) y el logo del juego abaj
 - Mientras no haya MP3 de voz: gancho de 3 planos rápidos sin voz ni texto (`gancho_con_voz: false`), y la calidad no exige voz (`calidad.exigir_voz: false`).
 - Audio GTA: música de `musica-fondo-shorts` (0.30) todo el vídeo, sonido original del gameplay (0.35), whoosh en cada corte,
   pop al salir cada logo y sonidos meme (`sonidos:` por comparación o `memes_por_defecto`) a mitad de escena.
-- Clips largos: cada juego ocupa casi todo su tramo en el gameplay (hasta 9 s); el Short dura 30-58 s.
+- Clips largos: cada juego ocupa casi todo su tramo en el gameplay (hasta 9 s; GTA V y VI hasta 12 s) y se aceleran:
+  más de 6 s -> x1.3, más de 9 s -> x1.4 (`velocidades` en comparaciones-gta.yaml; en el guion `CLIP: ... velocidad=1.3`).
+  El Short dura unos 28-49 s.
 
 ## Formato del guion GTA (campos nuevos)
 `JUEGO: san-andreas` en cada escena (acepta `sa`, `gta-4`, `4`, `gta-vi`… o el nombre del PNG) pone el logo de ese juego arriba. Cabecera opcional `MUSICA: wii-party-soundtrack.opus`.

@@ -1,7 +1,7 @@
 ARCHIVO: 016-puente
 TEMA: Cruzar el puente en coche en cada GTA
 FORMATO: 9:16
-DURACION: 36s
+DURACION: 34s
 
 [000.0-001.5] GANCHO 1
 CLIP: GTA-comparaciones.webm inicio=368.7 fin=370.2
@@ -26,16 +26,16 @@ JUEGO: san-andreas
 CLIP: GTA-comparaciones.webm inicio=349.0 fin=354.2
 SONIDO: minecraft-xp.mp3 en=2.3
 
-[020.1-026.7] GTA IV
+[020.1-025.2] GTA IV
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=355.2 fin=361.8
-SONIDO: thud.mp3 en=3
+CLIP: GTA-comparaciones.webm inicio=355.2 fin=361.8 velocidad=1.3
+SONIDO: thud.mp3 en=2.3
 
-[026.7-031.6] GTA V
+[025.2-030.1] GTA V
 JUEGO: gta-5
 CLIP: GTA-comparaciones.webm inicio=362.3 fin=367.2
 
-[031.6-035.9] GTA VI
+[030.1-034.4] GTA VI
 JUEGO: gta-6
 CLIP: GTA-comparaciones.webm inicio=367.7 fin=372.0
 SONIDO: anime-wowwwwww.mp3 en=1.9
