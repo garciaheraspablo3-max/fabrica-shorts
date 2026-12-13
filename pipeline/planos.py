@@ -15,7 +15,7 @@ from pathlib import Path
 from pipeline import camara
 from pipeline.comun import RAIZ
 
-MOV_CON_TRANSICION = ["zoom-lento", "zoom-salida", "quieta", "zoom-entrada", "paneo"]
+MOV_CON_TRANSICION = ["paneo-izq", "quieta", "paneo", "quieta"]   # sin zooms de base: los zooms son solo los 2 lentos de cada Short
 MOV_CORTE_SECO = ["zoom-lento", "desliza-der", "zoom-lento", "desliza-izq"]   # sin transición: zoom lento o desplazamiento rápido
 DURACION_CORTE_SECO = 0.034        # un solo fotograma: corte directo
 
@@ -90,34 +90,27 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
         enc = camara.ENCUADRES[p["indice"] % 3]
         if enc == prev_e:
             enc = camara.ENCUADRES[(p["indice"] + 1) % 3]
-        # eventos de cámara dentro del plano
-        tiempos_ev = r["plano_largo_eventos"] if p["largo"] else []
-        if not p["largo"]:
+        # eventos de cámara dentro del plano: solo 2 zooms en todo el Short (lentos, duran todo el clip y no vuelven atrás);
+        # el resto son desplazamientos laterales (uno de cada dos, lento y largo)
+        zooms, slides = [], []
+        i_z2 = min(r.get("plano_zoom_2", 4), len(planos) - 1)
+        if p["largo"]:      # zoom lento hacia la planta desde que acaba la intro hasta el final del plano
+            ini = float(aj["intro"]["duracion_s"])
+            zooms.append({"inicio": ini, "fin": round(p["dur"] - 0.05, 2), "escala": 1.5, "centro": {"tipo": "planta"}, "rapido": False,
+                          "lento": True, "sin_vuelta": True, "implicito": True, "tipo": "zoom"})
+        elif p["indice"] == i_z2:      # la cámara se desplaza despacio a la izquierda y a la vez se acerca despacio
+            slides.append({"inicio": 0.2, "dir": "izq", "tipo": "desliza-izq", "dur": round(p["dur"] - 0.5, 2)})
+            zooms.append({"inicio": 0.2, "fin": round(p["dur"] - 0.05, 2), "escala": 1.5, "centro": {"tipo": "sigue"}, "rapido": False,
+                          "lento": True, "sin_vuelta": True, "implicito": True, "tipo": "zoom"})
+        else:
             x = r["eventos_primero_s"]
             while x <= p["dur"] - 1.0:
-                tiempos_ev.append(round(x, 2))
-                x += r["eventos_cada_s"]
-        zooms, slides = [], []
-        for x in tiempos_ev:
-            tipo = "zoom" if p["largo"] else ciclo[k_ev % len(ciclo)]
-            k_ev += 0 if p["largo"] else 1
-            if tipo == "golpe":
-                if golpes >= r["max_golpes"]:
-                    tipo = "zoom"
-                else:
-                    golpes += 1
-            if tipo == "golpe":
-                zooms.append({"inicio": x, "fin": round(x + 0.4, 2), "escala": 1.2, "centro": {"tipo": "planta"}, "rapido": True, "implicito": True, "tipo": "golpe"})
-            elif tipo == "zoom":
-                n_z += 1
-                if n_z % 2:     # zoom lento y mucho más cercano
-                    zooms.append({"inicio": x, "fin": round(x + min(1.4, p["dur"] - x - 0.3), 2), "escala": 1.5, "centro": {"tipo": "planta"}, "rapido": False, "lento": True, "implicito": True, "tipo": "zoom"})
-                else:
-                    zooms.append({"inicio": x, "fin": round(x + 0.9, 2), "escala": 1.3, "centro": {"tipo": "planta"}, "rapido": False, "implicito": True, "tipo": "zoom"})
-            else:
+                tipo = ciclo[k_ev % len(ciclo)]
+                k_ev += 1
                 n_s += 1
                 largo_s = n_s % 2 == 1     # uno de cada dos: desplazamiento lento y largo (1,5 s); el otro rápido (0,5 s)
-                slides.append({"inicio": x, "dir": tipo.split("-")[1], "tipo": tipo, "dur": round(min(1.5, p["dur"] - x - 0.2), 2) if largo_s else 0.5})
+                slides.append({"inicio": round(x, 2), "dir": tipo.split("-")[1], "tipo": tipo, "dur": round(min(1.5, p["dur"] - x - 0.2), 2) if largo_s else 0.5})
+                x += r["eventos_cada_s"]
         p.update(movimiento=mov, encuadre=enc, zooms=zooms, slides=slides)
         prev_m, prev_e = mov, enc
     return planos

@@ -99,8 +99,10 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
                 c("OCR del vídeo final sin 'GAME PAUSED'", not en_final, f"{len(en_final)} fotogramas con pausa" + (f" en t={[m['t'] for m in en_final][:6]}" if en_final else " (revisado cada 0,5 s)"))
             c(f"Primer corte a los {R['primer_corte_s']:g} s", len(pl) > 1 and abs(pl[1]["t0"] - R["primer_corte_s"]) < 0.06, f"primer corte en {pl[1]['t0'] if len(pl) > 1 else None} s")
             c(f"Solo {R['cortes_total']} cortes en todo el Short", len(pl) - 1 == R["cortes_total"], f"{len(pl) - 1} cortes en t=" + ", ".join(f"{p['t0']:g}" for p in pl[1:]) + " s", grave=False)
-            golpes = sum(z.get("tipo") == "golpe" for p in pl for z in p["zooms"])
-            c("Máximo 2 golpes de zoom", golpes <= 2, f"{golpes} golpes")
+            zs_ = [(p["indice"], z) for p in pl for z in p["zooms"]]
+            malos = [i for i, z in zs_ if not z.get("sin_vuelta") or z["fin"] - z["inicio"] < 2.5]
+            c("Solo 2 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás", len(zs_) == 2 and not malos and not any(p["movimiento"].startswith("zoom") for p in pl),
+              f"{len(zs_)} zooms: " + "; ".join(f"plano {i} de {z['inicio']:g} a {z['fin']:g} s hasta x{z['escala']:g}" for i, z in zs_))
             rep_m = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["movimiento"] == pl[i - 1]["movimiento"]]
             c("Cada plano con movimiento distinto del anterior", not rep_m, f"repetidos en planos {rep_m}" if rep_m else f"{len(pl)} planos sin repetir seguidos")
             rep_e = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["encuadre"] == pl[i - 1]["encuadre"]]
@@ -111,8 +113,8 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c("Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales)", not rep_t, f"repetidas demasiado pronto en planos {rep_t}" if rep_t else "ninguna repite en menos de 6 cortes")
             ev_z = [(p["t0"] + z["inicio"], z.get("tipo", "zoom")) for p in pl for z in p["zooms"]]
             ev_s = [(p["t0"] + sl["inicio"], sl["tipo"]) for p in pl for sl in p["slides"]]
-            c("Más zooms y desplazamientos de cámara en vez de cortes", len(ev_z) + len(ev_s) >= 0.25 * info["duracion"] and sum(1 for _, t_ in ev_s if t_ == "desliza-izq") >= 0.07 * info["duracion"],
-              f"{len(ev_z)} zooms ({sum(1 for _, t_ in ev_z if t_ == 'golpe')} golpes) y {len(ev_s)} desplazamientos ({sum(1 for _, t_ in ev_s if t_ == 'desliza-izq')} a la izquierda, {sum(1 for _, t_ in ev_s if t_ == 'desliza-der')} a la derecha)")
+            c("Desplazamientos de cámara en vez de cortes", len(ev_s) >= 0.2 * info["duracion"] and sum(1 for _, t_ in ev_s if t_ == "desliza-izq") >= 0.07 * info["duracion"],
+              f"{len(ev_z)} zooms y {len(ev_s)} desplazamientos ({sum(1 for p in pl for sl in p['slides'] if sl.get('dur', 0.5) > 1.0)} lentos; {sum(1 for _, t_ in ev_s if t_ == 'desliza-izq')} a la izquierda, {sum(1 for _, t_ in ev_s if t_ == 'desliza-der')} a la derecha)")
             sn = [x["inicio"] for x in montaje.get("sonidos", [])]
             sin_sfx = [p["indice"] for p in pl[1:] if not any(abs(t - p["t0"]) <= 0.35 for t in sn)]
             c("Un sonido en cada corte, en su instante", not sin_sfx, f"{len(pl) - 1} cortes" + (f"; sin sonido en planos {sin_sfx}" if sin_sfx else " con sonido a ±0,35 s"), grave=False)
@@ -141,7 +143,7 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c("Cada meme dispara su sonido en el mismo instante", not sin_s, "; ".join(f"{k} → {v['nombre']} a {v['inicio']:g} s" for k, v in sm.items()) if not sin_s else f"sin sonido exacto: {sin_s}", grave=not falta_f)
             tx = montaje.get("ass", {}).get("textos", [])
             c("Sin texto principal (nada encima del logo)", not tx and montaje.get("texto_principal") is False, "no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro")
-            c("Subtítulos abajo (nada centrado en el borde superior)", montaje.get("y_subtitulos", 0) >= 0.6 * V["alto"],
+            c("Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta)", 0.4 * V["alto"] <= montaje.get("y_subtitulos", 0) <= 0.6 * V["alto"] and montaje.get("y_subtitulos_intro", 0) >= 0.6 * V["alto"],
               f"subtítulos centrados en y={montaje.get('y_subtitulos')} (intro y={montaje.get('y_subtitulos_intro')}); título del almanaque en y={montaje.get('y_titulo_almanaque')}, debajo de la tarjeta")
             ass_f = Path(trabajo) / "montaje" / "subtitulos.ass"
             estilos = [ln for ln in ass_f.read_text(encoding="utf-8").splitlines() if ln.startswith("Style:")] if ass_f.exists() else []
@@ -150,6 +152,7 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             sin_hora = [x for x in montaje.get("sonidos", []) if x.get("inicio") is None]
             c("Cada sonido tiene su hora exacta", not sin_hora, f"{len(montaje.get('sonidos', []))} sonidos con hora")
             mz = montaje.get("mezcla", {})
+            c("La música de fondo está en la mezcla, desde el segundo 0 hasta el final", bool(montaje.get("musica")), "sí (volumen " + str(aj["audio"]["volumen_musica"]) + ")" if montaje.get("musica") else "no se encontró la música", grave=False)
             if mz.get("voz_max_db") is not None and mz.get("fx_max_db") is not None:
                 c("Los efectos no tapan la voz", mz["fx_max_db"] <= mz["voz_max_db"] - 3, f"pico efectos {mz['fx_max_db']} dB, pico voz {mz['voz_max_db']} dB", grave=False)
     return _cierre(checks, montaje, info)

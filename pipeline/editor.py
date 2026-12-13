@@ -342,6 +342,9 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
         imagenes = [c["t_on"] - t["t0"] for c in capas if c.get("escena") == e["nombre"] and c["tipo"] == "meme"]
         for sx in e["sfx"]:
             ruta = rutas.get(sx["archivo"])
+            if sx["archivo"] in a.get("sonidos_excluidos", []):
+                avisos.append(f"Escena {e['nombre']}: el sonido {sx['archivo']} del guion NO se usa (excluido a petición del usuario en config/ajustes.yaml).")
+                continue
             if not ruta:
                 continue
             an = sx["ancla"]
@@ -465,10 +468,10 @@ def mezclar_audio(voz, tiempos, plan, efectos, musica, total: float, aj: dict, s
         try:
             inspeccionar(musica)
             entradas.extend(["-stream_loop", "-1", "-i", musica])
-            filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{total},volume={a['volumen_musica']}[mus]")
+            filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,asetpts=PTS-STARTPTS,atrim=0:{total},volume={a['volumen_musica']}[mus]")
             idx += 1
             if nv:
-                filtros.append("[mus][vozs2]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=400[musd]")
+                filtros.append(f"[mus][vozs2]sidechaincompress=threshold={a['bajar_musica_con_voz']['umbral']}:ratio={a['bajar_musica_con_voz']['ratio']}:attack=15:release=400[musd]")
                 grupos.append("musd")
             else:
                 grupos.append("mus")

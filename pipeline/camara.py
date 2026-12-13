@@ -11,6 +11,7 @@ from pipeline.comun import normalizar
 # ---------------------------------------------------------------- catálogos ---
 MOVIMIENTOS = {            # nombre canónico -> descripción
     "paneo": "paneo lento de izquierda a derecha",
+    "paneo-izq": "paneo lento hacia la izquierda",
     "zoom-entrada": "zoom de entrada (acercarse despacio)",
     "zoom-salida": "zoom de salida (alejarse despacio)",
     "golpe": "golpe de zoom (acercamiento brusco y vuelta)",
@@ -197,6 +198,9 @@ def trayectoria(dur: float, movimiento: str, zooms: list[dict], centro_planta: t
         if movimiento == "paneo":
             z = 1.14
             cx = _lerp(0.5 / z, 1 - 0.5 / z, _suave(u))
+        elif movimiento == "paneo-izq":
+            z = 1.14
+            cx = _lerp(1 - 0.5 / z, 0.5 / z, _suave(u))
         elif movimiento == "zoom-lento":
             z = _lerp(1.0, 1.07, _suave(u)); cx, cy = base_c
         elif movimiento in ("desliza-der", "desliza-izq"):
@@ -219,6 +223,20 @@ def trayectoria(dur: float, movimiento: str, zooms: list[dict], centro_planta: t
                     cx = _lerp(origen, destino, _suave((t - sl["inicio"]) / sl.get("dur", 0.5)))
         for ev in zooms:
             ini, fin, esc = ev["inicio"], ev["fin"], max(ESCALA_MIN, min(ESCALA_MAX, ev["escala"]))
+            if ev.get("sin_vuelta"):       # zoom lento que dura todo el clip y no vuelve atrás
+                w = _suave((t - ini) / max(fin - ini, 0.1)) if t >= ini else None
+                if w is None:
+                    continue
+                c = ev["centro"]
+                if c["tipo"] == "planta" and centro_planta:
+                    ex, ey = centro_planta
+                elif c["tipo"] == "sigue":     # el zoom no arrastra la cámara: sigue donde la lleve el desplazamiento
+                    ex, ey = cx, cy
+                else:
+                    ex, ey = 0.5, 0.5
+                z = z * (1 + (esc - 1) * w)
+                cx, cy = _lerp(cx, ex, w), _lerp(cy, ey, w)
+                continue
             ataque, suelta = (0.10, 0.45) if ev.get("rapido") else ((0.9, 0.7) if ev.get("lento") else (0.45, 0.45))
             if ini - 1e-9 <= t <= fin + suelta:
                 w = _suave((t - ini) / ataque) if t < fin else 1 - _suave((t - fin) / suelta)
