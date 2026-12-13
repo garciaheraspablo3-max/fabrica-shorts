@@ -43,7 +43,8 @@ def calcular_tiempos(plan: dict, voz: dict | None, aj: dict) -> list[dict]:
                 dur += 0.6      # un poco de aire al final
             out.append({"indice": e["indice"], "t0": round(t, 3), "dur": round(dur, 3), "cola": camara.DURACION_TRANSICION if k < n - 1 else 0.0,
                         "planificada": planificada, "voz": por_indice.get(e["indice"], {}).get("duracion", 0.0),
-                        "alargada_s": 0.0, "necesaria": dur, "escala_t": round(dur / planificada, 4) if planificada else 1.0})
+                        "alargada_s": 0.0, "necesaria": dur, "escala_t": round(dur / planificada, 4) if planificada else 1.0,
+                        "palabras": por_indice.get(e["indice"], {}).get("palabras", [])})
             if k == 0 and planificada > intro_s + 0.5 and dur > intro_s + 0.5:
                 # la intro (campo + planta) dura lo mismo siempre: lo que el guion pone dentro de ella no se mueve
                 out[-1]["fijo_s"] = intro_s
@@ -399,9 +400,9 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
                 rel = imagenes[0] if imagenes else 0.5
                 motivo = "coincide con la aparición del meme" if imagenes else "0,5 s tras el inicio de la escena"
             elif an == "t":
-                rel = round(t_escalado(sx["t"], t), 3)
+                rel = round(t_escalado(sx["t"], t, sx.get("palabra")), 3)
                 cerca = [n for n, x in acciones if abs(t["t0"] + rel - x) <= 0.3]
-                motivo = f"hora fijada en el guion (t={rel:g}); " + (f"coincide con {cerca[0]}" if cerca else "NO coincide con ninguna acción")
+                motivo = (f"en la palabra «{sx['palabra']}» de la voz (t={rel:g}); " if sx.get("palabra") else f"hora fijada en el guion (t={rel:g}); ") + (f"coincide con {cerca[0]}" if cerca else "NO coincide con ninguna acción")
                 if not cerca:
                     avisos.append(f"Escena {e['nombre']}: el sonido {sx['archivo']} con t={rel:g} no coincide con ningún corte, zoom, desplazamiento o meme.")
             else:

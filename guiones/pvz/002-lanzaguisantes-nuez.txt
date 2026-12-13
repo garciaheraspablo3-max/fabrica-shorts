@@ -6,6 +6,9 @@
 #   GANCHO Gameplay Nivel Día.mp4 7-15 · DATO 1 Nivel.1-4Dia.mp4 104-112 · HUMOR Gameplay Nivel Piscina.mp4 4-12
 #   · DATO 2 Gameplay Nivel Piscina3.mp4 0-8 · CIERRE Gameplay Nivel Piscina2.mp4 10-17 (se mantiene).
 #   foco=x,y = dónde se centra el zoom (el zombistein, que no es la planta del tema).
+#   (DATO 1 usa el tramo 1-9 s de Gameplay Nivel Día.mp4.)
+# - palabra=: con la voz grabada por el usuario, los memes y su sonido (y el bruh) salen justo cuando la voz dice
+#   esa palabra («mirar», «bestia», «jefe»), en vez de a la hora t= escalada. El t= original se conserva.
 ARCHIVO: 002-lanzaguisantes-nuez
 TEMA: lanzaguisantes
 FORMATO: 9:16
@@ -31,20 +34,20 @@ SONIDO: slap-hard.mp3 volumen=70 t=4.8
 VOZ: Pero tiene un problema. Si el zombi llega, no puede hacer nada. Solo mirar. Y rezar.
 # el zombistein llega a las plantas y las aplasta (termina antes del letrero 'Crash of the Titan Earned!', que sale a los 153,5 s)
 CLIP: Gameplay Nivel Final.mp4 inicio=144.5 fin=152.5 foco=0.50,0.45
-MEME: calamardo-tonto.jpg t=5.2
-SONIDO: windows-xp-critical-error.mp3 volumen=80 t=5.2
+MEME: calamardo-tonto.jpg t=5.2 palabra=mirar
+SONIDO: windows-xp-critical-error.mp3 volumen=80 t=5.2 palabra=mirar
 
 [24-32] DATO 2
 VOZ: Por eso se pone una nuez delante. La nuez no ataca, pero aguanta golpes como una bestia.
 # la columna de nueces delante de los lanzaguisantes, con los zombis llegando (el zoom mira a las nueces)
 CLIP: Gameplay Nivel Día.mp4 inicio=16.0 fin=24.0 foco=0.57,0.55
-MEME: calamardo-gigachad.jpg t=4.0
+MEME: calamardo-gigachad.jpg t=4.0 palabra=bestia
 SONIDO: thud.mp3 volumen=70 t=2.5
-SONIDO: siuuuu-cr7.mp3 volumen=80 t=4.0
+SONIDO: siuuuu-cr7.mp3 volumen=80 t=4.0 palabra=bestia
 
 [32-39] CIERRE
 VOZ: Ella dispara, la nuez aguanta, y tú recoges soles. Jefe sin hacer nada. ¿Qué planta explico ahora?
 CLIP: Gameplay Nivel Piscina2.mp4 inicio=10.0 fin=17.0
 SONIDO: minecraft-xp.mp3 volumen=70 t=2.4
-SONIDO: bruh.mp3 volumen=90 t=4.9
+SONIDO: bruh.mp3 volumen=90 t=4.9 palabra=jefe
 SONIDO: iphone-notificacion.mp3 volumen=70 t=6.0

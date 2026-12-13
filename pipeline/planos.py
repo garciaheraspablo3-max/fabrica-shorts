@@ -16,8 +16,25 @@ from pipeline import camara
 from pipeline.comun import RAIZ
 
 
-def t_escalado(t_guion: float, tiempo: dict) -> float:
-    """Hora t= del guion dentro de su escena, llevada a la duración real de la escena (voz del usuario)."""
+def _norm(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", str(s).lower())
+    return "".join(ch for ch in s if ch.isalnum() and not unicodedata.combining(ch))
+
+
+def t_escalado(t_guion: float | None, tiempo: dict, palabra: str | None = None) -> float:
+    """Hora t= del guion dentro de su escena, llevada a la duración real de la escena (voz del usuario).
+    Con palabra= (y la voz con tiempos por palabra) es el instante exacto en que la voz empieza a decir esa palabra."""
+    if palabra:
+        objetivo = _norm(palabra)
+        for w in tiempo.get("palabras") or []:
+            if _norm(w["texto"]) == objetivo:
+                return round(w["inicio"], 3)
+        for w in tiempo.get("palabras") or []:
+            if _norm(w["texto"]).startswith(objetivo):
+                return round(w["inicio"], 3)
+    if t_guion is None:
+        return 0.5
     f = tiempo.get("fijo_s")
     if f is not None:
         if t_guion <= f:
@@ -139,7 +156,7 @@ def construir_capas(plan: dict, tiempos: list[dict], rutas: dict, aj: dict, tota
     capas.append({"tipo": "intro-campo", "archivo": str(RAIZ / it["fondo"]), "t_on": 0.0, "t_off": it["duracion_s"]})
     if recorte:   # la planta de la intro (un único pop al inicio); no se vuelve a dibujar ningún recorte durante el vídeo
         capas.append({"tipo": "intro-recorte", "archivo": recorte, "t_on": it["recorte_desde_s"], "t_off": it["duracion_s"]})
-    memes = [(e["meme"], e["nombre"], e.get("meme_t")) for e in esc if e.get("meme")]
+    memes = [(e["meme"], e["nombre"], e.get("meme_t") if e.get("meme_t") is not None or not e.get("meme_palabra") else -1.0) for e in esc if e.get("meme")]
     del_guion = {m[0] for m in memes}
     extras = [x for x in me["extra"] if x not in del_guion][: me["cuantos_extra"]]   # nunca el mismo meme dos veces
     for nombre in extras:
@@ -150,14 +167,14 @@ def construir_capas(plan: dict, tiempos: list[dict], rutas: dict, aj: dict, tota
     for nombre, de_escena, t_guion in memes[: len(me["momentos"])]:
         if t_guion is not None and de_escena:      # hora exacta del guion (t= dentro de la escena)
             t = next(t for e, t in zip(esc, tiempos) if e["nombre"] == de_escena)
-            ini = round(t["t0"] + t_escalado(t_guion, t), 2)
+            ini = round(t["t0"] + t_escalado(None if t_guion < 0 else t_guion, t, next(e.get("meme_palabra") for e in esc if e["nombre"] == de_escena)), 2)
             fin = round(min(ini + me["duracion_s"], total - 0.1), 2)
             capas.append({"tipo": "meme", "archivo": nombre, "t_on": ini, "t_off": fin, "escena": de_escena, "extra": False, "hora_guion": t_guion})
             continue
         # sin hora: si una escena sin meme tiene en el guion un sonido "de meme" (bruh, oh my god...), el meme sale justo con él
         sin_meme = [(e, t) for e, t in zip(esc, tiempos) if not e.get("meme") and t["t0"] >= it["duracion_s"] and e["nombre"] not in usadas_extra]
-        cand = [(t["t0"] + t_escalado(sx["t"], t), e["nombre"]) for e, t in reversed(sin_meme) for sx in e["sfx"]
-                if sx.get("ancla") == "t" and sx["archivo"] in me["sonidos"] and t_escalado(sx["t"], t) <= t["dur"] - 1.0]
+        cand = [(t["t0"] + t_escalado(sx["t"], t, sx.get("palabra")), e["nombre"]) for e, t in reversed(sin_meme) for sx in e["sfx"]
+                if sx.get("ancla") == "t" and sx["archivo"] in me["sonidos"] and t_escalado(sx["t"], t, sx.get("palabra")) <= t["dur"] - 1.0]
         if cand:
             ini, de_esc = cand[0]
             usadas_extra.add(de_esc)

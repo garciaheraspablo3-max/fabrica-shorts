@@ -164,13 +164,13 @@ def planificar_sonidos(plan: dict, aj: dict) -> None:
         sfx = []
         libres = ["imagen"] if (e.get("recorte") or e.get("almanaque") or e.get("meme")) else []
         for s in e.get("sonidos", []):
-            if s.get("t") is not None:
+            if s.get("t") is not None or s.get("palabra"):
                 ancla = "t"
             elif libres:
                 ancla = libres.pop(0)
             else:
                 ancla = "inicio"      # sin texto en pantalla: justo después del corte de entrada de la escena
-            sfx.append({"archivo": s["archivo"], "ancla": ancla, "t": s.get("t"), "volumen": s["volumen"] if s["volumen"] is not None else a["volumen_meme_por_defecto"],
+            sfx.append({"archivo": s["archivo"], "ancla": ancla, "t": s.get("t"), "palabra": s.get("palabra"), "volumen": s["volumen"] if s["volumen"] is not None else a["volumen_meme_por_defecto"],
                         "origen": "guion"})
         e["sfx"] = sfx
 

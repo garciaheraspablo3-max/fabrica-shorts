@@ -27,7 +27,7 @@ RE_CLAVE = re.compile(r"^\s*([A-Za-zÁÉÍÓÚáéíóú]+)\s*:\s*(.*?)\s*$")
 RE_ESCENA = re.compile(r"^\s*\[\s*(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)\s*\]\s*(.*?)\s*$")
 RE_CLIP = re.compile(r"^(?P<n>.+?)\s+inicio\s*=\s*(?P<i>\d+(?:[.,]\d+)?)\s+fin\s*=\s*(?P<f>\d+(?:[.,]\d+)?)"
                      r"(?:\s+foco\s*=\s*(?P<fx>0?\.\d+|0|1)\s*,\s*(?P<fy>0?\.\d+|0|1))?\s*$", re.I)   # foco=x,y: dónde centrar el zoom (0-1)
-RE_CLAVEVALOR = re.compile(r"\b(volumen|t|inicio|fin|escala|centro|x|y)\s*=\s*([^\s]+)", re.I)
+RE_CLAVEVALOR = re.compile(r"\b(volumen|t|inicio|fin|escala|centro|x|y|palabra)\s*=\s*([^\s]+)", re.I)
 RE_PAREN = re.compile(r"\s*\(([^)]*)\)\s*$")
 
 
@@ -111,7 +111,7 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
                     nombre = RE_CLAVEVALOR.split(v)[0].strip()
                     try:
                         escena["sonidos"].append({"archivo": nombre, "volumen": _num(kv["volumen"]) if "volumen" in kv else None,
-                                                  "t": _num(kv["t"]) if "t" in kv else None})
+                                                  "t": _num(kv["t"]) if "t" in kv else None, "palabra": kv.get("palabra")})
                     except ValueError:
                         raise ValueError(f"Línea {n}: SONIDO con valores no numéricos: {valor!r}")
             elif clave == "ZOOM":
@@ -158,6 +158,7 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
                 escena["meme"] = RE_CLAVEVALOR.split(v)[0].strip() if v else None
                 try:
                     escena["meme_t"] = _num(kv["t"]) if "t" in kv else None
+                    escena["meme_palabra"] = kv.get("palabra")     # "palabra=bestia": sale cuando la voz dice esa palabra
                 except ValueError:
                     raise ValueError(f"Línea {n}: MEME con t no numérico: {valor!r}")
             else:
