@@ -15,7 +15,7 @@ LOGO: pvz-1.png (esquina superior derecha, toda la duración)
 [00-08] GANCHO
 VOZ: ¿Cómo puede un guisante matar a un zombi gigante? Esta planta lo hace sin parar. Y tiene un truco.
 # zombistein (con el diablillo a la espalda y la señal) en la azotea del nivel final
-CLIP: Gameplay Nivel Final.mp4 inicio=139.0 fin=147.0 foco=0.58,0.45
+CLIP: Gameplay Nivel Final.mp4 inicio=136.0 fin=144.0 foco=0.58,0.45
 SONIDO: vine-boom.mp3 volumen=90 t=3.0
 SONIDO: dun-dun-duuuunnnn.mp3 volumen=80 t=5.6
 
@@ -29,15 +29,15 @@ SONIDO: slap-hard.mp3 volumen=70 t=4.8
 
 [16-24] HUMOR
 VOZ: Pero tiene un problema. Si el zombi llega, no puede hacer nada. Solo mirar. Y rezar.
-# el zombistein llega a las plantas y las aplasta
-CLIP: Gameplay Nivel Final.mp4 inicio=147.0 fin=155.0 foco=0.50,0.45
+# el zombistein llega a las plantas y las aplasta (termina antes del letrero 'Crash of the Titan Earned!', que sale a los 153,5 s)
+CLIP: Gameplay Nivel Final.mp4 inicio=144.5 fin=152.5 foco=0.50,0.45
 MEME: calamardo-tonto.jpg t=5.2
 SONIDO: windows-xp-critical-error.mp3 volumen=80 t=5.2
 
 [24-32] DATO 2
 VOZ: Por eso se pone una nuez delante. La nuez no ataca, pero aguanta golpes como una bestia.
-# la columna de nueces delante de los lanzaguisantes, con los zombis llegando
-CLIP: Gameplay Nivel Día.mp4 inicio=16.0 fin=24.0
+# la columna de nueces delante de los lanzaguisantes, con los zombis llegando (el zoom mira a las nueces)
+CLIP: Gameplay Nivel Día.mp4 inicio=16.0 fin=24.0 foco=0.57,0.55
 MEME: calamardo-gigachad.jpg t=4.0
 SONIDO: thud.mp3 volumen=70 t=2.5
 SONIDO: siuuuu-cr7.mp3 volumen=80 t=4.0
