@@ -403,6 +403,13 @@ def resolver_sonidos(plan, tiempos, planos, capas, rutas, aj, total) -> tuple[li
                 rel = round(t_escalado(sx["t"], t, sx.get("palabra")), 3)
                 cerca = [n for n, x in acciones if abs(t["t0"] + rel - x) <= 0.3]
                 motivo = (f"en la palabra «{sx['palabra']}» de la voz (t={rel:g}); " if sx.get("palabra") else f"hora fijada en el guion (t={rel:g}); ") + (f"coincide con {cerca[0]}" if cerca else "NO coincide con ninguna acción")
+                ev_clip = (e.get("clip") or {}).get("eventos") or []
+                if sx["archivo"] in a.get("sonidos_al_evento", []) and ev_clip:
+                    # explosión de verdad en la imagen (segundo del vídeo de origen, de la búsqueda): el sonido va con ella
+                    rel_ev = [round(x - e["clip"]["inicio"], 3) for x in ev_clip if 0 <= x - e["clip"]["inicio"] <= t["dur"] + t.get("cola", 0)]
+                    if rel_ev:
+                        rel = min(rel_ev, key=lambda r_: abs(r_ - rel))
+                        motivo, cerca = f"con la explosión que se ve en el vídeo (t={rel:g})", ["explosión"]
                 if not cerca:
                     avisos.append(f"Escena {e['nombre']}: el sonido {sx['archivo']} con t={rel:g} no coincide con ningún corte, zoom, desplazamiento o meme.")
             else:

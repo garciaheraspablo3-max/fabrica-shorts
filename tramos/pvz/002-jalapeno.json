@@ -1,12 +1,57 @@
 [
- {"escena": "GANCHO", "video": "Gameplay Jalapeño 2.mp4", "inicio": 28.3, "fin": 36.3, "puntuacion": 0.66,
-  "nota": "explosión (fila en llamas) a los 32 s: los jalapeños salen a los 31 s y queman a 3 zombis"},
- {"escena": "DATO 1", "video": "Gameplay Nivel Final.mp4", "inicio": 98.0, "fin": 106.0, "puntuacion": 0.834,
-  "nota": "recorte del jalapeño a los 100 s y la fila arde bajo el Dr. Zomboss a los 100.5 s"},
- {"escena": "HUMOR", "video": "Gameplay Jalapeño 2.mp4", "inicio": 11.0, "fin": 19.0, "puntuacion": 0.79,
-  "nota": "jalapeños a los 13 s, todo arde a los 14 s y a los 17 s ya no queda nada"},
- {"escena": "DATO 2", "video": "Gameplay Techo.mp4", "inicio": 9.5, "fin": 16.9, "puntuacion": 0.767,
-  "nota": "jalapeño en el tejado a los 13 s, fila en llamas a los 14 s; termina antes del GAME PAUSED de los 17 s"},
- {"escena": "CIERRE", "video": "Gameplay Jalapeño 2.mp4", "inicio": 0.5, "fin": 8.5, "puntuacion": 0.755,
-  "nota": "6 jalapeños a los 3 s y explosión a los 4 s con casi ningún zombi (soles tirados)"}
+ {
+  "escena": "GANCHO",
+  "video": "Gameplay Jalapeño 2.mp4",
+  "inicio": 28.3,
+  "fin": 36.3,
+  "puntuacion": 0.66,
+  "nota": "explosión (fila en llamas) a los 32 s: los jalapeños salen a los 31 s y queman a 3 zombis",
+  "eventos": [
+   32.0
+  ]
+ },
+ {
+  "escena": "DATO 1",
+  "video": "Gameplay Nivel Final.mp4",
+  "inicio": 96.5,
+  "fin": 104.5,
+  "puntuacion": 0.834,
+  "nota": "recorte del jalapeño a los 100 s y la fila arde bajo el Dr. Zomboss a los 100.5 s (empieza antes porque el plano largo del gancho tapa los 3 primeros s de esta escena)",
+  "eventos": [
+   100.0
+  ]
+ },
+ {
+  "escena": "HUMOR",
+  "video": "Gameplay Jalapeño 2.mp4",
+  "inicio": 11.0,
+  "fin": 19.0,
+  "puntuacion": 0.79,
+  "nota": "jalapeños a los 13 s, todo arde a los 14 s y a los 17 s ya no queda nada",
+  "eventos": [
+   14.0
+  ]
+ },
+ {
+  "escena": "DATO 2",
+  "video": "Gameplay Techo.mp4",
+  "inicio": 9.5,
+  "fin": 16.9,
+  "puntuacion": 0.767,
+  "nota": "jalapeño en el tejado a los 13 s, fila en llamas a los 14 s; termina antes del GAME PAUSED de los 17 s",
+  "eventos": [
+   14.0
+  ]
+ },
+ {
+  "escena": "CIERRE",
+  "video": "Gameplay Jalapeño 2.mp4",
+  "inicio": 0.5,
+  "fin": 8.5,
+  "puntuacion": 0.755,
+  "nota": "6 jalapeños a los 3 s y explosión a los 4 s con casi ningún zombi (soles tirados)",
+  "eventos": [
+   4.0
+  ]
+ }
 ]

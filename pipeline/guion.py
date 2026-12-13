@@ -201,6 +201,14 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
 
 def construir_plan(texto: str) -> tuple[dict, list[str]]:
     plan, avisos = parsear(texto)
+    # palabra= puesta desde config/estilos.yaml (palabra_por_archivo) para memes y sonidos que no la llevan en el guion
+    ppa = cargar_ajustes().get("palabra_por_archivo") or {}
+    for e in plan["escenas"]:
+        if e.get("meme") in ppa and not e.get("meme_palabra"):
+            e["meme_palabra"] = ppa[e["meme"]]
+        for sx in e.get("sonidos", []):
+            if sx["archivo"] in ppa and not sx.get("palabra"):
+                sx["palabra"] = ppa[sx["archivo"]]
     avisos += camara.planificar_edicion(plan, cargar_ajustes())
     # intro: la planta y su ficha del almanaque salen del propio guion (RECORTE / ALMANAQUE) o, si no, del nombre del recorte
     rec = next((e["recorte"] for e in plan["escenas"] if e.get("recorte")), None)
@@ -235,6 +243,8 @@ def resolver_busquedas(plan: dict, avisos: list[str]) -> None:
         e["clip"] = {"archivo": t["video"], "inicio": float(t["inicio"]), "fin": float(t["fin"])}
         if t.get("foco"):
             e["clip"]["foco"] = t["foco"]
+        if t.get("eventos"):
+            e["clip"]["eventos"] = [float(x) for x in t["eventos"]]     # explosiones visibles (segundo del vídeo de origen)
         e["clip_buscado"] = {k: t[k] for k in ("puntuacion", "video") if k in t}
 
 

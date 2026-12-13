@@ -11,3 +11,10 @@
       transiciones: [circulo, barrido, deslizar-derecha, pixelar, disolver, deslizar-izquierda, zoom]   # otro orden
       eventos_ciclo: [desliza-der, desliza-izq, desliza-izq, desliza-der]
       plano_zoom_2: 3
+    memes:
+      extra: [patricio-tonto.jpg, bobesponja-tonto.jpg]   # otros memes extra que en el Short anterior
+    palabra_por_archivo:            # el meme y su sonido salen cuando la voz dice esa palabra
+      calamardo-loco.jpg: arde
+      oh-my-gooood.mp3: arde
+      señor-cangrejo-dinero.jpg: soles
+      money-sound-effect.mp3: soles
