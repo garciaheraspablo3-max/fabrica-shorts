@@ -4048,3 +4048,11 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 
 Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pvz-001-lanzaguisantes
 
+
+## 003-seta-miedica — búsqueda de tramos (pendiente de aprobación)
+- Recorte usado tal cual: `recortes/seta-miedica.png` (sin acento). Comprobación del guion: no falta ningún recurso.
+- Solo 4 vídeos contienen la seta miedica (SetasMiedicas, Nivel Noche Setas, Nivel Noche setas, Nivel Noche setas Parte2), y en todos se ve de principio a fin. Con 5 escenas, un vídeo se repite (SetasMiedicas, nunca en escenas seguidas).
+- El buscador ahora prueba ventanas de 8 s dentro de los tramos largos (antes solo probaba la primera). Descarta las ventanas con GAME PAUSED (Parte2 0-8 y Noche Setas 0-8).
+- Propuesta enviada al usuario con dos ajustes a mano sobre la búsqueda: GANCHO 26-34 en SetasMiedicas (los zombis se acercan) y Parte2 1-9 (el 11 s es un fundido a blanco de fin de nivel).
+- No hay MP3 del usuario para el 003: el borrador usaría la voz TTS salvo que mande uno.
+- 002-jalapeno publicado en la Release `pvz-002-jalapeno`.
