@@ -120,6 +120,133 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-13 21:52 UTC
+
+### pvz-002-jalapeno: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| La pista de vídeo dura lo mismo que el audio (sin congelarse ni cortarse) | ✅ | vídeo 27.63 s, total 27.63 s |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 27.61 s | ✅ | 27.63 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ⚠️ | 27.63 s |
+| El audio no está en silencio | ✅ | volumen medio -16.1 dB, máximo -0.8 dB |
+| El audio no satura | ✅ | máximo -0.8 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 103/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 71/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 92 subtítulos |
+| Ningún tramo usa una pantalla de pausa/menú | ✅ | 5 tramos revisados con OCR |
+| OCR del vídeo final sin 'GAME PAUSED' | ✅ | 0 fotogramas con pausa (revisado cada 0,5 s) |
+| Primer corte a los 8 s | ✅ | primer corte en 8 s |
+| Solo 7 cortes en todo el Short | ✅ | 7 cortes en t=8, 11.12, 13.74, 16.36, 19.48, 22.6, 25.105 s |
+| Entre 2 y 5 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás | ✅ | 5 zooms: plano 0 de 3 a 7.95 s hasta x1.5; plano 1 de 0.15 a 3.07 s hasta x2; plano 3 de 0.2 a 2.57 s hasta x1.5; plano 5 de 0.15 a 3.07 s hasta x2; plano 7 de 0.15 a 2.46 s hasta x2 |
+| Cada plano con movimiento distinto del anterior | ✅ | 8 planos sin repetir seguidos |
+| Encuadres alternados (nunca el mismo en planos seguidos) | ✅ | general / acercamiento / lateral alternados |
+| Solo 7 transiciones distintas en todo el Short | ✅ | 7 distintas (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom) en 7 cortes con transición |
+| Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales) | ✅ | ninguna repite en menos de 6 cortes |
+| Desplazamientos de cámara en vez de cortes | ✅ | 5 zooms y 4 desplazamientos (3 lentos; 3 a la izquierda, 1 a la derecha) |
+| Un sonido en cada corte, en su instante | ✅ | 7 cortes con sonido a ±0,35 s |
+| Ningún par de sonidos a menos de 0.7 s (salvo el de un meme) | ✅ | 21 sonidos; separación mínima 0.70 s |
+| Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo | ✅ | golpe medido en 21 efectos |
+| Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca) | ✅ | 0 golpes de zoom |
+| La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer | ✅ | entrada a 0.1 s; sin recortes de la planta durante el vídeo |
+| 2 o 3 memes por Short | ✅ | 3 memes: calamardo-loco.jpg 13.64-16.14 s, señor-cangrejo-dinero.jpg 24.32-26.82 s, patricio-tonto.jpg 10.18-12.68 s |
+| Memes en x=0, y=-550 desde el centro de la pantalla | ✅ | calamardo-loco.jpg: centro [540, 410] (0, -550), tamaño [693, 519]; señor-cangrejo-dinero.jpg: centro [540, 410] (0, -550), tamaño [566, 519]; patricio-tonto.jpg: centro [540, 410] (0, -550), tamaño [429, 519] |
+| Cada meme dispara su sonido en el mismo instante | ✅ | patricio-tonto.jpg → FAHHHHH.mp3 a 10.18 s; calamardo-loco.jpg → oh-my-gooood.mp3 a 13.64 s; señor-cangrejo-dinero.jpg → money-sound-effect.mp3 a 24.32 s |
+| Sin texto principal (nada encima del logo) | ✅ | no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro |
+| Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta) | ✅ | subtítulos centrados en y=960 (intro y=1470); título del almanaque en y=None, debajo de la tarjeta |
+| Ningún subtítulo con caja de fondo | ✅ | 2 estilos, todos con solo borde negro (fuente Luckiest Guy) |
+| Cada sonido tiene su hora exacta | ✅ | 21 sonidos con hora |
+| La música de fondo está en la mezcla, desde el segundo 0 hasta el final | ✅ | sí (volumen 0.85) |
+| Los efectos no tapan la voz | ✅ | pico efectos -1.9 dB, pico voz -1.5 dB |
+
+**Avisos:**
+- Nombre distinto en Drive: pedido 'jalapeno.png', encontrado 'jalapeño.png' en pvz/recursos/recortes
+- Plano 0 (GANCHO): el clip solo tiene 8.0s desde 28.3 y hacen falta 8.4s; se congela el último fotograma.
+- Escena GANCHO: el sonido flash-bang-meme.mp3 con t=3.594 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena GANCHO: el sonido wrong-answer.mp3 con t=3.933 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 1: el sonido whoosh.mp3 con t=0.3 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena HUMOR: el sonido bobesponja-fail.mp3 con t=4.061 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 2: el sonido ddlc-select-sfx.mp3 con t=1.17 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 2: el sonido michaeljackson-heee.mp3 con t=4.836 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena CIERRE: el sonido iphone-notificacion.mp3 con t=3.221 no coincide con ningún corte, zoom, desplazamiento o meme.
+- 4 efectos descartados por quedar a menos de 0.7 s de otro: whoosh-wind-sfx.mp3 a 13.74 s (corte a plano 3 (deslizar-derecha), en el instante del corte); transition.mp3 a 13.94 s (desplazamiento rápido a la izquierda (plano 3)); whoosh.mp3 a 17.06 s (desplazamiento rápido a la izquierda (plano 4)); transition.mp3 a 23.30 s (desplazamiento rápido a la izquierda (plano 6))
+
+- Voz: la grabada por el usuario (`voces/pvz/002-jalapeno.mp3`), cortada por escenas; se encontró el 96% de las palabras del guion en el audio. El Short dura lo que la voz (27.61 s).
+
+**Planos (8; plano largo inicial y luego un corte cada 1-2 s):**
+
+| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento base | Eventos de cámara (s dentro del plano) | Transición de entrada |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 | 8.00 | GANCHO | `Gameplay Jalapeño 2.mp4` 28.3–36.7 s | acercamiento | quieta | zoom 3 | — |
+| 1 | 8.00 | 3.12 | DATO 1 | `Gameplay Nivel Final.mp4` 99.4–102.9 s | lateral | quieta | zoom 0.15 | circulo |
+| 2 | 11.12 | 2.62 | HUMOR | `Gameplay Jalapeño 2.mp4` 11.0–14.0 s | acercamiento | paneo | desplazamiento der. 0.7 | barrido |
+| 3 | 13.74 | 2.62 | HUMOR | `Gameplay Jalapeño 2.mp4` 13.6–16.6 s | general | quieta | zoom 0.2; desplazamiento izq. 0.2 | deslizar-derecha |
+| 4 | 16.36 | 3.12 | DATO 2 | `Gameplay Techo.mp4` 9.5–13.0 s | lateral | paneo-izq | desplazamiento izq. 0.7 | pixelar |
+| 5 | 19.48 | 3.12 | DATO 2 | `Gameplay Techo.mp4` 12.6–16.1 s | acercamiento | quieta | zoom 0.15 | disolver |
+| 6 | 22.60 | 2.50 | CIERRE | `Gameplay Jalapeño 2.mp4` 0.5–3.4 s | general | paneo | desplazamiento izq. 0.7 | deslizar-izquierda |
+| 7 | 25.11 | 2.50 | CIERRE | `Gameplay Jalapeño 2.mp4` 3.0–5.5 s | lateral | quieta | zoom 0.15 | zoom |
+
+Transiciones distintas usadas: **7** (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom).
+
+**Capas de imagen (hora exacta en el vídeo):**
+
+| Capa | Archivo | Desde | Hasta | Posición |
+|---|---|---|---|---|
+| intro-campo | campo-2300.png | 0.00 s | 3.00 s |  |
+| intro-recorte | jalapeno.png | 0.10 s | 3.00 s |  |
+| meme | calamardo-loco.jpg | 13.64 s | 16.14 s | centro [540, 410] = (0, -550) desde el centro; tamaño [693, 519]; esquina sup. izq. [194, 151] |
+| meme | señor-cangrejo-dinero.jpg | 24.32 s | 26.82 s | centro [540, 410] = (0, -550) desde el centro; tamaño [566, 519]; esquina sup. izq. [257, 151] |
+| meme | patricio-tonto.jpg | 10.18 s | 12.68 s | centro [540, 410] = (0, -550) desde el centro; tamaño [429, 519]; esquina sup. izq. [326, 151] |
+
+**Sonidos (21; hora exacta desde el inicio de su escena y del vídeo):**
+
+| Escena | Sonido | t escena | instante de la acción | arranque del archivo | golpe del sonido (s en el archivo, tipo) | Vol. guion | Motivo |
+|---|---|---|---|---|---|---|---|
+| INTRO | pop-sfx.mp3 | 0.10 s | 0.10 s | 0.05 s | 0.05 s (seco) | auto | la planta entra con un pop grande (intro) |
+| INTRO | transition.mp3 | 3.00 s | 3.00 s | 2.71 s | 0.29 s (seco) | auto | fin de la intro: aparece el gameplay |
+| GANCHO | explosion.mp3 | 3.70 s | 3.70 s | 3.66 s | 0.04 s (seco) | 80.0 | con la explosión que se ve en el vídeo (t=3.7) |
+| GANCHO | flash-bang-meme.mp3 | 4.40 s | 4.40 s | 3.70 s | 0.70 s (whoosh) | 80.0 | hora fijada en el guion (t=3.594); NO coincide con ninguna acción · retrasado 0.81 s para no pisar a explosion.mp3 |
+| GANCHO | wrong-answer.mp3 | 5.10 s | 5.10 s | 4.60 s | 0.50 s (whoosh) | 70.0 | hora fijada en el guion (t=3.933); NO coincide con ninguna acción · retrasado 0.47 s para no pisar a explosion.mp3 · retrasado 0.70 s para no pisar a flash-bang-meme.mp3 |
+| DATO 1 | whoosh.mp3 | 0.68 s | 5.80 s | 5.55 s | 0.25 s (seco) | 70.0 | hora fijada en el guion (t=0.3); NO coincide con ninguna acción · retrasado 0.38 s para no pisar a wrong-answer.mp3 |
+| DATO 1 | transition-sfx.mp3 | 2.88 s | 8.00 s | 7.60 s | 0.40 s (seco) | auto | corte a plano 1 (circulo), en el instante del corte |
+| DATO 1 | explosion-2.mp3 | 4.30 s | 9.42 s | 9.39 s | 0.03 s (seco) | 80.0 | con la explosión que se ve en el vídeo (t=4.3) |
+| DATO 1 | FAHHHHH.mp3 | 5.06 s | 10.18 s | 9.94 s | 0.24 s (seco) | 80.0 | en la palabra «luego» de la voz (t=5.06); coincide con entrada de meme · sonido meme de patricio-tonto.jpg · se oye justo al aparecer (silencio inicial de 0.24 s saltado) y +6 dB |
+| HUMOR | whoosh.mp3 | 0.00 s | 11.12 s | 10.87 s | 0.25 s (seco) | auto | corte a plano 2 (barrido), en el instante del corte |
+| HUMOR | whoosh-sfx-2.mp3 | 0.70 s | 11.82 s | 11.81 s | 0.01 s (seco) | auto | desplazamiento rápido a la derecha (plano 2) |
+| HUMOR | oh-my-gooood.mp3 | 2.52 s | 13.64 s | 13.63 s | 0.01 s (whoosh) | 80.0 | en la palabra «arde» de la voz (t=2.52); coincide con corte · sonido meme de calamardo-loco.jpg · se oye justo al aparecer (silencio inicial de 0.01 s saltado) y +6 dB |
+| HUMOR | bobesponja-fail.mp3 | 4.06 s | 15.18 s | 15.17 s | 0.01 s (seco) | 70.0 | hora fijada en el guion (t=4.061); NO coincide con ninguna acción |
+| DATO 2 | transition-sfx.mp3 | 0.00 s | 16.36 s | 15.96 s | 0.40 s (seco) | auto | corte a plano 4 (pixelar), en el instante del corte |
+| DATO 2 | ddlc-select-sfx.mp3 | 1.17 s | 17.53 s | 17.53 s | 0.00 s (seco) | 70.0 | hora fijada en el guion (t=1.17); NO coincide con ninguna acción |
+| DATO 2 | whoosh-sfx-2.mp3 | 3.12 s | 19.48 s | 19.47 s | 0.01 s (seco) | auto | corte a plano 5 (disolver), en el instante del corte |
+| DATO 2 | michaeljackson-heee.mp3 | 4.84 s | 21.20 s | 20.69 s | 0.51 s (seco) | 80.0 | hora fijada en el guion (t=4.836); NO coincide con ninguna acción |
+| CIERRE | whoosh-wind-sfx.mp3 | 0.00 s | 22.60 s | 22.49 s | 0.11 s (seco) | auto | corte a plano 6 (deslizar-izquierda), en el instante del corte |
+| CIERRE | money-sound-effect.mp3 | 1.72 s | 24.32 s | 24.25 s | 0.07 s (whoosh) | 70.0 | en la palabra «soles» de la voz (t=1.72); coincide con entrada de meme · sonido meme de señor-cangrejo-dinero.jpg · se oye justo al aparecer (silencio inicial de 0.07 s saltado) y +6 dB |
+| CIERRE | transition-sfx.mp3 | 2.50 s | 25.11 s | 24.70 s | 0.40 s (seco) | auto | corte a plano 7 (zoom), en el instante del corte |
+| CIERRE | iphone-notificacion.mp3 | 3.22 s | 25.82 s | 25.79 s | 0.03 s (seco) | 70.0 | hora fijada en el guion (t=3.221); NO coincide con ninguna acción |
+
+**Revisión de pausas/menús (OCR) en cada tramo:**
+
+- GANCHO · `Gameplay Jalapeño 2.mp4` 28.3–34.0 s: sin pausa
+- DATO 1 · `Gameplay Nivel Final.mp4` 96.5–103.1 s: sin pausa
+- HUMOR · `Gameplay Jalapeño 2.mp4` 11.0–16.8 s: sin pausa
+- DATO 2 · `Gameplay Techo.mp4` 9.5–16.3 s: sin pausa
+- CIERRE · `Gameplay Jalapeño 2.mp4` 0.5–5.8 s: sin pausa
+
+Mezcla: pico de voz -1.5 dB · pico de efectos tras bajar con la voz -1.9 dB · volumen medio: voz -19.0 dB, efectos -20.7 dB, música -24.2 dB.
+
+- Escenas: 5 · duración montada: 27.6 s · voz: usuario
+
+BORRADOR (no publicado en el Release del Short): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-13 21:44 UTC
 
 ### pvz-002-jalapeno: ✅ OK
