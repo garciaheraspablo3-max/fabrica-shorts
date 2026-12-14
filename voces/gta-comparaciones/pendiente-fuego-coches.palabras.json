@@ -1,0 +1,577 @@
+[
+ {
+  "texto": "¿Cómo",
+  "inicio": 0.0,
+  "fin": 0.16
+ },
+ {
+  "texto": "ha",
+  "inicio": 0.16,
+  "fin": 0.3
+ },
+ {
+  "texto": "cambiado",
+  "inicio": 0.3,
+  "fin": 0.68
+ },
+ {
+  "texto": "quemar",
+  "inicio": 0.68,
+  "fin": 0.98
+ },
+ {
+  "texto": "un",
+  "inicio": 0.98,
+  "fin": 1.1
+ },
+ {
+  "texto": "coche",
+  "inicio": 1.1,
+  "fin": 1.34
+ },
+ {
+  "texto": "en",
+  "inicio": 1.34,
+  "fin": 1.54
+ },
+ {
+  "texto": "cada",
+  "inicio": 1.54,
+  "fin": 1.74
+ },
+ {
+  "texto": "GTA?",
+  "inicio": 1.74,
+  "fin": 1.94
+ },
+ {
+  "texto": "En",
+  "inicio": 2.52,
+  "fin": 2.7
+ },
+ {
+  "texto": "GTA",
+  "inicio": 2.7,
+  "fin": 2.98
+ },
+ {
+  "texto": "3,",
+  "inicio": 2.98,
+  "fin": 3.32
+ },
+ {
+  "texto": "Claude",
+  "inicio": 3.64,
+  "fin": 3.9
+ },
+ {
+  "texto": "tira",
+  "inicio": 3.9,
+  "fin": 4.12
+ },
+ {
+  "texto": "el",
+  "inicio": 4.12,
+  "fin": 4.24
+ },
+ {
+  "texto": "cóctel,",
+  "inicio": 4.24,
+  "fin": 4.58
+ },
+ {
+  "texto": "Fogonazo",
+  "inicio": 4.76,
+  "fin": 5.22
+ },
+ {
+  "texto": "de",
+  "inicio": 5.22,
+  "fin": 5.4
+ },
+ {
+  "texto": "flipar,",
+  "inicio": 5.4,
+  "fin": 5.78
+ },
+ {
+  "texto": "y",
+  "inicio": 5.94,
+  "fin": 6.04
+ },
+ {
+  "texto": "el",
+  "inicio": 6.04,
+  "fin": 6.16
+ },
+ {
+  "texto": "coche",
+  "inicio": 6.16,
+  "fin": 6.34
+ },
+ {
+  "texto": "se",
+  "inicio": 6.34,
+  "fin": 6.48
+ },
+ {
+  "texto": "queda",
+  "inicio": 6.48,
+  "fin": 6.66
+ },
+ {
+  "texto": "brillando",
+  "inicio": 6.66,
+  "fin": 7.04
+ },
+ {
+  "texto": "como",
+  "inicio": 7.04,
+  "fin": 7.26
+ },
+ {
+  "texto": "un",
+  "inicio": 7.26,
+  "fin": 7.44
+ },
+ {
+  "texto": "farolillo.",
+  "inicio": 7.44,
+  "fin": 7.84
+ },
+ {
+  "texto": "Un",
+  "inicio": 8.28,
+  "fin": 8.46
+ },
+ {
+  "texto": "año",
+  "inicio": 8.46,
+  "fin": 8.6
+ },
+ {
+  "texto": "después,",
+  "inicio": 8.6,
+  "fin": 8.94
+ },
+ {
+  "texto": "Tommy",
+  "inicio": 9.26,
+  "fin": 9.4
+ },
+ {
+  "texto": "descubre",
+  "inicio": 9.4,
+  "fin": 9.86
+ },
+ {
+  "texto": "que",
+  "inicio": 9.86,
+  "fin": 10.0
+ },
+ {
+  "texto": "el",
+  "inicio": 10.0,
+  "fin": 10.14
+ },
+ {
+  "texto": "fuego",
+  "inicio": 10.14,
+  "fin": 10.32
+ },
+ {
+  "texto": "quema.",
+  "inicio": 10.32,
+  "fin": 10.68
+ },
+ {
+  "texto": "Se",
+  "inicio": 11.08,
+  "fin": 11.28
+ },
+ {
+  "texto": "le",
+  "inicio": 11.28,
+  "fin": 11.4
+ },
+ {
+  "texto": "fríen",
+  "inicio": 11.4,
+  "fin": 11.68
+ },
+ {
+  "texto": "los",
+  "inicio": 11.68,
+  "fin": 11.84
+ },
+ {
+  "texto": "tobillos",
+  "inicio": 11.84,
+  "fin": 12.18
+ },
+ {
+  "texto": "y",
+  "inicio": 12.18,
+  "fin": 12.36
+ },
+ {
+  "texto": "él",
+  "inicio": 12.36,
+  "fin": 12.44
+ },
+ {
+  "texto": "ni",
+  "inicio": 12.44,
+  "fin": 12.62
+ },
+ {
+  "texto": "puto",
+  "inicio": 12.62,
+  "fin": 12.84
+ },
+ {
+  "texto": "caso.",
+  "inicio": 12.84,
+  "fin": 13.02
+ },
+ {
+  "texto": "En",
+  "inicio": 13.48,
+  "fin": 13.68
+ },
+ {
+  "texto": "2004,",
+  "inicio": 13.68,
+  "fin": 14.16
+ },
+ {
+  "texto": "CJ",
+  "inicio": 14.62,
+  "fin": 14.76
+ },
+ {
+  "texto": "monta",
+  "inicio": 14.76,
+  "fin": 15.28
+ },
+ {
+  "texto": "una",
+  "inicio": 15.28,
+  "fin": 15.42
+ },
+ {
+  "texto": "barbacoa",
+  "inicio": 15.42,
+  "fin": 15.94
+ },
+ {
+  "texto": "de",
+  "inicio": 15.94,
+  "fin": 16.02
+ },
+ {
+  "texto": "barrio",
+  "inicio": 16.02,
+  "fin": 16.32
+ },
+ {
+  "texto": "y",
+  "inicio": 16.32,
+  "fin": 16.4
+ },
+ {
+  "texto": "él",
+  "inicio": 16.4,
+  "fin": 16.5
+ },
+ {
+  "texto": "ahí,",
+  "inicio": 16.5,
+  "fin": 16.66
+ },
+ {
+  "texto": "en",
+  "inicio": 16.84,
+  "fin": 16.98
+ },
+ {
+  "texto": "Tirantes,",
+  "inicio": 16.98,
+  "fin": 17.36
+ },
+ {
+  "texto": "Tochil.",
+  "inicio": 17.66,
+  "fin": 18.0
+ },
+ {
+  "texto": "Y",
+  "inicio": 18.38,
+  "fin": 18.56
+ },
+ {
+  "texto": "el",
+  "inicio": 18.56,
+  "fin": 18.7
+ },
+ {
+  "texto": "realismo",
+  "inicio": 18.7,
+  "fin": 19.08
+ },
+ {
+  "texto": "de",
+  "inicio": 19.08,
+  "fin": 19.2
+ },
+ {
+  "texto": "GTA",
+  "inicio": 19.2,
+  "fin": 19.44
+ },
+ {
+  "texto": "4?",
+  "inicio": 19.44,
+  "fin": 19.8
+ },
+ {
+  "texto": "Nico",
+  "inicio": 20.28,
+  "fin": 20.56
+ },
+ {
+  "texto": "lanza",
+  "inicio": 20.56,
+  "fin": 20.88
+ },
+ {
+  "texto": "con",
+  "inicio": 20.88,
+  "fin": 21.06
+ },
+ {
+  "texto": "toda",
+  "inicio": 21.06,
+  "fin": 21.22
+ },
+ {
+  "texto": "su",
+  "inicio": 21.22,
+  "fin": 21.4
+ },
+ {
+  "texto": "alma",
+  "inicio": 21.4,
+  "fin": 21.52
+ },
+ {
+  "texto": "y",
+  "inicio": 21.52,
+  "fin": 21.68
+ },
+ {
+  "texto": "sale",
+  "inicio": 21.68,
+  "fin": 21.86
+ },
+ {
+  "texto": "un",
+  "inicio": 21.86,
+  "fin": 22.06
+ },
+ {
+  "texto": "pedo",
+  "inicio": 22.06,
+  "fin": 22.28
+ },
+ {
+  "texto": "de",
+  "inicio": 22.28,
+  "fin": 22.36
+ },
+ {
+  "texto": "fuego.",
+  "inicio": 22.36,
+  "fin": 22.6
+ },
+ {
+  "texto": "En",
+  "inicio": 23.08,
+  "fin": 23.3
+ },
+ {
+  "texto": "2013,",
+  "inicio": 23.3,
+  "fin": 23.84
+ },
+ {
+  "texto": "Franklin",
+  "inicio": 24.3,
+  "fin": 24.5
+ },
+ {
+  "texto": "ya",
+  "inicio": 24.5,
+  "fin": 24.82
+ },
+ {
+  "texto": "lanza",
+  "inicio": 24.82,
+  "fin": 25.12
+ },
+ {
+  "texto": "con",
+  "inicio": 25.12,
+  "fin": 25.28
+ },
+ {
+  "texto": "clase,",
+  "inicio": 25.28,
+  "fin": 25.56
+ },
+ {
+  "texto": "Fogonazo",
+  "inicio": 25.92,
+  "fin": 27.32
+ },
+ {
+  "texto": "y",
+  "inicio": 27.32,
+  "fin": 27.48
+ },
+ {
+  "texto": "coche",
+  "inicio": 27.48,
+  "fin": 27.7
+ },
+ {
+  "texto": "asado.",
+  "inicio": 27.7,
+  "fin": 28.04
+ },
+ {
+  "texto": "Limpio",
+  "inicio": 28.46,
+  "fin": 28.9
+ },
+ {
+  "texto": "y",
+  "inicio": 28.9,
+  "fin": 28.98
+ },
+ {
+  "texto": "rápido.",
+  "inicio": 28.98,
+  "fin": 29.22
+ },
+ {
+  "texto": "Y",
+  "inicio": 29.22,
+  "fin": 29.94
+ },
+ {
+  "texto": "en",
+  "inicio": 29.94,
+  "fin": 30.04
+ },
+ {
+  "texto": "GTA",
+  "inicio": 30.04,
+  "fin": 30.28
+ },
+ {
+  "texto": "6,",
+  "inicio": 30.28,
+  "fin": 30.7
+ },
+ {
+  "texto": "el",
+  "inicio": 30.9,
+  "fin": 31.0
+ },
+ {
+  "texto": "colega",
+  "inicio": 31.0,
+  "fin": 31.34
+ },
+ {
+  "texto": "se",
+  "inicio": 31.34,
+  "fin": 31.46
+ },
+ {
+  "texto": "baja",
+  "inicio": 31.46,
+  "fin": 31.64
+ },
+ {
+  "texto": "tan",
+  "inicio": 31.64,
+  "fin": 31.86
+ },
+ {
+  "texto": "tranquilo",
+  "inicio": 31.86,
+  "fin": 32.4
+ },
+ {
+  "texto": "y",
+  "inicio": 32.4,
+  "fin": 32.5
+ },
+ {
+  "texto": "Lucía",
+  "inicio": 32.5,
+  "fin": 32.78
+ },
+ {
+  "texto": "le",
+  "inicio": 32.78,
+  "fin": 32.88
+ },
+ {
+  "texto": "prende",
+  "inicio": 32.88,
+  "fin": 33.2
+ },
+ {
+  "texto": "el",
+  "inicio": 33.2,
+  "fin": 33.28
+ },
+ {
+  "texto": "coche,",
+  "inicio": 33.28,
+  "fin": 33.58
+ },
+ {
+  "texto": "con",
+  "inicio": 33.74,
+  "fin": 33.88
+ },
+ {
+  "texto": "cristales",
+  "inicio": 33.88,
+  "fin": 34.28
+ },
+ {
+  "texto": "volando",
+  "inicio": 34.28,
+  "fin": 34.7
+ },
+ {
+  "texto": "por",
+  "inicio": 34.7,
+  "fin": 34.9
+ },
+ {
+  "texto": "todos",
+  "inicio": 34.9,
+  "fin": 35.12
+ },
+ {
+  "texto": "lados.",
+  "inicio": 35.12,
+  "fin": 35.44
+ }
+]
