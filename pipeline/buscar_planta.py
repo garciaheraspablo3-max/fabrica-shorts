@@ -297,7 +297,8 @@ def por_escena(resultados: list[dict], rutas: dict, a, out: Path, tp: Path):
             fin = min(r["duracion"], ini + a.ventana)
             ini = max(0.0, fin - a.ventana)
             cs.append({"video": r["video"], "inicio": round(ini, 1), "fin": round(fin, 1), "puntuacion": t["media"], "maxima": t["maxima"],
-                       "t_planta": t["inicio"], "t_max": t["t_max"], "caja": t["caja_max"], "area": r["area"], "tipo": "planta (recorte)"})
+                       "t_planta": t["inicio"], "t_max": t["t_max"], "caja": t["caja_max"], "area": r["area"], "tipo": "planta (recorte)",
+                       "fin_tramo": min(r["duracion"], t["fin"])})
         # explosiones: fotogramas con una fila de llamas muy por encima de lo normal en ese vídeo
         fs = [m.get("f", 0.0) for m in r["muestras"]]
         base = float(np.median(fs)) if fs else 0.0
@@ -329,17 +330,44 @@ def por_escena(resultados: list[dict], rutas: dict, a, out: Path, tp: Path):
             orden.remove(pv); orden.insert(0, pv)
         else:
             log(f"AVISO: {a.primero} no tiene ningún tramo con el {stem} por encima del umbral; se empieza por el mejor vídeo.")
-    elegidos, descartes = [], []
+    # ventanas posibles de cada vídeo: si la planta se ve mucho rato, varias ventanas seguidas dentro del tramo (cada media ventana)
+    def ventanas(c):
+        out_v, ini = [], c["inicio"]
+        fin_t = max(c["fin"], c.get("fin_tramo") or 0.0)
+        while ini + a.ventana <= fin_t + 0.01 and len(out_v) < 12:
+            out_v.append({**c, "inicio": round(ini, 1), "fin": round(ini + a.ventana, 1)})
+            ini += a.ventana / 2
+        return out_v or [c]
+    validas, descartes = {}, []
     for v in orden:
-        if len(elegidos) >= a.escenas:
-            break
         for c in candidatos[v][:6]:
-            mal = pausas.revisar_tramo(Path(rutas[v]), c["inicio"], c["fin"])
-            if mal:
-                descartes.append(f"{v} {c['inicio']:.1f}-{c['fin']:.1f} s: GAME PAUSED/menú en t={[m['t'] for m in mal][:4]}")
-                continue
-            elegidos.append(c)
-            break
+            for w in ventanas(c):
+                if any(not (w["fin"] <= x["inicio"] or w["inicio"] >= x["fin"]) for x in validas.get(v, [])):
+                    continue          # no solapar con otra ventana ya elegida del mismo vídeo
+                mal = pausas.revisar_tramo(Path(rutas[v]), w["inicio"], w["fin"])
+                if mal:
+                    descartes.append(f"{v} {w['inicio']:.1f}-{w['fin']:.1f} s: GAME PAUSED/menú en t={[m['t'] for m in mal][:4]}")
+                    continue
+                validas.setdefault(v, []).append(w)
+                if len(validas[v]) >= 3:
+                    break
+            if len(validas.get(v, [])) >= 3:
+                break
+    # primero una ventana de cada vídeo (empezando por --primero); si faltan, se repiten vídeos pero nunca en escenas seguidas
+    elegidos, ronda = [], 0
+    while len(elegidos) < a.escenas and any(len(validas.get(v, [])) > ronda for v in orden):
+        for v in orden:
+            if len(elegidos) >= a.escenas:
+                break
+            if len(validas.get(v, [])) > ronda:
+                elegidos.append(validas[v][ronda])
+        ronda += 1
+    for i in range(1, len(elegidos)):      # separar repetidos seguidos
+        if elegidos[i]["video"] == elegidos[i - 1]["video"]:
+            j = next((k for k in range(i + 1, len(elegidos)) if elegidos[k]["video"] != elegidos[i - 1]["video"]
+                      and (k + 1 >= len(elegidos) or elegidos[k + 1]["video"] != elegidos[i]["video"])), None)
+            if j is not None:
+                elegidos[i], elegidos[j] = elegidos[j], elegidos[i]
     L = [f"TRAMOS POR ESCENA ({stem}): un tramo de {a.ventana:g} s por escena, vídeos distintos, empezando {a.antes:g} s antes de que aparezca la planta.",
          f"Puntuación = coincidencia media con el recorte {a.recorte} (0-1) mientras se ve la planta. Tramos con pantalla de pausa descartados (OCR).", ""]
     for i, c in enumerate(elegidos, 1):
