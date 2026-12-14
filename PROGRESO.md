@@ -93,6 +93,40 @@ La música baja poco cuando se habla (`ducking_ratio: 2.5`). Hay 8 transiciones 
 ## Informes automáticos
 <!-- INFORMES -->
 
+#### 2026-12-14 14:13 UTC
+
+### gta-004-paseo-nocturno: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/gta/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±2.5 s de 28 s | ✅ | 27.80 s |
+| Duración entre 33 y 62 s (objetivo del canal) | ⚠️ | 27.80 s |
+| El audio no está en silencio | ✅ | volumen medio -12.6 dB, máximo -0.6 dB |
+| El audio no satura | ✅ | máximo -0.6 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 23/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 24/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ⚠️ | 0 pistas de voz |
+| Subtítulos generados | ⚠️ | 0 subtítulos |
+
+**Avisos:**
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+
+- Escenas: 9 · duración montada: 27.8 s · voz: edge
+
+Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/gta-004-paseo-nocturno
+
+
 #### 2026-12-14 06:15 UTC
 
 ### gta-002-molotov: ✅ OK
