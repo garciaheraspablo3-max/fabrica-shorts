@@ -1,0 +1,69 @@
+name: Vídeos largos - analizar referencias
+
+# Analiza los vídeos largos de referencia de Drive (transcripción + hojas de contacto + ritmo)
+# y sube el resultado al Release "informes-largos". Solo lee de Drive.
+on:
+  workflow_dispatch:
+    inputs:
+      ruta:
+        description: "Carpeta de Drive con los vídeos largos de referencia"
+        default: "videos-largo/referencia"
+  push:
+    paths:
+      - ".github/workflows/analizar-largos.yml"
+      - "pipeline/analisis_largos.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analizar-largos
+  cancel-in-progress: false
+
+jobs:
+  analizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core zip
+          pip install -r requirements.txt "faster-whisper>=1.0"
+      - name: Árbol de Drive
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: |
+          mkdir -p salida/largos
+          python pipeline/drive.py arbol --salida salida/largos/arbol-drive.md || true
+      - name: Analizar los vídeos largos
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+          RUTA: ${{ inputs.ruta || 'videos-largo/referencia' }}
+        run: python pipeline/analisis_largos.py --ruta "$RUTA" --salida salida/largos
+      - name: Resumen
+        if: always()
+        run: '[ -f salida/largos/resumen.md ] && cat salida/largos/resumen.md >> "$GITHUB_STEP_SUMMARY" || true'
+      - name: Publicar en el Release "informes-largos"
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf salida/largos/descargas
+          mkdir -p subir
+          cd salida/largos
+          for f in $(find . -type f -not -path './descargas/*'); do
+            cp "$f" "../../subir/$(echo "${f#./}" | tr '/' '_')"
+          done
+          cd ../..
+          ls subir
+          gh release view informes-largos >/dev/null 2>&1 || \
+            gh release create informes-largos --title "informes-largos" --notes "Análisis de vídeos largos de referencia." --prerelease
+          gh release upload informes-largos subir/* --clobber
