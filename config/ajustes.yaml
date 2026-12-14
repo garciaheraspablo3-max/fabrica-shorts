@@ -39,14 +39,14 @@ intro:                       # primeros 3 s: campo vacío y la planta entra con 
   duracion_s: 3.0
   fondo: assets/campo-2300.png
   recorte_desde_s: 0.1
-  recorte_alto: 760
+  recorte_alto: 1150           # más grande (petición del usuario, 003)
   recorte_centro_y: 1000
-  pop_escala: [0.3, 1.3, 1.0]   # un único pop grande: sube de golpe y se asienta
-  pop_subida_s: 0.12
-  pop_s: 0.32
+  pop_escala: [0.2, 1.6, 1.0]   # un único pop muy grande: sube de golpe y se asienta
+  pop_subida_s: 0.14
+  pop_s: 0.4
   flotar_px: 8
   flotar_periodo_s: 1.5
-  sub_y: 1470                # justo debajo de la planta (la planta acaba hacia y=1380)
+  sub_y: 1600                # debajo de la planta (con recorte_alto 1150 la planta acaba hacia y=1575)
   sub_tamano: 125
 
 ritmo:

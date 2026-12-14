@@ -4179,3 +4179,5 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - No hay MP3 del usuario para el 003: el borrador usaría la voz TTS salvo que mande uno.
 - 002-jalapeno publicado en la Release `pvz-002-jalapeno`.
 - Borrador 003-seta-miedica (run 49368965003): ✅ OK, 27.07 s, voz del usuario (99 % de palabras). Memes: calamardo-loco en «nadie», bobesponja-meme a 17.7 s, miedo en «lunes». El primer plano (8 s) tapa el inicio de DATO 1: el gameplay de Parte2 entra en «dinero». Pendiente de aprobación; no publicado.
+- Cambios pedidos tras el borrador 003: planta de la intro más grande (recorte_alto 760→1150) y pop más fuerte (escala 0.2→1.6→1.0, 0.4 s). Los subtítulos de la intro bajan a y=1600. Cambio global para los próximos Shorts.
+- Subtítulos con voz del usuario: las palabras que se dicen y no están en el guion (p. ej. «explico» al final del 003) ahora llevan subtítulo. La voz de la última escena ya no se corta tras la última palabra del guion.

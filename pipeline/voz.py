@@ -210,6 +210,20 @@ def alinear_con_guion(textos: list[str], reconocidas: list[dict], dur_audio: flo
     por_escena = [[] for _ in textos]
     for (i, w), (a, b) in zip(guion, tiempos):
         por_escena[i].append({"texto": w, "inicio": a, "fin": b})
+    # palabras que se dicen en la voz pero no están en el guion (p. ej. «te lo explico» al final):
+    # también llevan subtítulo, en la escena de la palabra del guion anterior (o de la siguiente si van al principio)
+    usadas, inv = set(mapa.values()), {ri: gi for gi, ri in mapa.items()}
+    for ri, x in enumerate(reconocidas):
+        if ri in usadas or not _norm(x["texto"]):
+            continue
+        ant = next((inv[q] for q in range(ri - 1, -1, -1) if q in inv), None)
+        sig = next((inv[q] for q in range(ri + 1, len(reconocidas)) if q in inv), None)
+        gi = ant if ant is not None else sig
+        if gi is None:
+            continue
+        i = guion[gi][0]
+        por_escena[i].append({"texto": x["texto"], "inicio": x["inicio"], "fin": x["fin"], "extra": True})
+        por_escena[i].sort(key=lambda w: w["inicio"])
     return por_escena, (len(mapa) / len(guion) if guion else 0.0)
 
 
@@ -232,7 +246,7 @@ def generar_con_voz_usuario(plan: dict, trabajo: Path, audio: Path) -> dict:
             continue
         a = 0.0 if k == 0 else max(0.0, inicios[k] - 0.06)
         sig = next((x for x in inicios[k + 1:] if x is not None), None)
-        b = (sig - 0.06) if sig is not None else min(dur_audio, ws[-1]["fin"] + 0.35)
+        b = (sig - 0.06) if sig is not None else min(dur_audio, max(w["fin"] for w in ws) + 0.35)
         archivo = destino / f"voz_{e['indice']:02d}.wav"
         ejecutar(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", audio, "-ar", "48000", archivo])
         rel = [{"texto": w["texto"], "inicio": round(max(0.0, w["inicio"] - a), 3), "fin": round(max(0.05, w["fin"] - a), 3)} for w in ws]
