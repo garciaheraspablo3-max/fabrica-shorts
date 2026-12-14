@@ -1,0 +1,42 @@
+[
+ {
+  "escena": "GANCHO",
+  "video": "SetasMiedicas.mp4",
+  "inicio": 26.0,
+  "fin": 34.0,
+  "puntuacion": 0.717,
+  "nota": "los zombis se acercan y las setas se esconden"
+ },
+ {
+  "escena": "DATO 1",
+  "video": "Nivel Noche setas Parte2.mp4",
+  "inicio": 1.0,
+  "fin": 9.0,
+  "puntuacion": 0.717,
+  "nota": "las setas barren una horda de zombis"
+ },
+ {
+  "escena": "HUMOR",
+  "video": "Nivel Noche Setas.mp4",
+  "inicio": 4.0,
+  "fin": 12.0,
+  "puntuacion": 0.714,
+  "nota": "tramo de la búsqueda (0-4 s tiene GAME PAUSED)"
+ },
+ {
+  "escena": "DATO 2",
+  "video": "Nivel Noche setas.mp4",
+  "inicio": 0.0,
+  "fin": 8.0,
+  "puntuacion": 0.711,
+  "nota": "setas detrás de calabazas"
+ },
+ {
+  "escena": "CIERRE",
+  "video": "SetasMiedicas.mp4",
+  "inicio": 8.0,
+  "fin": 16.0,
+  "puntuacion": 0.717,
+  "nota": "campo lleno de setas miedicas"
+ }
+]
