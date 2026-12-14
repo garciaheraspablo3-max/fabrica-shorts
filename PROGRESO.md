@@ -4178,3 +4178,4 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - Propuesta enviada al usuario con dos ajustes a mano sobre la búsqueda: GANCHO 26-34 en SetasMiedicas (los zombis se acercan) y Parte2 1-9 (el 11 s es un fundido a blanco de fin de nivel).
 - No hay MP3 del usuario para el 003: el borrador usaría la voz TTS salvo que mande uno.
 - 002-jalapeno publicado en la Release `pvz-002-jalapeno`.
+- Borrador 003-seta-miedica (run 49368965003): ✅ OK, 27.07 s, voz del usuario (99 % de palabras). Memes: calamardo-loco en «nadie», bobesponja-meme a 17.7 s, miedo en «lunes». El primer plano (8 s) tapa el inicio de DATO 1: el gameplay de Parte2 entra en «dinero». Pendiente de aprobación; no publicado.
