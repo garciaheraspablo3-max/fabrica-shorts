@@ -1,0 +1,39 @@
+ARCHIVO: 003-seta-miedica
+TEMA: seta-miedica
+FORMATO: 9:16
+DURACION: 39s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-08] GANCHO
+VOZ: Esta planta se esconde cuando ve un zombi. Y aun así es súper útil. ¿Por qué?
+CLIP: BUSCAR planta=seta-miedica
+SONIDO: slip-sfx.mp3 volumen=80 t=2.8
+SONIDO: dun-dun-duuuunnnn.mp3 volumen=80 t=4.6
+
+[08-16] DATO 1
+VOZ: Es muy barata y dispara sin parar, como el lanzaguisantes. Por poco dinero, mucho daño.
+CLIP: BUSCAR planta=seta-miedica
+RECORTE: seta-miedica.png
+SONIDO: whoosh.mp3 volumen=70 t=0.3
+SONIDO: minecraft-hit.mp3 volumen=70 t=2.5
+SONIDO: money-sound-effect.mp3 volumen=70 t=4.0
+
+[16-24] HUMOR
+VOZ: Pero si un zombi se acerca, se esconde y no sale. Como tú cuando llaman al timbre y no esperas a nadie.
+CLIP: BUSCAR planta=seta-miedica
+MEME: calamardo-loco.jpg t=5.6
+SONIDO: awkward.mp3 volumen=80 t=5.6
+
+[24-32] DATO 2
+VOZ: Truco: ponla detrás, lejos de los zombis, y protégela con otras plantas. Así nunca se asusta.
+CLIP: BUSCAR planta=seta-miedica
+SONIDO: ddlc-select-sfx.mp3 volumen=70 t=0.3
+SONIDO: thud.mp3 volumen=70 t=2.5
+SONIDO: minecraft-xp.mp3 volumen=70 t=5.0
+
+[32-39] CIERRE
+VOZ: Tiene miedo, pero cumple. Ojalá yo fuera así los lunes. ¿Qué planta ahora?
+CLIP: BUSCAR planta=seta-miedica
+SONIDO: cartoon-boing.mp3 volumen=80 t=1.5
+SONIDO: bruh.mp3 volumen=90 t=4.0
+SONIDO: iphone-notificacion.mp3 volumen=70 t=4.4
