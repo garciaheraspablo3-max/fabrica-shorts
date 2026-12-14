@@ -234,6 +234,12 @@ def generar_con_voz_usuario(plan: dict, trabajo: Path, audio: Path) -> dict:
     reconocidas = transcribir(audio, trabajo)
     escenas = [e for e in plan["escenas"]]
     por_escena, frac = alinear_con_guion([e["voz"] for e in escenas], reconocidas, dur_audio)
+    corr = {_norm(k): v for k, v in (cargar_ajustes().get("correcciones_voz") or {}).items()}   # p. ej. explicó → explico (palabras fuera del guion)
+    for ws in por_escena:
+        for w in ws:
+            if w.get("extra") and _norm(w["texto"]) in corr:
+                fin = re.sub(r"^[\w¿¡]+", "", w["texto"].lstrip("¿¡"))   # conserva la puntuación final
+                w["texto"] = corr[_norm(w["texto"])] + (fin if not fin[:1].isalnum() else "")
     log(f"  Voz del usuario {audio.name} ({dur_audio:.1f} s): {len(reconocidas)} palabras reconocidas; {frac:.0%} de las palabras del guion encontradas.")
     if frac < 0.6:
         raise SystemExit(f"La voz {audio.name} no coincide con el texto del guion (solo se encontró el {frac:.0%} de las palabras). "

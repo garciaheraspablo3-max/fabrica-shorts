@@ -38,3 +38,5 @@
       calamardo-loco.jpg: nadie           # «no esperas a nadie»
       awkward.mp3: nadie
       bruh.mp3: lunes                     # «así los lunes»
+    correcciones_voz:                     # palabras dichas fuera del guion que el reconocedor escribe mal
+      explicó: explico
