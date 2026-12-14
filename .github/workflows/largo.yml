@@ -47,7 +47,7 @@ jobs:
           node largos/render.js --ep "$EP" --texto > out/textos.json
           python -c "import json;d=json.load(open('out/textos.json'));print(len(d),'planos')"
       - name: Voz (edge-tts)
-        run: python largos/voz_largo.py out/textos.json out/voz --voz es-ES-AlvaroNeural --velocidad +4% --tono -2Hz
+        run: python largos/voz_largo.py out/textos.json out/voz --voz es-ES-AlvaroNeural --velocidad=+4% --tono=-2Hz
       - name: Tiempos
         run: node largos/render.js --ep "$EP" --voz out/voz/voz.json --info out/info.json
       - name: Efectos de sonido de Drive (opcional, solo lectura)

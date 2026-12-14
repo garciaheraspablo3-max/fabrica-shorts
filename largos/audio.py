@@ -438,7 +438,7 @@ def main() -> int:
         return float(np.sqrt((v ** 2).mean())) if v.size else 1.0
     voz *= 0.25 / rms(voz)
     mus *= 0.075 / max(rms(mus), 1e-6)
-    mezcla = voz + mus + sfx * (0.25 / max(rms(voz), 1e-6) * 0 + 1)
+    mezcla = voz + mus + sfx
     pico = np.abs(mezcla).max()
     if pico > 0.98:
         mezcla *= 0.98 / pico
