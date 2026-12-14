@@ -19,3 +19,22 @@
       señor-cangrejo-dinero.jpg: soles
       money-sound-effect.mp3: soles
       FAHHHHH.mp3: luego              # «Adiós, hasta luego» (y así no pisa la explosión)
+
+003-seta-miedica:
+  canal:
+    musica_archivo: mii-channel-light-music-remix.opus
+  ajustes:
+    subtitulos:
+      color_resalte: "#C98BFF"                        # lila de seta
+    ritmo:
+      transiciones: [barrido, deslizar-izquierda, zoom, circulo, deslizar-derecha, pixelar, disolver]
+      eventos_ciclo: [desliza-izq, desliza-izq, desliza-der, desliza-izq]
+      plano_zoom_2: 5
+    memes:
+      extra: [miedo.jpg, bobesponja-meme.jpg]
+    palabra_por_archivo:
+      dun-dun-duuuunnnn.mp3: por          # «¿Por qué?»
+      money-sound-effect.mp3: dinero      # «Por poco dinero»
+      calamardo-loco.jpg: nadie           # «no esperas a nadie»
+      awkward.mp3: nadie
+      bruh.mp3: lunes                     # «así los lunes»
