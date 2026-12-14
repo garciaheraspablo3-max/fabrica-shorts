@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Motor de vídeos largos</title>
+<style>
+  @font-face { font-family: "Lilita"; src: url("../fuentes/LilitaOne.ttf"); }
+  @font-face { font-family: "Fredoka"; font-weight: 400; src: url("../fuentes/Fredoka-Regular.ttf"); }
+  @font-face { font-family: "Fredoka"; font-weight: 600; src: url("../fuentes/Fredoka-SemiBold.ttf"); }
+  @font-face { font-family: "Fredoka"; font-weight: 700; src: url("../fuentes/Fredoka-Bold.ttf"); }
+  @font-face { font-family: "Mano"; src: url("../fuentes/PatrickHand.ttf"); }
+  @font-face { font-family: "Lora"; font-weight: 500; src: url("../fuentes/Lora-Medium.ttf"); }
+  @font-face { font-family: "Lora"; font-weight: 700; src: url("../fuentes/Lora-Bold.ttf"); }
+  @font-face { font-family: "Rotulador"; src: url("../fuentes/PermanentMarker.ttf"); }
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  svg { display: block; }
+
+</style>
+</head>
+<body>
+<div style="position:absolute;left:-9999px;top:0">
+  <span style="font-family:Lilita">Aa</span><span style="font-family:Fredoka;font-weight:400">Aa</span>
+  <span style="font-family:Fredoka;font-weight:600">Aa</span><span style="font-family:Fredoka;font-weight:700">Aa</span>
+  <span style="font-family:Mano">Aa</span><span style="font-family:Lora;font-weight:500">Aa</span>
+  <span style="font-family:Lora;font-weight:700">Aa</span><span style="font-family:Lora;font-weight:700;font-style:italic">Aa</span>
+  <span style="font-family:Rotulador">Aa</span>
+</div>
+<svg id="lienzo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs id="defs"></defs>
+  <g id="capaA"><g class="cam"><g class="fondo"></g><g class="din"></g></g><g class="post"></g><g class="pantalla"></g></g>
+  <g id="capaB"><g class="cam"><g class="fondo"></g><g class="din"></g></g><g class="post"></g><g class="pantalla"></g></g>
+  <g id="global"></g>
+</svg>
+<script src="motor.js"></script>
+<script src="personajes.js"></script>
+<script src="fondos.js"></script>
+<script src="graficos.js"></script>
+<script>
+  // ?ep=edgar carga ../episodios/edgar.js
+  const ep = new URLSearchParams(location.search).get("ep") || "edgar";
+  const s = document.createElement("script");
+  s.src = "../episodios/" + ep + ".js";
+  s.onload = () => { window.EPISODIO_LISTO = true; };
+  document.body.appendChild(s);
+</script>
+</body>
+</html>

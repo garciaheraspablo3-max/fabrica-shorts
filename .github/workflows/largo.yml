@@ -1,0 +1,96 @@
+name: Vídeos largos - render
+
+# Genera un vídeo largo hecho 100 % con código: voz (edge-tts), música y efectos
+# sintetizados, animación SVG renderizada con Chromium. Sube el MP4 al Release "largo-<ep>".
+on:
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: "Episodio (largos/episodios/<ep>.js)"
+        default: "edgar"
+  push:
+    paths:
+      - ".github/workflows/largo.yml"
+      - "largos/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: largo-${{ inputs.ep || 'edgar' }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      EP: ${{ inputs.ep || 'edgar' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+          cd largos && npm init -y >/dev/null && npm i playwright@1 >/dev/null && npx playwright install --with-deps chromium
+      - name: Textos de la voz
+        run: |
+          mkdir -p out/voz
+          node largos/render.js --ep "$EP" --texto > out/textos.json
+          python -c "import json;d=json.load(open('out/textos.json'));print(len(d),'planos')"
+      - name: Voz (edge-tts)
+        run: python largos/voz_largo.py out/textos.json out/voz --voz es-ES-AlvaroNeural --velocidad +4% --tono -2Hz
+      - name: Tiempos
+        run: node largos/render.js --ep "$EP" --voz out/voz/voz.json --info out/info.json
+      - name: Efectos de sonido de Drive (opcional, solo lectura)
+        continue-on-error: true
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
+        run: |
+          python - <<'EOF'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "pipeline")
+          from drive import abrir_fuente
+          f = abrir_fuente()
+          ruta = "GTA_Comparaciones/recursos/efectos-sonidos"
+          n = 0
+          for it in f.listar(ruta):
+              if "folder" in it.get("mimeType", ""):
+                  continue
+              if f.descargar(ruta, it["name"], Path("out/efectos")):
+                  n += 1
+          print(n, "efectos descargados")
+          EOF
+      - name: Audio (música + efectos + mezcla)
+        run: |
+          SFX=""; [ -d out/efectos ] && SFX="--sfx out/efectos"
+          python largos/audio.py out/info.json out/voz out/audio.wav $SFX
+      - name: Render del vídeo
+        run: node largos/render.js --ep "$EP" --voz out/voz/voz.json --video out/video.mp4 --fps 30 --workers 4 --crf 18 --preset medium
+      - name: Montaje final (-14 LUFS)
+        run: |
+          ffmpeg -v error -y -i out/video.mp4 -i out/audio.wav -map 0:v -map 1:a -c:v copy \
+            -af "loudnorm=I=-14:TP=-1.0:LRA=11" -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart "out/$EP.mp4"
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 "out/$EP.mp4"
+          mkdir -p out/fotos
+          for t in 5 60 120 200 300 380; do ffmpeg -v error -y -ss $t -i "out/$EP.mp4" -frames:v 1 -vf scale=960:-1 "out/fotos/f$t.jpg" || true; done
+          ffmpeg -i "out/$EP.mp4" -af ebur128 -f null - 2>&1 | grep -A3 Summary | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - name: Publicar en el Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="largo-$EP"
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "$TAG" --notes "Vídeo largo generado con código (episodio $EP)." --prerelease
+          cp out/voz/voz.json out/voz-tiempos.json
+          gh release upload "$TAG" "out/$EP.mp4" out/info.json out/voz-tiempos.json out/fotos/*.jpg --clobber
