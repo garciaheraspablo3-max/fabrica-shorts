@@ -185,17 +185,12 @@
   "fin": 11.04
  },
  {
-  "texto": "Tom",
+  "texto": "Tommy",
   "inicio": 11.48,
-  "fin": 11.54
- },
- {
-  "texto": "y",
-  "inicio": 11.54,
   "fin": 11.68
  },
  {
-  "texto": "Java",
+  "texto": "va",
   "inicio": 11.68,
   "fin": 11.82
  },
@@ -215,7 +210,7 @@
   "fin": 12.84
  },
  {
-  "texto": "a",
+  "texto": "al",
   "inicio": 12.84,
   "fin": 12.96
  },
@@ -405,7 +400,7 @@
   "fin": 24.32
  },
  {
-  "texto": "Nico",
+  "texto": "Niko",
   "inicio": 24.62,
   "fin": 24.72
  },
@@ -440,7 +435,7 @@
   "fin": 26.2
  },
  {
-  "texto": "chupá",
+  "texto": "chupa",
   "inicio": 26.2,
   "fin": 26.46
  },
@@ -670,7 +665,7 @@
   "fin": 39.68
  },
  {
-  "texto": "IXD.",
+  "texto": "XD.",
   "inicio": 39.68,
   "fin": 40.26
  }

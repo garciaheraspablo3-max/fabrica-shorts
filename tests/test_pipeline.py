@@ -162,7 +162,7 @@ class TestGTA(unittest.TestCase):
             self.assertEqual(sum(1 for e in plan["escenas"] if e["voz"]), voces, c["id"])  # voz grabada en todas; si no, solo en el gancho
             if grabada:  # todas las palabras de la voz están en el guion, una vez y en orden, y cada juego empieza cuando se nombra
                 self.assertEqual(" ".join(e["voz"] for e in plan["escenas"]), " ".join(w["texto"] for w in grabada), c["id"])
-                for e in plan["escenas"][3:]:
+                for e in ([] if c.get("voz_cortes") else plan["escenas"][3:]):
                     self.assertTrue(generar_guiones._norm(e["voz"].split()[0]) in ("en", "y"), f"{c['id']} {e['nombre']}: {e['voz'][:20]}")
             for e in plan["escenas"]:  # los sonidos meme existen en Drive con ese nombre (lista de efectos-sonidos)
                 for s in e["sonidos"]:

@@ -38,7 +38,8 @@ MENCIONES = {
     "gta-5": [("gta", "5"), ("gta", "v"), ("gta", "cinco")],
     "gta-6": [("gta", "6"), ("gta", "vi"), ("gta", "seis")],
 }
-VEL_MIN, VEL_MAX = 0.8, 1.6   # con voz: el clip se frena o acelera para llenar su tramo, sin pasar de aquí
+VEL_MIN, VEL_MAX = 0.6, 1.6   # con voz: el clip se frena o acelera para llenar su tramo, sin pasar de aquí
+VEL_COMODA = 0.85             # por debajo de esto, antes de frenar más se aprovecha el gameplay hasta el siguiente juego
 
 
 def _t(x: float) -> str:
@@ -120,7 +121,9 @@ def meme_en_pausa(palabras: list[dict], a: float, b: float) -> float:
 
 
 def generar_con_voz(c: dict, aj: dict, palabras: list[dict]) -> str:
-    cortes = cortes_por_voz(palabras)
+    # voz_cortes (en la comparación): segundos en que empieza cada juego, si se nombran de otra forma
+    # ("Un año después...", "llega CJ en 2004...") y no se pueden detectar solos
+    cortes = [float(x) for x in c["voz_cortes"]] if c.get("voz_cortes") else cortes_por_voz(palabras)
     fin_total = round(palabras[-1]["fin"] + 1.0, 1)
     limites = cortes + [fin_total]
     escenas = []
@@ -134,6 +137,11 @@ def generar_con_voz(c: dict, aj: dict, palabras: list[dict]) -> str:
     for k, juego in enumerate(ORDEN):
         a, b = limites[k], limites[k + 1]
         ini, dur = c["ventanas"][juego]
+        if dur / (b - a) < VEL_COMODA and k + 1 < len(ORDEN):
+            # la voz de este juego dura más que su clip: se usa el gameplay hasta justo antes del siguiente juego
+            siguiente = c["ventanas"][ORDEN[k + 1]][0]
+            if c.get("video") and siguiente > ini + dur:
+                dur = min(round(siguiente - 0.2 - ini, 2), round((b - a) * VEL_COMODA, 2))
         vel = round(min(VEL_MAX, max(VEL_MIN, dur / (b - a))), 2)
         propios = c.get("sonidos") or {}
         if juego in propios:

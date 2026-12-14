@@ -1,42 +1,52 @@
 ARCHIVO: 003-moto
 TEMA: Montar en moto en cada GTA
 FORMATO: 9:16
-DURACION: 30s
+DURACION: 41s
+# Ajustado a la voz grabada voces/gta-comparaciones/003-moto.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones.webm inicio=619.6 fin=621.1
+[000.00-001.27] GANCHO 1
+VOZ: ¿Cómo han cambiado las motos en
+CLIP: GTA-comparaciones.webm inicio=619.60 fin=620.87
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=614.9 fin=616.4
+[001.27-002.54] GANCHO 2
+VOZ: GTA? Llevamos 25
+CLIP: GTA-comparaciones.webm inicio=614.90 fin=616.17
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones.webm inicio=610.0 fin=611.5
+[002.54-003.80] GANCHO 3
+VOZ: años y tela.
+CLIP: GTA-comparaciones.webm inicio=610.00 fin=611.26
 
-[004.5-009.3] GTA III
+[003.80-010.30] GTA III
+VOZ: En GTA 3, Claude está plantado en medio de la carretera porque no hay moto. Hoy te toca ir a pata por subnormal.
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=594.8 fin=599.6
-SONIDO: wrong-answer.mp3 en=1.2
+CLIP: GTA-comparaciones.webm inicio=594.80 fin=600.00 velocidad=0.8
+SONIDO: wrong-answer.mp3 en=1.5
 
-[009.3-012.6] VICE CITY
+[010.30-015.80] VICE CITY
+VOZ: En 2002, Tommy va en moto, agachado al manillar y girando como si patinaras sobre hielo, XD,
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=600.2 fin=603.5
-SONIDO: weeeeee.mp3 en=1
+CLIP: GTA-comparaciones.webm inicio=600.20 fin=604.00 velocidad=0.69
+SONIDO: weeeeee.mp3 en=1.4
 
-[012.6-016.8] SAN ANDREAS
+[015.80-023.50] SAN ANDREAS
+VOZ: llega CJ en 2004 con esa moto amarilla, sentado recto mirando al frente como en un tractor. San Andreas es el mejor de todos de momento.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=604.2 fin=608.4
-SONIDO: minecraft-xp.mp3 en=1.9
+CLIP: GTA-comparaciones.webm inicio=604.20 fin=608.82 velocidad=0.6
+SONIDO: minecraft-xp.mp3 en=5
 
-[016.8-021.0] GTA IV
+[023.50-028.30] GTA IV
+VOZ: GTA 4, Niko cruza el puente encorvado en su chupa negrísima y la moto rozando el asfalto.
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=609.0 fin=613.2
-SONIDO: vine-boom.mp3 en=1.9
+CLIP: GTA-comparaciones.webm inicio=609.00 fin=613.18 velocidad=0.87
+SONIDO: vine-boom.mp3 en=4.4
 
-[021.0-024.9] GTA V
+[028.30-032.70] GTA V
+VOZ: En GTA 5 la moto es deportiva, blanca y negra con postura de circuito.
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=613.9 fin=617.8
+CLIP: GTA-comparaciones.webm inicio=613.90 fin=617.82 velocidad=0.89
 
-[024.9-029.7] GTA VI
+[032.70-041.30] GTA VI
+VOZ: Y en GTA 6, llega en la deportiva naranja, se sube detrás agarrándose como puede y salen disparados. No sé cómo caben los 2 XD.
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=618.6 fin=624.8 velocidad=1.3
-SONIDO: anime-wowwwwww.mp3 en=1.9
+CLIP: GTA-comparaciones.webm inicio=618.60 fin=624.79 velocidad=0.72
+SONIDO: anime-wowwwwww.mp3 en=3.5
