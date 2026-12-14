@@ -120,6 +120,128 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-14 20:17 UTC
+
+### pvz-003-seta-miedica: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| La pista de vídeo dura lo mismo que el audio (sin congelarse ni cortarse) | ✅ | vídeo 27.07 s, total 27.07 s |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 27.07 s | ✅ | 27.07 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ⚠️ | 27.07 s |
+| El audio no está en silencio | ✅ | volumen medio -16.1 dB, máximo -0.7 dB |
+| El audio no satura | ✅ | máximo -0.7 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 103/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 63/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 85 subtítulos |
+| Ningún tramo usa una pantalla de pausa/menú | ✅ | 5 tramos revisados con OCR |
+| OCR del vídeo final sin 'GAME PAUSED' | ✅ | 0 fotogramas con pausa (revisado cada 0,5 s) |
+| Primer corte a los 8 s | ✅ | primer corte en 8 s |
+| Solo 7 cortes en todo el Short | ✅ | 7 cortes en t=8, 9.84, 12.725, 15.3, 17.903, 21.04, 24.055 s |
+| Entre 2 y 5 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás | ✅ | 4 zooms: plano 0 de 3 a 7.95 s hasta x1.5; plano 2 de 0.15 a 2.83 s hasta x2; plano 5 de 0.2 a 3.09 s hasta x1.5; plano 7 de 0.15 a 2.97 s hasta x2 |
+| Cada plano con movimiento distinto del anterior | ✅ | 8 planos sin repetir seguidos |
+| Encuadres alternados (nunca el mismo en planos seguidos) | ✅ | general / acercamiento / lateral alternados |
+| Solo 7 transiciones distintas en todo el Short | ✅ | 7 distintas (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom) en 7 cortes con transición |
+| Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales) | ✅ | ninguna repite en menos de 6 cortes |
+| Desplazamientos de cámara en vez de cortes | ✅ | 4 zooms y 5 desplazamientos (2 lentos; 4 a la izquierda, 1 a la derecha) |
+| Un sonido en cada corte, en su instante | ⚠️ | 7 cortes; sin sonido en planos [1] |
+| Ningún par de sonidos a menos de 0.7 s (salvo el de un meme) | ✅ | 18 sonidos; separación mínima 0.63 s |
+| Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo | ✅ | golpe medido en 18 efectos |
+| Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca) | ✅ | 0 golpes de zoom |
+| La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer | ✅ | entrada a 0.1 s; sin recortes de la planta durante el vídeo |
+| 2 o 3 memes por Short | ✅ | 3 memes: calamardo-loco.jpg 14.82-17.32 s, miedo.jpg 23.86-26.36 s, bobesponja-meme.jpg 17.72-20.22 s |
+| Memes en x=0, y=-550 desde el centro de la pantalla | ✅ | calamardo-loco.jpg: centro [540, 410] (0, -550), tamaño [693, 519]; miedo.jpg: centro [540, 410] (0, -550), tamaño [443, 519]; bobesponja-meme.jpg: centro [540, 410] (0, -550), tamaño [673, 519] |
+| Cada meme dispara su sonido en el mismo instante | ✅ | calamardo-loco.jpg → awkward.mp3 a 14.82 s; bobesponja-meme.jpg → bruh.mp3 a 17.72 s; miedo.jpg → bruh.mp3 a 23.86 s |
+| Sin texto principal (nada encima del logo) | ✅ | no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro |
+| Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta) | ✅ | subtítulos centrados en y=960 (intro y=1600); título del almanaque en y=None, debajo de la tarjeta |
+| Ningún subtítulo con caja de fondo | ✅ | 2 estilos, todos con solo borde negro (fuente Luckiest Guy) |
+| Cada sonido tiene su hora exacta | ✅ | 18 sonidos con hora |
+| La música de fondo está en la mezcla, desde el segundo 0 hasta el final | ✅ | sí (volumen 0.85) |
+| Los efectos no tapan la voz | ✅ | pico efectos -2.9 dB, pico voz -1.5 dB |
+
+**Avisos:**
+- Escena GANCHO: el sonido dun-dun-duuuunnnn.mp3 con t=4 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 1: el sonido whoosh.mp3 con t=0.191 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 1: el sonido minecraft-hit.mp3 con t=1.587 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 2: el sonido thud.mp3 con t=1.794 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 2: el sonido minecraft-xp.mp3 con t=3.588 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena CIERRE: el sonido cartoon-boing.mp3 con t=1.292 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena CIERRE: el sonido iphone-notificacion.mp3 con t=3.79 no coincide con ningún corte, zoom, desplazamiento o meme.
+- 9 efectos descartados por quedar a menos de 0.7 s de otro: transition-sfx.mp3 a 8.00 s (corte a plano 1 (barrido), en el instante del corte); transition-sfx.mp3 a 15.30 s (corte a plano 4 (circulo), en el instante del corte); whoosh-sfx-2.mp3 a 17.90 s (corte a plano 5 (deslizar-derecha), en el instante del corte); whoosh.mp3 a 24.05 s (corte a plano 7 (disolver), en el instante del corte); transition.mp3 a 3.00 s (fin de la intro: aparece el gameplay); whoosh.mp3 a 8.70 s (desplazamiento rápido a la izquierda (plano 1)); whoosh.mp3 a 16.00 s (desplazamiento rápido a la derecha (plano 4)); whoosh-wind-sfx.mp3 a 18.10 s (desplazamiento rápido a la izquierda (plano 5)); transition-sfx.mp3 a 21.74 s (desplazamiento rápido a la izquierda (plano 6))
+
+- Voz: la grabada por el usuario (`voces/pvz/003-seta-miedica.mp3`), cortada por escenas; se encontró el 99% de las palabras del guion en el audio. El Short dura lo que la voz (27.07 s).
+
+**Planos (8; plano largo inicial y luego un corte cada 1-2 s):**
+
+| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento base | Eventos de cámara (s dentro del plano) | Transición de entrada |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 | 8.00 | GANCHO | `SetasMiedicas.mp4` 26.0–34.4 s | acercamiento | quieta | zoom 3 | — |
+| 1 | 8.00 | 1.84 | DATO 1 | `Nivel Noche setas Parte2.mp4` 4.2–6.5 s | general | paneo-izq | desplazamiento izq. 0.7 | barrido |
+| 2 | 9.84 | 2.88 | HUMOR | `Nivel Noche Setas.mp4` 4.0–7.3 s | lateral | quieta | zoom 0.15 | deslizar-izquierda |
+| 3 | 12.72 | 2.58 | HUMOR | `Nivel Noche Setas.mp4` 6.9–9.9 s | acercamiento | paneo | desplazamiento izq. 0.7 | zoom |
+| 4 | 15.30 | 2.60 | DATO 2 | `Nivel Noche setas.mp4` 0.0–3.0 s | general | quieta | desplazamiento der. 0.7 | circulo |
+| 5 | 17.90 | 3.14 | DATO 2 | `Nivel Noche setas.mp4` 2.6–6.1 s | lateral | paneo-izq | zoom 0.2; desplazamiento izq. 0.2 | deslizar-derecha |
+| 6 | 21.04 | 3.02 | CIERRE | `SetasMiedicas.mp4` 8.0–11.4 s | acercamiento | quieta | desplazamiento izq. 0.7 | pixelar |
+| 7 | 24.05 | 3.02 | CIERRE | `SetasMiedicas.mp4` 11.0–14.0 s | lateral | quieta | zoom 0.15 | disolver |
+
+Transiciones distintas usadas: **7** (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom).
+
+**Capas de imagen (hora exacta en el vídeo):**
+
+| Capa | Archivo | Desde | Hasta | Posición |
+|---|---|---|---|---|
+| intro-campo | campo-2300.png | 0.00 s | 3.00 s |  |
+| intro-recorte | seta-miedica.png | 0.10 s | 3.00 s |  |
+| meme | calamardo-loco.jpg | 14.82 s | 17.32 s | centro [540, 410] = (0, -550) desde el centro; tamaño [693, 519]; esquina sup. izq. [194, 151] |
+| meme | miedo.jpg | 23.86 s | 26.36 s | centro [540, 410] = (0, -550) desde el centro; tamaño [443, 519]; esquina sup. izq. [319, 151] |
+| meme | bobesponja-meme.jpg | 17.72 s | 20.22 s | centro [540, 410] = (0, -550) desde el centro; tamaño [673, 519]; esquina sup. izq. [204, 151] |
+
+**Sonidos (18; hora exacta desde el inicio de su escena y del vídeo):**
+
+| Escena | Sonido | t escena | instante de la acción | arranque del archivo | golpe del sonido (s en el archivo, tipo) | Vol. guion | Motivo |
+|---|---|---|---|---|---|---|---|
+| INTRO | pop-sfx.mp3 | 0.10 s | 0.10 s | 0.05 s | 0.05 s (seco) | auto | la planta entra con un pop grande (intro) |
+| GANCHO | slip-sfx.mp3 | 2.80 s | 2.80 s | 2.74 s | 0.06 s (seco) | 80.0 | hora fijada en el guion (t=2.8); coincide con zoom |
+| GANCHO | dun-dun-duuuunnnn.mp3 | 4.00 s | 4.00 s | 3.30 s | 0.70 s (whoosh) | 80.0 | en la palabra «por» de la voz (t=4); NO coincide con ninguna acción |
+| DATO 1 | whoosh.mp3 | 0.19 s | 4.95 s | 4.70 s | 0.25 s (seco) | 70.0 | hora fijada en el guion (t=0.191); NO coincide con ninguna acción |
+| DATO 1 | minecraft-hit.mp3 | 1.59 s | 6.35 s | 6.23 s | 0.12 s (seco) | 70.0 | hora fijada en el guion (t=1.587); NO coincide con ninguna acción |
+| DATO 1 | money-sound-effect.mp3 | 3.70 s | 8.46 s | 7.76 s | 0.70 s (whoosh) | 70.0 | en la palabra «dinero» de la voz (t=3.7); coincide con desplazamiento |
+| HUMOR | whoosh-sfx-2.mp3 | 0.00 s | 9.84 s | 9.83 s | 0.01 s (seco) | auto | corte a plano 2 (deslizar-izquierda), en el instante del corte |
+| HUMOR | whoosh-wind-sfx.mp3 | 2.88 s | 12.72 s | 12.62 s | 0.11 s (seco) | auto | corte a plano 3 (zoom), en el instante del corte |
+| HUMOR | transition.mp3 | 3.58 s | 13.43 s | 13.13 s | 0.29 s (seco) | auto | desplazamiento rápido a la izquierda (plano 3) |
+| HUMOR | awkward.mp3 | 4.98 s | 14.82 s | 14.80 s | 0.02 s (seco) | 80.0 | en la palabra «nadie» de la voz (t=4.98); coincide con entrada de meme · sonido meme de calamardo-loco.jpg · se oye justo al aparecer (silencio inicial de 0.02 s saltado) y +6 dB |
+| DATO 2 | ddlc-select-sfx.mp3 | 0.21 s | 15.52 s | 15.52 s | 0.00 s (seco) | 70.0 | hora fijada en el guion (t=0.215); coincide con corte |
+| DATO 2 | thud.mp3 | 1.79 s | 17.09 s | 17.06 s | 0.03 s (seco) | 70.0 | hora fijada en el guion (t=1.794); NO coincide con ninguna acción |
+| extra | bruh.mp3 | 17.72 s | 17.72 s | 17.61 s | 0.11 s (seco) | auto | sonido meme: empieza justo cuando aparece el meme bobesponja-meme.jpg · se oye justo al aparecer (silencio inicial de 0.11 s saltado) y +6 dB |
+| DATO 2 | minecraft-xp.mp3 | 3.59 s | 18.89 s | 18.38 s | 0.51 s (whoosh) | 70.0 | hora fijada en el guion (t=3.588); NO coincide con ninguna acción |
+| CIERRE | transition.mp3 | 0.00 s | 21.04 s | 20.75 s | 0.29 s (seco) | auto | corte a plano 6 (pixelar), en el instante del corte |
+| CIERRE | cartoon-boing.mp3 | 1.29 s | 22.33 s | 22.33 s | 0.00 s (seco) | 80.0 | hora fijada en el guion (t=1.292); NO coincide con ninguna acción |
+| CIERRE | bruh.mp3 | 2.82 s | 23.86 s | 23.75 s | 0.11 s (seco) | 90.0 | en la palabra «lunes» de la voz (t=2.82); coincide con corte · sonido meme de miedo.jpg · se oye justo al aparecer (silencio inicial de 0.11 s saltado) y +6 dB |
+| CIERRE | iphone-notificacion.mp3 | 3.79 s | 24.83 s | 24.80 s | 0.03 s (seco) | 70.0 | hora fijada en el guion (t=3.79); NO coincide con ninguna acción |
+
+**Revisión de pausas/menús (OCR) en cada tramo:**
+
+- GANCHO · `SetasMiedicas.mp4` 26.0–31.4 s: sin pausa
+- DATO 1 · `Nivel Noche setas Parte2.mp4` 1.0–6.7 s: sin pausa
+- HUMOR · `Nivel Noche Setas.mp4` 4.0–10.1 s: sin pausa
+- DATO 2 · `Nivel Noche setas.mp4` 0.0–6.3 s: sin pausa
+- CIERRE · `SetasMiedicas.mp4` 8.0–14.3 s: sin pausa
+
+Mezcla: pico de voz -1.5 dB · pico de efectos tras bajar con la voz -2.9 dB · volumen medio: voz -19.0 dB, efectos -24.9 dB, música -24.5 dB.
+
+- Escenas: 5 · duración montada: 27.1 s · voz: usuario
+
+BORRADOR (no publicado en el Release del Short): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-14 20:05 UTC
 
 ### pvz-003-seta-miedica: ✅ OK
