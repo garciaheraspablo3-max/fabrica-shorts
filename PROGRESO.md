@@ -4553,3 +4553,7 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - El guion pide `RECORTE: mazorcañon.png`, pero en Drive está `recortes/mazorcañon.webp`. Se usa tal cual, sin renombrar: si una imagen no existe con la extensión pedida, se busca la misma con .png/.jpg/.jpeg/.webp y se anota el aviso. Vídeo con la planta: `entrada/gameplay mazorcañon.mp4` (nuevo).
 - Tramos aprobados por el usuario («Dale») y guardados en `tramos/pvz/004-mazorcañon.json`, con las explosiones reales vistas en las hojas de fotogramas (5 s, 263 s, 19 s y 111 s). Solo 3 vídeos tienen la planta: se repiten dos, nunca seguidos.
 - Estilo 004: música yoshi-island, amarillo maíz, memes extra mazorcañon-meme y xd. Memes y sonidos anclados a palabras: trampa, XD, nunca, nuclear y explique.
+- Primer borrador 004 (run 49616197257): ✅, 29.9 s, voz 98 %. Problemas vistos en los fotogramas y corregidos:
+  - El recorte webp del mazorcañón no tiene márgenes y es ancho: con recorte_alto 1150 llenaba toda la pantalla. Ahora la intro limita el ancho a 940 px (`recorte_ancho_max`).
+  - La explosión del GANCHO quedaba tapada por la intro. El tramo pasa a 2-10 s, así que la mazorca explota justo al acabar la intro.
+  - Las explosiones de DATO 1 y DATO 2 quedaban fuera del encuadre. Se añade `foco` en esos tramos, y DATO 2 pasa a 105.5-113.5 s para que se vean los zombis quemados.

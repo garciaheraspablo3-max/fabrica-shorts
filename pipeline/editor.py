@@ -187,6 +187,8 @@ def capa_filtro(k: int, c: dict, aj: dict, ruta: str, W: int, H: int, fps: int) 
     esc_exit = "1"
     if tipo == "intro-recorte":
         bh = it["recorte_alto"]; bw = bh * iw / ih
+        if bw > it.get("recorte_ancho_max", 1e9):   # plantas anchas (p. ej. el mazorcañón): que no se salga de la pantalla
+            bw = it["recorte_ancho_max"]; bh = bw * ih / iw
         e0, e1, e2 = it["pop_escala"]
         d, d1 = it["pop_s"], it.get("pop_subida_s", it["pop_s"] * 0.4)
         s = f"if(lt({u},{d1:.3f}),{e0}+({e1}-{e0})*{u}/{d1:.3f},if(lt({u},{d}),{e1}-({e1}-{e2})*({u}-{d1:.3f})/{d - d1:.3f},{e2}))"

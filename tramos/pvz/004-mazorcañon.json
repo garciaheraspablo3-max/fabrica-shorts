@@ -2,10 +2,10 @@
  {
   "escena": "GANCHO",
   "video": "gameplay mazorcañon.mp4",
-  "inicio": 2.5,
-  "fin": 10.5,
+  "inicio": 2.0,
+  "fin": 10.0,
   "puntuacion": 0.705,
-  "nota": "dispara, la mazorca cae y explota (5 s), zombis quemados",
+  "nota": "la mazorca explota justo cuando acaba la intro (5 s del vídeo), zombis quemados",
   "eventos": [
    5.0
   ]
@@ -16,10 +16,14 @@
   "inicio": 256.0,
   "fin": 264.5,
   "puntuacion": 0.715,
-  "nota": "oleada final; dispara a los 260 s y explota sobre los zombis a los 263 s",
+  "nota": "oleada final; dispara a los 260 s y explota sobre los zombis a los 263 s; foco a la derecha, donde explota",
   "eventos": [
    263.0
-  ]
+  ],
+  "foco": {
+   "x": 0.75,
+   "y": 0.35
+  }
  },
  {
   "escena": "HUMOR",
@@ -35,13 +39,17 @@
  {
   "escena": "DATO 2",
   "video": "Gameplay Nivel Día 2.mp4",
-  "inicio": 104.0,
-  "fin": 112.0,
+  "inicio": 105.5,
+  "fin": 113.5,
   "puntuacion": 0.678,
-  "nota": "horda de zombis juntos; la mazorca los quema a los 111 s",
+  "nota": "horda de zombis juntos; la mazorca los quema a los 111 s (se ven quemados a los 112 s); foco en los zombis",
   "eventos": [
    111.0
-  ]
+  ],
+  "foco": {
+   "x": 0.72,
+   "y": 0.5
+  }
  },
  {
   "escena": "CIERRE",
