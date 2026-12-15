@@ -4677,3 +4677,4 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
   - El recorte webp del mazorcañón no tiene márgenes y es ancho: con recorte_alto 1150 llenaba toda la pantalla. Ahora la intro limita el ancho a 940 px (`recorte_ancho_max`).
   - La explosión del GANCHO quedaba tapada por la intro. El tramo pasa a 2-10 s, así que la mazorca explota justo al acabar la intro.
   - Las explosiones de DATO 1 y DATO 2 quedaban fuera del encuadre. Se añade `foco` en esos tramos, y DATO 2 pasa a 105.5-113.5 s para que se vean los zombis quemados.
+- Segundo borrador 004 (run 49618906616): ✅ OK, 29.9 s. Revisado en fotogramas: el mazorcañón cabe en la intro; en DATO 1 la mazorca cae y quema la oleada en «masiva XD»; en DATO 2 explota sobre la horda en «zombi con». Pendiente de que lo vea el usuario.
