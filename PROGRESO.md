@@ -120,6 +120,126 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-15 18:43 UTC
+
+### pvz-004-mazorcanon: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| La pista de vídeo dura lo mismo que el audio (sin congelarse ni cortarse) | ✅ | vídeo 29.90 s, total 29.90 s |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 29.89 s | ✅ | 29.90 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ⚠️ | 29.90 s |
+| El audio no está en silencio | ✅ | volumen medio -16.3 dB, máximo -0.8 dB |
+| El audio no satura | ✅ | máximo -0.8 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 103/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 119/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 87 subtítulos |
+| Ningún tramo usa una pantalla de pausa/menú | ✅ | 5 tramos revisados con OCR |
+| OCR del vídeo final sin 'GAME PAUSED' | ✅ | 0 fotogramas con pausa (revisado cada 0,5 s) |
+| Primer corte a los 8 s | ✅ | primer corte en 8 s |
+| Solo 7 cortes en todo el Short | ✅ | 7 cortes en t=8, 10.588, 13.5, 16.98, 20.46, 23.661, 27.44 s |
+| Entre 2 y 5 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás | ✅ | 5 zooms: plano 0 de 3 a 7.95 s hasta x1.5; plano 2 de 0.2 a 2.86 s hasta x1.5; plano 4 de 0.15 a 3.43 s hasta x2; plano 6 de 0.15 a 3.73 s hasta x2; plano 7 de 0.15 a 2.4 s hasta x2 |
+| Cada plano con movimiento distinto del anterior | ✅ | 8 planos sin repetir seguidos |
+| Encuadres alternados (nunca el mismo en planos seguidos) | ✅ | general / acercamiento / lateral alternados |
+| Solo 7 transiciones distintas en todo el Short | ✅ | 7 distintas (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom) en 7 cortes con transición |
+| Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales) | ✅ | ninguna repite en menos de 6 cortes |
+| Desplazamientos de cámara en vez de cortes | ✅ | 5 zooms y 5 desplazamientos (2 lentos; 3 a la izquierda, 2 a la derecha) |
+| Un sonido en cada corte, en su instante | ⚠️ | 7 cortes; sin sonido en planos [3] |
+| Ningún par de sonidos a menos de 0.7 s (salvo el de un meme) | ✅ | 18 sonidos; separación mínima 0.74 s |
+| Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo | ✅ | golpe medido en 18 efectos |
+| Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca) | ✅ | 0 golpes de zoom |
+| La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer | ✅ | entrada a 0.1 s; sin recortes de la planta durante el vídeo |
+| 2 o 3 memes por Short | ✅ | 3 memes: calamardo-tonto.jpg 18.68-21.18 s, calamardo-gigachad.jpg 25.48-27.98 s, mazorcañon-meme.jpg 12.86-15.36 s |
+| Memes en x=0, y=-550 desde el centro de la pantalla | ✅ | calamardo-tonto.jpg: centro [540, 410] (0, -550), tamaño [688, 519]; calamardo-gigachad.jpg: centro [540, 410] (0, -550), tamaño [521, 519]; mazorcañon-meme.jpg: centro [540, 410] (0, -550), tamaño [390, 520] |
+| Cada meme dispara su sonido en el mismo instante | ✅ | mazorcañon-meme.jpg → FAHHHHH.mp3 a 12.86 s; calamardo-tonto.jpg → windows-xp-critical-error.mp3 a 18.68 s; calamardo-gigachad.jpg → siuuuu-cr7.mp3 a 25.48 s |
+| Sin texto principal (nada encima del logo) | ✅ | no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro |
+| Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta) | ✅ | subtítulos centrados en y=960 (intro y=1600); título del almanaque en y=None, debajo de la tarjeta |
+| Ningún subtítulo con caja de fondo | ✅ | 2 estilos, todos con solo borde negro (fuente Luckiest Guy) |
+| Cada sonido tiene su hora exacta | ✅ | 18 sonidos con hora |
+| La música de fondo está en la mezcla, desde el segundo 0 hasta el final | ✅ | sí (volumen 0.85) |
+| Los efectos no tapan la voz | ✅ | pico efectos -3.1 dB, pico voz -1.5 dB |
+
+**Avisos:**
+- Extensión distinta en Drive: pedido 'mazorcañon.png', se usa 'mazorcañon.webp' de pvz/recursos/recortes (sin renombrar)
+- Escena GANCHO: el sonido dun-dun-duuuunnnn.mp3 con t=4.4 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 1: el sonido whoosh.mp3 con t=0.314 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena CIERRE: el sonido minecraft-xp.mp3 con t=0.92 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena CIERRE: el sonido iphone-notificacion.mp3 con t=1.68 no coincide con ningún corte, zoom, desplazamiento o meme.
+- 6 efectos descartados por quedar a menos de 0.7 s de otro: transition.mp3 a 13.50 s (corte a plano 3 (barrido), en el instante del corte); whoosh-wind-sfx.mp3 a 20.46 s (corte a plano 5 (circulo), en el instante del corte); transition.mp3 a 3.00 s (fin de la intro: aparece el gameplay); whoosh.mp3 a 8.70 s (desplazamiento rápido a la derecha (plano 1)); whoosh-wind-sfx.mp3 a 10.79 s (desplazamiento rápido a la izquierda (plano 2)); transition.mp3 a 21.16 s (desplazamiento rápido a la izquierda (plano 5))
+
+- Voz: la grabada por el usuario (`voces/pvz/004-mazorcañon.mp3`), cortada por escenas; se encontró el 98% de las palabras del guion en el audio. El Short dura lo que la voz (29.89 s).
+
+**Planos (8; plano largo inicial y luego un corte cada 1-2 s):**
+
+| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento base | Eventos de cámara (s dentro del plano) | Transición de entrada |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 | 8.00 | GANCHO | `gameplay mazorcañon.mp4` 2.5–10.9 s | acercamiento | quieta | zoom 3 | — |
+| 1 | 8.00 | 2.59 | DATO 1 | `Gameplay Nivel Día 2 (distinto al otro).mp4` 258.9–261.9 s | general | paneo-izq | desplazamiento der. 0.7 | pixelar |
+| 2 | 10.59 | 2.91 | DATO 1 | `Gameplay Nivel Día 2 (distinto al otro).mp4` 261.5–264.8 s | lateral | quieta | zoom 0.2; desplazamiento izq. 0.2 | deslizar-derecha |
+| 3 | 13.50 | 3.48 | HUMOR | `gameplay mazorcañon.mp4` 13.0–16.9 s | acercamiento | paneo | desplazamiento izq. 0.7; desplazamiento der. 2.3 | barrido |
+| 4 | 16.98 | 3.48 | HUMOR | `gameplay mazorcañon.mp4` 16.5–20.4 s | lateral | quieta | zoom 0.15 | disolver |
+| 5 | 20.46 | 3.20 | DATO 2 | `Gameplay Nivel Día 2.mp4` 104.0–107.6 s | acercamiento | paneo-izq | desplazamiento izq. 0.7 | circulo |
+| 6 | 23.66 | 3.78 | DATO 2 | `Gameplay Nivel Día 2.mp4` 107.2–111.4 s | lateral | quieta | zoom 0.15 | zoom |
+| 7 | 27.44 | 2.45 | CIERRE | `Gameplay Nivel Día 2 (distinto al otro).mp4` 200.5–202.9 s | acercamiento | quieta | zoom 0.15 | deslizar-izquierda |
+
+Transiciones distintas usadas: **7** (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom).
+
+**Capas de imagen (hora exacta en el vídeo):**
+
+| Capa | Archivo | Desde | Hasta | Posición |
+|---|---|---|---|---|
+| intro-campo | campo-2300.png | 0.00 s | 3.00 s |  |
+| intro-recorte | mazorcañon.png | 0.10 s | 3.00 s |  |
+| meme | calamardo-tonto.jpg | 18.68 s | 21.18 s | centro [540, 410] = (0, -550) desde el centro; tamaño [688, 519]; esquina sup. izq. [196, 151] |
+| meme | calamardo-gigachad.jpg | 25.48 s | 27.98 s | centro [540, 410] = (0, -550) desde el centro; tamaño [521, 519]; esquina sup. izq. [280, 151] |
+| meme | mazorcañon-meme.jpg | 12.86 s | 15.36 s | centro [540, 410] = (0, -550) desde el centro; tamaño [390, 520]; esquina sup. izq. [345, 150] |
+
+**Sonidos (18; hora exacta desde el inicio de su escena y del vídeo):**
+
+| Escena | Sonido | t escena | instante de la acción | arranque del archivo | golpe del sonido (s en el archivo, tipo) | Vol. guion | Motivo |
+|---|---|---|---|---|---|---|---|
+| INTRO | pop-sfx.mp3 | 0.10 s | 0.10 s | 0.05 s | 0.05 s (seco) | auto | la planta entra con un pop grande (intro) |
+| GANCHO | explosion-2.mp3 | 2.50 s | 2.50 s | 2.47 s | 0.03 s (seco) | 80.0 | con la explosión que se ve en el vídeo (t=2.5) |
+| GANCHO | dun-dun-duuuunnnn.mp3 | 4.40 s | 4.40 s | 3.70 s | 0.70 s (whoosh) | 80.0 | en la palabra «trampa» de la voz (t=4.4); NO coincide con ninguna acción |
+| DATO 1 | whoosh.mp3 | 0.31 s | 5.43 s | 5.18 s | 0.25 s (seco) | 70.0 | hora fijada en el guion (t=0.314); NO coincide con ninguna acción |
+| DATO 1 | transition-sfx.mp3 | 2.88 s | 8.00 s | 7.60 s | 0.40 s (seco) | auto | corte a plano 1 (pixelar), en el instante del corte |
+| DATO 1 | whoosh-sfx-2.mp3 | 5.47 s | 10.59 s | 10.58 s | 0.01 s (seco) | auto | corte a plano 2 (deslizar-derecha), en el instante del corte |
+| DATO 1 | explosion.mp3 | 7.00 s | 12.12 s | 12.08 s | 0.04 s (seco) | 80.0 | con la explosión que se ve en el vídeo (t=7) |
+| DATO 1 | FAHHHHH.mp3 | 7.74 s | 12.86 s | 12.62 s | 0.24 s (seco) | 80.0 | en la palabra «xd» de la voz (t=7.74); coincide con entrada de meme · sonido meme de mazorcañon-meme.jpg · se oye justo al aparecer (silencio inicial de 0.24 s saltado) y +6 dB |
+| HUMOR | transition-sfx.mp3 | 0.70 s | 14.20 s | 13.80 s | 0.40 s (seco) | auto | desplazamiento rápido a la izquierda (plano 3) |
+| HUMOR | whoosh.mp3 | 2.30 s | 15.80 s | 15.55 s | 0.25 s (seco) | auto | desplazamiento rápido a la derecha (plano 3) |
+| HUMOR | whoosh-sfx-2.mp3 | 3.48 s | 16.98 s | 16.97 s | 0.01 s (seco) | auto | corte a plano 4 (disolver), en el instante del corte |
+| HUMOR | windows-xp-critical-error.mp3 | 5.18 s | 18.68 s | 18.67 s | 0.01 s (seco) | 80.0 | en la palabra «nunca» de la voz (t=5.18); coincide con entrada de meme · sonido meme de calamardo-tonto.jpg · se oye justo al aparecer (silencio inicial de 0.01 s saltado) y +6 dB |
+| DATO 2 | ddlc-select-sfx.mp3 | 0.26 s | 20.72 s | 20.72 s | 0.00 s (seco) | 70.0 | hora fijada en el guion (t=0.262); coincide con corte |
+| DATO 2 | transition-sfx.mp3 | 3.20 s | 23.66 s | 23.26 s | 0.40 s (seco) | auto | corte a plano 6 (zoom), en el instante del corte |
+| DATO 2 | siuuuu-cr7.mp3 | 5.02 s | 25.48 s | 25.47 s | 0.01 s (seco) | 80.0 | en la palabra «nuclear» de la voz (t=5.02); coincide con entrada de meme · sonido meme de calamardo-gigachad.jpg · se oye justo al aparecer (silencio inicial de 0.01 s saltado) y +6 dB |
+| CIERRE | whoosh.mp3 | 0.00 s | 27.44 s | 27.19 s | 0.25 s (seco) | auto | corte a plano 7 (deslizar-izquierda), en el instante del corte |
+| CIERRE | minecraft-xp.mp3 | 0.92 s | 28.36 s | 27.85 s | 0.51 s (whoosh) | 70.0 | en la palabra «explique» de la voz (t=0.92); NO coincide con ninguna acción |
+| CIERRE | iphone-notificacion.mp3 | 1.68 s | 29.12 s | 29.09 s | 0.03 s (seco) | 70.0 | hora fijada en el guion (t=1.68); NO coincide con ninguna acción |
+
+**Revisión de pausas/menús (OCR) en cada tramo:**
+
+- GANCHO · `gameplay mazorcañon.mp4` 2.5–8.2 s: sin pausa
+- DATO 1 · `Gameplay Nivel Día 2 (distinto al otro).mp4` 256.0–265.0 s: sin pausa
+- HUMOR · `gameplay mazorcañon.mp4` 13.0–20.6 s: sin pausa
+- DATO 2 · `Gameplay Nivel Día 2.mp4` 104.0–111.6 s: sin pausa
+- CIERRE · `Gameplay Nivel Día 2 (distinto al otro).mp4` 200.5–203.2 s: sin pausa
+
+Mezcla: pico de voz -1.5 dB · pico de efectos tras bajar con la voz -3.1 dB · volumen medio: voz -18.9 dB, efectos -25.3 dB, música -24.8 dB.
+
+- Escenas: 5 · duración montada: 29.9 s · voz: usuario
+
+BORRADOR (no publicado en el Release del Short): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-14 20:17 UTC
 
 ### pvz-003-seta-miedica: ✅ OK
