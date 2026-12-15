@@ -71,6 +71,17 @@ class FuenteBase:
             if not it["is_dir"] and normalizar(it["name"]) == n:
                 self.avisos.append(f"Nombre distinto en Drive: pedido {nombre!r}, encontrado {it['name']!r} en {ruta}")
                 return it
+        # imagen pedida con otra extensión (p. ej. mazorcañon.png en el guion y mazorcañon.webp en Drive): se usa tal cual, sin renombrar
+        IMG = (".png", ".jpg", ".jpeg", ".webp")
+        base, ext = os.path.splitext(nombre)
+        if ext.lower() in IMG:
+            nb = normalizar(base)
+            for pref in IMG:
+                for it in items:
+                    b2, e2 = os.path.splitext(it["name"])
+                    if not it["is_dir"] and e2.lower() == pref and normalizar(b2) == nb:
+                        self.avisos.append(f"Extensión distinta en Drive: pedido {nombre!r}, se usa {it['name']!r} de {ruta} (sin renombrar)")
+                        return it
         return None
 
 

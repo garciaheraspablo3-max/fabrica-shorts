@@ -4430,3 +4430,4 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 ## 004-mazorcañon
 - Guion recibido por el chat: copia literal en `guiones/pvz/004-mazorcañon.txt` (ARCHIVO con ñ, sin renombrar). Voz del usuario en `voces/pvz/004-mazorcañon.mp3` (29.5 s).
 - 003-seta-miedica: el usuario se guardó el vídeo y no quiere que se publique en Release.
+- El guion pide `RECORTE: mazorcañon.png`, pero en Drive está `recortes/mazorcañon.webp`. Se usa tal cual, sin renombrar: si una imagen no existe con la extensión pedida, se busca la misma con .png/.jpg/.jpeg/.webp y se anota el aviso. Vídeo con la planta: `entrada/gameplay mazorcañon.mp4` (nuevo).
