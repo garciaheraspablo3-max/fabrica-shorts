@@ -1,0 +1,55 @@
+[
+ {
+  "escena": "GANCHO",
+  "video": "gameplay mazorcañon.mp4",
+  "inicio": 2.5,
+  "fin": 10.5,
+  "puntuacion": 0.705,
+  "nota": "dispara, la mazorca cae y explota (5 s), zombis quemados",
+  "eventos": [
+   5.0
+  ]
+ },
+ {
+  "escena": "DATO 1",
+  "video": "Gameplay Nivel Día 2 (distinto al otro).mp4",
+  "inicio": 256.0,
+  "fin": 264.5,
+  "puntuacion": 0.715,
+  "nota": "oleada final; dispara a los 260 s y explota sobre los zombis a los 263 s",
+  "eventos": [
+   263.0
+  ]
+ },
+ {
+  "escena": "HUMOR",
+  "video": "gameplay mazorcañon.mp4",
+  "inicio": 13.0,
+  "fin": 21.0,
+  "puntuacion": 0.705,
+  "nota": "cañones vacíos recargando; otro disparo y explosión a los 19 s",
+  "eventos": [
+   19.0
+  ]
+ },
+ {
+  "escena": "DATO 2",
+  "video": "Gameplay Nivel Día 2.mp4",
+  "inicio": 104.0,
+  "fin": 112.0,
+  "puntuacion": 0.678,
+  "nota": "horda de zombis juntos; la mazorca los quema a los 111 s",
+  "eventos": [
+   111.0
+  ]
+ },
+ {
+  "escena": "CIERRE",
+  "video": "Gameplay Nivel Día 2 (distinto al otro).mp4",
+  "inicio": 200.5,
+  "fin": 208.5,
+  "puntuacion": 0.704,
+  "nota": "campo tranquilo con dos mazorcañones",
+  "eventos": []
+ }
+]

@@ -4431,3 +4431,5 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - Guion recibido por el chat: copia literal en `guiones/pvz/004-mazorcañon.txt` (ARCHIVO con ñ, sin renombrar). Voz del usuario en `voces/pvz/004-mazorcañon.mp3` (29.5 s).
 - 003-seta-miedica: el usuario se guardó el vídeo y no quiere que se publique en Release.
 - El guion pide `RECORTE: mazorcañon.png`, pero en Drive está `recortes/mazorcañon.webp`. Se usa tal cual, sin renombrar: si una imagen no existe con la extensión pedida, se busca la misma con .png/.jpg/.jpeg/.webp y se anota el aviso. Vídeo con la planta: `entrada/gameplay mazorcañon.mp4` (nuevo).
+- Tramos aprobados por el usuario («Dale») y guardados en `tramos/pvz/004-mazorcañon.json`, con las explosiones reales vistas en las hojas de fotogramas (5 s, 263 s, 19 s y 111 s). Solo 3 vídeos tienen la planta: se repiten dos, nunca seguidos.
+- Estilo 004: música yoshi-island, amarillo maíz, memes extra mazorcañon-meme y xd. Memes y sonidos anclados a palabras: trampa, XD, nunca, nuclear y explique.

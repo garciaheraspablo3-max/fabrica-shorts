@@ -40,3 +40,24 @@
       bruh.mp3: lunes                     # «así los lunes»
     correcciones_voz:                     # palabras dichas fuera del guion que el reconocedor escribe mal
       explicó: explico
+
+004-mazorcañon:
+  canal:
+    musica_archivo: yoshi-island.opus
+  ajustes:
+    subtitulos:
+      color_resalte: "#FFD23F"                        # amarillo maíz
+    ritmo:
+      transiciones: [pixelar, deslizar-derecha, barrido, disolver, circulo, zoom, deslizar-izquierda]
+      eventos_ciclo: [desliza-der, desliza-izq, desliza-der, desliza-izq]
+      plano_zoom_2: 2
+    memes:
+      extra: [mazorcañon-meme.jpg, xd.jpg]
+    palabra_por_archivo:
+      dun-dun-duuuunnnn.mp3: trampa       # «¿Cuál es la trampa?»
+      FAHHHHH.mp3: xd                     # «palomitas de destrucción masiva XD»
+      calamardo-tonto.jpg: nunca          # «nunca está cuando lo necesitas»
+      windows-xp-critical-error.mp3: nunca
+      calamardo-gigachad.jpg: nuclear     # «No gastes un misil nuclear»
+      siuuuu-cr7.mp3: nuclear
+      minecraft-xp.mp3: explique          # «¿Qué planta queréis que explique ahora?»
