@@ -4426,3 +4426,7 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - Cambios pedidos tras el borrador 003: planta de la intro más grande (recorte_alto 760→1150) y pop más fuerte (escala 0.2→1.6→1.0, 0.4 s). Los subtítulos de la intro bajan a y=1600. Cambio global para los próximos Shorts.
 - Subtítulos con voz del usuario: las palabras que se dicen y no están en el guion (p. ej. «explico» al final del 003) ahora llevan subtítulo. La voz de la última escena ya no se corta tras la última palabra del guion.
 - El reconocedor escribió «explicó» (con tilde) al final del 003. Se corrige con `correcciones_voz` en config/estilos.yaml (solo para palabras dichas fuera del guion).
+
+## 004-mazorcañon
+- Guion recibido por el chat: copia literal en `guiones/pvz/004-mazorcañon.txt` (ARCHIVO con ñ, sin renombrar). Voz del usuario en `voces/pvz/004-mazorcañon.mp3` (29.5 s).
+- 003-seta-miedica: el usuario se guardó el vídeo y no quiere que se publique en Release.

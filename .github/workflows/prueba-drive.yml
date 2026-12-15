@@ -128,7 +128,7 @@ jobs:
           python pipeline/buscar_planta.py --canal pvz --recorte "$RECORTE" --umbral "$UMBRAL" $OPC --escenas 5 --primero "$PRIMERO" \
             --informe informe-busqueda.txt --salida salida/busqueda 2>&1 | tee salida/busqueda-log.txt || echo "Fallo la búsqueda"
           gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
-          gh release upload informes-sistema salida/busqueda/* salida/busqueda-log.txt --clobber || true
+          gh release upload informes-sistema salida/busqueda/* salida/busqueda-log.txt salida/arbol-drive.md --clobber || true
           [ -f salida/comprobacion-guion.md ] && gh release upload informes-sistema salida/comprobacion-guion.md --clobber || true
 
       - name: Hojas de detalle y búsqueda de la nuez (sin renderizar)

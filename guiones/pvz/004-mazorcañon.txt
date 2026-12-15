@@ -1,0 +1,33 @@
+ARCHIVO: 004-mazorcañon
+TEMA: mazorcañon
+FORMATO: 9:16
+DURACION: 39s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+[00-08] GANCHO
+VOZ: Esta planta dispara un misil de maíz. Y lo apuntas donde quieras. ¿Cuál es la trampa?
+CLIP: BUSCAR planta=mazorcañon
+SONIDO: explosion-2.mp3 volumen=80 t=2.4
+SONIDO: dun-dun-duuuunnnn.mp3 volumen=80 t=4.8  
+[08-16] DATO 1
+VOZ: Son dos lanzamaíces juntos. Disparan una mazorca gigante que explota donde tú le digas. Básicamente, palomitas de destrucción masiva XD.
+CLIP: BUSCAR planta=mazorcañon
+RECORTE: mazorcañon.png
+SONIDO: whoosh.mp3 volumen=70 t=0.3
+SONIDO: explosion.mp3 volumen=80 t=4.6
+SONIDO: FAHHHHH.mp3 volumen=80 t=5.8  
+[16-24] HUMOR
+VOZ: La trampa: después de disparar, tarda un montón en recargar. Como el cargador del móvil: nunca está cuando lo necesitas.
+CLIP: BUSCAR planta=mazorcañon
+MEME: calamardo-tonto.jpg t=5.2
+SONIDO: windows-xp-critical-error.mp3 volumen=80 t=5.2  
+[24-32] DATO 2
+VOZ: Truco: espera a que lleguen muchos zombis juntos, y entonces dispara. No gastes un misil nuclear en un solo zombi con cono.
+CLIP: BUSCAR planta=mazorcañon
+MEME: calamardo-gigachad.jpg t=3.4
+SONIDO: ddlc-select-sfx.mp3 volumen=70 t=0.3
+SONIDO: siuuuu-cr7.mp3 volumen=80 t=3.4  
+[32-39] CIERRE
+VOZ: ¿Qué planta queréis que explique ahora?
+CLIP: BUSCAR planta=mazorcañon
+SONIDO: minecraft-xp.mp3 volumen=70 t=1.8
+SONIDO: iphone-notificacion.mp3 volumen=70 t=4.8
