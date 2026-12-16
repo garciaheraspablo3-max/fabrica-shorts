@@ -1,0 +1,41 @@
+ARCHIVO: 020-minimapa
+TEMA: El minimapa en cada GTA
+FORMATO: 9:16
+DURACION: 23s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones.webm inicio=112.3 fin=113.8
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones.webm inicio=108.7 fin=110.2
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones.webm inicio=105.9 fin=107.4
+
+[004.5-007.3] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones.webm inicio=95.7 fin=98.5
+SONIDO: wrong-answer.mp3 en=1.3
+
+[007.3-010.5] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones.webm inicio=98.6 fin=101.8
+
+[010.5-013.4] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones.webm inicio=101.9 fin=104.8
+SONIDO: respect-gta.mp3 en=1.3
+
+[013.4-016.1] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones.webm inicio=104.9 fin=107.6
+SONIDO: vine-boom.mp3 en=1.2
+
+[016.1-019.5] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones.webm inicio=107.7 fin=111.1
+
+[019.5-023.2] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones.webm inicio=111.3 fin=115.0
+SONIDO: anime-wowwwwww.mp3 en=1.7

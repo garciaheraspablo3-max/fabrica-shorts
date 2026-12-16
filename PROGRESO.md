@@ -76,6 +76,7 @@ con su título quemado arriba ("STEAL CAR", "FIGHT"…) y el logo del juego abaj
    o frena (x0.8 a x1.6) para llenar su tramo, y el meme por defecto suena en la pausa más larga de la voz en ese juego.
 4. En el montaje la voz es una sola toma desde el segundo 0 (se corta en los límites de las escenas y cada trozo va al
    principio de su escena, sin retraso), así que voz, logos y subtítulos van sincronizados.
+- Comparaciones 019-027 (16-12-2026): agua, minimapa, paracaídas, tele, tren, armas, disparar, barco y playa; se aceptan comparaciones con 5 juegos.
 - Hechos con voz: 001-robar-coche, 002-molotov, 003-moto. Si los juegos no se nombran con "En GTA X" se ponen a mano con `voz_cortes` (segundo en que empieza cada juego) y, si la voz de un juego dura más que su clip, se aprovecha el gameplay hasta el siguiente juego y se frena hasta x0.6.
 
 ## Volúmenes GTA (nivelados)

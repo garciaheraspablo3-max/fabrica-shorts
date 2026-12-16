@@ -1,0 +1,42 @@
+ARCHIVO: 021-paracaidas
+TEMA: Saltar de un rascacielos en cada GTA
+FORMATO: 9:16
+DURACION: 34s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones.webm inicio=203.6 fin=205.1
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones.webm inicio=196.8 fin=198.3
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones.webm inicio=189.3 fin=190.8
+
+[004.5-008.3] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones.webm inicio=173.6 fin=177.4
+SONIDO: roblox-dead-ohhh.mp3 en=3
+
+[008.3-011.8] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones.webm inicio=177.6 fin=181.1
+SONIDO: weeeeee.mp3 en=1.5
+
+[011.8-017.0] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones.webm inicio=181.3 fin=188.0 velocidad=1.3
+SONIDO: money-sound-effect.mp3 en=2.3
+
+[017.0-022.5] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones.webm inicio=188.3 fin=195.5 velocidad=1.3
+SONIDO: vine-boom.mp3 en=2.5
+
+[022.5-027.6] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones.webm inicio=195.8 fin=202.4 velocidad=1.3
+
+[027.6-034.0] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones.webm inicio=202.6 fin=210.9 velocidad=1.3
+SONIDO: michaeljackson-heee.mp3 en=2.9

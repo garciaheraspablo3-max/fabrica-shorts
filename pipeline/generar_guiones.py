@@ -86,11 +86,25 @@ def leer_voz(id_: str, carpeta: Path = VOCES) -> list[dict] | None:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
-def cortes_por_voz(palabras: list[dict]) -> list[float]:
-    """Segundo en que empieza cada juego (orden ORDEN): la frase en la que se nombra, un poco antes."""
+def juegos_de(c: dict) -> list[str]:
+    """Juegos de una comparación, en orden cronológico. Puede faltar alguno (ej. GTA III no tiene tele), pero
+    hacen falta al menos 5 y GTA VI siempre que exista va el último."""
+    js = [j for j in ORDEN if j in c["ventanas"]]
+    if len(js) < 5:
+        raise ValueError(f"{c['id']}: solo {len(js)} juegos ({js}); hacen falta al menos 5")
+    return js
+
+
+def gancho_de(c: dict) -> list[str]:
+    """Clips del gancho: los indicados o los 3 juegos más modernos que tenga la comparación."""
+    return c.get("hook_clips") or list(reversed(juegos_de(c)))[:3]
+
+
+def cortes_por_voz(palabras: list[dict], juegos: list[str] = ORDEN) -> list[float]:
+    """Segundo en que empieza cada juego: la frase en la que se nombra, un poco antes."""
     n = [_norm(w["texto"]) for w in palabras]
     cortes, desde = [], 0
-    for juego in ORDEN:
+    for juego in juegos:
         hallado = None
         for i in range(desde, len(n)):
             if any(tuple(n[i:i + len(m)]) == m for m in MENCIONES[juego]):
@@ -123,23 +137,24 @@ def meme_en_pausa(palabras: list[dict], a: float, b: float) -> float:
 def generar_con_voz(c: dict, aj: dict, palabras: list[dict]) -> str:
     # voz_cortes (en la comparación): segundos en que empieza cada juego, si se nombran de otra forma
     # ("Un año después...", "llega CJ en 2004...") y no se pueden detectar solos
-    cortes = [float(x) for x in c["voz_cortes"]] if c.get("voz_cortes") else cortes_por_voz(palabras)
+    juegos = juegos_de(c)
+    cortes = [float(x) for x in c["voz_cortes"]] if c.get("voz_cortes") else cortes_por_voz(palabras, juegos)
     fin_total = round(palabras[-1]["fin"] + 1.0, 1)
     limites = cortes + [fin_total]
     escenas = []
-    hook_clips = c.get("hook_clips") or ["gta-6", "gta-5", "gta-4"]
+    hook_clips = gancho_de(c)
     gd = round(cortes[0] / len(hook_clips), 2)
     for n, juego in enumerate(hook_clips):
         ini, dur = c["ventanas"][juego]
         ini_g = ini + min(aj["gancho_desplazamiento_s"], max(0.0, dur - gd))
         a, b = round(n * gd, 2), (round((n + 1) * gd, 2) if n + 1 < len(hook_clips) else cortes[0])
         escenas.append((a, b, f"GANCHO {n + 1}", None, (ini_g, ini_g + (b - a), 1.0), []))
-    for k, juego in enumerate(ORDEN):
+    for k, juego in enumerate(juegos):
         a, b = limites[k], limites[k + 1]
         ini, dur = c["ventanas"][juego]
-        if dur / (b - a) < VEL_COMODA and k + 1 < len(ORDEN):
+        if dur / (b - a) < VEL_COMODA and k + 1 < len(juegos):
             # la voz de este juego dura más que su clip: se usa el gameplay hasta justo antes del siguiente juego
-            siguiente = c["ventanas"][ORDEN[k + 1]][0]
+            siguiente = c["ventanas"][juegos[k + 1]][0]
             if c.get("video") and siguiente > ini + dur:
                 dur = min(round(siguiente - 0.2 - ini, 2), round((b - a) * VEL_COMODA, 2))
         vel = round(min(VEL_MAX, max(VEL_MIN, dur / (b - a))), 2)
@@ -168,12 +183,10 @@ def generar(c: dict, aj: dict, carpeta_voces: Path = VOCES) -> str:
     palabras = leer_voz(c["id"], carpeta_voces)
     if palabras:
         return generar_con_voz(c, aj, palabras)
-    faltan = [j for j in ORDEN if j not in c["ventanas"]]
-    if faltan:
-        raise ValueError(f"{c['id']}: faltan juegos {faltan} (hacen falta los 6, en este orden: {ORDEN})")
+    juegos = juegos_de(c)
     gd, gdesp = aj["gancho_duracion_s"], aj["gancho_desplazamiento_s"]
     hook = c["hook"]
-    clips_gancho = c.get("hook_clips") or ["gta-6", "gta-5", "gta-4"]
+    clips_gancho = gancho_de(c)
     escenas, t = [], 0.0
     con_voz = aj.get("gancho_con_voz", True)
     for n, (frase, juego) in enumerate(zip(hook, clips_gancho), 1):
@@ -181,7 +194,7 @@ def generar(c: dict, aj: dict, carpeta_voces: Path = VOCES) -> str:
         ini_g = ini + min(gdesp, max(0.0, dur - gd))
         escenas.append((t, t + gd, f"GANCHO {n}", None, frase if con_voz else "", (ini_g, ini_g + gd, 1.0), []))
         t += gd
-    for juego in ORDEN:
+    for juego in juegos:
         ini, dur = c["ventanas"][juego]
         vel = velocidad_de(dur, aj)
         d = round(dur / vel, 1)
