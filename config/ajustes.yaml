@@ -125,3 +125,6 @@ audio:
   recorte_ficha: [pop-sfx.mp3, anime-pop-sfx.mp3]
   relleno: [minecraft-xp.mp3, cartoon-boing.mp3, mario-jump-sound.mp3]   # si pasan más de 2,5 s sin sonido
   zoom: [funny-whoosh-sfx.mp3]
+
+voz_usuario:
+  aceleracion_max: 1.15       # si la voz del usuario no cabe en la DURACION del guion, se acelera como mucho esto (si no, se avisa antes de renderizar)

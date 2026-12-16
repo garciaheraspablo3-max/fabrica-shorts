@@ -132,6 +132,8 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
     if voz_json.get("motor") == "usuario":
         md += (f"\n- Voz: la grabada por el usuario (`{voz_json['archivo_usuario']}`), cortada por escenas; se encontró el "
                f"{voz_json['palabras_encontradas']:.0%} de las palabras del guion en el audio. El Short dura lo que la voz ({objetivo:g} s).\n")
+        if voz_json.get("aceleracion", 1.0) > 1.0005:
+            md += f"- La voz se aceleró x{voz_json['aceleracion']:.3f} (sin cambiar el tono) para que el Short dure lo que pide el guion; subtítulos y sonidos van con la voz acelerada.\n"
     largas = [f"{plan['escenas'][t['indice']]['nombre']} (+{t['alargada_s']:.1f} s)" for t in montaje["tiempos"] if t["alargada_s"] > 0.05]
     if largas:
         md += f"\n- Escenas alargadas porque la voz no cabía: {', '.join(largas)}\n"

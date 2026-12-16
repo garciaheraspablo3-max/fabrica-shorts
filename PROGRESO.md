@@ -4678,3 +4678,9 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
   - La explosión del GANCHO quedaba tapada por la intro. El tramo pasa a 2-10 s, así que la mazorca explota justo al acabar la intro.
   - Las explosiones de DATO 1 y DATO 2 quedaban fuera del encuadre. Se añade `foco` en esos tramos, y DATO 2 pasa a 105.5-113.5 s para que se vean los zombis quemados.
 - Segundo borrador 004 (run 49618906616): ✅ OK, 29.9 s. Revisado en fotogramas: el mazorcañón cabe en la intro; en DATO 1 la mazorca cae y quema la oleada en «masiva XD»; en DATO 2 explota sobre la horda en «zombi con». Pendiente de que lo vea el usuario.
+
+## 006-petacereza-hermanos y 007-lanzamaiz
+- 004-mazorcañon: el usuario se lo guardó y no quiere publicarlo en Release.
+- Guiones recibidos por el chat (copias literales en guiones/pvz/; si existen en Drive se usan los de Drive). Voces del usuario: 006 dura 27.6 s y 007 dura 21.4 s.
+- El usuario pidió «no repetir los tramos del 005», pero no hay ningún Short PvZ 005 en el repositorio ni en Drive. Se evitan los tramos ya usados en 002-004.
+- Nuevo: si la voz del usuario más 0.6 s no cabe en la DURACION del guion, se acelera lo justo (atempo, sin cambiar el tono) como mucho x1.15 (`voz_usuario.aceleracion_max`); si hiciera falta más, se para y se avisa. 007 se acelera x1.05; 006 x1.006 (imperceptible).

@@ -1,0 +1,39 @@
+ARCHIVO: 006-petacereza-hermanos
+TEMA: petacereza
+FORMATO: 9:16
+DURACION: 28s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-05] GANCHO
+VOZ: ¿Qué pasa cuando juntas a dos hermanos enfadados? Que no queda nadie vivo. Y si no, mira.
+CLIP: BUSCAR planta=petacereza
+MEME: calamardo-loco.jpg t=2.6
+SONIDO: cartoon-boing.mp3 volumen=80 t=0.2
+SONIDO: vine-boom.mp3 volumen=85 t=2.6
+SONIDO: explosion.mp3 volumen=85 t=4.6
+
+[05-11] DATO 1
+VOZ: Esta es la petacereza. Dos cerezas pegadas, con cara de pocos amigos, que revientan a todo el que esté cerca.
+CLIP: BUSCAR planta=petacereza
+RECORTE: petacereza.png
+SONIDO: pop-sfx.mp3 volumen=80 t=0.9
+SONIDO: explosion-2.mp3 volumen=90 t=4.1
+
+[11-17] HUMOR
+VOZ: Son como tú y tu hermano peleando por el mando: empiezan mirándose mal y acaban destrozando el salón.
+CLIP: BUSCAR planta=petacereza
+MEME: calamardo-tonto.jpg t=1.6
+SONIDO: bruh.mp3 volumen=80 t=1.6
+SONIDO: slap-hard.mp3 volumen=80 t=4.6
+
+[17-23] DATO 2
+VOZ: El truco está en esperar. Deja que los zombis se junten bien, y entonces la plantas. ¡Todos fuera de golpe!
+CLIP: BUSCAR planta=petacereza
+SONIDO: dun-dun-duuuunnnn.mp3 volumen=70 t=0.3
+SONIDO: explosion-minecraft.mp3 volumen=90 t=4.9
+
+[23-28] CIERRE
+VOZ: ¿Y tú eres de esperar o la gastas con el primer zombi que ves? ¿Qué planta explico ahora?
+CLIP: BUSCAR planta=petacereza
+SONIDO: awkward.mp3 volumen=70 t=3.0
+SONIDO: pop-sfx.mp3 volumen=80 t=4.3

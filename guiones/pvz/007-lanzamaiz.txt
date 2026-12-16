@@ -1,0 +1,38 @@
+ARCHIVO: 007-lanzamaiz
+TEMA: lanzamaiz
+FORMATO: 9:16
+DURACION: 21s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-04] GANCHO
+VOZ: ¿Por qué este zombi se ha quedado tieso? No es hielo. Es peor. Mucho peor.
+CLIP: BUSCAR planta=lanzamaiz
+SONIDO: cartoon-boing.mp3 volumen=80 t=0.2
+SONIDO: dun-dun-duuuunnnn.mp3 volumen=70 t=3.0
+
+[04-09] DATO 1
+VOZ: Es culpa del lanzamaíz. Tira granos de maíz a los zombis, pero a veces se le escapa otra cosa.
+CLIP: BUSCAR planta=lanzamaiz
+RECORTE: lanzamaiz.png
+SONIDO: pop-sfx.mp3 volumen=80 t=0.8
+SONIDO: cartoon-boing.mp3 volumen=75 t=4.4
+
+[09-14] HUMOR
+VOZ: ¡Mantequilla! Un pegote en toda la cara. El zombi se queda como tú cuando te pregunta el profe.
+CLIP: BUSCAR planta=lanzamaiz
+MEME: calamardo-tonto.jpg t=2.9
+SONIDO: slap-hard.mp3 volumen=85 t=0.1
+SONIDO: bruh.mp3 volumen=80 t=2.9
+
+[14-18] DATO 2
+VOZ: Y mientras está pringado, ni anda ni muerde. Tus otras plantas aprovechan y le dan sin parar.
+CLIP: BUSCAR planta=lanzamaiz
+MEME: calamardo-gigachad.jpg t=2.4
+SONIDO: vine-boom.mp3 volumen=85 t=2.4
+SONIDO: minecraft-hit.mp3 volumen=80 t=3.5
+
+[18-21] CIERRE
+VOZ: ¿Tú eres de maíz o prefieres algo que explote? ¿Qué planta explico ahora?
+CLIP: BUSCAR planta=lanzamaiz
+SONIDO: explosion.mp3 volumen=80 t=1.8
+SONIDO: pop-sfx.mp3 volumen=80 t=2.5

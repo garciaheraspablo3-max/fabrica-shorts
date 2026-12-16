@@ -231,6 +231,20 @@ def generar_con_voz_usuario(plan: dict, trabajo: Path, audio: Path) -> dict:
     destino = Path(trabajo) / "voz"
     destino.mkdir(parents=True, exist_ok=True)
     dur_audio = inspeccionar(audio)["duracion"]
+    original, factor = audio, 1.0
+    objetivo = plan.get("duracion")
+    aire = 0.6                                   # el Short dura la voz + 0,6 s
+    if objetivo and dur_audio + aire > objetivo + 0.05:
+        # la voz no cabe en la DURACION del guion: se acelera lo justo (sin cambiar el tono), sin tocar el texto
+        factor = dur_audio / (objetivo - aire)
+        maximo = cargar_ajustes().get("voz_usuario", {}).get("aceleracion_max", 1.15)
+        if factor > maximo:
+            raise SystemExit(f"La voz {audio.name} dura {dur_audio:.1f} s y el guion pide {objetivo:g} s: habría que acelerarla x{factor:.2f} "
+                             f"(más de x{maximo:g}) y no se entendería bien. Avisa al usuario antes de renderizar.")
+        acelerada = destino / "voz_acelerada.wav"
+        ejecutar(["ffmpeg", "-y", "-v", "error", "-i", audio, "-af", f"atempo={factor:.4f}", "-ar", "48000", acelerada])
+        log(f"  Voz del usuario acelerada x{factor:.3f} ({dur_audio:.2f} s -> {dur_audio / factor:.2f} s) para que el Short dure {objetivo:g} s.")
+        audio, dur_audio = acelerada, inspeccionar(acelerada)["duracion"]
     reconocidas = transcribir(audio, trabajo)
     escenas = [e for e in plan["escenas"]]
     por_escena, frac = alinear_con_guion([e["voz"] for e in escenas], reconocidas, dur_audio)
@@ -245,7 +259,8 @@ def generar_con_voz_usuario(plan: dict, trabajo: Path, audio: Path) -> dict:
         raise SystemExit(f"La voz {audio.name} no coincide con el texto del guion (solo se encontró el {frac:.0%} de las palabras). "
                          "Revisa que sea el audio de este guion.")
     inicios = [ws[0]["inicio"] if ws else None for ws in por_escena]
-    out = {"motor": "usuario", "archivo_usuario": str(audio.relative_to(RAIZ)), "palabras_encontradas": round(frac, 3), "escenas": []}
+    out = {"motor": "usuario", "archivo_usuario": str(original.relative_to(RAIZ)), "palabras_encontradas": round(frac, 3), "escenas": [],
+           "aceleracion": round(factor, 4)}
     for k, (e, ws) in enumerate(zip(escenas, por_escena)):
         if not ws:
             out["escenas"].append({"indice": e["indice"], "archivo": None, "duracion": 0.0, "palabras": [], "motor": None})
