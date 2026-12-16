@@ -195,9 +195,16 @@ def alinear_con_guion(textos: list[str], reconocidas: list[dict], dur_audio: flo
         tiempos[gi] = (reconocidas[ri]["inicio"], reconocidas[ri]["fin"])
     # palabras del guion que el reconocedor oyó distinto (p. ej. «pegote» → «begote»): toman el tiempo de lo que se oyó
     # en su sitio, y esas palabras oídas NO se añaden como palabras de más (si no, el subtítulo saldría repetido)
-    sustituidas = set()
+    # Si lo dicho es otra frase distinta (más de 2 palabras cambiadas, p. ej. el usuario grabó otro gancho), los subtítulos
+    # llevan LO QUE SE DICE: esas palabras del guion se quitan y las oídas entran como subtítulo en la escena de ese trozo.
+    sustituidas, omitidas, habladas = set(), set(), {}
     for op, a1, a2, b1, b2 in sm.get_opcodes():
         if op != "replace":
+            continue
+        if max(a2 - a1, b2 - b1) > 2:
+            omitidas.update(range(a1, a2))
+            for q in range(b1, b2):
+                habladas[q] = guion[a1][0]
             continue
         ini, fin = reconocidas[b1]["inicio"], reconocidas[b2 - 1]["fin"]
         paso = (fin - ini) / (a2 - a1)
@@ -205,6 +212,8 @@ def alinear_con_guion(textos: list[str], reconocidas: list[dict], dur_audio: flo
             tiempos[q] = (round(ini + (q - a1) * paso, 3), round(ini + (q - a1 + 1) * paso, 3))
         sustituidas.update(range(b1, b2))
     # palabras no reconocidas: se reparten entre las vecinas que sí
+    for q in omitidas:     # para repartir las no reconocidas: las omitidas ocupan el tiempo de lo que se dijo en su lugar
+        tiempos[q] = tiempos[q] or None
     k = 0
     while k < len(guion):
         if tiempos[k] is not None:
@@ -220,13 +229,19 @@ def alinear_con_guion(textos: list[str], reconocidas: list[dict], dur_audio: flo
             tiempos[q] = (round(ini + (q - k) * paso, 3), round(ini + (q - k + 1) * paso, 3))
         k = j
     por_escena = [[] for _ in textos]
-    for (i, w), (a, b) in zip(guion, tiempos):
-        por_escena[i].append({"texto": w, "inicio": a, "fin": b})
+    for q, ((i, w), (a, b)) in enumerate(zip(guion, tiempos)):
+        if q not in omitidas:
+            por_escena[i].append({"texto": w, "inicio": a, "fin": b})
     # palabras que se dicen en la voz pero no están en el guion (p. ej. «te lo explico» al final):
     # también llevan subtítulo, en la escena de la palabra del guion anterior (o de la siguiente si van al principio)
     usadas, inv = set(mapa.values()) | sustituidas, {ri: gi for gi, ri in mapa.items()}
     for ri, x in enumerate(reconocidas):
         if ri in usadas or not _norm(x["texto"]):
+            continue
+        if ri in habladas:
+            i = habladas[ri]
+            por_escena[i].append({"texto": x["texto"], "inicio": x["inicio"], "fin": x["fin"], "extra": True, "dicha": True})
+            por_escena[i].sort(key=lambda w: w["inicio"])
             continue
         ant = next((inv[q] for q in range(ri - 1, -1, -1) if q in inv), None)
         sig = next((inv[q] for q in range(ri + 1, len(reconocidas)) if q in inv), None)

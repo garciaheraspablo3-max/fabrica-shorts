@@ -110,3 +110,5 @@
       minecraft-hit.mp3: parar
       explosion.mp3: explote
       pop-sfx.mp3: explico
+    correcciones_voz:                 # palabras dichas fuera del guion que el reconocedor escribe distinto
+      zombies: zombis
