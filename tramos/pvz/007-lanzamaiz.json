@@ -1,0 +1,50 @@
+[
+ {
+  "escena": "GANCHO",
+  "video": "GameplayNivelTecho.mp4",
+  "inicio": 3.0,
+  "fin": 11.0,
+  "puntuacion": 0.611,
+  "nota": "dos zombis con un pegote de mantequilla en la cabeza (4-9 s)",
+  "foco": {
+   "x": 0.6,
+   "y": 0.55
+  }
+ },
+ {
+  "escena": "DATO 1",
+  "video": "Gameplay Nivel Final.mp4",
+  "inicio": 56.5,
+  "fin": 64.5,
+  "puntuacion": 0.686,
+  "nota": "fila de lanzamaíces disparando contra el Doctor Zomboss"
+ },
+ {
+  "escena": "HUMOR",
+  "video": "Gameplay Techo.mp4",
+  "inicio": 4.5,
+  "fin": 12.5,
+  "puntuacion": 0.655,
+  "nota": "zombi con mantequilla en la cabeza arriba (5-7 s) y pegotes volando",
+  "foco": {
+   "x": 0.68,
+   "y": 0.3
+  }
+ },
+ {
+  "escena": "DATO 2",
+  "video": "Gameplay Nivel Final.mp4",
+  "inicio": 98.5,
+  "fin": 106.5,
+  "puntuacion": 0.646,
+  "nota": "los lanzamaíces y el resto de plantas no paran de darle al Zomboss"
+ },
+ {
+  "escena": "CIERRE",
+  "video": "GameplayNivelTecho.mp4",
+  "inicio": 12.0,
+  "fin": 20.0,
+  "puntuacion": 0.635,
+  "nota": "tejado lleno de lanzamaíces (la pausa del vídeo empieza a los 21 s)"
+ }
+]
