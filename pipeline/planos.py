@@ -75,6 +75,16 @@ def _onsets(aj: dict) -> list[float]:
     return [round(t + k * dur, 3) for k in range(3) for t in base]   # se repite si el Short es más largo que la referencia
 
 
+def primer_corte(tiempos: list[dict], aj: dict) -> float:
+    """El plano largo inicial dura primer_corte_s, salvo que así se tragara entera la escena DATO 1 (voces rápidas o Shorts cortos):
+    entonces se corta antes, para que DATO 1 tenga al menos ~1,8 s de su propio clip (y nunca antes de intro + 1,6 s)."""
+    pc = float(aj["ritmo"]["primer_corte_s"])
+    if len(tiempos) > 2:
+        intro = float(aj.get("intro", {}).get("duracion_s", 3.0))
+        pc = min(pc, max(intro + 1.6, tiempos[2]["t0"] - 1.8))
+    return round(pc, 3)
+
+
 def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
     """Solo 'cortes_total' cortes: los de cambio de escena y, hasta llegar a 7, la mitad de los planos más largos.
     Dentro de cada plano hay eventos de cámara (zoom, golpe de zoom, desplazamiento a izquierda/derecha)."""
@@ -82,7 +92,8 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
     r = aj["ritmo"]
     onsets = _onsets(aj)
     fin_total = tiempos[-1]["t0"] + tiempos[-1]["dur"]
-    cortes = [r["primer_corte_s"]] + [t["t0"] for t in tiempos[1:] if t["t0"] > r["primer_corte_s"] + 0.5]
+    pc = primer_corte(tiempos, aj)
+    cortes = [pc] + [t["t0"] for t in tiempos[1:] if t["t0"] > pc + 0.5]
     cortes = sorted(set(round(c, 3) for c in cortes))
     while len(cortes) < r["cortes_total"]:      # parte por la mitad el plano más largo (nunca el plano largo inicial)
         pts = [0.0] + cortes + [fin_total]

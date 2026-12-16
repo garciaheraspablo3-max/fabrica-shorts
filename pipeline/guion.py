@@ -203,11 +203,15 @@ def construir_plan(texto: str) -> tuple[dict, list[str]]:
     plan, avisos = parsear(texto)
     # palabra= puesta desde config/estilos.yaml (palabra_por_archivo) para memes y sonidos que no la llevan en el guion
     ppa = cargar_ajustes().get("palabra_por_archivo") or {}
+    def _en_voz(e, pal):   # solo si esa palabra se dice en ESTA escena (un sonido repetido en otra escena se queda con su t=)
+        import unicodedata
+        n = lambda w: "".join(c for c in unicodedata.normalize("NFD", w.lower()) if c.isalnum() and not unicodedata.combining(c))
+        return n(pal) in {n(w) for w in (e.get("voz") or "").split()}
     for e in plan["escenas"]:
-        if e.get("meme") in ppa and not e.get("meme_palabra"):
+        if e.get("meme") in ppa and not e.get("meme_palabra") and _en_voz(e, ppa[e["meme"]]):
             e["meme_palabra"] = ppa[e["meme"]]
         for sx in e.get("sonidos", []):
-            if sx["archivo"] in ppa and not sx.get("palabra"):
+            if sx["archivo"] in ppa and not sx.get("palabra") and _en_voz(e, ppa[sx["archivo"]]):
                 sx["palabra"] = ppa[sx["archivo"]]
     avisos += camara.planificar_edicion(plan, cargar_ajustes())
     # intro: la planta y su ficha del almanaque salen del propio guion (RECORTE / ALMANAQUE) o, si no, del nombre del recorte

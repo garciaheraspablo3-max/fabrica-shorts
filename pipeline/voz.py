@@ -186,12 +186,24 @@ def alinear_con_guion(textos: list[str], reconocidas: list[dict], dur_audio: flo
     g = [_norm(w) for _, w in guion]
     r = [_norm(x["texto"]) for x in reconocidas]
     mapa = {}
-    for a, b, n in difflib.SequenceMatcher(None, g, r, autojunk=False).get_matching_blocks():
+    sm = difflib.SequenceMatcher(None, g, r, autojunk=False)
+    for a, b, n in sm.get_matching_blocks():
         for k in range(n):
             mapa[a + k] = b + k
     tiempos = [None] * len(guion)
     for gi, ri in mapa.items():
         tiempos[gi] = (reconocidas[ri]["inicio"], reconocidas[ri]["fin"])
+    # palabras del guion que el reconocedor oyó distinto (p. ej. «pegote» → «begote»): toman el tiempo de lo que se oyó
+    # en su sitio, y esas palabras oídas NO se añaden como palabras de más (si no, el subtítulo saldría repetido)
+    sustituidas = set()
+    for op, a1, a2, b1, b2 in sm.get_opcodes():
+        if op != "replace":
+            continue
+        ini, fin = reconocidas[b1]["inicio"], reconocidas[b2 - 1]["fin"]
+        paso = (fin - ini) / (a2 - a1)
+        for q in range(a1, a2):
+            tiempos[q] = (round(ini + (q - a1) * paso, 3), round(ini + (q - a1 + 1) * paso, 3))
+        sustituidas.update(range(b1, b2))
     # palabras no reconocidas: se reparten entre las vecinas que sí
     k = 0
     while k < len(guion):
@@ -212,7 +224,7 @@ def alinear_con_guion(textos: list[str], reconocidas: list[dict], dur_audio: flo
         por_escena[i].append({"texto": w, "inicio": a, "fin": b})
     # palabras que se dicen en la voz pero no están en el guion (p. ej. «te lo explico» al final):
     # también llevan subtítulo, en la escena de la palabra del guion anterior (o de la siguiente si van al principio)
-    usadas, inv = set(mapa.values()), {ri: gi for gi, ri in mapa.items()}
+    usadas, inv = set(mapa.values()) | sustituidas, {ri: gi for gi, ri in mapa.items()}
     for ri, x in enumerate(reconocidas):
         if ri in usadas or not _norm(x["texto"]):
             continue
@@ -260,7 +272,7 @@ def generar_con_voz_usuario(plan: dict, trabajo: Path, audio: Path) -> dict:
                          "Revisa que sea el audio de este guion.")
     inicios = [ws[0]["inicio"] if ws else None for ws in por_escena]
     out = {"motor": "usuario", "archivo_usuario": str(original.relative_to(RAIZ)), "palabras_encontradas": round(frac, 3), "escenas": [],
-           "aceleracion": round(factor, 4)}
+           "aceleracion": round(factor, 4), "oido": " ".join(x["texto"] for x in reconocidas)}
     for k, (e, ws) in enumerate(zip(escenas, por_escena)):
         if not ws:
             out["escenas"].append({"indice": e["indice"], "archivo": None, "duracion": 0.0, "palabras": [], "motor": None})

@@ -97,7 +97,9 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
                 c("OCR del vídeo final sin 'GAME PAUSED'", False, f"no se pudo ejecutar el OCR: {str(ex)[:100]}", grave=False)
             if en_final is not None:
                 c("OCR del vídeo final sin 'GAME PAUSED'", not en_final, f"{len(en_final)} fotogramas con pausa" + (f" en t={[m['t'] for m in en_final][:6]}" if en_final else " (revisado cada 0,5 s)"))
-            c(f"Primer corte a los {R['primer_corte_s']:g} s", len(pl) > 1 and abs(pl[1]["t0"] - R["primer_corte_s"]) < 0.06, f"primer corte en {pl[1]['t0'] if len(pl) > 1 else None} s")
+            pc_max = R["primer_corte_s"]
+            c(f"Primer corte a los {pc_max:g} s como mucho (antes si la voz del GANCHO es corta, para que se vea DATO 1)",
+              len(pl) > 1 and pl[1]["t0"] <= pc_max + 0.06, f"primer corte en {pl[1]['t0'] if len(pl) > 1 else None} s")
             c(f"Solo {R['cortes_total']} cortes en todo el Short", len(pl) - 1 == R["cortes_total"], f"{len(pl) - 1} cortes en t=" + ", ".join(f"{p['t0']:g}" for p in pl[1:]) + " s", grave=False)
             zs_ = [(p["indice"], z) for p in pl for z in p["zooms"]]
             malos = [p["indice"] for p in pl for z in p["zooms"] if not z.get("sin_vuelta") or z["fin"] < p["dur"] - 0.15 or z["fin"] - z["inicio"] < 1.5]

@@ -4808,3 +4808,8 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - 2026-12-16: el usuario puso el repositorio en público y Actions vuelve a funcionar.
 - 006: **falta el recorte `petacereza.png`** en pvz/recursos/recortes, y no hay ninguna otra imagen de la petacereza en Drive. Se avisa al usuario y no se renderiza.
 - 007: la búsqueda encuentra el lanzamaíz en Gameplay Nivel Final, Gameplay Techo y GameplayNivelTecho. Se ven zombis con mantequilla en GameplayNivelTecho 4-9 s y en Gameplay Techo 5-7 s; esos tramos van al GANCHO y a HUMOR, con `foco` en esos zombis. Tramos en `tramos/pvz/007-lanzamaiz.json`.
+- Primer borrador 007 (run 49848457357), revisado y NO enviado al usuario por tres fallos:
+  1. Palabras repetidas en los subtítulos («pegote» y «begote»). Cuando el reconocedor oye una palabra del guion de otra forma, ahora la palabra del guion toma ese tiempo y lo oído no se añade como palabra de más.
+  2. DATO 1 no se veía: con voces rápidas el plano largo de 8 s se tragaba toda la escena. Ahora el primer corte llega antes si hace falta, para que DATO 1 tenga ~1,8 s de su clip, y nunca antes de intro + 1,6 s.
+  3. `palabra_por_archivo` se aplicaba a un sonido en todas las escenas (el boing del GANCHO saltaba en «otra», que es de DATO 1). Ahora solo se aplica si esa palabra se dice en esa escena.
+- El informe del borrador incluye ahora lo que el reconocedor oye en la voz, para compararlo con el guion (73 % de palabras encontradas en 007).
