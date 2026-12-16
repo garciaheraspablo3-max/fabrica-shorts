@@ -1,0 +1,41 @@
+ARCHIVO: 027-playa
+TEMA: Ir a la playa en cada GTA
+FORMATO: 9:16
+DURACION: 22s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones.webm inicio=675.3 fin=676.8
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones.webm inicio=673.0 fin=674.5
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones.webm inicio=670.0 fin=671.5
+
+[004.5-007.9] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones.webm inicio=658.5 fin=661.9
+SONIDO: quack-cartoon.mp3 en=1.5
+
+[007.9-010.8] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones.webm inicio=662.0 fin=664.9
+
+[010.8-014.6] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones.webm inicio=665.1 fin=668.9
+SONIDO: respect-gta.mp3 en=1.7
+
+[014.6-017.5] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones.webm inicio=669.0 fin=671.9
+SONIDO: vine-boom.mp3 en=1.3
+
+[017.5-020.2] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones.webm inicio=672.0 fin=674.7
+
+[020.2-022.2] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones.webm inicio=674.8 fin=676.8
+SONIDO: michaeljackson-heee.mp3 en=0.9

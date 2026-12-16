@@ -1,0 +1,41 @@
+ARCHIVO: 019-tirarse-al-agua
+TEMA: Tirarse al agua en cada GTA
+FORMATO: 9:16
+DURACION: 27s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones.webm inicio=88.3 fin=89.8
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones.webm inicio=83.3 fin=84.8
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones.webm inicio=78.4 fin=79.9
+
+[004.5-008.4] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones.webm inicio=65.0 fin=68.9
+SONIDO: roblox-dead-ohhh.mp3 en=3
+
+[008.4-012.1] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones.webm inicio=69.0 fin=72.7
+
+[012.1-015.6] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones.webm inicio=72.9 fin=76.4
+SONIDO: respect-gta.mp3 en=1.6
+
+[015.6-020.4] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones.webm inicio=77.4 fin=82.2
+SONIDO: thud.mp3 en=2.2
+
+[020.4-024.3] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones.webm inicio=82.3 fin=86.2
+
+[024.3-027.0] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones.webm inicio=87.3 fin=90.0
+SONIDO: oh-my-gooood.mp3 en=1.2

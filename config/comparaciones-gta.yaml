@@ -272,3 +272,125 @@ comparaciones:
       gta-4: [471.6, 5.0]
       gta-5: [477.1, 4.4]
       gta-6: [482.1, 7.0]
+
+  # --- Nuevas (16-12-2026): tramos sin usar de los gameplays, medidos segundo a segundo con "analizar gameplays" (paso 1 s)
+  - id: 019-tirarse-al-agua
+    titulo: Tirarse al agua
+    hook: ["¿Qué pasa si te tiras", "al agua", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [65.0, 3.9]
+      vice-city: [69.0, 3.7]
+      san-andreas: [72.9, 3.5]
+      gta-4: [77.4, 4.8]
+      gta-5: [82.3, 3.9]
+      gta-6: [87.3, 2.7]
+    sonidos:
+      gta-3: [roblox-dead-ohhh.mp3 en=3]   # en GTA III no se sabe nadar
+
+  - id: 020-minimapa
+    titulo: El minimapa
+    hook: ["¿Cómo ha cambiado", "el minimapa", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [95.7, 2.8]
+      vice-city: [98.6, 3.2]
+      san-andreas: [101.9, 2.9]
+      gta-4: [104.9, 2.7]
+      gta-5: [107.7, 3.4]
+      gta-6: [111.3, 3.7]
+
+  - id: 021-paracaidas
+    titulo: Saltar de un rascacielos
+    hook: ["¿Qué pasa si saltas", "de un rascacielos", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [173.6, 3.8]
+      vice-city: [177.6, 3.5]
+      san-andreas: [181.3, 6.7]
+      gta-4: [188.3, 7.2]
+      gta-5: [195.8, 6.6]
+      gta-6: [202.6, 8.3]
+    sonidos:
+      gta-3: [roblox-dead-ohhh.mp3 en=3]   # sin paracaídas
+      vice-city: [weeeeee.mp3 en=1.5]
+
+  - id: 022-tele
+    titulo: Ver la tele
+    hook: ["¿Qué echan", "en la tele", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [258.0, 2.5]
+      vice-city: [260.7, 3.2]
+      san-andreas: [264.2, 6.7]
+      gta-4: [271.1, 4.9]
+      gta-5: [276.3, 10.0]
+      gta-6: [287.1, 9.0]
+    sonidos:
+      gta-6: [what-the-hell-meme.mp3 en=2.5]
+
+  - id: 023-tren
+    titulo: Coger el tren
+    hook: ["¿Cómo cambia", "el tren", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [297.1, 6.8]
+      vice-city: [304.1, 5.8]
+      san-andreas: [310.5, 7.2]
+      gta-4: [317.9, 8.7]
+      gta-5: [326.8, 6.8]
+      gta-6: [333.8, 2.0]
+    sonidos:
+      vice-city: [bruh.mp3 en=2.5]         # en Vice City no hay tren
+
+  - id: 024-armas
+    titulo: Elegir arma
+    hook: ["¿Cómo cambia", "elegir arma", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [417.1, 7.8]
+      vice-city: [425.0, 6.9]
+      san-andreas: [432.3, 7.6]
+      gta-4: [440.1, 4.8]
+      gta-5: [445.1, 8.6]
+      gta-6: [453.9, 3.0]
+    sonidos:
+      gta-4: [reload-gun-sound.mp3 en=1.5]
+
+  - id: 025-disparar
+    titulo: Disparar
+    hook: ["¿Cómo cambia", "disparar", "en cada GTA?"]
+    video: GTA-comparaciones-2.webm
+    ventanas:
+      gta-3: [60.6, 8.2]
+      vice-city: [69.0, 3.5]
+      san-andreas: [72.7, 6.2]
+      gta-4: [79.0, 4.0]
+      gta-5: [83.2, 3.4]
+      gta-6: [86.7, 4.2]
+    sonidos:
+      gta-6: [gunshoot-meme.mp3 en=1.5]
+
+  - id: 026-barco
+    titulo: Ir en barco
+    hook: ["¿Cómo cambia", "ir en barco", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [555.4, 3.5]
+      vice-city: [559.0, 3.6]
+      san-andreas: [562.8, 2.1]
+      gta-4: [565.1, 2.8]
+      gta-5: [568.0, 3.2]
+      gta-6: [571.4, 3.0]
+
+  - id: 027-playa
+    titulo: Ir a la playa
+    hook: ["¿Cómo cambia", "la playa", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [658.5, 3.4]
+      vice-city: [662.0, 2.9]
+      san-andreas: [665.1, 3.8]
+      gta-4: [669.0, 2.9]
+      gta-5: [672.0, 2.7]
+      gta-6: [674.8, 2.0]

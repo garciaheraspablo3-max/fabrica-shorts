@@ -1,0 +1,41 @@
+ARCHIVO: 022-tele
+TEMA: Ver la tele en cada GTA
+FORMATO: 9:16
+DURACION: 34s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones.webm inicio=288.1 fin=289.6
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones.webm inicio=277.3 fin=278.8
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones.webm inicio=272.1 fin=273.6
+
+[004.5-007.0] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones.webm inicio=258.0 fin=260.5
+SONIDO: awkward.mp3 en=1.1
+
+[007.0-010.2] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones.webm inicio=260.7 fin=263.9
+
+[010.2-015.4] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones.webm inicio=264.2 fin=270.9 velocidad=1.3
+SONIDO: money-sound-effect.mp3 en=2.3
+
+[015.4-020.3] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones.webm inicio=271.1 fin=276.0
+SONIDO: dun-dun-duuuunnnn.mp3 en=2.2
+
+[020.3-027.4] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones.webm inicio=276.3 fin=286.3 velocidad=1.4
+
+[027.4-034.3] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones.webm inicio=287.1 fin=296.1 velocidad=1.3
+SONIDO: what-the-hell-meme.mp3 en=1.9

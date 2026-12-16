@@ -154,11 +154,12 @@ class TestGTA(unittest.TestCase):
         self.assertGreaterEqual(len(datos["comparaciones"]), 8)
         for c in datos["comparaciones"]:
             plan, avisos = guion.construir_plan(generar_guiones.generar(c, datos["ajustes"]), "gta-comparaciones")
-            self.assertEqual(len(plan["escenas"]), 9, c["id"])          # 3 del gancho + 6 juegos
+            esperados = generar_guiones.juegos_de(c)                       # 5 o 6 juegos
+            self.assertEqual(len(plan["escenas"]), 3 + len(esperados), c["id"])   # 3 del gancho + un plano por juego
             juegos = [e["juego"]["nombre"] for e in plan["escenas"] if e["juego"]]
-            self.assertEqual(juegos, generar_guiones.ORDEN, c["id"])      # cronológico, GTA VI al final
+            self.assertEqual(juegos, [j for j in generar_guiones.ORDEN if j in esperados], c["id"])  # cronológico, GTA VI al final
             grabada = generar_guiones.leer_voz(c["id"])
-            voces = 9 if grabada else (3 if datos["ajustes"].get("gancho_con_voz", True) else 0)
+            voces = 3 + len(esperados) if grabada else (3 if datos["ajustes"].get("gancho_con_voz", True) else 0)
             self.assertEqual(sum(1 for e in plan["escenas"] if e["voz"]), voces, c["id"])  # voz grabada en todas; si no, solo en el gancho
             if grabada:  # todas las palabras de la voz están en el guion, una vez y en orden, y cada juego empieza cuando se nombra
                 self.assertEqual(" ".join(e["voz"] for e in plan["escenas"]), " ".join(w["texto"] for w in grabada), c["id"])

@@ -1,0 +1,42 @@
+ARCHIVO: 023-tren
+TEMA: Coger el tren en cada GTA
+FORMATO: 9:16
+DURACION: 35s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones.webm inicio=334.3 fin=335.8
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones.webm inicio=327.8 fin=329.3
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones.webm inicio=318.9 fin=320.4
+
+[004.5-009.7] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones.webm inicio=297.1 fin=303.9 velocidad=1.3
+SONIDO: quack-cartoon.mp3 en=2.3
+
+[009.7-015.5] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones.webm inicio=304.1 fin=309.9
+SONIDO: bruh.mp3 en=2.5
+
+[015.5-021.0] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones.webm inicio=310.5 fin=317.7 velocidad=1.3
+SONIDO: money-sound-effect.mp3 en=2.5
+
+[021.0-027.7] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones.webm inicio=317.9 fin=326.6 velocidad=1.3
+SONIDO: vine-boom.mp3 en=3
+
+[027.7-032.9] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones.webm inicio=326.8 fin=333.6 velocidad=1.3
+
+[032.9-034.9] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones.webm inicio=333.8 fin=335.8
+SONIDO: oh-my-gooood.mp3 en=0.9
