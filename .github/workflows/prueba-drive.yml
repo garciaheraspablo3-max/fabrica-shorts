@@ -122,7 +122,7 @@ jobs:
         run: |
           # el jalapeño sale un segundo y explota (se busca también la fila en llamas); las demás plantas se quedan en el campo
           case "$RECORTE" in
-            jalape*) OPC="--cada 0.5 --min-tramo 0.5 --fuego 0.35" ;;
+            jalape*|peta*) OPC="--cada 0.5 --min-tramo 0.5 --fuego 0.35" ;;   # plantas que salen un momento y explotan
             *) OPC="--cada 1.0 --min-tramo 4 --antes 0.5" ;;
           esac
           python pipeline/buscar_planta.py --canal pvz --recorte "$RECORTE" --umbral "$UMBRAL" $OPC --escenas 5 --primero "$PRIMERO" \
