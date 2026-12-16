@@ -61,3 +61,52 @@
       calamardo-gigachad.jpg: nuclear     # «No gastes un misil nuclear»
       siuuuu-cr7.mp3: nuclear
       minecraft-xp.mp3: explique          # «¿Qué planta queréis que explique ahora?»
+
+006-petacereza-hermanos:
+  canal:
+    musica_archivo: spongebob-song.opus
+  ajustes:
+    intro:
+      duracion_s: 1.8                 # intro corta: la petacereza hace pop y enseguida se ve el gameplay (el gancho dura 5 s)
+    ritmo:
+      primer_corte_s: 5.0             # el plano largo inicial acaba con el GANCHO
+      plano_largo_eventos: [3.2]
+      transiciones: [zoom, deslizar-izquierda, circulo, deslizar-derecha, barrido, pixelar, disolver]
+      eventos_ciclo: [desliza-izq, desliza-der, desliza-der, desliza-izq]
+      plano_zoom_2: 3
+    subtitulos:
+      color_resalte: "#FF4D5E"        # rojo cereza
+    memes:
+      extra: [patricio-tonto-2.jpg, bobesponja-arcoiris.jpg]
+    palabra_por_archivo:
+      calamardo-loco.jpg: nadie       # «Que no queda nadie vivo»
+      vine-boom.mp3: nadie
+      calamardo-tonto.jpg: mando      # «peleando por el mando»
+      bruh.mp3: mando
+      slap-hard.mp3: destrozando
+      awkward.mp3: gastas             # «o la gastas con el primer zombi»
+      pop-sfx.mp3: explico
+
+007-lanzamaiz:
+  canal:
+    musica_archivo: shop-miitomo.opus
+  ajustes:
+    ritmo:
+      transiciones: [circulo, pixelar, deslizar-izquierda, zoom, disolver, barrido, deslizar-derecha]
+      eventos_ciclo: [desliza-der, desliza-izq, desliza-izq, desliza-der]
+      plano_zoom_2: 4
+    subtitulos:
+      color_resalte: "#FFE27A"        # amarillo mantequilla
+    memes:
+      extra: [patricio-tonto.jpg, minecraft-ok.jpg]
+    palabra_por_archivo:
+      dun-dun-duuuunnnn.mp3: mucho    # «Mucho peor»
+      cartoon-boing.mp3: otra         # «se le escapa otra cosa» (el del GANCHO va con t=0.2)
+      slap-hard.mp3: mantequilla
+      calamardo-tonto.jpg: profe
+      bruh.mp3: profe
+      calamardo-gigachad.jpg: aprovechan
+      vine-boom.mp3: aprovechan
+      minecraft-hit.mp3: parar
+      explosion.mp3: explote
+      pop-sfx.mp3: explico

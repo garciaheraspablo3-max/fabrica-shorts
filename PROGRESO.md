@@ -4684,3 +4684,5 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - Guiones recibidos por el chat (copias literales en guiones/pvz/; si existen en Drive se usan los de Drive). Voces del usuario: 006 dura 27.6 s y 007 dura 21.4 s.
 - El usuario pidió «no repetir los tramos del 005», pero no hay ningún Short PvZ 005 en el repositorio ni en Drive. Se evitan los tramos ya usados en 002-004.
 - Nuevo: si la voz del usuario más 0.6 s no cabe en la DURACION del guion, se acelera lo justo (atempo, sin cambiar el tono) como mucho x1.15 (`voz_usuario.aceleracion_max`); si hiciera falta más, se para y se avisa. 007 se acelera x1.05; 006 x1.006 (imperceptible).
+- Estilos 006 (intro de 1.8 s y primer corte a los 5 s para que la explosión salga en el gancho; música spongebob-song; rojo cereza) y 007 (música shop-miitomo; amarillo mantequilla) en config/estilos.yaml.
+- BLOQUEO 2026-12-16: GitHub Actions no arranca ningún trabajo («recent account payments have failed or your spending limit needs to be increased»). Sin Actions no hay búsqueda ni render (los secretos de Drive solo están allí). Pendiente de que el usuario lo resuelva en Billing & plans.
