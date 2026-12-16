@@ -120,6 +120,126 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-16 16:48 UTC
+
+### pvz-007-lanzamaiz: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| La pista de vídeo dura lo mismo que el audio (sin congelarse ni cortarse) | ✅ | vídeo 20.87 s, total 20.87 s |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 20.87 s | ✅ | 20.87 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ⚠️ | 20.87 s |
+| El audio no está en silencio | ✅ | volumen medio -15.7 dB, máximo -0.9 dB |
+| El audio no satura | ✅ | máximo -0.9 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 103/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 103/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 82 subtítulos |
+| Ningún tramo usa una pantalla de pausa/menú | ✅ | 5 tramos revisados con OCR |
+| OCR del vídeo final sin 'GAME PAUSED' | ✅ | 0 fotogramas con pausa (revisado cada 0,5 s) |
+| Primer corte a los 8 s como mucho (antes si la voz del GANCHO es corta, para que se vea DATO 1) | ✅ | primer corte en 4.98 s |
+| Solo 7 cortes en todo el Short | ✅ | 7 cortes en t=4.98, 6.78, 9.288, 11.74, 14.071, 16.46, 18.665 s |
+| Entre 2 y 5 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás | ✅ | 3 zooms: plano 0 de 3 a 4.93 s hasta x1.5; plano 2 de 0.2 a 2.46 s hasta x1.5; plano 7 de 0.15 a 2.16 s hasta x2 |
+| Cada plano con movimiento distinto del anterior | ✅ | 8 planos sin repetir seguidos |
+| Encuadres alternados (nunca el mismo en planos seguidos) | ✅ | general / acercamiento / lateral alternados |
+| Solo 7 transiciones distintas en todo el Short | ✅ | 7 distintas (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom) en 7 cortes con transición |
+| Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales) | ✅ | ninguna repite en menos de 6 cortes |
+| Desplazamientos de cámara en vez de cortes | ✅ | 3 zooms y 6 desplazamientos (3 lentos; 3 a la izquierda, 3 a la derecha) |
+| Un sonido en cada corte, en su instante | ⚠️ | 7 cortes; sin sonido en planos [4, 6, 7] |
+| Ningún par de sonidos a menos de 0.7 s (salvo el de un meme) | ✅ | 16 sonidos; separación mínima 0.14 s |
+| Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo | ✅ | golpe medido en 16 efectos |
+| Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca) | ✅ | 0 golpes de zoom |
+| La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer | ✅ | entrada a 0.1 s; sin recortes de la planta durante el vídeo |
+| 2 o 3 memes por Short | ✅ | 3 memes: calamardo-tonto.jpg 11.2-13.7 s, calamardo-gigachad.jpg 15-17.5 s, patricio-tonto.jpg 17.9-20.4 s |
+| Memes en x=0, y=-550 desde el centro de la pantalla | ✅ | calamardo-tonto.jpg: centro [540, 410] (0, -550), tamaño [688, 519]; calamardo-gigachad.jpg: centro [540, 410] (0, -550), tamaño [521, 519]; patricio-tonto.jpg: centro [540, 410] (0, -550), tamaño [429, 519] |
+| Cada meme dispara su sonido en el mismo instante | ✅ | calamardo-tonto.jpg → bruh.mp3 a 11.2 s; calamardo-gigachad.jpg → vine-boom.mp3 a 15 s; patricio-tonto.jpg → bruh.mp3 a 17.9 s |
+| Sin texto principal (nada encima del logo) | ✅ | no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro |
+| Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta) | ✅ | subtítulos centrados en y=960 (intro y=1600); título del almanaque en y=None, debajo de la tarjeta |
+| Ningún subtítulo con caja de fondo | ✅ | 2 estilos, todos con solo borde negro (fuente Luckiest Guy) |
+| Cada sonido tiene su hora exacta | ✅ | 16 sonidos con hora |
+| La música de fondo está en la mezcla, desde el segundo 0 hasta el final | ✅ | sí (volumen 0.85) |
+| Los efectos no tapan la voz | ✅ | pico efectos -2.1 dB, pico voz -1.5 dB |
+
+**Avisos:**
+- Escena GANCHO: el sonido dun-dun-duuuunnnn.mp3 con t=2.673 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 1: el sonido pop-sfx.mp3 con t=0.64 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 1: el sonido cartoon-boing.mp3 con t=3.218 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 2: el sonido minecraft-hit.mp3 con t=4.26 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena CIERRE: el sonido pop-sfx.mp3 con t=2.9 no coincide con ningún corte, zoom, desplazamiento o meme.
+- 10 efectos descartados por quedar a menos de 0.7 s de otro: pop-sfx.mp3 a 0.10 s (la planta entra con un pop grande (intro)); whoosh-sfx-2.mp3 a 6.78 s (corte a plano 2 (pixelar), en el instante del corte); whoosh.mp3 a 11.74 s (corte a plano 4 (zoom), en el instante del corte); transition-sfx.mp3 a 16.46 s (corte a plano 6 (barrido), en el instante del corte); whoosh-sfx-2.mp3 a 18.66 s (corte a plano 7 (deslizar-derecha), en el instante del corte); transition.mp3 a 3.00 s (fin de la intro: aparece el gameplay); whoosh.mp3 a 5.68 s (desplazamiento rápido a la derecha (plano 1)); whoosh-wind-sfx.mp3 a 6.98 s (desplazamiento rápido a la izquierda (plano 2)); transition-sfx.mp3 a 9.99 s (desplazamiento rápido a la izquierda (plano 3)); transition.mp3 a 14.77 s (desplazamiento rápido a la derecha (plano 5))
+
+- Voz: la grabada por el usuario (`voces/pvz/007-lanzamaiz.mp3`), cortada por escenas; se encontró el 73% de las palabras del guion en el audio. El Short dura lo que la voz (20.87 s).
+- Lo que se oye en la voz (reconocimiento automático, puede tener errores): «Esta planta paraliza a todos los zombies. Es el lanza maíz. Tira granos de maíz a los zombies, pero a veces se le escapa otra cosa. Mantequilla. Un begote en toda la cara. El zombie se queda como tú cuando te pregunta el profe, y mientras está brincado, ni anda ni muerde. Tus otras plantas aprovechan y le dan sin parar. ¿Tú eres de maíz o prefieres algo que explote? ¿Qué planta explico ahora?»
+- La voz se aceleró x1.048 (sin cambiar el tono) para que el Short dure lo que pide el guion; subtítulos y sonidos van con la voz acelerada.
+
+**Planos (8; plano largo inicial y luego un corte cada 1-2 s):**
+
+| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento base | Eventos de cámara (s dentro del plano) | Transición de entrada |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 | 4.98 | GANCHO | `GameplayNivelTecho.mp4` 3.0–8.4 s | acercamiento | quieta | zoom 3 | — |
+| 1 | 4.98 | 1.80 | DATO 1 | `Gameplay Nivel Final.mp4` 58.7–60.9 s | general | paneo-izq | desplazamiento der. 0.7 | circulo |
+| 2 | 6.78 | 2.51 | HUMOR | `Gameplay Techo.mp4` 4.5–7.4 s | lateral | quieta | zoom 0.2; desplazamiento izq. 0.2 | pixelar |
+| 3 | 9.29 | 2.45 | HUMOR | `Gameplay Techo.mp4` 7.0–9.9 s | acercamiento | paneo | desplazamiento izq. 0.7 | deslizar-izquierda |
+| 4 | 11.74 | 2.33 | DATO 2 | `Gameplay Nivel Final.mp4` 98.5–101.2 s | general | quieta | desplazamiento izq. 0.7 | zoom |
+| 5 | 14.07 | 2.39 | DATO 2 | `Gameplay Nivel Final.mp4` 100.8–103.6 s | lateral | paneo-izq | desplazamiento der. 0.7 | disolver |
+| 6 | 16.46 | 2.21 | CIERRE | `GameplayNivelTecho.mp4` 12.0–14.6 s | acercamiento | quieta | desplazamiento der. 0.7 | barrido |
+| 7 | 18.66 | 2.21 | CIERRE | `GameplayNivelTecho.mp4` 14.2–16.4 s | lateral | quieta | zoom 0.15 | deslizar-derecha |
+
+Transiciones distintas usadas: **7** (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom).
+
+**Capas de imagen (hora exacta en el vídeo):**
+
+| Capa | Archivo | Desde | Hasta | Posición |
+|---|---|---|---|---|
+| intro-campo | campo-2300.png | 0.00 s | 3.00 s |  |
+| intro-recorte | lanzamaiz.png | 0.10 s | 3.00 s |  |
+| meme | calamardo-tonto.jpg | 11.20 s | 13.70 s | centro [540, 410] = (0, -550) desde el centro; tamaño [688, 519]; esquina sup. izq. [196, 151] |
+| meme | calamardo-gigachad.jpg | 15.00 s | 17.50 s | centro [540, 410] = (0, -550) desde el centro; tamaño [521, 519]; esquina sup. izq. [280, 151] |
+| meme | patricio-tonto.jpg | 17.90 s | 20.40 s | centro [540, 410] = (0, -550) desde el centro; tamaño [429, 519]; esquina sup. izq. [326, 151] |
+
+**Sonidos (16; hora exacta desde el inicio de su escena y del vídeo):**
+
+| Escena | Sonido | t escena | instante de la acción | arranque del archivo | golpe del sonido (s en el archivo, tipo) | Vol. guion | Motivo |
+|---|---|---|---|---|---|---|---|
+| GANCHO | cartoon-boing.mp3 | 0.14 s | 0.14 s | 0.14 s | 0.00 s (seco) | 80.0 | hora fijada en el guion (t=0.139); coincide con entrada de intro-campo |
+| GANCHO | dun-dun-duuuunnnn.mp3 | 2.67 s | 2.67 s | 1.97 s | 0.70 s (whoosh) | 70.0 | en la palabra «mucho» de la voz (t=2.673); NO coincide con ninguna acción |
+| DATO 1 | pop-sfx.mp3 | 0.64 s | 3.42 s | 3.37 s | 0.05 s (seco) | 80.0 | hora fijada en el guion (t=0.64); NO coincide con ninguna acción |
+| DATO 1 | transition-sfx.mp3 | 2.20 s | 4.98 s | 4.58 s | 0.40 s (seco) | auto | corte a plano 1 (circulo), en el instante del corte |
+| DATO 1 | cartoon-boing.mp3 | 3.22 s | 6.00 s | 6.00 s | 0.00 s (seco) | 75.0 | en la palabra «otra» de la voz (t=3.218); NO coincide con ninguna acción |
+| HUMOR | slap-hard.mp3 | 0.06 s | 6.84 s | 6.69 s | 0.15 s (seco) | 85.0 | en la palabra «mantequilla» de la voz (t=0.06); coincide con corte |
+| HUMOR | transition.mp3 | 2.51 s | 9.29 s | 9.00 s | 0.29 s (seco) | auto | corte a plano 3 (deslizar-izquierda), en el instante del corte |
+| HUMOR | bruh.mp3 | 4.42 s | 11.20 s | 11.09 s | 0.11 s (seco) | 80.0 | en la palabra «profe» de la voz (t=4.42); coincide con entrada de meme · sonido meme de calamardo-tonto.jpg · se oye justo al aparecer (silencio inicial de 0.11 s saltado) y +6 dB |
+| DATO 2 | whoosh-sfx-2.mp3 | 0.70 s | 12.44 s | 12.43 s | 0.01 s (seco) | auto | desplazamiento rápido a la izquierda (plano 4) |
+| DATO 2 | whoosh-wind-sfx.mp3 | 2.33 s | 14.07 s | 13.96 s | 0.11 s (seco) | auto | corte a plano 5 (disolver), en el instante del corte |
+| DATO 2 | vine-boom.mp3 | 3.26 s | 15.00 s | 14.91 s | 0.09 s (whoosh) | 85.0 | en la palabra «aprovechan» de la voz (t=3.26); coincide con desplazamiento · sonido meme de calamardo-gigachad.jpg · se oye justo al aparecer (silencio inicial de 0.09 s saltado) y +6 dB |
+| DATO 2 | minecraft-hit.mp3 | 4.26 s | 16.00 s | 15.88 s | 0.12 s (seco) | 80.0 | en la palabra «parar» de la voz (t=4.26); NO coincide con ninguna acción |
+| CIERRE | whoosh.mp3 | 0.70 s | 17.16 s | 16.91 s | 0.25 s (seco) | auto | desplazamiento rápido a la derecha (plano 6) |
+| extra | bruh.mp3 | 17.90 s | 17.90 s | 17.79 s | 0.11 s (seco) | auto | sonido meme: empieza justo cuando aparece el meme patricio-tonto.jpg · se oye justo al aparecer (silencio inicial de 0.11 s saltado) y +6 dB |
+| CIERRE | explosion.mp3 | 1.58 s | 18.04 s | 18.00 s | 0.04 s (seco) | 80.0 | en la palabra «explote» de la voz (t=1.58); coincide con entrada de meme |
+| CIERRE | pop-sfx.mp3 | 2.90 s | 19.36 s | 19.31 s | 0.05 s (seco) | 80.0 | en la palabra «explico» de la voz (t=2.9); NO coincide con ninguna acción |
+
+**Revisión de pausas/menús (OCR) en cada tramo:**
+
+- GANCHO · `GameplayNivelTecho.mp4` 3.0–6.4 s: sin pausa
+- DATO 1 · `Gameplay Nivel Final.mp4` 56.5–61.1 s: sin pausa
+- HUMOR · `Gameplay Techo.mp4` 4.5–10.1 s: sin pausa
+- DATO 2 · `Gameplay Nivel Final.mp4` 98.5–103.8 s: sin pausa
+- CIERRE · `GameplayNivelTecho.mp4` 12.0–16.7 s: sin pausa
+
+Mezcla: pico de voz -1.5 dB · pico de efectos tras bajar con la voz -2.1 dB · volumen medio: voz -18.7 dB, efectos -21.0 dB, música -24.0 dB.
+
+- Escenas: 5 · duración montada: 20.9 s · voz: usuario
+
+BORRADOR (no publicado en el Release del Short): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-16 16:41 UTC
 
 ### pvz-007-lanzamaiz: ✅ OK
