@@ -1,0 +1,38 @@
+ARCHIVO: 008-girasol
+TEMA: girasol
+FORMATO: 9:16
+DURACION: 22s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-03] GANCHO
+VOZ: Esta planta no ataca, pero sin ella no puedes ganar.
+CLIP: BUSCAR planta=girasol
+SONIDO: cartoon-boing.mp3 volumen=80 t=0.2
+SONIDO: vine-boom.mp3 volumen=85 t=2.6
+
+[03-07] DATO 1
+VOZ: Es el girasol. Te fabrica soles, y sin soles no puedes plantar absolutamente nada.
+CLIP: BUSCAR planta=girasol
+RECORTE: girasol.png
+SONIDO: pop-sfx.mp3 volumen=80 t=0.4
+SONIDO: minecraft-xp.mp3 volumen=80 t=1.6
+
+[07-12] HUMOR
+VOZ: Es como tu madre con la paga: siempre sonriente, pero sin ella no compras nada.
+CLIP: BUSCAR planta=girasol
+MEME: señor-cangrejo-dinero.jpg t=2.0
+SONIDO: money-sound-effect.mp3 volumen=85 t=2.0
+SONIDO: wrong-answer.mp3 volumen=75 t=4.2
+
+[12-17] DATO 2
+VOZ: Da 25 soles cada 25 segundos. Aunque va lento, renta mucho usar esta planta.
+CLIP: BUSCAR planta=girasol
+SONIDO: pop-sfx.mp3 volumen=80 t=0.5
+SONIDO: minecraft-xp.mp3 volumen=80 t=3.2
+
+[17-22] TRUCO Y CIERRE
+VOZ: El truco: planta varios al principio y luego te sobran soles para todo. ¿Qué planta explico ahora?
+CLIP: BUSCAR planta=girasol
+MEME: calamardo-gigachad.jpg t=2.2
+SONIDO: vine-boom.mp3 volumen=85 t=2.2
+SONIDO: iphone-notificacion.mp3 volumen=75 t=3.8

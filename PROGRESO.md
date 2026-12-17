@@ -5055,3 +5055,7 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - Segundo borrador 007 (run 49849804661): DATO 1 ya se ve, sin palabras repetidas y con mantequilla en el gancho y en HUMOR. PROBLEMA: el MP3 no dice el GANCHO del guion. Se oye «Esta planta paraliza a todos los zombies. Es el lanza maíz.» en vez de «¿Por qué este zombi se ha quedado tieso? No es hielo. Es peor. Mucho peor. Es culpa del lanzamaíz.», así que los subtítulos de la intro no coinciden con la voz. Se pregunta al usuario: subtítulos con lo que dice el audio, o regrabar.
 - El usuario eligió que los subtítulos del principio digan lo que dice el audio. Cuando lo dicho es otra frase (más de 2 palabras distintas seguidas), los subtítulos de ese trozo usan las palabras oídas en lugar de las del guion. 007: «zombies» → «zombis».
 - Tercer borrador 007 (run 49852732867): ✅. Los subtítulos de la intro ya dicen lo que se oye («Esta planta paraliza a todos los zombis. Es el lanza maíz.»). Enviado al usuario.
+
+## 008-girasol y 009-duelo-explosivos (2026-12-17)
+- Guiones por el chat, con copia literal en guiones/pvz/. Voces del usuario: 008 dura 22.3 s (se acelera x1.04 para 22 s) y 009 dura 24.2 s (x1.035 para 24 s).
+- 009 es otra temática con otra edición, pedido por el usuario: un duelo entre tres plantas (petacereza, jalapeño, mazorcañón).

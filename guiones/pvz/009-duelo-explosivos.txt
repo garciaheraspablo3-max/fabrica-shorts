@@ -1,0 +1,31 @@
+ARCHIVO: 009-duelo-explosivos
+TEMA: duelo de explosivos
+FORMATO: 9:16
+DURACION: 24s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-04] GANCHO
+VOZ: Solo puedes salvarte con una de estas tres plantas. Piénsalo bien y elige.
+CLIP: BUSCAR planta=petacereza
+SONIDO: reload-gun-sound.mp3 volumen=80 t=0.1
+
+[04-10] OPCION 1
+VOZ: Uno, la petacereza. La pones en medio de los zombis y revienta a todos los que pille cerca sin preguntar.
+CLIP: BUSCAR planta=petacereza
+SONIDO: explosion.mp3 volumen=90 t=3.8
+
+[10-15] OPCION 2
+VOZ: El segundo, el jalapeño. Te deja una fila entera hecha barbacoa en un segundo.
+CLIP: BUSCAR planta=jalapeno
+SONIDO: FAHHHHH.mp3 volumen=80 t=3.0
+
+[15-20] OPCION 3
+VOZ: Tres, el mazorcañón. Lanza un misil brutal, pero tarda una eternidad en recargar.
+CLIP: BUSCAR planta=mazorcanon
+MEME: calamardo-loco.jpg t=2.8
+SONIDO: vine-boom.mp3 volumen=85 t=2.8
+
+[20-24] CIERRE
+VOZ: ¿Uno, dos o tres? Ponlo en comentarios, que el que falle se queda sin cerebro.
+CLIP: BUSCAR planta=jalapeno
+SONIDO: dun-dun-duuuunnnn.mp3 volumen=70 t=2.2
