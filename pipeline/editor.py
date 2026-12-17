@@ -184,6 +184,9 @@ def capa_filtro(k: int, c: dict, aj: dict, ruta: str, W: int, H: int, fps: int) 
         return ([f"[{k}:v]format=rgba,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{anim}[ic{k}]"],
                 f"overlay=0:0:enable='between(t,{t_on},{t_off})':eof_action=pass")
     iw, ih = _tam(ruta)
+    if tipo.startswith("duelo-"):
+        from pipeline import duelo
+        return duelo.filtro(k, c, ruta, iw, ih)
     esc_exit = "1"
     if tipo == "intro-recorte":
         bh = it["recorte_alto"]; bw = bh * iw / ih
@@ -644,6 +647,10 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
     ass = tmp / "subtitulos.ass"
     ass.write_text(ass_txt, encoding="utf-8")
 
+    from pipeline import duelo
+    nuevas_d, avisos_d = duelo.generar(aj, rutas, tmp / "duelo")
+    rutas = {**rutas, **nuevas_d}
+    problemas += [{"nivel": "aviso", "msg": m_} for m_ in avisos_d]
     capas = []
     for c in construir_capas(plan, tiempos, rutas, aj, total):
         if c["tipo"] == "intro-campo":

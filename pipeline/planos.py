@@ -183,6 +183,10 @@ def construir_capas(plan: dict, tiempos: list[dict], rutas: dict, aj: dict, tota
     recorte = next((e["recorte"] for e in esc if e.get("recorte")), None) or plan.get("intro_recorte")
     almanaque = next((e["almanaque"] for e in esc if e.get("almanaque")), None) or plan.get("intro_almanaque")
     capas.append({"tipo": "intro-campo", "archivo": str(RAIZ / it["fondo"]), "t_on": 0.0, "t_off": it["duracion_s"]})
+    from pipeline import duelo
+    if duelo.activo(aj):   # montaje "elige una": las opciones numeradas en lugar de la planta sola
+        capas += duelo.capas(plan, tiempos, aj, total)
+        recorte = None
     if recorte:   # la planta de la intro (un único pop al inicio); no se vuelve a dibujar ningún recorte durante el vídeo
         capas.append({"tipo": "intro-recorte", "archivo": recorte, "t_on": it["recorte_desde_s"], "t_off": it["duracion_s"]})
     memes = [(e["meme"], e["nombre"], e.get("meme_t") if e.get("meme_t") is not None or not e.get("meme_palabra") else -1.0) for e in esc if e.get("meme")]
@@ -249,6 +253,10 @@ def sfx_automaticos(planos: list[dict], capas: list[dict], aj: dict, total: floa
     for c in capas:
         if c["tipo"] == "intro-recorte":
             ev.append({"archivo": a["recorte_ficha"][0], "t": c["t_on"], "prio": 1, "tipo": "pop", "motivo": "la planta entra con un pop grande (intro)", "escena": "INTRO"})
+        if c["tipo"] == "duelo-tarjeta":
+            ev.append({"archivo": a["recorte_ficha"][0], "t": c["t_on"], "prio": 1, "tipo": "pop", "motivo": f"entra la opción {c['archivo']} con un pop", "escena": c["escena"]})
+        if c["tipo"] == "duelo-insignia":
+            ev.append({"archivo": trans(), "t": c["t_on"], "prio": 1, "tipo": "whoosh", "motivo": f"entra la insignia {c['archivo']}", "escena": c["escena"]})
         if c["tipo"] == "intro-campo":
             ev.append({"archivo": trans(), "t": round(c["t_off"], 3), "prio": 3, "tipo": "whoosh", "motivo": "fin de la intro: aparece el gameplay", "escena": "INTRO"})
     for p in planos:

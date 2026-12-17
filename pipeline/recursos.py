@@ -62,6 +62,9 @@ def necesidades(plan: dict) -> list[tuple[str, str, str, str]]:
             out.append(("SONIDO", s["archivo"], e["nombre"], "error" if s["origen"] == "guion" else "aviso"))
     aj = cargar_ajustes()
     a = aj["audio"]
+    from pipeline import duelo
+    for nombre in duelo.recortes(aj):
+        out.append(("RECORTE", nombre, "duelo (opciones)", "aviso"))
     for nombre in aj["memes"]["extra"][: aj["memes"]["cuantos_extra"]]:
         out.append(("MEME", nombre, "meme extra", "aviso"))
     automaticos = a["transiciones"] + a["recorte_ficha"] + a["zoom"] + a["relleno"] + aj["memes"]["sonidos"]

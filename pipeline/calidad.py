@@ -134,8 +134,13 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c("Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca)", all(any(abs(t - z) <= 0.7 for t in sn) for z in zs), f"{len(zs)} golpes de zoom")
             capas = montaje.get("capas", [])
             ent = [x for x in capas if x["tipo"] == "intro-recorte"]
-            c("La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer", len(ent) == 1 and not [x for x in capas if x["tipo"] == "recorte"] and all(any(abs(t - x["t_on"]) <= 0.35 for t in sn) for x in ent),
-              f"entrada a {ent[0]['t_on'] if ent else None} s; sin recortes de la planta durante el vídeo", grave=not any("Falta" in p_["msg"] for p_ in montaje.get("problemas", [])))
+            duelo_ = [x for x in capas if x["tipo"].startswith("duelo-")]
+            if duelo_:
+                c("Duelo: cada opción entra con pop y su sonido", all(any(abs(t - x["t_on"]) <= 0.35 for t in sn) for x in duelo_),
+                  f"{len(duelo_)} tarjetas/insignias: " + ", ".join(f"{x['archivo']} {x['t_on']:g} s" for x in duelo_), grave=False)
+            else:
+              c("La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer", len(ent) == 1 and not [x for x in capas if x["tipo"] == "recorte"] and all(any(abs(t - x["t_on"]) <= 0.35 for t in sn) for x in ent),
+                f"entrada a {ent[0]['t_on'] if ent else None} s; sin recortes de la planta durante el vídeo", grave=not any("Falta" in p_["msg"] for p_ in montaje.get("problemas", [])))
             memes = [x for x in capas if x["tipo"] == "meme"]
             falta_f = any("Falta" in p_["msg"] for p_ in montaje.get("problemas", []))
             c("2 o 3 memes por Short", 2 <= len(memes) <= 3, f"{len(memes)} memes: " + ", ".join(f"{x['archivo']} {x['t_on']:g}-{x['t_off']:g} s" for x in memes), grave=not falta_f)

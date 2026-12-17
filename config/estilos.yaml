@@ -112,3 +112,54 @@
       pop-sfx.mp3: explico
     correcciones_voz:                 # palabras dichas fuera del guion que el reconocedor escribe distinto
       zombies: zombis
+
+008-girasol:
+  canal:
+    musica_archivo: lost-woods-zelda.opus
+  ajustes:
+    ritmo:
+      transiciones: [deslizar-derecha, zoom, pixelar, circulo, barrido, disolver, deslizar-izquierda]
+      eventos_ciclo: [desliza-izq, desliza-der, desliza-der, desliza-izq]
+      plano_zoom_2: 3
+    subtitulos:
+      color_resalte: "#FFC83D"        # amarillo girasol
+    memes:
+      extra: [nuez-fusionada-girasol.jpg, gatito-bonito.jpg]
+    palabra_por_archivo:
+      señor-cangrejo-dinero.jpg: paga     # «tu madre con la paga»
+      money-sound-effect.mp3: paga
+      wrong-answer.mp3: nada              # «no compras nada»
+      minecraft-xp.mp3: fabrica           # DATO 1 «te fabrica soles» (en DATO 2 va con su t=3.2)
+      calamardo-gigachad.jpg: sobran      # «te sobran soles para todo»
+      vine-boom.mp3: sobran               # (el del GANCHO va con su t=2.6)
+      iphone-notificacion.mp3: qué        # «¿Qué planta explico ahora?»
+
+009-duelo-explosivos:                 # temática y edición distintas: «elige una de tres»
+  canal:
+    musica_archivo: wii-party-soundtrack-3.opus
+  ajustes:
+    ritmo:
+      transiciones: [zoom, barrido, circulo, deslizar-izquierda, pixelar, deslizar-derecha, disolver]
+      eventos_ciclo: [desliza-der, desliza-izq, desliza-der, desliza-izq]
+      plano_zoom_2: 4
+    subtitulos:
+      color_resalte: "#FF5A36"        # rojo explosión
+    memes:
+      cuantos_extra: 1                # menos memes: abajo ya van las opciones numeradas
+      extra: [dave-y-zomboss-inteligentes.jpg]
+    duelo:                            # en la intro salen las 3 opciones numeradas; en cada OPCION su número abajo; en el CIERRE otra vez las 3
+      intro_desde_s: 0.25
+      intro_paso_s: 0.7
+      intro_y: 1000
+      insignia_y: 1540
+      cierre_y: 1470
+      cierre_escala: 0.85
+      cierre: CIERRE
+      opciones:
+        - {escena: OPCION 1, numero: "1", recorte: petacereza.png, nombre: PETACEREZA, color: "#FF4D5E", palabra_cierre: uno}
+        - {escena: OPCION 2, numero: "2", recorte: jalapeño.png, nombre: JALAPEÑO, color: "#FF8A1F", palabra_cierre: dos}
+        - {escena: OPCION 3, numero: "3", recorte: mazorcañon.png, nombre: MAZORCAÑÓN, color: "#FFD23F", palabra_cierre: tres}
+    palabra_por_archivo:
+      explosion.mp3: revienta         # «revienta a todos»
+      FAHHHHH.mp3: barbacoa           # «hecha barbacoa»
+      dun-dun-duuuunnnn.mp3: falle    # «el que falle se queda sin cerebro»
