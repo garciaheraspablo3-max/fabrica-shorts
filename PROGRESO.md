@@ -120,6 +120,125 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-17 17:23 UTC
+
+### pvz-008-girasol: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| La pista de vídeo dura lo mismo que el audio (sin congelarse ni cortarse) | ✅ | vídeo 21.87 s, total 21.87 s |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 21.87 s | ✅ | 21.87 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ⚠️ | 21.87 s |
+| El audio no está en silencio | ✅ | volumen medio -16.0 dB, máximo -0.9 dB |
+| El audio no satura | ✅ | máximo -0.9 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 103/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 107/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 70 subtítulos |
+| Ningún tramo usa una pantalla de pausa/menú | ✅ | 5 tramos revisados con OCR |
+| OCR del vídeo final sin 'GAME PAUSED' | ✅ | 0 fotogramas con pausa (revisado cada 0,5 s) |
+| Primer corte a los 8 s como mucho (antes si la voz del GANCHO es corta, para que se vea DATO 1) | ✅ | primer corte en 5.24 s |
+| Solo 7 cortes en todo el Short | ✅ | 7 cortes en t=5.24, 7.04, 9.288, 11.1, 13.48, 15.86, 18.865 s |
+| Entre 2 y 5 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás | ✅ | 3 zooms: plano 0 de 3 a 5.19 s hasta x1.5; plano 6 de 0.2 a 2.96 s hasta x1.5; plano 7 de 0.15 a 2.96 s hasta x2 |
+| Cada plano con movimiento distinto del anterior | ✅ | 8 planos sin repetir seguidos |
+| Encuadres alternados (nunca el mismo en planos seguidos) | ✅ | general / acercamiento / lateral alternados |
+| Solo 7 transiciones distintas en todo el Short | ✅ | 7 distintas (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom) en 7 cortes con transición |
+| Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales) | ✅ | ninguna repite en menos de 6 cortes |
+| Desplazamientos de cámara en vez de cortes | ✅ | 3 zooms y 6 desplazamientos (2 lentos; 4 a la izquierda, 2 a la derecha) |
+| Un sonido en cada corte, en su instante | ⚠️ | 7 cortes; sin sonido en planos [4, 7] |
+| Ningún par de sonidos a menos de 0.7 s (salvo el de un meme) | ✅ | 16 sonidos; separación mínima 0.37 s |
+| Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo | ✅ | golpe medido en 16 efectos |
+| Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca) | ✅ | 0 golpes de zoom |
+| La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer | ✅ | entrada a 0.1 s; sin recortes de la planta durante el vídeo |
+| 2 o 3 memes por Short | ✅ | 3 memes: señor-cangrejo-dinero.jpg 8.12-10.62 s, calamardo-gigachad.jpg 18.34-20.84 s, nuez-fusionada-girasol.jpg 13.78-16.28 s |
+| Memes en x=0, y=-550 desde el centro de la pantalla | ✅ | señor-cangrejo-dinero.jpg: centro [540, 410] (0, -550), tamaño [566, 519]; calamardo-gigachad.jpg: centro [540, 410] (0, -550), tamaño [521, 519]; nuez-fusionada-girasol.jpg: centro [540, 410] (0, -550), tamaño [588, 519] |
+| Cada meme dispara su sonido en el mismo instante | ✅ | señor-cangrejo-dinero.jpg → money-sound-effect.mp3 a 8.12 s; nuez-fusionada-girasol.jpg → bruh.mp3 a 13.78 s; calamardo-gigachad.jpg → vine-boom.mp3 a 18.34 s |
+| Sin texto principal (nada encima del logo) | ✅ | no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro |
+| Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta) | ✅ | subtítulos centrados en y=960 (intro y=1600); título del almanaque en y=None, debajo de la tarjeta |
+| Ningún subtítulo con caja de fondo | ✅ | 2 estilos, todos con solo borde negro (fuente Luckiest Guy) |
+| Cada sonido tiene su hora exacta | ✅ | 16 sonidos con hora |
+| La música de fondo está en la mezcla, desde el segundo 0 hasta el final | ✅ | sí (volumen 0.85) |
+| Los efectos no tapan la voz | ✅ | pico efectos -2.8 dB, pico voz -1.5 dB |
+
+**Avisos:**
+- Escena GANCHO: el sonido vine-boom.mp3 con t=2.045 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena DATO 1: el sonido minecraft-xp.mp3 con t=1.32 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena HUMOR: el sonido wrong-answer.mp3 con t=3.62 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena TRUCO Y CIERRE: el sonido iphone-notificacion.mp3 con t=3.92 no coincide con ningún corte, zoom, desplazamiento o meme.
+- 10 efectos descartados por quedar a menos de 0.7 s de otro: pop-sfx.mp3 a 0.10 s (la planta entra con un pop grande (intro)); whoosh.mp3 a 11.10 s (corte a plano 4 (circulo), en el instante del corte); whoosh-wind-sfx.mp3 a 13.48 s (corte a plano 5 (barrido), en el instante del corte); whoosh-sfx-2.mp3 a 18.86 s (corte a plano 7 (deslizar-izquierda), en el instante del corte); transition.mp3 a 3.00 s (fin de la intro: aparece el gameplay); whoosh-wind-sfx.mp3 a 7.74 s (desplazamiento rápido a la derecha (plano 2)); transition-sfx.mp3 a 9.99 s (desplazamiento rápido a la derecha (plano 3)); whoosh-sfx-2.mp3 a 11.80 s (desplazamiento rápido a la izquierda (plano 4)); transition.mp3 a 14.18 s (desplazamiento rápido a la izquierda (plano 5)); whoosh.mp3 a 16.06 s (desplazamiento rápido a la izquierda (plano 6))
+
+- Voz: la grabada por el usuario (`voces/pvz/008-girasol.mp3`), cortada por escenas; se encontró el 99% de las palabras del guion en el audio. El Short dura lo que la voz (21.87 s).
+- Lo que se oye en la voz (reconocimiento automático, puede tener errores): «Esta planta no ataca pero sin ella no puedes ganar, es el girasol. Te fabricas soles y sin soles no puedes plantar absolutamente nada, es como tu madre con la paga, siempre sonriente, pero sin ella no compras nada. Da 25 soles cada 25 segundos, aunque va lento, renta mucho usar esta planta. El truco, planta varios al principio y luego te sobran soles para todo. ¿Qué planta explico ahora?»
+- La voz se aceleró x1.038 (sin cambiar el tono) para que el Short dure lo que pide el guion; subtítulos y sonidos van con la voz acelerada.
+
+**Planos (8; plano largo inicial y luego un corte cada 1-2 s):**
+
+| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento base | Eventos de cámara (s dentro del plano) | Transición de entrada |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 | 5.24 | GANCHO | `Gameplay Nivel Piscina3.mp4` 1.0–6.6 s | acercamiento | quieta | zoom 3 | — |
+| 1 | 5.24 | 1.80 | DATO 1 | `Gameplay Nivel Día.mp4` 5.9–8.1 s | general | paneo-izq | desplazamiento izq. 0.7 | deslizar-derecha |
+| 2 | 7.04 | 2.25 | HUMOR | `Gameplay Nivel Piscina.mp4` 7.5–10.2 s | lateral | quieta | desplazamiento der. 0.7 | zoom |
+| 3 | 9.29 | 1.81 | HUMOR | `Gameplay Nivel Piscina.mp4` 9.7–12.0 s | acercamiento | paneo | desplazamiento der. 0.7 | pixelar |
+| 4 | 11.10 | 2.38 | DATO 2 | `Gameplay Nivel Piscina2.mp4` 8.5–11.3 s | general | quieta | desplazamiento izq. 0.7 | circulo |
+| 5 | 13.48 | 2.38 | DATO 2 | `Gameplay Nivel Piscina2.mp4` 10.9–13.7 s | lateral | paneo-izq | desplazamiento izq. 0.7 | barrido |
+| 6 | 15.86 | 3.00 | TRUCO Y CIERRE | `Gameplay Nivel Día 2.mp4` 1.0–4.4 s | acercamiento | quieta | zoom 0.2; desplazamiento izq. 0.2 | disolver |
+| 7 | 18.86 | 3.00 | TRUCO Y CIERRE | `Gameplay Nivel Día 2.mp4` 4.0–7.0 s | lateral | quieta | zoom 0.15 | deslizar-izquierda |
+
+Transiciones distintas usadas: **7** (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom).
+
+**Capas de imagen (hora exacta en el vídeo):**
+
+| Capa | Archivo | Desde | Hasta | Posición |
+|---|---|---|---|---|
+| intro-campo | campo-2300.png | 0.00 s | 3.00 s |  |
+| intro-recorte | girasol.png | 0.10 s | 3.00 s |  |
+| meme | señor-cangrejo-dinero.jpg | 8.12 s | 10.62 s | centro [540, 410] = (0, -550) desde el centro; tamaño [566, 519]; esquina sup. izq. [257, 151] |
+| meme | calamardo-gigachad.jpg | 18.34 s | 20.84 s | centro [540, 410] = (0, -550) desde el centro; tamaño [521, 519]; esquina sup. izq. [280, 151] |
+| meme | nuez-fusionada-girasol.jpg | 13.78 s | 16.28 s | centro [540, 410] = (0, -550) desde el centro; tamaño [588, 519]; esquina sup. izq. [246, 151] |
+
+**Sonidos (16; hora exacta desde el inicio de su escena y del vídeo):**
+
+| Escena | Sonido | t escena | instante de la acción | arranque del archivo | golpe del sonido (s en el archivo, tipo) | Vol. guion | Motivo |
+|---|---|---|---|---|---|---|---|
+| GANCHO | cartoon-boing.mp3 | 0.16 s | 0.16 s | 0.16 s | 0.00 s (seco) | 80.0 | hora fijada en el guion (t=0.157); coincide con entrada de intro-campo |
+| GANCHO | vine-boom.mp3 | 2.04 s | 2.04 s | 1.52 s | 0.52 s (whoosh) | 85.0 | hora fijada en el guion (t=2.045); NO coincide con ninguna acción |
+| DATO 1 | pop-sfx.mp3 | 0.47 s | 2.83 s | 2.78 s | 0.05 s (seco) | 80.0 | hora fijada en el guion (t=0.468); coincide con zoom |
+| DATO 1 | minecraft-xp.mp3 | 1.32 s | 3.68 s | 3.17 s | 0.51 s (whoosh) | 80.0 | en la palabra «fabrica» de la voz (t=1.32); NO coincide con ninguna acción |
+| DATO 1 | transition-sfx.mp3 | 2.88 s | 5.24 s | 4.84 s | 0.40 s (seco) | auto | corte a plano 1 (deslizar-derecha), en el instante del corte |
+| DATO 1 | whoosh.mp3 | 3.58 s | 5.94 s | 5.69 s | 0.25 s (seco) | auto | desplazamiento rápido a la izquierda (plano 1) |
+| HUMOR | whoosh-sfx-2.mp3 | 0.00 s | 7.04 s | 7.03 s | 0.01 s (seco) | auto | corte a plano 2 (zoom), en el instante del corte |
+| HUMOR | money-sound-effect.mp3 | 1.08 s | 8.12 s | 8.05 s | 0.07 s (whoosh) | 85.0 | en la palabra «paga» de la voz (t=1.08); coincide con entrada de meme · sonido meme de señor-cangrejo-dinero.jpg · se oye justo al aparecer (silencio inicial de 0.07 s saltado) y +6 dB |
+| HUMOR | transition.mp3 | 2.25 s | 9.29 s | 9.00 s | 0.29 s (seco) | auto | corte a plano 3 (pixelar), en el instante del corte |
+| HUMOR | wrong-answer.mp3 | 3.62 s | 10.66 s | 10.16 s | 0.50 s (whoosh) | 75.0 | en la palabra «nada» de la voz (t=3.62); NO coincide con ninguna acción |
+| DATO 2 | pop-sfx.mp3 | 0.48 s | 11.58 s | 11.53 s | 0.05 s (seco) | 80.0 | hora fijada en el guion (t=0.476); coincide con desplazamiento |
+| extra | bruh.mp3 | 13.78 s | 13.78 s | 13.67 s | 0.11 s (seco) | auto | sonido meme: empieza justo cuando aparece el meme nuez-fusionada-girasol.jpg · se oye justo al aparecer (silencio inicial de 0.11 s saltado) y +6 dB |
+| DATO 2 | minecraft-xp.mp3 | 3.05 s | 14.15 s | 13.64 s | 0.51 s (whoosh) | 80.0 | hora fijada en el guion (t=3.046); coincide con desplazamiento |
+| TRUCO Y CIERRE | transition-sfx.mp3 | 0.00 s | 15.86 s | 15.46 s | 0.40 s (seco) | auto | corte a plano 6 (disolver), en el instante del corte |
+| TRUCO Y CIERRE | vine-boom.mp3 | 2.48 s | 18.34 s | 18.25 s | 0.09 s (whoosh) | 85.0 | en la palabra «sobran» de la voz (t=2.48); coincide con entrada de meme · sonido meme de calamardo-gigachad.jpg · se oye justo al aparecer (silencio inicial de 0.09 s saltado) y +6 dB |
+| TRUCO Y CIERRE | iphone-notificacion.mp3 | 3.92 s | 19.78 s | 19.75 s | 0.03 s (seco) | 75.0 | en la palabra «qué» de la voz (t=3.92); NO coincide con ninguna acción |
+
+**Revisión de pausas/menús (OCR) en cada tramo:**
+
+- GANCHO · `Gameplay Nivel Piscina3.mp4` 1.0–4.0 s: sin pausa
+- DATO 1 · `Gameplay Nivel Día.mp4` 3.0–8.3 s: sin pausa
+- HUMOR · `Gameplay Nivel Piscina.mp4` 7.5–12.2 s: sin pausa
+- DATO 2 · `Gameplay Nivel Piscina2.mp4` 8.5–13.9 s: sin pausa
+- TRUCO Y CIERRE · `Gameplay Nivel Día 2.mp4` 0.5–6.8 s: pausa detectada en t=[0.5]; tramo cambiado a 1-7 s (sin comprobar que se vea la planta)
+
+Mezcla: pico de voz -1.5 dB · pico de efectos tras bajar con la voz -2.8 dB · volumen medio: voz -18.8 dB, efectos -21.3 dB, música -26.4 dB.
+
+- Escenas: 5 · duración montada: 21.9 s · voz: usuario
+
+BORRADOR (no publicado en el Release del Short): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-16 17:02 UTC
 
 ### pvz-007-lanzamaiz: ✅ OK
