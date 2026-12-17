@@ -22,7 +22,7 @@ from pipeline.comun import RAIZ
 from pipeline.comun import canal as cfg_canal
 from pipeline.comun import cargar_ajustes, guardar_json, log, normalizar, salir_con_error
 
-CABECERA = {"ARCHIVO", "TEMA", "FORMATO", "DURACION", "LOGO", "MUSICA"}
+CABECERA = {"ARCHIVO", "TEMA", "FORMATO", "DURACION", "LOGO", "MUSICA", "ENCUADRE"}
 CAMPOS_ESCENA = {"VOZ", "TEXTO", "CLIP", "RECORTE", "ALMANAQUE", "MEME", "SONIDO", "JUEGO"}
 RE_CLAVE = re.compile(r"^\s*([A-Za-zÁÉÍÓÚáéíóú]+)\s*:\s*(.*?)\s*$")
 RE_ESCENA = re.compile(r"^\s*\[\s*(\d+(?:[.,]\d+)?)\s*-\s*(\d+(?:[.,]\d+)?)\s*\]\s*(.*?)\s*$")
@@ -85,6 +85,11 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
                 if not mm:
                     raise ValueError(f"Línea {n}: DURACION no válida: {valor!r} (ejemplo: 38s)")
                 plan["duracion"] = _num(mm.group(1))
+            elif clave == "ENCUADRE":   # 0 = se ve la parte izquierda del gameplay, 0.5 = centro, 1 = la derecha
+                mm = re.match(r"(\d+(?:[.,]\d+)?)$", valor.strip())
+                if not mm or not 0 <= _num(mm.group(1)) <= 1:
+                    raise ValueError(f"Línea {n}: ENCUADRE debe ser un número entre 0 y 1 (0.5 = centro): {valor!r}")
+                plan["encuadre_x"] = _num(mm.group(1))
             elif clave == "MUSICA":
                 plan["musica"] = _limpio_recurso(valor)
             elif clave == "LOGO":

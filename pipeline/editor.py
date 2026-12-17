@@ -456,10 +456,12 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
     total = round(sum(t["dur"] for t in tiempos), 3)
     log(f"Duración total del montaje: {total:.1f}s (guion: {plan['duracion']:.0f}s)")
     escenas = []
+    # ENCUADRE: en el guion mueve el recorte horizontal de todo el Short (ej. 0.6 = un poco más de la parte derecha)
+    encuadre_canal = {**canal, "encuadre_x": plan["encuadre_x"]} if plan.get("encuadre_x") is not None else canal
     for e, t in zip(plan["escenas"], tiempos):
         if t["alargada_s"] > 0.05:
             log(f"  Escena {e['nombre']}: alargada {t['alargada_s']:.1f}s para que quepa la voz")
-        escenas.append(renderizar_escena(e, t, rutas, aj, canal, tmp, problemas))
+        escenas.append(renderizar_escena(e, t, rutas, aj, encuadre_canal, tmp, problemas))
         if escenas[-1]["sin_clip"]:
             problemas.append({"nivel": "error", "msg": f"Escena {e['nombre']}: sin clip de gameplay (fondo de relleno)."})
     lista = tmp / "lista.txt"

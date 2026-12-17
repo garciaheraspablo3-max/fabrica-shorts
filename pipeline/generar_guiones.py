@@ -165,6 +165,7 @@ def generar_con_voz(c: dict, aj: dict, palabras: list[dict]) -> str:
             sonidos = [re.sub(r"en=[\d.]+", f"en={meme_en_pausa(palabras, a, b):g}", x) for x in sonidos_de(c, juego, b - a, aj)]
         escenas.append((a, b, NOMBRES[juego], juego, (ini, ini + (b - a) * vel, vel), sonidos))
     L = [f"ARCHIVO: {c['id']}", f"TEMA: {c['titulo']} en cada GTA", "FORMATO: 9:16", f"DURACION: {round(fin_total)}s",
+         *([f"ENCUADRE: {c['encuadre_x']:g}"] if c.get("encuadre_x") is not None else []),
          f"# Ajustado a la voz grabada voces/gta-comparaciones/{c['id']}.mp3", ""]
     for a, b, nombre, juego, (ci, cf, vel), sonidos in escenas:
         L.append(f"[{a:06.2f}-{b:06.2f}] {nombre}")
@@ -201,7 +202,8 @@ def generar(c: dict, aj: dict, carpeta_voces: Path = VOCES) -> str:
         escenas.append((t, t + d, NOMBRES[juego], juego, "", (ini, ini + dur, vel), sonidos_de(c, juego, d, aj, vel)))
         t += d
     total = round(t)
-    L = [f"ARCHIVO: {c['id']}", f"TEMA: {c['titulo']} en cada GTA", "FORMATO: 9:16", f"DURACION: {total}s", ""]
+    L = [f"ARCHIVO: {c['id']}", f"TEMA: {c['titulo']} en cada GTA", "FORMATO: 9:16", f"DURACION: {total}s",
+         *([f"ENCUADRE: {c['encuadre_x']:g}"] if c.get("encuadre_x") is not None else []), ""]
     for a, b, nombre, juego, voz, (ci, cf, vel), sonidos in escenas:
         L.append(f"[{_t(a)}-{_t(b)}] {nombre}")
         if voz:
