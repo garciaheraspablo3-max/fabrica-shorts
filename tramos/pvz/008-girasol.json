@@ -1,0 +1,12 @@
+[
+ {"escena": "GANCHO", "video": "Gameplay Nivel Piscina3.mp4", "inicio": 1.0, "fin": 8.6, "puntuacion": 0.609,
+  "nota": "piscina llena de girasoles y soles por todas partes; empieza después del menú de opciones (0 s) y acaba antes del GAME PAUSED (9 s)", "foco": {"x": 0.35, "y": 0.5}},
+ {"escena": "DATO 1", "video": "Gameplay Nivel Día.mp4", "inicio": 3.0, "fin": 11.0, "puntuacion": 0.626,
+  "nota": "dos columnas de girasoles; salen soles a los 4-7 s y a los 11 s", "foco": {"x": 0.28, "y": 0.5}},
+ {"escena": "HUMOR", "video": "Gameplay Nivel Piscina.mp4", "inicio": 7.5, "fin": 14.8, "puntuacion": 0.626,
+  "nota": "lluvia de soles de los girasoles a los 9-13 s; acaba antes del jalapeño (15 s) y del GAME PAUSED (18 s)", "foco": {"x": 0.3, "y": 0.5}},
+ {"escena": "DATO 2", "video": "Gameplay Nivel Piscina2.mp4", "inicio": 8.5, "fin": 17.3, "puntuacion": 0.625,
+  "nota": "girasoles soltando soles a los 10-13 s; después del GAME PAUSED del principio y antes del menú de los 18 s", "foco": {"x": 0.3, "y": 0.5}},
+ {"escena": "TRUCO Y CIERRE", "video": "Gameplay Nivel Día 2.mp4", "inicio": 0.5, "fin": 8.5, "puntuacion": 0.627,
+  "nota": "principio del nivel: dos columnas de girasoles ya plantadas y casi ningún zombi («planta varios al principio»); distinto del tramo 105-113 s usado en el 004", "foco": {"x": 0.3, "y": 0.5}}
+]
