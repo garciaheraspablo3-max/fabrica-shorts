@@ -151,7 +151,7 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
             if enc == "general":  # en general quedan franjas borrosas arriba y abajo al acercarse: encuadre a pantalla completa
                 enc = "lateral" if prev_e != "lateral" else "acercamiento"
         if p["largo"]:      # zoom lento hacia la planta desde que acaba la intro hasta el final del plano
-            ini = float(aj["intro"]["duracion_s"])
+            ini = min(float(aj["intro"]["duracion_s"]), max(0.0, p["dur"] - 1.65))   # plano corto (gancho breve): empieza antes, bajo la intro
             zooms.append({"inicio": ini, "fin": round(p["dur"] - 0.05, 2), "escala": 1.5, "centro": {"tipo": "planta"}, "rapido": False,
                           "lento": True, "sin_vuelta": True, "implicito": True, "tipo": "zoom"})
         elif p["indice"] == i_z2:      # la cámara se desplaza despacio a la izquierda y a la vez se acerca despacio
