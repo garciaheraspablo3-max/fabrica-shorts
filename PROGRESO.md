@@ -5436,3 +5436,4 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - Petacerezas comprobadas: Día 2 (plantada a los 13.5 s, «POWIE» a los 14.5 s) y Día 2 (distinto) (plantada a los 135.75 s, explota a los 136.75 s). Tramos 009 en `tramos/pvz/009-duelo-explosivos.json`, 5 vídeos distintos.
 - Primer render 009: falló la comprobación de zooms. Con el primer corte a los 4.4 s, el zoom del plano 0 duraba 1.35 s. Ahora empieza antes, bajo la intro, y dura al menos 1.5 s.
 - Segundo borrador 009 (run 50116813666): ✅ OK. Al revisarlo, el mazorcañón explotaba fuera del encuadre, así que OPCION 3 pasa al tramo 10.5-18.5 s (explota sobre dos zombis a los 13 s, con foco). Se vuelve a renderizar.
+- Tercer borrador 009 (run 50118365014): ✅ OK. El misil del mazorcañón cae a la vista y deja dos zombis quemados. Enviado al usuario junto al 008; ninguno se publica.
