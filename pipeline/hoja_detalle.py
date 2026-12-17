@@ -26,11 +26,12 @@ from pipeline.inspeccion import inspeccionar
 POR_HOJA, COLUMNAS = 24, 4
 
 
-def hojas(video: Path, nombre: str, cada: float, ancho: int, destino: Path) -> list[Path]:
+def hojas(video: Path, nombre: str, cada: float, ancho: int, destino: Path, desde: float = 0.0, hasta: float | None = None, sufijo: str = "") -> list[Path]:
     info = inspeccionar(video)
     salida = []
     with tempfile.TemporaryDirectory() as t:
-        ejecutar(["ffmpeg", "-y", "-v", "error", "-i", video, "-vf", f"fps=1/{cada},scale={ancho}:-2", "-vsync", "vfr", f"{t}/f_%04d.png"])
+        rango = ["-ss", f"{desde}"] + (["-t", f"{hasta - desde}"] if hasta else [])
+        ejecutar(["ffmpeg", "-y", "-v", "error"] + rango + ["-i", video, "-vf", f"fps=1/{cada},scale={ancho}:-2", "-vsync", "vfr", f"{t}/f_%04d.png"])
         marcos = sorted(Path(t).glob("f_*.png"))
         for k in range(0, len(marcos), POR_HOJA):
             ims = [Image.open(m).convert("RGB") for m in marcos[k:k + POR_HOJA]]
@@ -43,10 +44,10 @@ def hojas(video: Path, nombre: str, cada: float, ancho: int, destino: Path) -> l
             for i, im in enumerate(ims):
                 x, y = 6 + (i % COLUMNAS) * (ancho + 6), 50 + (i // COLUMNAS) * (alto + 30)
                 img.paste(im, (x, y))
-                s = (k + i) * cada
+                s = round(desde + (k + i) * cada, 2)
                 d.text((x + 2, y + alto + 3), f"{int(s) // 60}:{int(s) % 60:02d} ({s:g} s)", font=_fuente(22), fill=(255, 230, 0))
             destino.mkdir(parents=True, exist_ok=True)
-            p = destino / f"detalle-{slug(Path(nombre).stem)}-{k // POR_HOJA + 1:02d}.png"
+            p = destino / f"detalle-{slug(Path(nombre).stem)}{sufijo}-{k // POR_HOJA + 1:02d}.png"
             img.save(p)
             salida.append(p)
     return salida
@@ -65,11 +66,19 @@ def main(argv=None):
     fuente = abrir_fuente(a.local)
     ruta = f"{c['carpeta']}/{c['entrada']}"
     for nombre in [v.strip() for v in a.videos.split(";") if v.strip()]:
+        desde, hasta = 0.0, None
+        if "@" in nombre:   # «vídeo.mp4@130-140»: solo ese trozo, a 4 fotogramas por segundo
+            nombre, r = nombre.rsplit("@", 1)
+            desde, hasta = (float(x) for x in r.split("-"))
         f = fuente.descargar(ruta, nombre, Path("trabajo/detalle"))
         if not f:
             log(f"NO EXISTE en {ruta}: {nombre}")
             continue
         dur = inspeccionar(f)["duracion"]
+        if hasta:
+            hs = hojas(f, nombre, 0.25, a.ancho, Path(a.salida), desde, min(hasta, dur), f"-{desde:g}s")
+            log(f"{nombre} {desde:g}-{hasta:g} s: {len(hs)} hojas (4 fotogramas por segundo)")
+            continue
         cada = a.cada if dur <= 60 else max(a.cada, 2.0)
         hs = hojas(f, nombre, cada, a.ancho, Path(a.salida))
         log(f"{nombre}: {len(hs)} hojas (1 fotograma cada {cada:g} s)")
