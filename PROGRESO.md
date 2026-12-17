@@ -5067,3 +5067,7 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
   - Hay un solo meme extra, porque abajo ya van las opciones.
   - Si falta el recorte de una opción, su tarjeta sale con el número y el nombre, y el informe lo avisa.
 - 009: sigue faltando `petacereza.png` en Drive. Nuevo `pipeline/explosiones.py`: busca explosiones por el fuego brillante del área de juego, sin necesitar el recorte. Se lanza desde la prueba de Drive con `detalle=explosiones:<vídeos>`. Sirve para encontrar clips de la petacereza.
+- 008: tramos elegidos a ojo con hojas de fotogramas (`tramos/pvz/008-girasol.json`): Piscina3 1-8.6, Nivel Día 3-11, Piscina 7.5-14.8, Piscina2 8.5-17.3, Nivel Día 2 0.5-8.5. Se descarta Nivel Día Gameplay porque no tiene girasoles.
+- Borrador 008 (run 50110330931): ✅ OK, 21.9 s, voz x1.038 y 99 % de las palabras reconocidas. Revisado en fotogramas y enviado al usuario.
+- 2026-12-17: el usuario subió `petacereza.webp` a recortes (y `petacereza.jpg` a almanaque). Con el cambio de extensión se usa para `petacereza.png`: 006 desbloqueado.
+- El detector de explosiones por color solo ve el fuego del jalapeño (no la petacereza ni el mazorcañón). Se busca la petacereza con su recorte (run 50111028082). La planta sale solo ~1 s antes de explotar: en Día 2 (distinto) a los 18, 88.5 y 135.5 s; en Día 2 a los 13.5 s; en Nivel.1-4Dia a los 30 s; en piscina 3 a los 106 s. Se comprueba con hojas de fotogramas.
