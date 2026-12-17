@@ -120,6 +120,127 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-17 17:40 UTC
+
+### pvz-009-duelo-explosivos: ❌ FALLO (no se sube)
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| La pista de vídeo dura lo mismo que el audio (sin congelarse ni cortarse) | ✅ | vídeo 23.90 s, total 23.90 s |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 23.89 s | ✅ | 23.90 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ⚠️ | 23.90 s |
+| El audio no está en silencio | ✅ | volumen medio -16.1 dB, máximo -0.8 dB |
+| El audio no satura | ✅ | máximo -0.8 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 103/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 103/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 75 subtítulos |
+| Ningún tramo usa una pantalla de pausa/menú | ✅ | 5 tramos revisados con OCR |
+| OCR del vídeo final sin 'GAME PAUSED' | ✅ | 0 fotogramas con pausa (revisado cada 0,5 s) |
+| Primer corte a los 4.4 s como mucho (antes si la voz del GANCHO es corta, para que se vea DATO 1) | ✅ | primer corte en 4.4 s |
+| Solo 7 cortes en todo el Short | ✅ | 7 cortes en t=4.4, 7.02, 9.64, 13.96, 16.35, 18.74, 21.315 s |
+| Entre 2 y 5 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás | ❌ | 5 zooms: plano 0 de 3 a 4.35 s hasta x1.5; plano 1 de 0.15 a 2.57 s hasta x2; plano 3 de 0.2 a 4.27 s hasta x1.5; plano 6 de 0.15 a 2.53 s hasta x2; plano 7 de 0.15 a 2.53 s hasta x2 |
+| Cada plano con movimiento distinto del anterior | ✅ | 8 planos sin repetir seguidos |
+| Encuadres alternados (nunca el mismo en planos seguidos) | ✅ | general / acercamiento / lateral alternados |
+| Solo 7 transiciones distintas en todo el Short | ✅ | 7 distintas (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom) en 7 cortes con transición |
+| Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales) | ✅ | ninguna repite en menos de 6 cortes |
+| Desplazamientos de cámara en vez de cortes | ✅ | 5 zooms y 4 desplazamientos (3 lentos; 2 a la izquierda, 2 a la derecha) |
+| Un sonido en cada corte, en su instante | ⚠️ | 7 cortes; sin sonido en planos [1, 2, 7] |
+| Ningún par de sonidos a menos de 0.7 s (salvo el de un meme) | ✅ | 12 sonidos; separación mínima 0.70 s |
+| Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo | ✅ | golpe medido en 12 efectos |
+| Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca) | ✅ | 0 golpes de zoom |
+| Duelo: cada opción entra con pop y su sonido | ⚠️ | 9 tarjetas/insignias: duelo-tarjeta-1.png 0.25 s, duelo-tarjeta-2.png 0.95 s, duelo-tarjeta-3.png 1.65 s, duelo-insignia-1.png 3.99 s, duelo-insignia-2.png 9.69 s, duelo-insignia-3.png 14.01 s, duelo-tarjeta-1.png 18.8 s, duelo-tarjeta-2.png 19.2 s, duelo-tarjeta-3.png 19.5 s |
+| 2 o 3 memes por Short | ✅ | 2 memes: calamardo-loco.jpg 16.64-19.14 s, dave-y-zomboss-inteligentes.jpg 21.76-23.79 s |
+| Memes en x=0, y=-550 desde el centro de la pantalla | ✅ | calamardo-loco.jpg: centro [540, 410] (0, -550), tamaño [693, 519]; dave-y-zomboss-inteligentes.jpg: centro [540, 410] (0, -550), tamaño [680, 519] |
+| Cada meme dispara su sonido en el mismo instante | ✅ | calamardo-loco.jpg → vine-boom.mp3 a 16.637 s; dave-y-zomboss-inteligentes.jpg → dun-dun-duuuunnnn.mp3 a 21.76 s |
+| Sin texto principal (nada encima del logo) | ✅ | no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro |
+| Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta) | ✅ | subtítulos centrados en y=960 (intro y=1600); título del almanaque en y=None, debajo de la tarjeta |
+| Ningún subtítulo con caja de fondo | ✅ | 2 estilos, todos con solo borde negro (fuente Luckiest Guy) |
+| Cada sonido tiene su hora exacta | ✅ | 12 sonidos con hora |
+| La música de fondo está en la mezcla, desde el segundo 0 hasta el final | ✅ | sí (volumen 0.85) |
+| Los efectos no tapan la voz | ✅ | pico efectos -3.4 dB, pico voz -1.5 dB |
+
+**Avisos:**
+- Extensión distinta en Drive: pedido 'petacereza.png', se usa 'petacereza.webp' de pvz/recursos/recortes (sin renombrar)
+- Extensión distinta en Drive: pedido 'mazorcañon.png', se usa 'mazorcañon.webp' de pvz/recursos/recortes (sin renombrar)
+- Escena OPCION 2: el sonido FAHHHHH.mp3 con t=3.1 no coincide con ningún corte, zoom, desplazamiento o meme.
+- 14 efectos descartados por quedar a menos de 0.7 s de otro: pop-sfx.mp3 a 0.25 s (entra la opción duelo-tarjeta-1.png con un pop); pop-sfx.mp3 a 19.20 s (entra la opción duelo-tarjeta-2.png con un pop); pop-sfx.mp3 a 19.50 s (entra la opción duelo-tarjeta-3.png con un pop); whoosh-wind-sfx.mp3 a 4.40 s (corte a plano 1 (zoom), en el instante del corte); transition.mp3 a 7.02 s (corte a plano 2 (barrido), en el instante del corte); whoosh.mp3 a 9.64 s (corte a plano 3 (circulo), en el instante del corte); whoosh-wind-sfx.mp3 a 13.96 s (corte a plano 4 (deslizar-izquierda), en el instante del corte); transition-sfx.mp3 a 16.35 s (corte a plano 5 (pixelar), en el instante del corte); whoosh-sfx-2.mp3 a 18.74 s (corte a plano 6 (deslizar-derecha), en el instante del corte); whoosh-wind-sfx.mp3 a 21.32 s (corte a plano 7 (disolver), en el instante del corte); transition-sfx.mp3 a 7.72 s (desplazamiento rápido a la derecha (plano 2)); whoosh-sfx-2.mp3 a 9.84 s (desplazamiento rápido a la izquierda (plano 3))
+
+- Voz: la grabada por el usuario (`voces/pvz/009-duelo-explosivos.mp3`), cortada por escenas; se encontró el 95% de las palabras del guion en el audio. El Short dura lo que la voz (23.89 s).
+- Lo que se oye en la voz (reconocimiento automático, puede tener errores): «Solo puedes salvarte con una de estas tres plantas. Piénsalo bien y elige, uno, la petacereza. La pones en medio de los zombies y revienta a todos los que pille cerca sin preguntar. El segundo, el java peño. Te deja una fila entera echa barbacoa en un segundo, tres, el mazor cañón. Lanza un misil brutal, pero tarda una eternidad en recargar, uno, dos o tres. Ponlo en comentarios que el que falle se queda sin cerebro.»
+- La voz se aceleró x1.033 (sin cambiar el tono) para que el Short dure lo que pide el guion; subtítulos y sonidos van con la voz acelerada.
+
+**Planos (8; plano largo inicial y luego un corte cada 1-2 s):**
+
+| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento base | Eventos de cámara (s dentro del plano) | Transición de entrada |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 | 4.40 | GANCHO | `Gameplay Nivel Día 2.mp4` 11.0–15.8 s | acercamiento | quieta | zoom 3 | — |
+| 1 | 4.40 | 2.62 | OPCION 1 | `Gameplay Nivel Día 2 (distinto al otro).mp4` 133.5–136.5 s | lateral | quieta | zoom 0.15 | zoom |
+| 2 | 7.02 | 2.62 | OPCION 1 | `Gameplay Nivel Día 2 (distinto al otro).mp4` 136.1–139.1 s | acercamiento | paneo | desplazamiento der. 0.7 | barrido |
+| 3 | 9.64 | 4.32 | OPCION 2 | `Gameplay Jalapeño 2.mp4` 29.4–34.1 s | general | quieta | zoom 0.2; desplazamiento izq. 0.2 | circulo |
+| 4 | 13.96 | 2.39 | OPCION 3 | `gameplay mazorcañon.mp4` 2.5–5.3 s | lateral | paneo-izq | desplazamiento izq. 0.7 | deslizar-izquierda |
+| 5 | 16.35 | 2.39 | OPCION 3 | `gameplay mazorcañon.mp4` 4.9–7.7 s | acercamiento | quieta | desplazamiento der. 0.7 | pixelar |
+| 6 | 18.74 | 2.58 | CIERRE | `Gameplay Techo.mp4` 10.0–13.0 s | lateral | quieta | zoom 0.15 | deslizar-derecha |
+| 7 | 21.32 | 2.58 | CIERRE | `Gameplay Techo.mp4` 12.6–15.2 s | acercamiento | quieta | zoom 0.15 | disolver |
+
+Transiciones distintas usadas: **7** (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom).
+
+**Capas de imagen (hora exacta en el vídeo):**
+
+| Capa | Archivo | Desde | Hasta | Posición |
+|---|---|---|---|---|
+| intro-campo | campo-2300.png | 0.00 s | 3.00 s |  |
+| duelo-tarjeta | duelo-tarjeta-1.png | 0.25 s | 3.00 s |  |
+| duelo-tarjeta | duelo-tarjeta-2.png | 0.95 s | 3.00 s |  |
+| duelo-tarjeta | duelo-tarjeta-3.png | 1.65 s | 3.00 s |  |
+| duelo-insignia | duelo-insignia-1.png | 3.99 s | 9.64 s |  |
+| duelo-insignia | duelo-insignia-2.png | 9.69 s | 13.96 s |  |
+| duelo-insignia | duelo-insignia-3.png | 14.01 s | 18.74 s |  |
+| duelo-tarjeta | duelo-tarjeta-1.png | 18.80 s | 23.84 s |  |
+| duelo-tarjeta | duelo-tarjeta-2.png | 19.20 s | 23.84 s |  |
+| duelo-tarjeta | duelo-tarjeta-3.png | 19.50 s | 23.84 s |  |
+| meme | calamardo-loco.jpg | 16.64 s | 19.14 s | centro [540, 410] = (0, -550) desde el centro; tamaño [693, 519]; esquina sup. izq. [194, 151] |
+| meme | dave-y-zomboss-inteligentes.jpg | 21.76 s | 23.79 s | centro [540, 410] = (0, -550) desde el centro; tamaño [680, 519]; esquina sup. izq. [200, 151] |
+
+**Sonidos (12; hora exacta desde el inicio de su escena y del vídeo):**
+
+| Escena | Sonido | t escena | instante de la acción | arranque del archivo | golpe del sonido (s en el archivo, tipo) | Vol. guion | Motivo |
+|---|---|---|---|---|---|---|---|
+| GANCHO | reload-gun-sound.mp3 | 0.10 s | 0.10 s | 0.00 s | 0.25 s (seco) | 80.0 | hora fijada en el guion (t=0.1); coincide con entrada de intro-campo |
+| INTRO | pop-sfx.mp3 | 0.95 s | 0.95 s | 0.90 s | 0.05 s (seco) | auto | entra la opción duelo-tarjeta-2.png con un pop |
+| INTRO | pop-sfx.mp3 | 1.65 s | 1.65 s | 1.60 s | 0.05 s (seco) | auto | entra la opción duelo-tarjeta-3.png con un pop |
+| INTRO | transition.mp3 | 3.00 s | 3.00 s | 2.71 s | 0.29 s (seco) | auto | fin de la intro: aparece el gameplay |
+| OPCION 1 | transition-sfx.mp3 | 0.05 s | 3.99 s | 3.59 s | 0.40 s (seco) | auto | entra la insignia duelo-insignia-1.png |
+| OPCION 1 | explosion.mp3 | 3.75 s | 7.69 s | 7.65 s | 0.04 s (seco) | 90.0 | con la explosión que se ve en el vídeo (t=3.75) |
+| OPCION 2 | whoosh.mp3 | 0.05 s | 9.69 s | 9.44 s | 0.25 s (seco) | auto | entra la insignia duelo-insignia-2.png |
+| OPCION 2 | FAHHHHH.mp3 | 3.10 s | 12.74 s | 12.50 s | 0.24 s (seco) | 80.0 | en la palabra «barbacoa» de la voz (t=3.1); NO coincide con ninguna acción |
+| OPCION 3 | whoosh-sfx-2.mp3 | 0.05 s | 14.01 s | 14.00 s | 0.01 s (seco) | auto | entra la insignia duelo-insignia-3.png |
+| OPCION 3 | vine-boom.mp3 | 2.68 s | 16.64 s | 16.55 s | 0.09 s (whoosh) | 85.0 | hora fijada en el guion (t=2.677); coincide con corte · sonido meme de calamardo-loco.jpg · se oye justo al aparecer (silencio inicial de 0.09 s saltado) y +6 dB |
+| CIERRE | pop-sfx.mp3 | 0.06 s | 18.80 s | 18.75 s | 0.05 s (seco) | auto | entra la opción duelo-tarjeta-1.png con un pop |
+| CIERRE | dun-dun-duuuunnnn.mp3 | 3.02 s | 21.76 s | 21.67 s | 0.09 s (whoosh) | 70.0 | en la palabra «falle» de la voz (t=3.02); coincide con zoom · sonido meme de dave-y-zomboss-inteligentes.jpg · se oye justo al aparecer (silencio inicial de 0.09 s saltado) y +6 dB |
+
+**Revisión de pausas/menús (OCR) en cada tramo:**
+
+- GANCHO · `Gameplay Nivel Día 2.mp4` 11.0–15.5 s: sin pausa
+- OPCION 1 · `Gameplay Nivel Día 2 (distinto al otro).mp4` 133.0–139.3 s: sin pausa
+- OPCION 2 · `Gameplay Jalapeño 2.mp4` 29.4–34.3 s: sin pausa
+- OPCION 3 · `gameplay mazorcañon.mp4` 2.5–7.9 s: sin pausa
+- CIERRE · `Gameplay Techo.mp4` 12.0–17.4 s: pausa detectada en t=[17.0, 17.25]; tramo cambiado a 10-15 s (sin comprobar que se vea la planta)
+
+Mezcla: pico de voz -1.5 dB · pico de efectos tras bajar con la voz -3.4 dB · volumen medio: voz -19.0 dB, efectos -23.2 dB, música -24.3 dB.
+
+- Escenas: 5 · duración montada: 23.9 s · voz: usuario
+
+No se sube al Release porque falló la calidad.
+
+
 #### 2026-12-17 17:23 UTC
 
 ### pvz-008-girasol: ✅ OK
