@@ -1,42 +1,52 @@
 ARCHIVO: 007-derrape
 TEMA: Humo al derrapar en cada GTA
 FORMATO: 9:16
-DURACION: 39s
+DURACION: 36s
 ENCUADRE: 0.62
+# Ajustado a la voz grabada voces/gta-comparaciones/007-derrape.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones-2.webm inicio=312.8 fin=314.3
+[000.00-000.93] GANCHO 1
+VOZ: ¿Cómo ha cambiado quemar
+CLIP: GTA-comparaciones-2.webm inicio=312.80 fin=313.73
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones-2.webm inicio=305.8 fin=307.3
+[000.93-001.86] GANCHO 2
+VOZ: la rueda del coche en
+CLIP: GTA-comparaciones-2.webm inicio=305.80 fin=306.73
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones-2.webm inicio=297.0 fin=298.5
+[001.86-002.80] GANCHO 3
+VOZ: cada GTA?
+CLIP: GTA-comparaciones-2.webm inicio=297.00 fin=297.94
 
-[004.5-011.4] GTA III
+[002.80-008.00] GTA III
+VOZ: En GTA 3, el coche avanza y retrocede y casi no sale humo. ¡Vaya completa ruina!
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=265.4 fin=274.4 velocidad=1.3
-SONIDO: awkward.mp3 en=3.1
+CLIP: GTA-comparaciones-2.webm inicio=265.40 fin=273.72 velocidad=1.6
+SONIDO: awkward.mp3 en=2.5
 
-[011.4-016.2] VICE CITY
+[008.00-013.80] VICE CITY
+VOZ: En 2002, la rueda suelta un puff pequeñito. Aquí se quema más la gasolina que la rueda XD.
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=279.6 fin=285.8 velocidad=1.3
+CLIP: GTA-comparaciones-2.webm inicio=279.60 fin=285.81 velocidad=1.07
 
-[016.2-022.5] SAN ANDREAS
+[013.80-019.70] SAN ANDREAS
+VOZ: En San Andreas, ya sale una nube blanca enorme. CJ da un derrape y deja la ciudad sin visibilidad.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=286.9 fin=295.1 velocidad=1.3
-SONIDO: minecraft-xp.mp3 en=2.8
+CLIP: GTA-comparaciones-2.webm inicio=286.90 fin=295.10 velocidad=1.39
+SONIDO: minecraft-xp.mp3 en=2.7
 
-[022.5-028.7] GTA IV
+[019.70-024.70] GTA IV
+VOZ: Aquí, Niko ya sabe lo que hace, el humo sube a tope. ¡Joder que se va a gastar la goma!
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=296.0 fin=304.0 velocidad=1.3
-SONIDO: spin-sfx.mp3 en=1.5
+CLIP: GTA-comparaciones-2.webm inicio=296.00 fin=304.00 velocidad=1.6
+SONIDO: spin-sfx.mp3 en=1.2
 
-[028.7-033.5] GTA V
+[024.70-028.90] GTA V
+VOZ: En GTA 5, el coche quema rueda como un profesional, y el humo es fino.
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=304.8 fin=311.1 velocidad=1.3
+CLIP: GTA-comparaciones-2.webm inicio=304.80 fin=311.10 velocidad=1.5
 
-[033.5-039.0] GTA VI
+[028.90-036.30] GTA VI
+VOZ: Y en GTA 6, el humo es gris y realista, y el coche parece pegado al suelo. Ya solo falta que huela a goma XD.
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=311.8 fin=317.3
-SONIDO: oh-my-gooood.mp3 en=2.5
+CLIP: GTA-comparaciones-2.webm inicio=311.80 fin=317.28 velocidad=0.74
+SONIDO: oh-my-gooood.mp3 en=6.4

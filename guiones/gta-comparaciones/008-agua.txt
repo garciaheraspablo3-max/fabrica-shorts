@@ -1,41 +1,51 @@
 ARCHIVO: 008-agua
 TEMA: Meterse en el agua en cada GTA
 FORMATO: 9:16
-DURACION: 32s
+DURACION: 42s
+# Ajustado a la voz grabada voces/gta-comparaciones/008-agua.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones-2.webm inicio=523.2 fin=524.7
+[000.00-001.33] GANCHO 1
+VOZ: ¿Cómo ha cambiado el agua en cada
+CLIP: GTA-comparaciones-2.webm inicio=523.20 fin=524.53
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones-2.webm inicio=517.9 fin=519.4
+[001.33-002.66] GANCHO 2
+VOZ: GTA? Ni el mar se
+CLIP: GTA-comparaciones-2.webm inicio=517.90 fin=519.23
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones-2.webm inicio=512.9 fin=514.4
+[002.66-004.00] GANCHO 3
+VOZ: salva de la evolución.
+CLIP: GTA-comparaciones-2.webm inicio=512.90 fin=514.24
 
-[004.5-010.1] GTA III
+[004.00-011.10] GTA III
+VOZ: En GTA 3, Claude mira al mar, y lo que ve es una pared azul marino. Eso no es agua, es el fondo de pantalla de una nevera.
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=495.5 fin=501.1
-SONIDO: awkward.mp3 en=2.5
+CLIP: GTA-comparaciones-2.webm inicio=495.50 fin=501.54 velocidad=0.85
+SONIDO: awkward.mp3 en=3.9
 
-[010.1-014.0] VICE CITY
+[011.10-016.80] VICE CITY
+VOZ: En Vice City, Tommy descubre el turquesa. Parece una piscina de hotel, pero sin hotel y sin piscina.
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=501.9 fin=505.8
+CLIP: GTA-comparaciones-2.webm inicio=501.90 fin=506.17 velocidad=0.75
 
-[014.0-018.8] SAN ANDREAS
+[016.80-022.30] SAN ANDREAS
+VOZ: En San Andreas, CJ ve un mar verde con olitas. El realismo de esta mierda es una locura.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=506.4 fin=511.2
-SONIDO: respect-gta.mp3 en=2.2
+CLIP: GTA-comparaciones-2.webm inicio=506.40 fin=511.19 velocidad=0.87
+SONIDO: respect-gta.mp3 en=2.8
 
-[018.8-023.1] GTA IV
+[022.30-030.60] GTA IV
+VOZ: En GTA 4, Niko mira el agua y se pregunta. ¿Dónde coño está? Ni se ve, vaya mierda de playa, solo arena y agua bastante exótica XD.
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=511.9 fin=516.2
-SONIDO: thud.mp3 en=1.9
+CLIP: GTA-comparaciones-2.webm inicio=511.90 fin=516.88 velocidad=0.6
+SONIDO: thud.mp3 en=4.5
 
-[023.1-027.8] GTA V
+[030.60-035.50] GTA V
+VOZ: En 2013, Franklin ya ve el fondo transparente como el de un anuncio de Caribe.
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=516.9 fin=521.6
+CLIP: GTA-comparaciones-2.webm inicio=516.90 fin=521.60 velocidad=0.96
 
-[027.8-031.7] GTA VI
+[035.50-041.50] GTA VI
+VOZ: Y en GTA 6 llegan las olas con espuma. Un mar de verdad, aunque me gusta más el de San Andreas.
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=522.2 fin=526.1
-SONIDO: anime-wowwwwww.mp3 en=1.8
+CLIP: GTA-comparaciones-2.webm inicio=522.20 fin=526.10 velocidad=0.65
+SONIDO: anime-wowwwwww.mp3 en=5

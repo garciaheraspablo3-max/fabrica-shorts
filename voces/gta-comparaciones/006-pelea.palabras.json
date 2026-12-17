@@ -1,6 +1,6 @@
 [
  {
-  "texto": "¿Como",
+  "texto": "¿Cómo",
   "inicio": 0.0,
   "fin": 0.16
  },
@@ -85,7 +85,7 @@
   "fin": 5.26
  },
  {
-  "texto": "carateca",
+  "texto": "karateca",
   "inicio": 5.26,
   "fin": 5.7
  },
@@ -145,7 +145,7 @@
   "fin": 8.56
  },
  {
-  "texto": "Bic",
+  "texto": "Vice",
   "inicio": 8.56,
   "fin": 8.78
  },
@@ -380,7 +380,7 @@
   "fin": 22.42
  },
  {
-  "texto": "Nico",
+  "texto": "Niko",
   "inicio": 22.72,
   "fin": 22.82
  },
@@ -456,7 +456,7 @@
  },
  {
   "texto": "En",
-  "inicio": 26.16,
+  "inicio": 26.6,
   "fin": 26.78
  },
  {

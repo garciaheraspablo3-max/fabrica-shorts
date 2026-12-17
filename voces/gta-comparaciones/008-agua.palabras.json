@@ -285,23 +285,23 @@
   "fin": 15.46
  },
  {
-  "texto": "si",
+  "texto": "sin",
   "inicio": 15.46,
-  "fin": 15.6
+  "fin": 15.63
  },
  {
-  "texto": "no",
-  "inicio": 15.6,
-  "fin": 15.74
+  "texto": "hotel",
+  "inicio": 15.63,
+  "fin": 15.8
  },
  {
-  "texto": "telli",
-  "inicio": 15.74,
-  "fin": 16.0
+  "texto": "y",
+  "inicio": 15.8,
+  "fin": 15.97
  },
  {
   "texto": "sin",
-  "inicio": 16.0,
+  "inicio": 15.97,
   "fin": 16.14
  },
  {
@@ -415,7 +415,7 @@
   "fin": 23.3
  },
  {
-  "texto": "Nico",
+  "texto": "Niko",
   "inicio": 23.6,
   "fin": 23.68
  },
@@ -450,18 +450,18 @@
   "fin": 24.92
  },
  {
-  "texto": "¿Donde",
+  "texto": "¿Dónde",
   "inicio": 25.2,
-  "fin": 25.4
+  "fin": 25.44
  },
  {
-  "texto": "cómo",
-  "inicio": 25.4,
-  "fin": 25.62
+  "texto": "coño",
+  "inicio": 25.44,
+  "fin": 25.68
  },
  {
   "texto": "está?",
-  "inicio": 25.62,
+  "inicio": 25.68,
   "fin": 25.92
  },
  {

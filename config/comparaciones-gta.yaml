@@ -80,6 +80,7 @@ comparaciones:
     titulo: Apuntar a un coche
     hook: ["¿Qué pasa si apuntas", "a un coche", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
+    voz_cortes: [3.2, 10.1, 18.7, 23.4, 30.9, 37.3]   # segundo en que empieza cada juego en la voz grabada
     ventanas:
       gta-3: [178.6, 8.0]
       vice-city: [187.3, 7.8]
@@ -95,6 +96,7 @@ comparaciones:
     titulo: Pelear en la calle
     hook: ["¿Cómo cambia", "pelear en la calle", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
+    voz_cortes: [2.7, 8.2, 15.3, 21.5, 26.5, 32.2]   # segundo en que empieza cada juego en la voz grabada
     ventanas:
       gta-3: [323.6, 9.0]
       vice-city: [334.7, 9.0]
@@ -113,6 +115,7 @@ comparaciones:
     titulo: Humo al derrapar
     hook: ["¿Cómo cambia", "el humo al derrapar", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
+    voz_cortes: [2.8, 8.0, 13.8, 19.7, 24.7, 28.9]   # segundo en que empieza cada juego en la voz grabada
     encuadre_x: 0.62   # los coches miran a la izquierda: un poco más de la derecha para ver el humo de las ruedas de atrás
     ventanas:
       gta-3: [265.4, 9.0]
@@ -129,6 +132,7 @@ comparaciones:
     titulo: Meterse en el agua
     hook: ["¿Qué pasa si te metes", "en el agua", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
+    voz_cortes: [4.0, 11.1, 16.8, 22.3, 30.6, 35.5]   # segundo en que empieza cada juego en la voz grabada
     ventanas:
       gta-3: [495.5, 5.6]
       vice-city: [501.9, 3.9]
@@ -141,6 +145,7 @@ comparaciones:
     titulo: Una persecución policial
     hook: ["¿Cómo cambia", "huir de la policía", "en cada GTA?"]
     video: GTA-comparaciones.webm
+    voz_cortes: [2.4, 8.5, 13.1, 18.5, 23.5, 29.5]   # segundo en que empieza cada juego en la voz grabada
     ventanas:
       gta-3: [211.3, 6.0]
       vice-city: [218.2, 4.2]
@@ -155,6 +160,7 @@ comparaciones:
     titulo: Conducir por la ciudad
     hook: ["¿Cómo cambia", "conducir", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
+    voz_cortes: [2.6, 8.3, 13.2, 18.5, 25.0, 29.6]   # segundo en que empieza cada juego en la voz grabada
     ventanas:
       gta-3: [95.7, 3.2]
       vice-city: [99.6, 5.2]
@@ -167,6 +173,7 @@ comparaciones:
     titulo: Explotar un coche
     hook: ["¿Qué pasa si explotas", "un coche", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
+    voz_cortes: [3.0, 9.8, 16.2, 21.8, 28.5, 33.2]   # segundo en que empieza cada juego en la voz grabada
     ventanas:
       gta-3: [137.9, 4.3]
       vice-city: [142.6, 5.4]

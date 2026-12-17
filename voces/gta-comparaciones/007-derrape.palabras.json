@@ -80,18 +80,18 @@
   "fin": 4.4
  },
  {
-  "texto": "avance",
+  "texto": "avanza",
   "inicio": 4.4,
-  "fin": 4.76
+  "fin": 4.7
  },
  {
   "texto": "y",
-  "inicio": 4.76,
-  "fin": 4.9
+  "inicio": 4.7,
+  "fin": 5.0
  },
  {
-  "texto": "retocede",
-  "inicio": 4.9,
+  "texto": "retrocede",
+  "inicio": 5.0,
   "fin": 5.3
  },
  {
@@ -160,18 +160,13 @@
   "fin": 10.0
  },
  {
-  "texto": "a",
-  "inicio": 10.0,
-  "fin": 10.1
- },
- {
   "texto": "un",
-  "inicio": 10.1,
-  "fin": 10.2
+  "inicio": 10.0,
+  "fin": 10.19
  },
  {
-  "texto": "puz",
-  "inicio": 10.2,
+  "texto": "puff",
+  "inicio": 10.19,
   "fin": 10.38
  },
  {
@@ -265,7 +260,7 @@
   "fin": 15.76
  },
  {
-  "texto": "blanta",
+  "texto": "blanca",
   "inicio": 15.76,
   "fin": 16.06
  },
@@ -275,23 +270,23 @@
   "fin": 16.48
  },
  {
-  "texto": "Cj",
+  "texto": "CJ",
   "inicio": 16.92,
-  "fin": 17.3
+  "fin": 17.18
  },
  {
   "texto": "da",
-  "inicio": 17.3,
-  "fin": 17.52
+  "inicio": 17.18,
+  "fin": 17.44
  },
  {
   "texto": "un",
-  "inicio": 17.52,
-  "fin": 17.68
+  "inicio": 17.44,
+  "fin": 17.7
  },
  {
-  "texto": "terape",
-  "inicio": 17.68,
+  "texto": "derrape",
+  "inicio": 17.7,
   "fin": 17.96
  },
  {
@@ -330,7 +325,7 @@
   "fin": 20.2
  },
  {
-  "texto": "Nico",
+  "texto": "Niko",
   "inicio": 20.42,
   "fin": 20.6
  },
@@ -420,7 +415,7 @@
   "fin": 24.24
  },
  {
-  "texto": "gona!",
+  "texto": "goma!",
   "inicio": 24.24,
   "fin": 24.44
  },
@@ -501,7 +496,7 @@
  },
  {
   "texto": "Y",
-  "inicio": 28.58,
+  "inicio": 29.05,
   "fin": 29.2
  },
  {
@@ -605,18 +600,18 @@
   "fin": 34.38
  },
  {
-  "texto": "vuela",
+  "texto": "huela",
   "inicio": 34.38,
-  "fin": 34.58
+  "fin": 34.567
  },
  {
-  "texto": "de",
-  "inicio": 34.58,
-  "fin": 34.7
+  "texto": "a",
+  "inicio": 34.567,
+  "fin": 34.753
  },
  {
   "texto": "goma",
-  "inicio": 34.7,
+  "inicio": 34.753,
   "fin": 34.94
  },
  {
