@@ -31,7 +31,7 @@ on:
         description: "Si se indica (ej. 001-lanzaguisantes.txt), comprueba ese guion de pvz sin renderizar"
         default: ""
       detalle:
-        description: "Vídeos de pvz/entrada separados por ';' para hojas de fotogramas grandes (1 por s) + búsqueda de la nuez"
+        description: "Vídeos de pvz/entrada separados por ';' para hojas de fotogramas grandes (1 por s); con 'explosiones:' delante, busca explosiones"
         default: ""
 
 permissions:
@@ -140,10 +140,13 @@ jobs:
           VIDEOS: ${{ inputs.detalle }}
         run: |
           gh release view informes-sistema >/dev/null 2>&1 || gh release create informes-sistema --title informes-sistema --notes "Informes automáticos del sistema." --prerelease
-          python pipeline/hoja_detalle.py --canal pvz --videos "$VIDEOS" --salida salida/detalle
-          gh release upload informes-sistema salida/detalle/*.png --clobber
-          python pipeline/buscar_planta.py --canal pvz --recorte nuez.png --informe informe-nuez.txt --umbral 0.65 --min-tramo 4 --salida salida/nuez || echo "Fallo la búsqueda de la nuez"
-          gh release upload informes-sistema salida/nuez/informe-nuez.txt salida/nuez/diagnostico-nuez.png salida/nuez/tramos-nuez.png --clobber || true
+          if [[ "$VIDEOS" == explosiones:* ]]; then
+            python pipeline/explosiones.py --canal pvz --videos "${VIDEOS#explosiones:}" --salida salida/explosiones
+            gh release upload informes-sistema salida/explosiones/* --clobber
+          else
+            python pipeline/hoja_detalle.py --canal pvz --videos "$VIDEOS" --salida salida/detalle
+            gh release upload informes-sistema salida/detalle/*.png --clobber
+          fi
 
       - name: Analizar vídeos de referencia
         if: inputs.analisis_referencias == 'true'
