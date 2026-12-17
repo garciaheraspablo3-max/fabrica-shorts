@@ -142,6 +142,7 @@
       transiciones: [zoom, barrido, circulo, deslizar-izquierda, pixelar, deslizar-derecha, disolver]
       eventos_ciclo: [desliza-der, desliza-izq, desliza-der, desliza-izq]
       plano_zoom_2: 4
+      primer_corte_s: 4.4             # tras la intro de las 3 opciones solo 1,4 s del gancho (se ve la explosión) y enseguida OPCION 1
     subtitulos:
       color_resalte: "#FF5A36"        # rojo explosión
     memes:
