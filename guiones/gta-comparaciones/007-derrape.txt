@@ -2,6 +2,7 @@ ARCHIVO: 007-derrape
 TEMA: Humo al derrapar en cada GTA
 FORMATO: 9:16
 DURACION: 39s
+ENCUADRE: 0.62
 
 [000.0-001.5] GANCHO 1
 CLIP: GTA-comparaciones-2.webm inicio=312.8 fin=314.3

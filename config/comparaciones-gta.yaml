@@ -113,6 +113,7 @@ comparaciones:
     titulo: Humo al derrapar
     hook: ["¿Cómo cambia", "el humo al derrapar", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
+    encuadre_x: 0.62   # los coches miran a la izquierda: un poco más de la derecha para ver el humo de las ruedas de atrás
     ventanas:
       gta-3: [265.4, 9.0]
       vice-city: [279.6, 6.2]
