@@ -1,12 +1,69 @@
 [
- {"escena": "GANCHO", "video": "Gameplay Nivel Día 2.mp4", "inicio": 11.0, "fin": 19.0, "puntuacion": 0.702,
-  "nota": "petacereza plantada a los 13.5 s y explota («POWIE») a los 14.5 s, justo al acabar la intro de las 3 opciones", "eventos": [14.5], "foco": {"x": 0.68, "y": 0.62}},
- {"escena": "OPCION 1", "video": "Gameplay Nivel Día 2 (distinto al otro).mp4", "inicio": 133.0, "fin": 141.0, "puntuacion": 0.724,
-  "nota": "petacereza plantada a los 135.75 s junto a los zombis; explota a los 136.75 s («revienta a todos»)", "eventos": [136.75], "foco": {"x": 0.68, "y": 0.5}},
- {"escena": "OPCION 2", "video": "Gameplay Jalapeño 2.mp4", "inicio": 29.4, "fin": 37.4, "puntuacion": 0.66,
-  "nota": "los jalapeños salen a los 31 s y la fila arde a los 32 s («hecha barbacoa»)", "eventos": [32.0]},
- {"escena": "OPCION 3", "video": "gameplay mazorcañon.mp4", "inicio": 2.5, "fin": 10.5, "puntuacion": 0.537,
-  "nota": "el mazorcañón dispara y explota a los 5 s («un misil brutal»)", "eventos": [5.0]},
- {"escena": "CIERRE", "video": "Gameplay Techo.mp4", "inicio": 12.0, "fin": 16.9, "puntuacion": 0.767,
-  "nota": "jalapeño en el tejado a los 13 s, fila en llamas a los 14 s; acaba antes del GAME PAUSED de los 17 s (tramo distinto al 4.5-12.5 usado en el 007)", "eventos": [14.0]}
+ {
+  "escena": "GANCHO",
+  "video": "Gameplay Nivel Día 2.mp4",
+  "inicio": 11.0,
+  "fin": 19.0,
+  "puntuacion": 0.702,
+  "nota": "petacereza plantada a los 13.5 s y explota («POWIE») a los 14.5 s, justo al acabar la intro de las 3 opciones",
+  "eventos": [
+   14.5
+  ],
+  "foco": {
+   "x": 0.68,
+   "y": 0.62
+  }
+ },
+ {
+  "escena": "OPCION 1",
+  "video": "Gameplay Nivel Día 2 (distinto al otro).mp4",
+  "inicio": 133.0,
+  "fin": 141.0,
+  "puntuacion": 0.724,
+  "nota": "petacereza plantada a los 135.75 s junto a los zombis; explota a los 136.75 s («revienta a todos»)",
+  "eventos": [
+   136.75
+  ],
+  "foco": {
+   "x": 0.68,
+   "y": 0.5
+  }
+ },
+ {
+  "escena": "OPCION 2",
+  "video": "Gameplay Jalapeño 2.mp4",
+  "inicio": 29.4,
+  "fin": 37.4,
+  "puntuacion": 0.66,
+  "nota": "los jalapeños salen a los 31 s y la fila arde a los 32 s («hecha barbacoa»)",
+  "eventos": [
+   32.0
+  ]
+ },
+ {
+  "escena": "OPCION 3",
+  "video": "gameplay mazorcañon.mp4",
+  "inicio": 10.5,
+  "fin": 18.5,
+  "puntuacion": 0.537,
+  "nota": "la mazorca cae a los 12 s y explota sobre dos zombis abajo a la derecha a los 13 s («un misil brutal»); la de los 5 s quedaba fuera del encuadre y sin zombis",
+  "eventos": [
+   13.0
+  ],
+  "foco": {
+   "x": 0.62,
+   "y": 0.78
+  }
+ },
+ {
+  "escena": "CIERRE",
+  "video": "Gameplay Techo.mp4",
+  "inicio": 12.0,
+  "fin": 16.9,
+  "puntuacion": 0.767,
+  "nota": "jalapeño en el tejado a los 13 s, fila en llamas a los 14 s; acaba antes del GAME PAUSED de los 17 s (tramo distinto al 4.5-12.5 usado en el 007)",
+  "eventos": [
+   14.0
+  ]
+ }
 ]

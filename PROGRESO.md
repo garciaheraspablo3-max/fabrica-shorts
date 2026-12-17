@@ -5311,3 +5311,7 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - Borrador 008 (run 50110330931): ✅ OK, 21.9 s, voz x1.038 y 99 % de las palabras reconocidas. Revisado en fotogramas y enviado al usuario.
 - 2026-12-17: el usuario subió `petacereza.webp` a recortes (y `petacereza.jpg` a almanaque). Con el cambio de extensión se usa para `petacereza.png`: 006 desbloqueado.
 - El detector de explosiones por color solo ve el fuego del jalapeño (no la petacereza ni el mazorcañón). Se busca la petacereza con su recorte (run 50111028082). La planta sale solo ~1 s antes de explotar: en Día 2 (distinto) a los 18, 88.5 y 135.5 s; en Día 2 a los 13.5 s; en Nivel.1-4Dia a los 30 s; en piscina 3 a los 106 s. Se comprueba con hojas de fotogramas.
+- Nuevo en las hojas de detalle: `vídeo.mp4@ini-fin` saca solo ese trozo a 4 fotogramas por segundo. Hacía falta porque la petacereza solo se ve ~1 s antes de explotar.
+- Petacerezas comprobadas: Día 2 (plantada a los 13.5 s, «POWIE» a los 14.5 s) y Día 2 (distinto) (plantada a los 135.75 s, explota a los 136.75 s). Tramos 009 en `tramos/pvz/009-duelo-explosivos.json`, 5 vídeos distintos.
+- Primer render 009: falló la comprobación de zooms. Con el primer corte a los 4.4 s, el zoom del plano 0 duraba 1.35 s. Ahora empieza antes, bajo la intro, y dura al menos 1.5 s.
+- Segundo borrador 009 (run 50116813666): ✅ OK. Al revisarlo, el mazorcañón explotaba fuera del encuadre, así que OPCION 3 pasa al tramo 10.5-18.5 s (explota sobre dos zombis a los 13 s, con foco). Se vuelve a renderizar.
