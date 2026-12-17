@@ -1,0 +1,572 @@
+[
+ {
+  "texto": "¿Cómo",
+  "inicio": 0.0,
+  "fin": 0.16
+ },
+ {
+  "texto": "ha",
+  "inicio": 0.16,
+  "fin": 0.3
+ },
+ {
+  "texto": "cambiado",
+  "inicio": 0.3,
+  "fin": 0.68
+ },
+ {
+  "texto": "huir",
+  "inicio": 0.68,
+  "fin": 0.84
+ },
+ {
+  "texto": "de",
+  "inicio": 0.84,
+  "fin": 0.96
+ },
+ {
+  "texto": "la",
+  "inicio": 0.96,
+  "fin": 1.08
+ },
+ {
+  "texto": "policía",
+  "inicio": 1.08,
+  "fin": 1.48
+ },
+ {
+  "texto": "en",
+  "inicio": 1.48,
+  "fin": 1.62
+ },
+ {
+  "texto": "cada",
+  "inicio": 1.62,
+  "fin": 1.78
+ },
+ {
+  "texto": "GTA?",
+  "inicio": 1.78,
+  "fin": 1.98
+ },
+ {
+  "texto": "En",
+  "inicio": 2.56,
+  "fin": 2.74
+ },
+ {
+  "texto": "GTA",
+  "inicio": 2.74,
+  "fin": 3.02
+ },
+ {
+  "texto": "3,",
+  "inicio": 3.02,
+  "fin": 3.38
+ },
+ {
+  "texto": "Claude",
+  "inicio": 3.66,
+  "fin": 3.92
+ },
+ {
+  "texto": "huye",
+  "inicio": 3.92,
+  "fin": 4.14
+ },
+ {
+  "texto": "con",
+  "inicio": 4.14,
+  "fin": 4.3
+ },
+ {
+  "texto": "el",
+  "inicio": 4.3,
+  "fin": 4.42
+ },
+ {
+  "texto": "capó",
+  "inicio": 4.42,
+  "fin": 4.6
+ },
+ {
+  "texto": "abierto",
+  "inicio": 4.6,
+  "fin": 4.96
+ },
+ {
+  "texto": "y",
+  "inicio": 4.96,
+  "fin": 5.14
+ },
+ {
+  "texto": "un",
+  "inicio": 5.14,
+  "fin": 5.26
+ },
+ {
+  "texto": "solo",
+  "inicio": 5.26,
+  "fin": 5.44
+ },
+ {
+  "texto": "policía",
+  "inicio": 5.44,
+  "fin": 5.92
+ },
+ {
+  "texto": "detrás.",
+  "inicio": 5.92,
+  "fin": 6.28
+ },
+ {
+  "texto": "Más",
+  "inicio": 6.78,
+  "fin": 7.06
+ },
+ {
+  "texto": "que",
+  "inicio": 7.06,
+  "fin": 7.16
+ },
+ {
+  "texto": "huir,",
+  "inicio": 7.16,
+  "fin": 7.4
+ },
+ {
+  "texto": "está",
+  "inicio": 7.52,
+  "fin": 7.72
+ },
+ {
+  "texto": "paseando.",
+  "inicio": 7.72,
+  "fin": 8.2
+ },
+ {
+  "texto": "En",
+  "inicio": 8.68,
+  "fin": 8.88
+ },
+ {
+  "texto": "Vice",
+  "inicio": 8.88,
+  "fin": 9.06
+ },
+ {
+  "texto": "City,",
+  "inicio": 9.06,
+  "fin": 9.34
+ },
+ {
+  "texto": "Tommy",
+  "inicio": 9.6,
+  "fin": 9.72
+ },
+ {
+  "texto": "ya",
+  "inicio": 9.72,
+  "fin": 9.94
+ },
+ {
+  "texto": "lleva",
+  "inicio": 9.94,
+  "fin": 10.1
+ },
+ {
+  "texto": "a",
+  "inicio": 10.1,
+  "fin": 10.24
+ },
+ {
+  "texto": "dos",
+  "inicio": 10.24,
+  "fin": 10.4
+ },
+ {
+  "texto": "polis",
+  "inicio": 10.4,
+  "fin": 10.72
+ },
+ {
+  "texto": "locos",
+  "inicio": 10.72,
+  "fin": 11.08
+ },
+ {
+  "texto": "que",
+  "inicio": 11.08,
+  "fin": 11.28
+ },
+ {
+  "texto": "le",
+  "inicio": 11.28,
+  "fin": 11.4
+ },
+ {
+  "texto": "destrozan",
+  "inicio": 11.4,
+  "fin": 11.84
+ },
+ {
+  "texto": "el",
+  "inicio": 11.84,
+  "fin": 12.0
+ },
+ {
+  "texto": "coche",
+  "inicio": 12.0,
+  "fin": 12.22
+ },
+ {
+  "texto": "a",
+  "inicio": 12.22,
+  "fin": 12.38
+ },
+ {
+  "texto": "pedazos.",
+  "inicio": 12.38,
+  "fin": 12.82
+ },
+ {
+  "texto": "En",
+  "inicio": 13.28,
+  "fin": 13.44
+ },
+ {
+  "texto": "San",
+  "inicio": 13.44,
+  "fin": 13.56
+ },
+ {
+  "texto": "Andreas,",
+  "inicio": 13.56,
+  "fin": 13.94
+ },
+ {
+  "texto": "nos",
+  "inicio": 14.28,
+  "fin": 14.38
+ },
+ {
+  "texto": "persigue",
+  "inicio": 14.38,
+  "fin": 14.78
+ },
+ {
+  "texto": "hasta",
+  "inicio": 14.78,
+  "fin": 15.02
+ },
+ {
+  "texto": "un",
+  "inicio": 15.02,
+  "fin": 15.24
+ },
+ {
+  "texto": "putísimo",
+  "inicio": 15.24,
+  "fin": 15.62
+ },
+ {
+  "texto": "tanque.",
+  "inicio": 15.62,
+  "fin": 16.06
+ },
+ {
+  "texto": "Un",
+  "inicio": 16.48,
+  "fin": 16.64
+ },
+ {
+  "texto": "tanque",
+  "inicio": 16.64,
+  "fin": 16.94
+ },
+ {
+  "texto": "por",
+  "inicio": 16.94,
+  "fin": 17.08
+ },
+ {
+  "texto": "un",
+  "inicio": 17.08,
+  "fin": 17.22
+ },
+ {
+  "texto": "coche,",
+  "inicio": 17.22,
+  "fin": 17.52
+ },
+ {
+  "texto": "pobre",
+  "inicio": 17.72,
+  "fin": 17.9
+ },
+ {
+  "texto": "CJ.",
+  "inicio": 17.9,
+  "fin": 18.2
+ },
+ {
+  "texto": "Luego,",
+  "inicio": 18.66,
+  "fin": 19.02
+ },
+ {
+  "texto": "en",
+  "inicio": 19.32,
+  "fin": 19.4
+ },
+ {
+  "texto": "GTA",
+  "inicio": 19.4,
+  "fin": 19.7
+ },
+ {
+  "texto": "4,",
+  "inicio": 19.7,
+  "fin": 20.04
+ },
+ {
+  "texto": "la",
+  "inicio": 20.3,
+  "fin": 20.4
+ },
+ {
+  "texto": "polis",
+  "inicio": 20.4,
+  "fin": 20.64
+ },
+ {
+  "texto": "se",
+  "inicio": 20.64,
+  "fin": 20.74
+ },
+ {
+  "texto": "le",
+  "inicio": 20.74,
+  "fin": 20.8
+ },
+ {
+  "texto": "pega",
+  "inicio": 20.8,
+  "fin": 21.0
+ },
+ {
+  "texto": "al",
+  "inicio": 21.0,
+  "fin": 21.22
+ },
+ {
+  "texto": "culo",
+  "inicio": 21.22,
+  "fin": 21.38
+ },
+ {
+  "texto": "a",
+  "inicio": 21.38,
+  "fin": 21.52
+ },
+ {
+  "texto": "Niko.",
+  "inicio": 21.52,
+  "fin": 21.68
+ },
+ {
+  "texto": "¡Joder,",
+  "inicio": 22.18,
+  "fin": 22.44
+ },
+ {
+  "texto": "qué",
+  "inicio": 22.66,
+  "fin": 22.74
+ },
+ {
+  "texto": "pesados!",
+  "inicio": 22.74,
+  "fin": 23.1
+ },
+ {
+  "texto": "En",
+  "inicio": 23.68,
+  "fin": 23.84
+ },
+ {
+  "texto": "2013,",
+  "inicio": 23.84,
+  "fin": 24.4
+ },
+ {
+  "texto": "Franklin",
+  "inicio": 24.88,
+  "fin": 25.06
+ },
+ {
+  "texto": "conduce",
+  "inicio": 25.06,
+  "fin": 25.62
+ },
+ {
+  "texto": "con",
+  "inicio": 25.62,
+  "fin": 25.78
+ },
+ {
+  "texto": "el",
+  "inicio": 25.78,
+  "fin": 25.92
+ },
+ {
+  "texto": "cristal",
+  "inicio": 25.92,
+  "fin": 26.26
+ },
+ {
+  "texto": "roto",
+  "inicio": 26.26,
+  "fin": 26.6
+ },
+ {
+  "texto": "y",
+  "inicio": 26.6,
+  "fin": 26.76
+ },
+ {
+  "texto": "tan",
+  "inicio": 26.76,
+  "fin": 26.92
+ },
+ {
+  "texto": "tranquilo",
+  "inicio": 26.92,
+  "fin": 27.38
+ },
+ {
+  "texto": "con",
+  "inicio": 27.38,
+  "fin": 27.56
+ },
+ {
+  "texto": "80",
+  "inicio": 27.56,
+  "fin": 27.76
+ },
+ {
+  "texto": "coches",
+  "inicio": 27.76,
+  "fin": 28.16
+ },
+ {
+  "texto": "de",
+  "inicio": 28.16,
+  "fin": 28.3
+ },
+ {
+  "texto": "policía",
+  "inicio": 28.3,
+  "fin": 28.74
+ },
+ {
+  "texto": "detrás.",
+  "inicio": 28.74,
+  "fin": 29.06
+ },
+ {
+  "texto": "Y",
+  "inicio": 29.6,
+  "fin": 29.74
+ },
+ {
+  "texto": "en",
+  "inicio": 29.74,
+  "fin": 29.86
+ },
+ {
+  "texto": "GTA",
+  "inicio": 29.86,
+  "fin": 30.08
+ },
+ {
+  "texto": "6,",
+  "inicio": 30.08,
+  "fin": 30.5
+ },
+ {
+  "texto": "Jason",
+  "inicio": 30.72,
+  "fin": 30.9
+ },
+ {
+  "texto": "se",
+  "inicio": 30.9,
+  "fin": 31.18
+ },
+ {
+  "texto": "asoma",
+  "inicio": 31.18,
+  "fin": 31.42
+ },
+ {
+  "texto": "y",
+  "inicio": 31.42,
+  "fin": 31.52
+ },
+ {
+  "texto": "se",
+  "inicio": 31.52,
+  "fin": 31.62
+ },
+ {
+  "texto": "pega",
+  "inicio": 31.62,
+  "fin": 31.8
+ },
+ {
+  "texto": "a",
+  "inicio": 31.8,
+  "fin": 32.06
+ },
+ {
+  "texto": "tiros.",
+  "inicio": 32.06,
+  "fin": 32.38
+ },
+ {
+  "texto": "Eso",
+  "inicio": 32.8,
+  "fin": 32.96
+ },
+ {
+  "texto": "no",
+  "inicio": 32.96,
+  "fin": 33.12
+ },
+ {
+  "texto": "es",
+  "inicio": 33.12,
+  "fin": 33.24
+ },
+ {
+  "texto": "una",
+  "inicio": 33.24,
+  "fin": 33.4
+ },
+ {
+  "texto": "persecución,",
+  "inicio": 33.4,
+  "fin": 34.08
+ },
+ {
+  "texto": "menudo",
+  "inicio": 34.26,
+  "fin": 34.58
+ },
+ {
+  "texto": "terrorista.",
+  "inicio": 34.58,
+  "fin": 35.08
+ }
+]

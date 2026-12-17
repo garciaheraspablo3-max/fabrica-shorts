@@ -1,41 +1,51 @@
 ARCHIVO: 010-conducir
 TEMA: Conducir por la ciudad en cada GTA
 FORMATO: 9:16
-DURACION: 34s
+DURACION: 36s
+# Ajustado a la voz grabada voces/gta-comparaciones/010-conducir.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones-2.webm inicio=125.9 fin=127.4
+[000.00-000.87] GANCHO 1
+VOZ: ¿Cómo ha cambiado conducir
+CLIP: GTA-comparaciones-2.webm inicio=125.90 fin=126.77
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones-2.webm inicio=119.0 fin=120.5
+[000.87-001.74] GANCHO 2
+VOZ: por la ciudad en
+CLIP: GTA-comparaciones-2.webm inicio=119.00 fin=119.87
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones-2.webm inicio=112.4 fin=113.9
+[001.74-002.60] GANCHO 3
+VOZ: cada GTA?
+CLIP: GTA-comparaciones-2.webm inicio=112.40 fin=113.26
 
-[004.5-007.7] GTA III
+[002.60-008.30] GTA III
+VOZ: En GTA 3, la carretera está vacía y la ciudad parece hecha de cajas de zapatos, menuda mierda.
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=95.7 fin=98.9
-SONIDO: awkward.mp3 en=1.4
+CLIP: GTA-comparaciones-2.webm inicio=95.70 fin=99.41 velocidad=0.65
+SONIDO: awkward.mp3 en=5.4
 
-[007.7-012.9] VICE CITY
+[008.30-013.20] VICE CITY
+VOZ: En Vice City, cielo turquesa y coche amarillo. Aquí nadie conduce para ir a trabajar.
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=99.6 fin=104.8
+CLIP: GTA-comparaciones-2.webm inicio=99.60 fin=104.79 velocidad=1.06
 
-[012.9-018.1] SAN ANDREAS
+[013.20-018.50] SAN ANDREAS
+VOZ: En San Andreas, ya hay tráfico y semáforos, para ser un juego del 2004 está muy bien.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=105.5 fin=110.7
-SONIDO: respect-gta.mp3 en=2.3
+CLIP: GTA-comparaciones-2.webm inicio=105.50 fin=110.69 velocidad=0.98
+SONIDO: respect-gta.mp3 en=5.1
 
-[018.1-024.1] GTA IV
+[018.50-025.00] GTA IV
+VOZ: En GTA 4, el coche pesa como una vaca y la ciudad es una puta depresión con calles. ¡Joder, qué tristeza!
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=111.4 fin=117.4
-SONIDO: thud.mp3 en=2.7
+CLIP: GTA-comparaciones-2.webm inicio=111.40 fin=117.38 velocidad=0.92
+SONIDO: thud.mp3 en=4.7
 
-[024.1-028.9] GTA V
+[025.00-029.60] GTA V
+VOZ: En GTA 5, más luz, más color y todo fluye. Está muy bien la verdad.
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=118.0 fin=124.3 velocidad=1.3
+CLIP: GTA-comparaciones-2.webm inicio=118.00 fin=124.30 velocidad=1.37
 
-[028.9-033.9] GTA VI
+[029.60-036.20] GTA VI
+VOZ: Y en GTA 6, no sé por qué no hay casi brillo, pero está mucho mejor, aunque me quedo con el GTA San Andreas.
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=124.9 fin=129.9
-SONIDO: anime-wowwwwww.mp3 en=2.2
+CLIP: GTA-comparaciones-2.webm inicio=124.90 fin=129.92 velocidad=0.76
+SONIDO: anime-wowwwwww.mp3 en=5.6

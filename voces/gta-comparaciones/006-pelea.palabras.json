@@ -1,0 +1,632 @@
+[
+ {
+  "texto": "¿Cómo",
+  "inicio": 0.0,
+  "fin": 0.16
+ },
+ {
+  "texto": "ha",
+  "inicio": 0.16,
+  "fin": 0.3
+ },
+ {
+  "texto": "cambiado",
+  "inicio": 0.3,
+  "fin": 0.68
+ },
+ {
+  "texto": "pelearse",
+  "inicio": 0.68,
+  "fin": 1.16
+ },
+ {
+  "texto": "a",
+  "inicio": 1.16,
+  "fin": 1.26
+ },
+ {
+  "texto": "puñetazos",
+  "inicio": 1.26,
+  "fin": 1.8
+ },
+ {
+  "texto": "en",
+  "inicio": 1.8,
+  "fin": 1.94
+ },
+ {
+  "texto": "cada",
+  "inicio": 1.94,
+  "fin": 2.1
+ },
+ {
+  "texto": "GTA?",
+  "inicio": 2.1,
+  "fin": 2.32
+ },
+ {
+  "texto": "En",
+  "inicio": 2.9,
+  "fin": 3.08
+ },
+ {
+  "texto": "GTA",
+  "inicio": 3.08,
+  "fin": 3.32
+ },
+ {
+  "texto": "3,",
+  "inicio": 3.32,
+  "fin": 3.72
+ },
+ {
+  "texto": "Claude",
+  "inicio": 4.04,
+  "fin": 4.26
+ },
+ {
+  "texto": "suelta",
+  "inicio": 4.26,
+  "fin": 4.6
+ },
+ {
+  "texto": "una",
+  "inicio": 4.6,
+  "fin": 4.76
+ },
+ {
+  "texto": "patada",
+  "inicio": 4.76,
+  "fin": 5.08
+ },
+ {
+  "texto": "de",
+  "inicio": 5.08,
+  "fin": 5.26
+ },
+ {
+  "texto": "karateca",
+  "inicio": 5.26,
+  "fin": 5.7
+ },
+ {
+  "texto": "y",
+  "inicio": 5.7,
+  "fin": 5.88
+ },
+ {
+  "texto": "el",
+  "inicio": 5.88,
+  "fin": 6.0
+ },
+ {
+  "texto": "otro",
+  "inicio": 6.0,
+  "fin": 6.14
+ },
+ {
+  "texto": "sale",
+  "inicio": 6.14,
+  "fin": 6.34
+ },
+ {
+  "texto": "volando",
+  "inicio": 6.34,
+  "fin": 6.76
+ },
+ {
+  "texto": "como",
+  "inicio": 6.76,
+  "fin": 7.0
+ },
+ {
+  "texto": "si",
+  "inicio": 7.0,
+  "fin": 7.18
+ },
+ {
+  "texto": "fuera",
+  "inicio": 7.18,
+  "fin": 7.4
+ },
+ {
+  "texto": "de",
+  "inicio": 7.4,
+  "fin": 7.58
+ },
+ {
+  "texto": "cartón.",
+  "inicio": 7.58,
+  "fin": 7.94
+ },
+ {
+  "texto": "En",
+  "inicio": 8.32,
+  "fin": 8.56
+ },
+ {
+  "texto": "Vice",
+  "inicio": 8.56,
+  "fin": 8.78
+ },
+ {
+  "texto": "City,",
+  "inicio": 8.78,
+  "fin": 9.04
+ },
+ {
+  "texto": "Tommy",
+  "inicio": 9.3,
+  "fin": 9.44
+ },
+ {
+  "texto": "le",
+  "inicio": 9.44,
+  "fin": 9.58
+ },
+ {
+  "texto": "da",
+  "inicio": 9.58,
+  "fin": 9.7
+ },
+ {
+  "texto": "una",
+  "inicio": 9.7,
+  "fin": 9.86
+ },
+ {
+  "texto": "paliza",
+  "inicio": 9.86,
+  "fin": 10.18
+ },
+ {
+  "texto": "al",
+  "inicio": 10.18,
+  "fin": 10.32
+ },
+ {
+  "texto": "de",
+  "inicio": 10.32,
+  "fin": 10.4
+ },
+ {
+  "texto": "la",
+  "inicio": 10.4,
+  "fin": 10.54
+ },
+ {
+  "texto": "camiseta",
+  "inicio": 10.54,
+  "fin": 10.94
+ },
+ {
+  "texto": "blanca",
+  "inicio": 10.94,
+  "fin": 11.28
+ },
+ {
+  "texto": "y",
+  "inicio": 11.28,
+  "fin": 11.5
+ },
+ {
+  "texto": "la",
+  "inicio": 11.5,
+  "fin": 11.62
+ },
+ {
+  "texto": "sangre",
+  "inicio": 11.62,
+  "fin": 11.88
+ },
+ {
+  "texto": "es",
+  "inicio": 11.88,
+  "fin": 12.1
+ },
+ {
+  "texto": "un",
+  "inicio": 12.1,
+  "fin": 12.2
+ },
+ {
+  "texto": "charquito",
+  "inicio": 12.2,
+  "fin": 12.58
+ },
+ {
+  "texto": "rojo",
+  "inicio": 12.58,
+  "fin": 12.94
+ },
+ {
+  "texto": "plano.",
+  "inicio": 12.94,
+  "fin": 13.18
+ },
+ {
+  "texto": "Parece",
+  "inicio": 13.62,
+  "fin": 14.0
+ },
+ {
+  "texto": "pintura",
+  "inicio": 14.0,
+  "fin": 14.44
+ },
+ {
+  "texto": "de",
+  "inicio": 14.44,
+  "fin": 14.58
+ },
+ {
+  "texto": "colegio.",
+  "inicio": 14.58,
+  "fin": 15.04
+ },
+ {
+  "texto": "En",
+  "inicio": 15.44,
+  "fin": 15.6
+ },
+ {
+  "texto": "San",
+  "inicio": 15.6,
+  "fin": 15.74
+ },
+ {
+  "texto": "Andreas,",
+  "inicio": 15.74,
+  "fin": 16.1
+ },
+ {
+  "texto": "CJ",
+  "inicio": 16.48,
+  "fin": 16.64
+ },
+ {
+  "texto": "y",
+  "inicio": 16.64,
+  "fin": 16.96
+ },
+ {
+  "texto": "el",
+  "inicio": 16.96,
+  "fin": 17.02
+ },
+ {
+  "texto": "NPC",
+  "inicio": 17.02,
+  "fin": 17.34
+ },
+ {
+  "texto": "se",
+  "inicio": 17.34,
+  "fin": 17.64
+ },
+ {
+  "texto": "pegan",
+  "inicio": 17.64,
+  "fin": 17.92
+ },
+ {
+  "texto": "en",
+  "inicio": 17.92,
+  "fin": 18.08
+ },
+ {
+  "texto": "la",
+  "inicio": 18.08,
+  "fin": 18.2
+ },
+ {
+  "texto": "cara",
+  "inicio": 18.2,
+  "fin": 18.38
+ },
+ {
+  "texto": "y",
+  "inicio": 18.38,
+  "fin": 18.54
+ },
+ {
+  "texto": "ya",
+  "inicio": 18.54,
+  "fin": 18.64
+ },
+ {
+  "texto": "está.",
+  "inicio": 18.64,
+  "fin": 18.84
+ },
+ {
+  "texto": "Menuda",
+  "inicio": 19.34,
+  "fin": 19.66
+ },
+ {
+  "texto": "mierda",
+  "inicio": 19.66,
+  "fin": 20.02
+ },
+ {
+  "texto": "de",
+  "inicio": 20.02,
+  "fin": 20.16
+ },
+ {
+  "texto": "animaciones",
+  "inicio": 20.16,
+  "fin": 20.64
+ },
+ {
+  "texto": "XD.",
+  "inicio": 20.64,
+  "fin": 21.18
+ },
+ {
+  "texto": "En",
+  "inicio": 21.62,
+  "fin": 21.76
+ },
+ {
+  "texto": "GTA",
+  "inicio": 21.76,
+  "fin": 22.08
+ },
+ {
+  "texto": "4,",
+  "inicio": 22.08,
+  "fin": 22.42
+ },
+ {
+  "texto": "Niko",
+  "inicio": 22.72,
+  "fin": 22.82
+ },
+ {
+  "texto": "y",
+  "inicio": 22.82,
+  "fin": 22.96
+ },
+ {
+  "texto": "el",
+  "inicio": 22.96,
+  "fin": 23.06
+ },
+ {
+  "texto": "rival",
+  "inicio": 23.06,
+  "fin": 23.26
+ },
+ {
+  "texto": "se",
+  "inicio": 23.26,
+  "fin": 23.52
+ },
+ {
+  "texto": "abrazan",
+  "inicio": 23.52,
+  "fin": 23.86
+ },
+ {
+  "texto": "como",
+  "inicio": 23.86,
+  "fin": 24.08
+ },
+ {
+  "texto": "en",
+  "inicio": 24.08,
+  "fin": 24.26
+ },
+ {
+  "texto": "un",
+  "inicio": 24.26,
+  "fin": 24.36
+ },
+ {
+  "texto": "baile",
+  "inicio": 24.36,
+  "fin": 24.64
+ },
+ {
+  "texto": "de",
+  "inicio": 24.64,
+  "fin": 24.8
+ },
+ {
+  "texto": "boda.",
+  "inicio": 24.8,
+  "fin": 25.0
+ },
+ {
+  "texto": "Pégale",
+  "inicio": 25.44,
+  "fin": 25.78
+ },
+ {
+  "texto": "ya",
+  "inicio": 25.78,
+  "fin": 25.96
+ },
+ {
+  "texto": "coño.",
+  "inicio": 25.96,
+  "fin": 26.16
+ },
+ {
+  "texto": "En",
+  "inicio": 26.6,
+  "fin": 26.78
+ },
+ {
+  "texto": "GTA",
+  "inicio": 26.78,
+  "fin": 27.04
+ },
+ {
+  "texto": "5,",
+  "inicio": 27.04,
+  "fin": 27.42
+ },
+ {
+  "texto": "Franklin",
+  "inicio": 27.66,
+  "fin": 27.92
+ },
+ {
+  "texto": "esquiva,",
+  "inicio": 27.92,
+  "fin": 28.5
+ },
+ {
+  "texto": "pega",
+  "inicio": 28.66,
+  "fin": 28.8
+ },
+ {
+  "texto": "y",
+  "inicio": 28.8,
+  "fin": 28.96
+ },
+ {
+  "texto": "tumba",
+  "inicio": 28.96,
+  "fin": 29.24
+ },
+ {
+  "texto": "con",
+  "inicio": 29.24,
+  "fin": 29.34
+ },
+ {
+  "texto": "elegancia",
+  "inicio": 29.34,
+  "fin": 29.8
+ },
+ {
+  "texto": "de",
+  "inicio": 29.8,
+  "fin": 29.92
+ },
+ {
+  "texto": "boxeador.",
+  "inicio": 29.92,
+  "fin": 30.52
+ },
+ {
+  "texto": "Ahora",
+  "inicio": 30.86,
+  "fin": 31.16
+ },
+ {
+  "texto": "sí",
+  "inicio": 31.16,
+  "fin": 31.38
+ },
+ {
+  "texto": "es",
+  "inicio": 31.38,
+  "fin": 31.5
+ },
+ {
+  "texto": "una",
+  "inicio": 31.5,
+  "fin": 31.66
+ },
+ {
+  "texto": "pelea.",
+  "inicio": 31.66,
+  "fin": 32.1
+ },
+ {
+  "texto": "Y",
+  "inicio": 32.38,
+  "fin": 32.58
+ },
+ {
+  "texto": "en",
+  "inicio": 32.58,
+  "fin": 32.66
+ },
+ {
+  "texto": "GTA",
+  "inicio": 32.66,
+  "fin": 32.92
+ },
+ {
+  "texto": "6,",
+  "inicio": 32.92,
+  "fin": 33.28
+ },
+ {
+  "texto": "Jason",
+  "inicio": 33.54,
+  "fin": 33.72
+ },
+ {
+  "texto": "y",
+  "inicio": 33.72,
+  "fin": 33.94
+ },
+ {
+  "texto": "un",
+  "inicio": 33.94,
+  "fin": 34.08
+ },
+ {
+  "texto": "NPC",
+  "inicio": 34.08,
+  "fin": 34.38
+ },
+ {
+  "texto": "se",
+  "inicio": 34.38,
+  "fin": 34.7
+ },
+ {
+  "texto": "mueven",
+  "inicio": 34.7,
+  "fin": 34.98
+ },
+ {
+  "texto": "tan",
+  "inicio": 34.98,
+  "fin": 35.16
+ },
+ {
+  "texto": "sincronizados",
+  "inicio": 35.16,
+  "fin": 35.88
+ },
+ {
+  "texto": "que",
+  "inicio": 35.88,
+  "fin": 36.04
+ },
+ {
+  "texto": "parece",
+  "inicio": 36.04,
+  "fin": 36.3
+ },
+ {
+  "texto": "una",
+  "inicio": 36.3,
+  "fin": 36.56
+ },
+ {
+  "texto": "clase",
+  "inicio": 36.56,
+  "fin": 36.82
+ },
+ {
+  "texto": "de",
+  "inicio": 36.82,
+  "fin": 36.98
+ },
+ {
+  "texto": "zumba.",
+  "inicio": 36.98,
+  "fin": 37.22
+ }
+]

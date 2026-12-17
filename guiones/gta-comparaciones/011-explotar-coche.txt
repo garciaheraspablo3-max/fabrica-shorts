@@ -1,43 +1,53 @@
 ARCHIVO: 011-explotar-coche
 TEMA: Explotar un coche en cada GTA
 FORMATO: 9:16
-DURACION: 35s
+DURACION: 39s
+# Ajustado a la voz grabada voces/gta-comparaciones/011-explotar-coche.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones-2.webm inicio=170.3 fin=171.8
+[000.00-001.00] GANCHO 1
+VOZ: ¿Cómo ha cambiado hacer explotar
+CLIP: GTA-comparaciones-2.webm inicio=170.30 fin=171.30
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones-2.webm inicio=165.4 fin=166.9
+[001.00-002.00] GANCHO 2
+VOZ: un coche a tiros
+CLIP: GTA-comparaciones-2.webm inicio=165.40 fin=166.40
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones-2.webm inicio=155.4 fin=156.9
+[002.00-003.00] GANCHO 3
+VOZ: en cada GTA?
+CLIP: GTA-comparaciones-2.webm inicio=155.40 fin=156.40
 
-[004.5-008.8] GTA III
+[003.00-009.80] GTA III
+VOZ: En GTA 3, Claude dispara durante un segundo y el coche sale volando y Claude también. Aquí explota todo, joder.
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=137.9 fin=142.2
-SONIDO: explosion-minecraft.mp3 en=1.8
+CLIP: GTA-comparaciones-2.webm inicio=137.90 fin=142.39 velocidad=0.66
+SONIDO: explosion-minecraft.mp3 en=2.7
 
-[008.8-014.2] VICE CITY
+[009.80-016.20] VICE CITY
+VOZ: En Vice City, Tommy tiene que gastar muchas más balas. El coche echa humo, se pone bastante raro y al final arde.
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=142.6 fin=148.0
-SONIDO: explosion-2.mp3 en=3.9
+CLIP: GTA-comparaciones-2.webm inicio=142.60 fin=148.04 velocidad=0.85
+SONIDO: explosion-2.mp3 en=4.6
 
-[014.2-019.4] SAN ANDREAS
+[016.20-021.80] SAN ANDREAS
+VOZ: En San Andreas, CJ lo llena de chispas hasta que prende. Más paciencia que yo cuando voy a pescar.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=148.6 fin=153.8
-SONIDO: respect-gta.mp3 en=2.3
+CLIP: GTA-comparaciones-2.webm inicio=148.60 fin=153.81 velocidad=0.93
+SONIDO: respect-gta.mp3 en=3.1
 
-[019.4-026.3] GTA IV
+[021.80-028.50] GTA IV
+VOZ: En GTA 4, Niko dispara y dispara, y el coche ahí, ardiendo despacito como una barbacoa. Explota ya hostia.
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=154.4 fin=163.4 velocidad=1.3
-SONIDO: explosion.mp3 en=4.3
+CLIP: GTA-comparaciones-2.webm inicio=154.40 fin=163.38 velocidad=1.34
+SONIDO: explosion.mp3 en=4.2
 
-[026.3-030.5] GTA V
+[028.50-033.20] GTA V
+VOZ: En GTA 5, Franklin lo revienta de golpe. Explosión limpia y bonita.
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=164.4 fin=168.6
+CLIP: GTA-comparaciones-2.webm inicio=164.40 fin=168.58 velocidad=0.89
 
-[030.5-034.9] GTA VI
+[033.20-039.30] GTA VI
+VOZ: Y en GTA 6, chispas y fuego por todos lados. Eso es lo que yo llamo explotar con arte.
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=169.3 fin=173.7
-SONIDO: explosion.mp3 en=1.9
-SONIDO: anime-wowwwwww.mp3 en=2.8
+CLIP: GTA-comparaciones-2.webm inicio=169.30 fin=173.69 velocidad=0.72
+SONIDO: explosion.mp3 en=2.6
+SONIDO: anime-wowwwwww.mp3 en=3.9

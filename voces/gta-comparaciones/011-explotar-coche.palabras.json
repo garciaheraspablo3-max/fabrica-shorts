@@ -1,0 +1,617 @@
+[
+ {
+  "texto": "¿Cómo",
+  "inicio": 0.0,
+  "fin": 0.14
+ },
+ {
+  "texto": "ha",
+  "inicio": 0.14,
+  "fin": 0.3
+ },
+ {
+  "texto": "cambiado",
+  "inicio": 0.3,
+  "fin": 0.66
+ },
+ {
+  "texto": "hacer",
+  "inicio": 0.66,
+  "fin": 0.88
+ },
+ {
+  "texto": "explotar",
+  "inicio": 0.88,
+  "fin": 1.42
+ },
+ {
+  "texto": "un",
+  "inicio": 1.42,
+  "fin": 1.56
+ },
+ {
+  "texto": "coche",
+  "inicio": 1.56,
+  "fin": 1.78
+ },
+ {
+  "texto": "a",
+  "inicio": 1.78,
+  "fin": 1.94
+ },
+ {
+  "texto": "tiros",
+  "inicio": 1.94,
+  "fin": 2.14
+ },
+ {
+  "texto": "en",
+  "inicio": 2.14,
+  "fin": 2.26
+ },
+ {
+  "texto": "cada",
+  "inicio": 2.26,
+  "fin": 2.44
+ },
+ {
+  "texto": "GTA?",
+  "inicio": 2.44,
+  "fin": 2.64
+ },
+ {
+  "texto": "En",
+  "inicio": 3.16,
+  "fin": 3.4
+ },
+ {
+  "texto": "GTA",
+  "inicio": 3.4,
+  "fin": 3.66
+ },
+ {
+  "texto": "3,",
+  "inicio": 3.66,
+  "fin": 4.0
+ },
+ {
+  "texto": "Claude",
+  "inicio": 4.36,
+  "fin": 4.58
+ },
+ {
+  "texto": "dispara",
+  "inicio": 4.58,
+  "fin": 4.94
+ },
+ {
+  "texto": "durante",
+  "inicio": 4.94,
+  "fin": 5.16
+ },
+ {
+  "texto": "un",
+  "inicio": 5.16,
+  "fin": 5.46
+ },
+ {
+  "texto": "segundo",
+  "inicio": 5.46,
+  "fin": 5.82
+ },
+ {
+  "texto": "y",
+  "inicio": 5.82,
+  "fin": 5.96
+ },
+ {
+  "texto": "el",
+  "inicio": 5.96,
+  "fin": 6.06
+ },
+ {
+  "texto": "coche",
+  "inicio": 6.06,
+  "fin": 6.26
+ },
+ {
+  "texto": "sale",
+  "inicio": 6.26,
+  "fin": 6.44
+ },
+ {
+  "texto": "volando",
+  "inicio": 6.44,
+  "fin": 6.82
+ },
+ {
+  "texto": "y",
+  "inicio": 6.82,
+  "fin": 7.02
+ },
+ {
+  "texto": "Claude",
+  "inicio": 7.02,
+  "fin": 7.24
+ },
+ {
+  "texto": "también.",
+  "inicio": 7.24,
+  "fin": 7.56
+ },
+ {
+  "texto": "Aquí",
+  "inicio": 8.08,
+  "fin": 8.34
+ },
+ {
+  "texto": "explota",
+  "inicio": 8.34,
+  "fin": 8.76
+ },
+ {
+  "texto": "todo,",
+  "inicio": 8.76,
+  "fin": 9.02
+ },
+ {
+  "texto": "joder.",
+  "inicio": 9.26,
+  "fin": 9.48
+ },
+ {
+  "texto": "En",
+  "inicio": 9.98,
+  "fin": 10.14
+ },
+ {
+  "texto": "Vice",
+  "inicio": 10.14,
+  "fin": 10.32
+ },
+ {
+  "texto": "City,",
+  "inicio": 10.32,
+  "fin": 10.64
+ },
+ {
+  "texto": "Tommy",
+  "inicio": 10.88,
+  "fin": 11.0
+ },
+ {
+  "texto": "tiene",
+  "inicio": 11.0,
+  "fin": 11.24
+ },
+ {
+  "texto": "que",
+  "inicio": 11.24,
+  "fin": 11.38
+ },
+ {
+  "texto": "gastar",
+  "inicio": 11.38,
+  "fin": 11.72
+ },
+ {
+  "texto": "muchas",
+  "inicio": 11.72,
+  "fin": 11.98
+ },
+ {
+  "texto": "más",
+  "inicio": 11.98,
+  "fin": 12.22
+ },
+ {
+  "texto": "balas.",
+  "inicio": 12.22,
+  "fin": 12.58
+ },
+ {
+  "texto": "El",
+  "inicio": 13.04,
+  "fin": 13.22
+ },
+ {
+  "texto": "coche",
+  "inicio": 13.22,
+  "fin": 13.44
+ },
+ {
+  "texto": "echa",
+  "inicio": 13.44,
+  "fin": 13.68
+ },
+ {
+  "texto": "humo,",
+  "inicio": 13.68,
+  "fin": 13.92
+ },
+ {
+  "texto": "se",
+  "inicio": 14.12,
+  "fin": 14.24
+ },
+ {
+  "texto": "pone",
+  "inicio": 14.24,
+  "fin": 14.44
+ },
+ {
+  "texto": "bastante",
+  "inicio": 14.44,
+  "fin": 14.74
+ },
+ {
+  "texto": "raro",
+  "inicio": 14.74,
+  "fin": 15.16
+ },
+ {
+  "texto": "y",
+  "inicio": 15.16,
+  "fin": 15.3
+ },
+ {
+  "texto": "al",
+  "inicio": 15.3,
+  "fin": 15.42
+ },
+ {
+  "texto": "final",
+  "inicio": 15.42,
+  "fin": 15.58
+ },
+ {
+  "texto": "arde.",
+  "inicio": 15.58,
+  "fin": 15.94
+ },
+ {
+  "texto": "En",
+  "inicio": 16.34,
+  "fin": 16.5
+ },
+ {
+  "texto": "San",
+  "inicio": 16.5,
+  "fin": 16.62
+ },
+ {
+  "texto": "Andreas,",
+  "inicio": 16.62,
+  "fin": 16.98
+ },
+ {
+  "texto": "CJ",
+  "inicio": 17.38,
+  "fin": 17.52
+ },
+ {
+  "texto": "lo",
+  "inicio": 17.52,
+  "fin": 17.86
+ },
+ {
+  "texto": "llena",
+  "inicio": 17.86,
+  "fin": 18.08
+ },
+ {
+  "texto": "de",
+  "inicio": 18.08,
+  "fin": 18.2
+ },
+ {
+  "texto": "chispas",
+  "inicio": 18.2,
+  "fin": 18.56
+ },
+ {
+  "texto": "hasta",
+  "inicio": 18.56,
+  "fin": 18.74
+ },
+ {
+  "texto": "que",
+  "inicio": 18.74,
+  "fin": 18.9
+ },
+ {
+  "texto": "prende.",
+  "inicio": 18.9,
+  "fin": 19.28
+ },
+ {
+  "texto": "Más",
+  "inicio": 19.72,
+  "fin": 19.92
+ },
+ {
+  "texto": "paciencia",
+  "inicio": 19.92,
+  "fin": 20.34
+ },
+ {
+  "texto": "que",
+  "inicio": 20.34,
+  "fin": 20.52
+ },
+ {
+  "texto": "yo",
+  "inicio": 20.52,
+  "fin": 20.64
+ },
+ {
+  "texto": "cuando",
+  "inicio": 20.64,
+  "fin": 20.8
+ },
+ {
+  "texto": "voy",
+  "inicio": 20.8,
+  "fin": 21.1
+ },
+ {
+  "texto": "a",
+  "inicio": 21.1,
+  "fin": 21.2
+ },
+ {
+  "texto": "pescar.",
+  "inicio": 21.2,
+  "fin": 21.5
+ },
+ {
+  "texto": "En",
+  "inicio": 21.94,
+  "fin": 22.14
+ },
+ {
+  "texto": "GTA",
+  "inicio": 22.14,
+  "fin": 22.42
+ },
+ {
+  "texto": "4,",
+  "inicio": 22.42,
+  "fin": 22.78
+ },
+ {
+  "texto": "Niko",
+  "inicio": 23.1,
+  "fin": 23.22
+ },
+ {
+  "texto": "dispara",
+  "inicio": 23.22,
+  "fin": 23.6
+ },
+ {
+  "texto": "y",
+  "inicio": 23.6,
+  "fin": 23.68
+ },
+ {
+  "texto": "dispara,",
+  "inicio": 23.68,
+  "fin": 24.04
+ },
+ {
+  "texto": "y",
+  "inicio": 24.18,
+  "fin": 24.26
+ },
+ {
+  "texto": "el",
+  "inicio": 24.26,
+  "fin": 24.4
+ },
+ {
+  "texto": "coche",
+  "inicio": 24.4,
+  "fin": 24.6
+ },
+ {
+  "texto": "ahí,",
+  "inicio": 24.6,
+  "fin": 24.8
+ },
+ {
+  "texto": "ardiendo",
+  "inicio": 25.0,
+  "fin": 25.32
+ },
+ {
+  "texto": "despacito",
+  "inicio": 25.32,
+  "fin": 25.86
+ },
+ {
+  "texto": "como",
+  "inicio": 25.86,
+  "fin": 26.06
+ },
+ {
+  "texto": "una",
+  "inicio": 26.06,
+  "fin": 26.3
+ },
+ {
+  "texto": "barbacoa.",
+  "inicio": 26.3,
+  "fin": 26.8
+ },
+ {
+  "texto": "Explota",
+  "inicio": 26.8,
+  "fin": 27.68
+ },
+ {
+  "texto": "ya",
+  "inicio": 27.68,
+  "fin": 27.82
+ },
+ {
+  "texto": "hostia.",
+  "inicio": 27.82,
+  "fin": 28.24
+ },
+ {
+  "texto": "En",
+  "inicio": 28.68,
+  "fin": 28.78
+ },
+ {
+  "texto": "GTA",
+  "inicio": 28.78,
+  "fin": 29.04
+ },
+ {
+  "texto": "5,",
+  "inicio": 29.04,
+  "fin": 29.4
+ },
+ {
+  "texto": "Franklin",
+  "inicio": 29.66,
+  "fin": 29.94
+ },
+ {
+  "texto": "lo",
+  "inicio": 29.94,
+  "fin": 30.24
+ },
+ {
+  "texto": "revienta",
+  "inicio": 30.24,
+  "fin": 30.78
+ },
+ {
+  "texto": "de",
+  "inicio": 30.78,
+  "fin": 30.86
+ },
+ {
+  "texto": "golpe.",
+  "inicio": 30.86,
+  "fin": 31.1
+ },
+ {
+  "texto": "Explosión",
+  "inicio": 31.64,
+  "fin": 32.16
+ },
+ {
+  "texto": "limpia",
+  "inicio": 32.16,
+  "fin": 32.54
+ },
+ {
+  "texto": "y",
+  "inicio": 32.54,
+  "fin": 32.6
+ },
+ {
+  "texto": "bonita.",
+  "inicio": 32.6,
+  "fin": 32.98
+ },
+ {
+  "texto": "Y",
+  "inicio": 33.36,
+  "fin": 33.52
+ },
+ {
+  "texto": "en",
+  "inicio": 33.52,
+  "fin": 33.62
+ },
+ {
+  "texto": "GTA",
+  "inicio": 33.62,
+  "fin": 33.86
+ },
+ {
+  "texto": "6,",
+  "inicio": 33.86,
+  "fin": 34.2
+ },
+ {
+  "texto": "chispas",
+  "inicio": 34.5,
+  "fin": 34.82
+ },
+ {
+  "texto": "y",
+  "inicio": 34.82,
+  "fin": 34.9
+ },
+ {
+  "texto": "fuego",
+  "inicio": 34.9,
+  "fin": 35.1
+ },
+ {
+  "texto": "por",
+  "inicio": 35.1,
+  "fin": 35.34
+ },
+ {
+  "texto": "todos",
+  "inicio": 35.34,
+  "fin": 35.56
+ },
+ {
+  "texto": "lados.",
+  "inicio": 35.56,
+  "fin": 35.9
+ },
+ {
+  "texto": "Eso",
+  "inicio": 36.5,
+  "fin": 36.7
+ },
+ {
+  "texto": "es",
+  "inicio": 36.7,
+  "fin": 36.88
+ },
+ {
+  "texto": "lo",
+  "inicio": 36.88,
+  "fin": 37.0
+ },
+ {
+  "texto": "que",
+  "inicio": 37.0,
+  "fin": 37.1
+ },
+ {
+  "texto": "yo",
+  "inicio": 37.1,
+  "fin": 37.22
+ },
+ {
+  "texto": "llamo",
+  "inicio": 37.22,
+  "fin": 37.44
+ },
+ {
+  "texto": "explotar",
+  "inicio": 37.44,
+  "fin": 37.92
+ },
+ {
+  "texto": "con",
+  "inicio": 37.92,
+  "fin": 38.06
+ },
+ {
+  "texto": "arte.",
+  "inicio": 38.06,
+  "fin": 38.28
+ }
+]

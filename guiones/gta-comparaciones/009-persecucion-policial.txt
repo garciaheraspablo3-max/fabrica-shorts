@@ -1,42 +1,52 @@
 ARCHIVO: 009-persecucion-policial
 TEMA: Una persecución policial en cada GTA
 FORMATO: 9:16
-DURACION: 37s
+DURACION: 36s
+# Ajustado a la voz grabada voces/gta-comparaciones/009-persecucion-policial.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones.webm inicio=249.4 fin=250.9
+[000.00-000.80] GANCHO 1
+VOZ: ¿Cómo ha cambiado huir
+CLIP: GTA-comparaciones.webm inicio=249.40 fin=250.20
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=240.2 fin=241.7
+[000.80-001.60] GANCHO 2
+VOZ: de la policía en
+CLIP: GTA-comparaciones.webm inicio=240.20 fin=241.00
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones.webm inicio=232.4 fin=233.9
+[001.60-002.40] GANCHO 3
+VOZ: cada GTA?
+CLIP: GTA-comparaciones.webm inicio=232.40 fin=233.20
 
-[004.5-010.5] GTA III
+[002.40-008.50] GTA III
+VOZ: En GTA 3, Claude huye con el capó abierto y un solo policía detrás. Más que huir, está paseando.
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=211.3 fin=217.3
-SONIDO: roblox-dead-ohhh.mp3 en=2.7
+CLIP: GTA-comparaciones.webm inicio=211.30 fin=217.28 velocidad=0.98
+SONIDO: roblox-dead-ohhh.mp3 en=3.9
 
-[010.5-014.7] VICE CITY
+[008.50-013.10] VICE CITY
+VOZ: En Vice City, Tommy ya lleva a dos polis locos que le destrozan el coche a pedazos.
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=218.2 fin=222.4
+CLIP: GTA-comparaciones.webm inicio=218.20 fin=222.39 velocidad=0.91
 
-[014.7-020.4] SAN ANDREAS
+[013.10-018.50] SAN ANDREAS
+VOZ: En San Andreas, nos persigue hasta un putísimo tanque. Un tanque por un coche, pobre CJ.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=223.0 fin=230.4 velocidad=1.3
-SONIDO: minecraft-xp.mp3 en=2.6
+CLIP: GTA-comparaciones.webm inicio=223.00 fin=230.40 velocidad=1.37
+SONIDO: minecraft-xp.mp3 en=3
 
-[020.4-025.6] GTA IV
+[018.50-023.50] GTA IV
+VOZ: Luego, en GTA 4, la polis se le pega al culo a Niko. ¡Joder, qué pesados!
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=231.4 fin=238.2 velocidad=1.3
-SONIDO: vine-boom.mp3 en=2.3
+CLIP: GTA-comparaciones.webm inicio=231.40 fin=238.20 velocidad=1.36
+SONIDO: vine-boom.mp3 en=3.2
 
-[025.6-032.0] GTA V
+[023.50-029.50] GTA V
+VOZ: En 2013, Franklin conduce con el cristal roto y tan tranquilo con 80 coches de policía detrás.
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=239.2 fin=247.5 velocidad=1.3
+CLIP: GTA-comparaciones.webm inicio=239.20 fin=247.48 velocidad=1.38
 
-[032.0-037.0] GTA VI
+[029.50-036.10] GTA VI
+VOZ: Y en GTA 6, Jason se asoma y se pega a tiros. Eso no es una persecución, menudo terrorista.
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=248.4 fin=254.9 velocidad=1.3
-SONIDO: gunshoot-meme.mp3 en=1.5
-SONIDO: oh-my-gooood.mp3 en=2.7
+CLIP: GTA-comparaciones.webm inicio=248.40 fin=254.87 velocidad=0.98
+SONIDO: gunshoot-meme.mp3 en=2.0
+SONIDO: oh-my-gooood.mp3 en=3.6
