@@ -5059,3 +5059,11 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 ## 008-girasol y 009-duelo-explosivos (2026-12-17)
 - Guiones por el chat, con copia literal en guiones/pvz/. Voces del usuario: 008 dura 22.3 s (se acelera x1.04 para 22 s) y 009 dura 24.2 s (x1.035 para 24 s).
 - 009 es otra temática con otra edición, pedido por el usuario: un duelo entre tres plantas (petacereza, jalapeño, mazorcañón).
+- 008: la búsqueda automática del girasol no da tramos (run 50107161158). El girasol sale en casi todos los vídeos de día, piscina y tejado con una puntuación plana de ~0.62, por debajo del umbral 0.65, porque son plantas pequeñas y repetidas. Los tramos se eligen a ojo con hojas de fotogramas de 1 por segundo.
+- 009, edición nueva (`pipeline/duelo.py`, se activa con `duelo:` en estilos.yaml):
+  - En la intro no sale una planta sola. Salen las 3 opciones numeradas una a una (tarjeta con la planta, el número en un círculo de color y el nombre).
+  - En cada OPCION entra desde la izquierda una cinta de abajo con el número enorme, el nombre y la planta.
+  - En el CIERRE vuelven las 3 tarjetas, cada una cuando la voz dice «uno», «dos», «tres».
+  - Hay un solo meme extra, porque abajo ya van las opciones.
+  - Si falta el recorte de una opción, su tarjeta sale con el número y el nombre, y el informe lo avisa.
+- 009: sigue faltando `petacereza.png` en Drive. Nuevo `pipeline/explosiones.py`: busca explosiones por el fuego brillante del área de juego, sin necesitar el recorte. Se lanza desde la prueba de Drive con `detalle=explosiones:<vídeos>`. Sirve para encontrar clips de la petacereza.
