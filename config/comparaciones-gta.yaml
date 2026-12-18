@@ -402,3 +402,29 @@ comparaciones:
       gta-4: [669.0, 2.9]
       gta-5: [672.0, 2.7]
       gta-6: [674.8, 2.0]
+
+  - id: 028-ciudad
+    titulo: Mirar la ciudad
+    hook: ["¿Cómo cambia", "la ciudad", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [457.3, 1.8]
+      vice-city: [459.2, 1.75]
+      san-andreas: [461.1, 2.0]
+      gta-4: [463.4, 1.7]
+      gta-5: [465.2, 1.45]
+      gta-6: [466.8, 1.65]
+
+  - id: 029-punteria
+    titulo: Practicar puntería
+    hook: ["¿Cómo cambia", "disparar en el aeropuerto", "en cada GTA?"]
+    video: GTA-comparaciones.webm
+    ventanas:
+      gta-3: [577.9, 2.9]
+      vice-city: [581.0, 2.2]
+      san-andreas: [583.5, 2.3]
+      gta-4: [586.0, 2.6]
+      gta-5: [588.8, 2.0]
+      gta-6: [591.0, 2.9]
+    sonidos:
+      gta-6: [gunshoot-meme.mp3 en=1.0]

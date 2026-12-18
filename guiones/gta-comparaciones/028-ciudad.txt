@@ -1,0 +1,41 @@
+ARCHIVO: 028-ciudad
+TEMA: Mirar la ciudad en cada GTA
+FORMATO: 9:16
+DURACION: 15s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA-comparaciones.webm inicio=466.9 fin=468.4
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA-comparaciones.webm inicio=465.2 fin=466.7
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA-comparaciones.webm inicio=463.6 fin=465.1
+
+[004.5-006.3] GTA III
+JUEGO: gta-3
+CLIP: GTA-comparaciones.webm inicio=457.3 fin=459.1
+SONIDO: cartoon-boing.mp3 en=0.8
+
+[006.3-008.1] VICE CITY
+JUEGO: vice-city
+CLIP: GTA-comparaciones.webm inicio=459.2 fin=460.9
+
+[008.1-010.1] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: GTA-comparaciones.webm inicio=461.1 fin=463.1
+SONIDO: respect-gta.mp3 en=0.9
+
+[010.1-011.8] GTA IV
+JUEGO: gta-4
+CLIP: GTA-comparaciones.webm inicio=463.4 fin=465.1
+SONIDO: vine-boom.mp3 en=0.8
+
+[011.8-013.2] GTA V
+JUEGO: gta-5
+CLIP: GTA-comparaciones.webm inicio=465.2 fin=466.6
+
+[013.2-014.8] GTA VI
+JUEGO: gta-6
+CLIP: GTA-comparaciones.webm inicio=466.8 fin=468.4
+SONIDO: oh-my-gooood.mp3 en=0.7

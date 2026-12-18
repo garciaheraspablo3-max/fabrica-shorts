@@ -36,7 +36,7 @@ SONIDO: respect-gta.mp3 en=2.8
 [022.30-030.60] GTA IV
 VOZ: En GTA 4, Niko mira el agua y se pregunta. ¿Dónde coño está? Ni se ve, vaya mierda de playa, solo arena y agua bastante exótica XD.
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=511.90 fin=516.88 velocidad=0.6
+CLIP: GTA-comparaciones-2.webm inicio=511.90 fin=516.71 velocidad=0.58
 SONIDO: thud.mp3 en=4.5
 
 [030.60-035.50] GTA V
