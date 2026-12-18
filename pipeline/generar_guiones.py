@@ -158,6 +158,9 @@ def generar_con_voz(c: dict, aj: dict, palabras: list[dict]) -> str:
             if c.get("video") and siguiente > ini + dur:
                 dur = min(round(siguiente - 0.2 - ini, 2), round((b - a) * VEL_COMODA, 2))
         vel = round(min(VEL_MAX, max(VEL_MIN, dur / (b - a))), 2)
+        if (b - a) * vel > dur + 0.05:
+            # no hay gameplay suficiente ni a x0.6: más lento antes que meter imágenes del juego siguiente
+            vel = round(dur / (b - a), 2)
         propios = c.get("sonidos") or {}
         if juego in propios:
             sonidos = [_escalar_en(x, vel) for x in (propios[juego] or [])]
