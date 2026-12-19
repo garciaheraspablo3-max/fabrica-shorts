@@ -1,0 +1,12 @@
+[
+ {"escena": "GANCHO", "video": "Gameplay Nivel Día 2.mp4", "inicio": 0.5, "fin": 8.5, "puntuacion": 0.6,
+  "nota": "principio del nivel: lanzaguisantes y girasoles ya plantados (casi todo el gancho lo tapa la intro del ranking)", "foco": {"x": 0.35, "y": 0.5}},
+ {"escena": "PUESTO 3", "video": "gameplay mazorcañon.mp4", "inicio": 2.0, "fin": 10.0, "puntuacion": 0.537,
+  "nota": "el mazorcañón dispara y la mazorca explota a los 5 s (t=3.0 del guion); luego recarga", "eventos": [5.0], "foco": {"x": 0.45, "y": 0.35}},
+ {"escena": "PUESTO 2", "video": "SetasMiedicas.mp4", "inicio": 26.0, "fin": 34.0, "puntuacion": 0.6,
+  "nota": "los zombis se acercan y las setas miedicas se esconden («si ve un zombi, se esconde»)"},
+ {"escena": "PUESTO 1", "video": "Gameplay Nivel Día.mp4", "inicio": 18.0, "fin": 27.5, "puntuacion": 0.6,
+  "nota": "columnas de lanzaguisantes disparando sin parar a una oleada; acaba antes del GAME PAUSED de los 28 s", "foco": {"x": 0.42, "y": 0.5}},
+ {"escena": "CIERRE", "video": "Gameplay Nivel Piscina3.mp4", "inicio": 1.0, "fin": 8.6, "puntuacion": 0.6,
+  "nota": "piscina llena de lanzaguisantes y soles; después del menú de los 0 s y antes del GAME PAUSED de los 9 s"}
+]
