@@ -120,6 +120,123 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-19 10:35 UTC
+
+### pvz-010-error-girasol: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| La pista de vídeo dura lo mismo que el audio (sin congelarse ni cortarse) | ✅ | vídeo 21.83 s, total 21.83 s |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 21.83 s | ✅ | 21.83 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ⚠️ | 21.83 s |
+| El audio no está en silencio | ✅ | volumen medio -15.3 dB, máximo -0.9 dB |
+| El audio no satura | ✅ | máximo -0.9 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 103/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 107/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 67 subtítulos |
+| Ningún tramo usa una pantalla de pausa/menú | ✅ | 5 tramos revisados con OCR |
+| OCR del vídeo final sin 'GAME PAUSED' | ✅ | 0 fotogramas con pausa (revisado cada 0,5 s) |
+| Primer corte a los 8 s como mucho (antes si la voz del GANCHO es corta, para que se vea DATO 1) | ✅ | primer corte en 7.18 s |
+| Solo 5 cortes en todo el Short | ✅ | 5 cortes en t=7.18, 8.98, 12.96, 16.74, 19.285 s |
+| Entre 2 y 4 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás | ✅ | 4 zooms: plano 0 de 3 a 7.13 s hasta x1.5; plano 2 de 0.2 a 3.93 s hasta x1.5; plano 4 de 0.15 a 2.5 s hasta x2; plano 5 de 0.15 a 2.5 s hasta x2 |
+| Cada plano con movimiento distinto del anterior | ✅ | 6 planos sin repetir seguidos |
+| Encuadres alternados (nunca el mismo en planos seguidos) | ✅ | general / acercamiento / lateral alternados |
+| Solo 7 transiciones distintas en todo el Short | ✅ | 5 distintas (barrido, circulo, deslizar-izquierda, disolver, zoom) en 5 cortes con transición |
+| Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales) | ✅ | ninguna repite en menos de 6 cortes |
+| Desplazamientos de cámara en vez de cortes | ✅ | 4 zooms y 4 desplazamientos (2 lentos; 3 a la izquierda, 1 a la derecha) |
+| Un sonido en cada corte, en su instante | ⚠️ | 5 cortes; sin sonido en planos [4] |
+| Ningún par de sonidos a menos de 0.7 s (salvo el de un meme) | ✅ | 14 sonidos; separación mínima 0.22 s |
+| Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo | ✅ | golpe medido en 14 efectos |
+| Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca) | ✅ | 0 golpes de zoom |
+| Gráficos del estilo (opciones, contadores, podios...): cada uno entra con pop y su sonido | ⚠️ | 4 tarjetas/insignias: grafico-00-planta.png 0.1 s, grafico-01-marca.png 0.7 s, grafico-02-marca.png 3 s, grafico-03-marca.png 12.96 s |
+| 2 o 3 memes por Short | ✅ | 3 memes: calamardo-loco.jpg 12.18-14.68 s, calamardo-gigachad.jpg 17.98-20.48 s, dave-sin-trabajo.jpg 15.08-17.58 s |
+| Memes en x=0, y=-550 desde el centro de la pantalla | ✅ | calamardo-loco.jpg: centro [540, 410] (0, -550), tamaño [693, 519]; calamardo-gigachad.jpg: centro [540, 410] (0, -550), tamaño [521, 519]; dave-sin-trabajo.jpg: centro [540, 410] (0, -550), tamaño [756, 516] |
+| Cada meme dispara su sonido en el mismo instante | ✅ | calamardo-loco.jpg → what-the-hell-meme.mp3 a 12.18 s; dave-sin-trabajo.jpg → bruh.mp3 a 15.08 s; calamardo-gigachad.jpg → oh-my-gooood.mp3 a 17.98 s |
+| Sin texto principal (nada encima del logo) | ✅ | no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro |
+| Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta) | ✅ | subtítulos centrados en y=960 (intro y=1600); título del almanaque en y=None, debajo de la tarjeta |
+| Ningún subtítulo con caja de fondo | ✅ | 2 estilos, todos con solo borde negro (fuente Luckiest Guy) |
+| Cada sonido tiene su hora exacta | ✅ | 14 sonidos con hora |
+| La música de fondo está en la mezcla, desde el segundo 0 hasta el final | ✅ | sí (volumen 0.85) |
+| Los efectos no tapan la voz | ⚠️ | pico efectos 0.0 dB, pico voz -1.5 dB |
+
+**Avisos:**
+- Escena GANCHO: el sonido vine-boom.mp3 con t=3.98 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena SOLUCION: el sonido money-sound-effect.mp3 con t=3.18 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena CIERRE: el sonido pop-sfx.mp3 con t=3.58 no coincide con ningún corte, zoom, desplazamiento o meme.
+- 9 efectos descartados por quedar a menos de 0.7 s de otro: pop-sfx.mp3 a 0.10 s (entra el gráfico planta (INTRO)); pop-sfx.mp3 a 0.70 s (entra el gráfico marca (INTRO)); transition.mp3 a 12.96 s (corte a plano 3 (circulo), en el instante del corte); whoosh-sfx-2.mp3 a 16.74 s (corte a plano 4 (deslizar-izquierda), en el instante del corte); transition.mp3 a 3.00 s (fin de la intro: aparece el gameplay); whoosh.mp3 a 7.88 s (desplazamiento rápido a la izquierda (plano 1)); whoosh-wind-sfx.mp3 a 9.18 s (desplazamiento rápido a la izquierda (plano 2)); transition-sfx.mp3 a 13.66 s (desplazamiento rápido a la derecha (plano 3)); whoosh.mp3 a 15.26 s (desplazamiento rápido a la izquierda (plano 3))
+
+- Voz: la grabada por el usuario (`voces/pvz/010-error-girasol.mp3`), cortada por escenas; se encontró el 98% de las palabras del guion en el audio. El Short dura lo que la voz (21.83 s).
+- Lo que se oye en la voz (reconocimiento automático, puede tener errores): «Si haces esto así, es que eres subnormal. Así pierdes la partida sin darte cuenta, pones los girasoles justo delante. Los zombies llegan y se los comen los primeros, es como dejar la cartera en la puerta de casa. Alguien se la lleva seguro, arreglalo así, girasoles al fondo y delante, las plantas que atacan, así te sobran soles. ¿Tú cometías este error? ¿Qué planta explicó ahora?»
+- La voz se aceleró x1.016 (sin cambiar el tono) para que el Short dure lo que pide el guion; subtítulos y sonidos van con la voz acelerada.
+
+**Planos (6; plano largo inicial y luego un corte cada 1-2 s):**
+
+| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento base | Eventos de cámara (s dentro del plano) | Transición de entrada |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 | 7.18 | GANCHO | `Gameplay Nivel Día 2 (distinto al otro).mp4` 1.0–8.6 s | acercamiento | quieta | zoom 3 | — |
+| 1 | 7.18 | 1.80 | ERROR | `GameplayNivelTecho.mp4` 4.7–6.9 s | general | paneo-izq | desplazamiento izq. 0.7 | disolver |
+| 2 | 8.98 | 3.98 | HUMOR | `gameplay nivel piscina 3.mp4` 30.0–34.4 s | lateral | quieta | zoom 0.2; desplazamiento izq. 0.2 | barrido |
+| 3 | 12.96 | 3.78 | SOLUCION | `Gameplay Techo.mp4` 1.0–5.2 s | acercamiento | paneo | desplazamiento der. 0.7; desplazamiento izq. 2.3 | circulo |
+| 4 | 16.74 | 2.54 | CIERRE | `Gameplay Nivel Día 2.mp4` 26.0–28.9 s | lateral | quieta | zoom 0.15 | deslizar-izquierda |
+| 5 | 19.29 | 2.54 | CIERRE | `Gameplay Nivel Día 2.mp4` 28.5–31.1 s | acercamiento | quieta | zoom 0.15 | zoom |
+
+Transiciones distintas usadas: **5** (barrido, circulo, deslizar-izquierda, disolver, zoom).
+
+**Capas de imagen (hora exacta en el vídeo):**
+
+| Capa | Archivo | Desde | Hasta | Posición |
+|---|---|---|---|---|
+| intro-campo | campo-2300.png | 0.00 s | 3.00 s |  |
+| grafico | grafico-00-planta.png | 0.10 s | 3.00 s |  |
+| grafico | grafico-01-marca.png | 0.70 s | 3.00 s |  |
+| grafico | grafico-02-marca.png | 3.00 s | 8.98 s |  |
+| grafico | grafico-03-marca.png | 12.96 s | 16.74 s |  |
+| meme | calamardo-loco.jpg | 12.18 s | 14.68 s | centro [540, 410] = (0, -550) desde el centro; tamaño [693, 519]; esquina sup. izq. [194, 151] |
+| meme | calamardo-gigachad.jpg | 17.98 s | 20.48 s | centro [540, 410] = (0, -550) desde el centro; tamaño [521, 519]; esquina sup. izq. [280, 151] |
+| meme | dave-sin-trabajo.jpg | 15.08 s | 17.58 s | centro [540, 410] = (0, -550) desde el centro; tamaño [756, 516]; esquina sup. izq. [162, 152] |
+
+**Sonidos (14; hora exacta desde el inicio de su escena y del vídeo):**
+
+| Escena | Sonido | t escena | instante de la acción | arranque del archivo | golpe del sonido (s en el archivo, tipo) | Vol. guion | Motivo |
+|---|---|---|---|---|---|---|---|
+| GANCHO | wrong-answer.mp3 | 0.30 s | 0.30 s | 0.00 s | 0.50 s (whoosh) | 80.0 | hora fijada en el guion (t=0.3); coincide con entrada de intro-campo |
+| GANCHO | pop-sfx.mp3 | 3.00 s | 3.00 s | 2.95 s | 0.05 s (seco) | auto | entra el gráfico marca (GANCHO) |
+| GANCHO | vine-boom.mp3 | 3.98 s | 3.98 s | 3.46 s | 0.52 s (whoosh) | 85.0 | en la palabra «cuenta» de la voz (t=3.98); NO coincide con ninguna acción |
+| ERROR | transition-sfx.mp3 | 2.68 s | 7.18 s | 6.78 s | 0.40 s (seco) | auto | corte a plano 1 (disolver), en el instante del corte |
+| ERROR | minecraft-eat.mp3 | 3.42 s | 7.92 s | 7.22 s | 0.70 s (whoosh) | 80.0 | en la palabra «comen» de la voz (t=3.42); coincide con desplazamiento |
+| HUMOR | whoosh-sfx-2.mp3 | 0.00 s | 8.98 s | 8.97 s | 0.01 s (seco) | auto | corte a plano 2 (barrido), en el instante del corte |
+| HUMOR | what-the-hell-meme.mp3 | 3.20 s | 12.18 s | 12.03 s | 0.15 s (whoosh) | 80.0 | en la palabra «lleva» de la voz (t=3.2); coincide con entrada de meme · sonido meme de calamardo-loco.jpg · se oye justo al aparecer (silencio inicial de 0.15 s saltado) y +6 dB |
+| SOLUCION | pop-sfx.mp3 | 0.00 s | 12.96 s | 12.91 s | 0.05 s (seco) | auto | entra el gráfico marca (SOLUCION) |
+| extra | bruh.mp3 | 15.08 s | 15.08 s | 14.97 s | 0.11 s (seco) | auto | sonido meme: empieza justo cuando aparece el meme dave-sin-trabajo.jpg · se oye justo al aparecer (silencio inicial de 0.11 s saltado) y +6 dB |
+| SOLUCION | money-sound-effect.mp3 | 3.18 s | 16.14 s | 15.44 s | 0.70 s (whoosh) | 80.0 | en la palabra «atacan» de la voz (t=3.18); NO coincide con ninguna acción |
+| CIERRE | vine-boom.mp3 | 1.02 s | 17.76 s | 17.24 s | 0.52 s (whoosh) | 85.0 | hora fijada en el guion (t=1.018); coincide con entrada de meme |
+| CIERRE | oh-my-gooood.mp3 | 1.24 s | 17.98 s | 17.97 s | 0.01 s (whoosh) | auto | sonido meme: empieza justo cuando aparece el meme calamardo-gigachad.jpg · se oye justo al aparecer (silencio inicial de 0.01 s saltado) y +6 dB |
+| CIERRE | whoosh-wind-sfx.mp3 | 2.54 s | 19.29 s | 19.18 s | 0.11 s (seco) | auto | corte a plano 5 (zoom), en el instante del corte |
+| CIERRE | pop-sfx.mp3 | 3.58 s | 20.32 s | 20.27 s | 0.05 s (seco) | 80.0 | en la palabra «explico» de la voz (t=3.58); NO coincide con ninguna acción |
+
+**Revisión de pausas/menús (OCR) en cada tramo:**
+
+- GANCHO · `Gameplay Nivel Día 2 (distinto al otro).mp4` 0.0–5.1 s: pausa detectada en t=[0.0]; tramo cambiado a 1-6 s (sin comprobar que se vea la planta)
+- ERROR · `GameplayNivelTecho.mp4` 2.0–7.1 s: sin pausa
+- HUMOR · `gameplay nivel piscina 3.mp4` 30.0–34.6 s: sin pausa
+- SOLUCION · `Gameplay Techo.mp4` 1.0–5.4 s: sin pausa
+- CIERRE · `Gameplay Nivel Día 2.mp4` 26.0–31.4 s: sin pausa
+
+Mezcla: pico de voz -1.5 dB · pico de efectos tras bajar con la voz 0.0 dB · volumen medio: voz -18.9 dB, efectos -18.3 dB, música -24.6 dB.
+
+- Escenas: 5 · duración montada: 21.8 s · voz: usuario
+
+BORRADOR (no publicado en el Release del Short): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-19 10:13 UTC
 
 ### pvz-009-adivina-jalapeno: ✅ OK
