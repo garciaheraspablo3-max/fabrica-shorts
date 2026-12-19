@@ -22,7 +22,7 @@ Mis archivos están en Drive, dentro de la carpeta `FabricaShorts` que ya usa el
 - `sfx/`: efectos de sonido (incluye el vídeo con rótulos 8500).
 - `musica/`: música sin copyright. Si está vacía, monta el vídeo sin música de fondo y avísame; no la busques ni la descargues tú.
 - `girasol/`: las fotos del girasol con traje (mi foto de perfil), con nombres tipo 1576, 1579, 1580.
-- `narracion/`: mi voz (`narracion.mp3`) cuando la tenga.
+- `narracion/`: mis audios de voz (`parte1-parte2.mp3`, `parte3.mp3`, `parte3b.mp3`, `parte4.mp3`, `parte5.mp3`, `parte6.mp3`).
 
 Para bajarlos usa lo que ya hay en el repo, solo para leer, sin modificarlo: `python pipeline/drive.py listar --ruta VideosLargos/PeoresCopiasPvZ/gameplays` y `python pipeline/drive.py descargar --ruta VideosLargos/PeoresCopiasPvZ/gameplays --archivo NOMBRE --destino videos-largos/peores-copias-pvz/media/gameplays` (un archivo cada vez; haz un bucle). Necesita las variables `GOOGLE_SERVICE_ACCOUNT_JSON` y `GOOGLE_DRIVE_FOLDER_ID`. Si no existen en tu entorno o `listar` falla, PARA y dímelo, no busques otra forma de entrar en mi Drive. Drive es de solo lectura: no puedes subir nada, así que lo que generes lo guardas en `render/` y yo lo recojo. Mis efectos de sonido y música de los shorts ya están en `PvZ/recursos/sonidos`: puedes leerlos y usarlos también.
 
@@ -31,7 +31,7 @@ Archivos (ya descargados en `media/`):
 - `narracion_tts.txt`: el texto EXACTO que dicen los audios de la narración (con nombres escritos como se pronuncian: Pe Ve Zeta, Angri Plants, guin...). Úsalo para saber qué se dice en cada parte. El `guion_pvz.md` sigue siendo la guía de imágenes y sonidos por secciones, pero la narración que vale es esta, no la del guión.
 - La carpeta de PvZ: usa la FOTO `carpeta_4_juegos.jpg` (en `gameplays/` de Drive), que ya muestra solo las 4 copias que pruebo (Sandbox Play..., Plants VS Zo..., Plants vs Zo... y Angry Plants). Es una imagen fija: ponla en la parte 2 con un zoom lento hacia dentro y un par de recuadros o flechas en cada icono cuando lo nombro. NO uses el fotograma de `2541` 0:00-0:07, que tiene 9 apps.
 - En la parte 4 digo "Literalmente está Deif y todo": el texto está escrito "Deif" para que la voz diga "Dave" (el personaje Crazy Dave) y en `2538` sale Dave entre la horda de zombis. Busca ese momento en `2538`, haz un zoom o un recuadro sobre Dave justo cuando lo digo y ponle un meme o efecto corto. Si no lo encuentras, dímelo.
-- Mi voz narrando: 7 audios numerados en `narracion/` (01_intro, 02_carpeta, 03_angry, 03b_fusion, 04_sandbox_arriba, 05_sandbox_lado, 06_ranking), una voz de robot generada por mí. Únelos en ese orden en una sola pista y respeta sus pausas. Antes: `narracion.mp3` (si todavía no existe, déjalo preparado con una pista de voz vacía y márcalo).
+- Mi voz narrando: 6 audios en `narracion/`, una voz de robot generada por mí. Van en este orden: `parte1-parte2.mp3` (intro y carpeta juntas), `parte3.mp3` (Angry Plants), `parte3b.mp3` (juego de fusionar plantas), `parte4.mp3` (sandbox de arriba), `parte5.mp3` (sandbox de lado) y `parte6*.mp3` (ranking y despedida; puede llamarse `parte6 (1).mp3`). Únelos en ese orden en una sola pista y respeta sus pausas. El texto de cada uno está en `narracion_tts.txt` (la parte 1 y la 2 van en el mismo audio). Si falta alguno, avísame.
 
 ## FASE 1: catálogo (una sola vez, se reutiliza en vídeos futuros)
 
