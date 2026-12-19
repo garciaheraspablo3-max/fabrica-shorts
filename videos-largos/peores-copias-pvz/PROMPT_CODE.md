@@ -20,7 +20,8 @@ Mis archivos están en Drive, dentro de la carpeta `FabricaShorts` que ya usa el
 - `gameplay_pvz_normal/`: grabaciones del PvZ de verdad, para usar muy poco.
 - `memes/`: los packs de memes (pantalla verde, imágenes, clips) y los clips cortos.
 - `sfx/`: efectos de sonido (incluye el vídeo con rótulos 8500).
-- `musica/`: música.
+- `musica/`: música sin copyright. Si está vacía, monta el vídeo sin música de fondo y avísame; no la busques ni la descargues tú.
+- `girasol/`: las fotos del girasol con traje (mi foto de perfil), con nombres tipo 1576, 1579, 1580.
 - `narracion/`: mi voz (`narracion.mp3`) cuando la tenga.
 
 Para bajarlos usa lo que ya hay en el repo, solo para leer, sin modificarlo: `python pipeline/drive.py listar --ruta VideosLargos/PeoresCopiasPvZ/gameplays` y `python pipeline/drive.py descargar --ruta VideosLargos/PeoresCopiasPvZ/gameplays --archivo NOMBRE --destino videos-largos/peores-copias-pvz/media/gameplays` (un archivo cada vez; haz un bucle). Necesita las variables `GOOGLE_SERVICE_ACCOUNT_JSON` y `GOOGLE_DRIVE_FOLDER_ID`. Si no existen en tu entorno o `listar` falla, PARA y dímelo, no busques otra forma de entrar en mi Drive. Drive es de solo lectura: no puedes subir nada, así que lo que generes lo guardas en `render/` y yo lo recojo. Mis efectos de sonido y música de los shorts ya están en `PvZ/recursos/sonidos`: puedes leerlos y usarlos también.
