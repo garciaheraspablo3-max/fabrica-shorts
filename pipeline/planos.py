@@ -79,6 +79,9 @@ def primer_corte(tiempos: list[dict], aj: dict) -> float:
     """El plano largo inicial dura primer_corte_s, salvo que así se tragara entera la escena DATO 1 (voces rápidas o Shorts cortos):
     entonces se corta antes, para que DATO 1 tenga al menos ~1,8 s de su propio clip (y nunca antes de intro + 1,6 s)."""
     pc = float(aj["ritmo"]["primer_corte_s"])
+    ie = aj["ritmo"].get("primer_corte_escena")
+    if ie and len(tiempos) > int(ie):    # el primer corte justo cuando empieza esa escena (p. ej. el puesto 3 de un ranking)
+        return round(float(tiempos[int(ie)]["t0"]), 3)
     if len(tiempos) > 2:
         intro = float(aj.get("intro", {}).get("duracion_s", 3.0))
         pc = min(pc, max(intro + 1.6, tiempos[2]["t0"] - 1.8))
@@ -116,6 +119,9 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
     ciclo, k_ev, golpes = list(r["eventos_ciclo"]), 0, 0
     for p in planos:
         p["transicion"] = None if p["indice"] == 0 else orden_t[(p["indice"] - 1) % len(orden_t)]
+        t_esc = r.get("transicion_escena") or {}
+        if p["indice"] > 0 and p["escena"] in t_esc and abs(p["t0"] - p["t0_escena"]) < 0.01:   # cada escena entra con su transición
+            p["transicion"] = t_esc[p["escena"]]
         p["corte_seco"] = False
         if p["largo"]:
             mov = r["plano_largo_movimiento"]
@@ -187,6 +193,11 @@ def construir_capas(plan: dict, tiempos: list[dict], rutas: dict, aj: dict, tota
     if duelo.activo(aj):   # montaje "elige una": las opciones numeradas en lugar de la planta sola
         capas += duelo.capas(plan, tiempos, aj, total)
         recorte = None
+    from pipeline import graficos
+    if graficos.activo(aj):
+        capas += graficos.capas(plan, tiempos, aj, total)
+        if aj["graficos"].get("sin_planta_intro"):   # adivinanza: la planta no se enseña al principio
+            recorte = None
     if recorte:   # la planta de la intro (un único pop al inicio); no se vuelve a dibujar ningún recorte durante el vídeo
         capas.append({"tipo": "intro-recorte", "archivo": recorte, "t_on": it["recorte_desde_s"], "t_off": it["duracion_s"]})
     memes = [(e["meme"], e["nombre"], e.get("meme_t") if e.get("meme_t") is not None or not e.get("meme_palabra") else -1.0) for e in esc if e.get("meme")]
@@ -255,6 +266,9 @@ def sfx_automaticos(planos: list[dict], capas: list[dict], aj: dict, total: floa
             ev.append({"archivo": a["recorte_ficha"][0], "t": c["t_on"], "prio": 1, "tipo": "pop", "motivo": "la planta entra con un pop grande (intro)", "escena": "INTRO"})
         if c["tipo"] == "duelo-tarjeta":
             ev.append({"archivo": a["recorte_ficha"][0], "t": c["t_on"], "prio": 1, "tipo": "pop", "motivo": f"entra la opción {c['archivo']} con un pop", "escena": c["escena"]})
+        if c["tipo"] == "grafico" and c.get("anim") != "nada":
+            ev.append({"archivo": a["recorte_ficha"][0] if c.get("anim") == "pop" else trans(), "t": c["t_on"], "prio": 1, "tipo": "pop" if c.get("anim") == "pop" else "whoosh",
+                       "motivo": f"entra el gráfico {c['gen']} ({c['escena']})", "escena": c["escena"]})
         if c["tipo"] == "duelo-insignia":
             ev.append({"archivo": trans(), "t": c["t_on"], "prio": 1, "tipo": "whoosh", "motivo": f"entra la insignia {c['archivo']}", "escena": c["escena"]})
         if c["tipo"] == "intro-campo":

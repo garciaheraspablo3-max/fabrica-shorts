@@ -134,9 +134,9 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c("Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca)", all(any(abs(t - z) <= 0.7 for t in sn) for z in zs), f"{len(zs)} golpes de zoom")
             capas = montaje.get("capas", [])
             ent = [x for x in capas if x["tipo"] == "intro-recorte"]
-            duelo_ = [x for x in capas if x["tipo"].startswith("duelo-")]
+            duelo_ = [x for x in capas if x["tipo"].startswith("duelo-") or (x["tipo"] == "grafico" and x.get("anim") == "pop")]
             if duelo_:
-                c("Duelo: cada opción entra con pop y su sonido", all(any(abs(t - x["t_on"]) <= 0.35 for t in sn) for x in duelo_),
+                c("Gráficos del estilo (opciones, contadores, podios...): cada uno entra con pop y su sonido", all(any(abs(t - x["t_on"]) <= 0.35 for t in sn) for x in duelo_),
                   f"{len(duelo_)} tarjetas/insignias: " + ", ".join(f"{x['archivo']} {x['t_on']:g} s" for x in duelo_), grave=False)
             else:
               c("La planta entra una sola vez, con pop y su sonido, y no vuelve a aparecer", len(ent) == 1 and not [x for x in capas if x["tipo"] == "recorte"] and all(any(abs(t - x["t_on"]) <= 0.35 for t in sn) for x in ent),
@@ -151,7 +151,9 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c("Cada meme dispara su sonido en el mismo instante", not sin_s, "; ".join(f"{k} → {v['nombre']} a {v['inicio']:g} s" for k, v in sm.items()) if not sin_s else f"sin sonido exacto: {sin_s}", grave=not falta_f)
             tx = montaje.get("ass", {}).get("textos", [])
             c("Sin texto principal (nada encima del logo)", not tx and montaje.get("texto_principal") is False, "no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro")
-            c("Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta)", 0.4 * V["alto"] <= montaje.get("y_subtitulos", 0) <= 0.6 * V["alto"] and montaje.get("y_subtitulos_intro", 0) >= 0.6 * V["alto"],
+            y_libre = bool(aj.get("subtitulos", {}).get("y_libre"))   # el estilo del Short pide otra altura (p. ej. pequeños abajo)
+            c("Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta)" if not y_libre else "Subtítulos a la altura que pide el estilo del Short",
+              (y_libre or 0.4 * V["alto"] <= montaje.get("y_subtitulos", 0) <= 0.6 * V["alto"]) and montaje.get("y_subtitulos_intro", 0) >= 0.6 * V["alto"],
               f"subtítulos centrados en y={montaje.get('y_subtitulos')} (intro y={montaje.get('y_subtitulos_intro')}); título del almanaque en y={montaje.get('y_titulo_almanaque')}, debajo de la tarjeta")
             ass_f = Path(trabajo) / "montaje" / "subtitulos.ass"
             estilos = [ln for ln in ass_f.read_text(encoding="utf-8").splitlines() if ln.startswith("Style:")] if ass_f.exists() else []

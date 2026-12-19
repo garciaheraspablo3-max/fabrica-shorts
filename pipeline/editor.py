@@ -184,6 +184,9 @@ def capa_filtro(k: int, c: dict, aj: dict, ruta: str, W: int, H: int, fps: int) 
         return ([f"[{k}:v]format=rgba,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{anim}[ic{k}]"],
                 f"overlay=0:0:enable='between(t,{t_on},{t_off})':eof_action=pass")
     iw, ih = _tam(ruta)
+    if tipo == "grafico":
+        from pipeline import graficos
+        return graficos.filtro(k, c, ruta, iw, ih)
     if tipo.startswith("duelo-"):
         from pipeline import duelo
         return duelo.filtro(k, c, ruta, iw, ih)
@@ -229,6 +232,12 @@ def _t(seg: float) -> str:
     seg = max(0.0, seg)
     cs = int(round(seg * 100))
     return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
+
+
+def _clave_pal(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", str(s).lower())
+    return "".join(ch for ch in s if ch.isalnum() and not unicodedata.combining(ch))
 
 
 def _limpio(s: str) -> str:
@@ -321,6 +330,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
             n += 1
             resumen["intro_palabras"] += 1
     # --- subtítulos normales (desde 3 s)
+    colores_pal = {_clave_pal(k_): v_ for k_, v_ in (s.get("colores_palabra") or {}).items()}
     bloques = trocear([{"texto": w["texto"], "inicio": w["ini"], "fin": w["fin"]} for w in palabras_resto], s["max_palabras"], s["max_caracteres"])
     for b, bloque in enumerate(bloques):
         siguiente = bloques[b + 1][0]["inicio"] if b + 1 < len(bloques) else bloque[-1]["fin"] + 0.3
@@ -331,7 +341,13 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
             partes = []
             for j, x in enumerate(bloque):
                 txt = _limpio(x["texto"]).upper()
-                partes.append(f"{{\\c{_ass_color(s['color_resalte'])}}}{txt}{{\\c{_ass_color(s['color_texto'])}}}" if j == k else txt)
+                propio = colores_pal.get(_clave_pal(x["texto"]))   # palabras clave con su color (p. ej. rojo/verde)
+                if j == k:
+                    partes.append(f"{{\\c{_ass_color(propio or s['color_resalte'])}}}{txt}{{\\c{_ass_color(s['color_texto'])}}}")
+                elif propio:
+                    partes.append(f"{{\\c{_ass_color(propio)}}}{txt}{{\\c{_ass_color(s['color_texto'])}}}")
+                else:
+                    partes.append(txt)
             lineas.append(f"Dialogue: 1,{_t(ini)},{_t(fin)},Voz,,0,0,0,,{{\\an5\\pos({W // 2},{s['y_centro']})}}{POP_BLOQUE}{ajuste}{' '.join(partes)}")
             n += 1
     return cab + "\n".join(lineas) + "\n", n, resumen
@@ -649,6 +665,10 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
 
     from pipeline import duelo
     nuevas_d, avisos_d = duelo.generar(aj, rutas, tmp / "duelo")
+    from pipeline import graficos
+    nuevas_g, avisos_g = graficos.generar(aj, rutas, tmp / "graficos")
+    nuevas_d.update(nuevas_g)
+    avisos_d += avisos_g
     rutas = {**rutas, **nuevas_d}
     problemas += [{"nivel": "aviso", "msg": m_} for m_ in avisos_d]
     capas = []
@@ -690,6 +710,11 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
             cadena.append(f"[{acc}][{i}:v]xfade=transition={xf}:duration={dx}:offset={planos[i]['t0']}[x{i}]")
             acc = f"x{i}"
         ultimo = acc
+    from pipeline import graficos
+    efectos_pantalla = graficos.tiempos_efectos(plan, tiempos, aj, total)
+    if efectos_pantalla:
+        cad_e, ultimo = graficos.cadena_efectos(ultimo, efectos_pantalla, W, H, FPS)
+        cadena += cad_e
     idx = n
     for c in capas:
         ruta_c = c["archivo"]
@@ -731,7 +756,7 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
             "planos": [{"indice": pl["indice"], "escena": pl["escena"], "t0": pl["t0"], "dur": pl["dur"], "clip": x["clip"], "tramo": x["tramo"],
                         "area_juego": x["area"], "encuadre": pl["encuadre"], "movimiento": pl["movimiento"], "zooms": pl["zooms"], "slides": pl["slides"],
                         "centro_planta_lienzo": x["centro_planta"], "transicion_entrada": pl["transicion"], "corte_seco": pl["corte_seco"]} for pl, x in zip(planos, renders)],
-            "capas": capas_info,
+            "capas": capas_info, "efectos_pantalla": efectos_pantalla,
             "sonidos": [{k: ef[k] for k in ("escena", "nombre", "t_escena", "inicio", "arranque", "golpe_en_archivo", "tipo_golpe", "volumen_guion", "origen", "motivo")} | ({"meme": ef["meme"]} if ef.get("meme") else {}) | {"ganancia": round(ef["vol"], 3)} for ef in efectos],
             "mezcla": {k: v_ for k, v_ in mezcla.items() if k != "archivo"},
             "pausas": clips.get("pausas", []),

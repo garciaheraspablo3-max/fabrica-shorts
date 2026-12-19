@@ -1,0 +1,31 @@
+ARCHIVO: 009-adivina-jalapeno
+TEMA: adivina la planta
+FORMATO: 9:16
+DURACION: 23s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+[00-04] GANCHO
+VOZ: ¿Adivinas qué planta soy? Si fallas, te falta cerebro.
+CLIP: BUSCAR planta=jalapeno
+SONIDO: cartoon-boing.mp3 volumen=80 t=0.2
+SONIDO: dun-dun-duuuunnnn.mp3 volumen=70 t=2.6
+[04-09] PISTA 1
+VOZ: Pista uno: me comparan con una pizza picante. Y no, no llevo piña.
+CLIP: BUSCAR planta=jalapeno
+MEME: calamardo-tonto.jpg t=3.5
+SONIDO: bruh.mp3 volumen=80 t=3.5
+[09-14] PISTA 2
+VOZ: Pista dos: llego, me hinchó y quemo una fila entera de zombis. Todos a la barbacoa.
+CLIP: BUSCAR planta=jalapeno
+SONIDO: pop-sfx.mp3 volumen=80 t=0.5
+SONIDO: explosion.mp3 volumen=85 t=4.0
+[14-19] PISTA 3
+VOZ: Pista tres: soy rojo, pico muchísimo y parezco un pimiento muy enfadado. ¿Ya lo sabes?
+CLIP: BUSCAR planta=jalapeno
+SONIDO: pop-sfx.mp3 volumen=80 t=0.5
+SONIDO: whoosh.mp3 volumen=75 t=3.8
+[19-23] RESPUESTA
+VOZ: ¡El jalapeño! Si no lo sabías, eres puro retrasado. ¿Qué planta adivino ahora?
+CLIP: BUSCAR planta=jalapeno
+MEME: calamardo-gigachad.jpg t=0.8
+SONIDO: vine-boom.mp3 volumen=85 t=0.8
+SONIDO: pop-sfx.mp3 volumen=80 t=3.5

@@ -1,0 +1,32 @@
+ARCHIVO: 011-ranking-vagas
+TEMA: ranking de plantas vagas
+FORMATO: 9:16
+DURACION: 22s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+[00-03] GANCHO
+VOZ: Ranking de plantas, de la más vaga a la más chambeadora.
+CLIP: BUSCAR planta=lanzaguisantes
+SONIDO: transition-sfx.mp3 volumen=75 t=0.2
+SONIDO: dun-dun-duuuunnnn.mp3 volumen=70 t=2.2
+[03-08] PUESTO 3
+VOZ: Tres, el mazorcañón. Dispara un misil enorme, pero tarda tanto en recargar que se echa la siesta.
+CLIP: BUSCAR planta=mazorcanon
+SONIDO: whoosh.mp3 volumen=75 t=0.3
+SONIDO: explosion-2.mp3 volumen=85 t=3.0
+[08-13] PUESTO 2
+VOZ: Dos, la seta miedica. Si ve un zombi, se esconde. Como tú cuando toca fregar.
+CLIP: BUSCAR planta=seta-miedica
+MEME: calamardo-tonto.jpg t=3.5
+SONIDO: whoosh.mp3 volumen=75 t=0.3
+SONIDO: bruh.mp3 volumen=80 t=3.5
+[13-18] PUESTO 1
+VOZ: Uno, el lanzaguisantes. Trabaja sin descanso, sin sueldo y sin quejarse. Qué crack.
+CLIP: BUSCAR planta=lanzaguisantes
+MEME: calamardo-gigachad.jpg t=3.8
+SONIDO: whoosh.mp3 volumen=75 t=0.3
+SONIDO: vine-boom.mp3 volumen=85 t=3.8
+[18-22] CIERRE
+VOZ: ¿Estás de acuerdo con mi ranking? Dime tu favorita.
+CLIP: BUSCAR planta=lanzaguisantes
+SONIDO: iphone-notificacion.mp3 volumen=75 t=1.2
+SONIDO: pop-sfx.mp3 volumen=80 t=3.4

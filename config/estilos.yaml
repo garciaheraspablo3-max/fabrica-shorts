@@ -164,3 +164,84 @@
       explosion.mp3: revienta         # «revienta a todos»
       FAHHHHH.mp3: barbacoa           # «hecha barbacoa»
       dun-dun-duuuunnnn.mp3: falle    # «el que falle se queda sin cerebro»
+
+009-adivina-jalapeno:                 # estilo «adivinanza»: la planta tapada hasta la RESPUESTA
+  canal:
+    musica_archivo: wii-party-soundtrack.opus
+  ajustes:
+    ritmo:
+      transiciones: [barrido, pixelar, circulo, deslizar-derecha, disolver, deslizar-izquierda, zoom]
+      eventos_ciclo: [desliza-izq, desliza-der, desliza-izq, desliza-der]
+      plano_zoom_2: 3
+    subtitulos:                       # amarillos y grandes (distintos de los últimos Shorts, que eran blancos con resalte de color)
+      color_texto: "#FFE600"
+      color_resalte: "#FFFFFF"
+      tamano: 185
+    memes:
+      cuantos_extra: 1
+      extra: [gato-sentado-mesa.jpg]
+    graficos:
+      sin_planta_intro: true          # al principio no se enseña la planta: solo su silueta con un «?»
+      items:
+        - {gen: silueta, recorte: jalapeño.png, escena: INTRO, x: 540, y: 1000, anim: pop, desfase: 0.1, salida: false}
+        - {gen: contador, numero: "1", etiqueta: PISTA, color: "#FFD23F", escena: PISTA 1, x: 200, y: 1600, anim: pop}
+        - {gen: contador, numero: "2", etiqueta: PISTA, color: "#FF8A1F", escena: PISTA 2, x: 200, y: 1600, anim: pop}
+        - {gen: contador, numero: "3", etiqueta: PISTA, color: "#FF3B30", escena: PISTA 3, x: 200, y: 1600, anim: pop}
+    efectos_video:
+      desenfoque: {desde: INTRO_FIN, hasta: PISTA 3, fuerza: 26, oscurecer: -0.12}
+      revelar: {escena: RESPUESTA, zoom: 1.4, dur: 0.6, flash: 0.85}   # fuera el desenfoque de golpe, con zoom y destello
+    palabra_por_archivo:
+      dun-dun-duuuunnnn.mp3: cerebro
+      calamardo-tonto.jpg: piña
+      bruh.mp3: piña
+      explosion.mp3: barbacoa
+      whoosh.mp3: sabes
+      pop-sfx.mp3: adivino            # RESPUESTA «¿Qué planta adivino ahora?» (en las pistas va con su t=0.5)
+    correcciones_voz:
+      zombies: zombis
+
+011-ranking-vagas:                    # estilo «ranking»: podio al lado, barra de progreso arriba
+  canal:
+    musica_archivo: game-over-super-mario.opus
+  ajustes:
+    intro:
+      duracion_s: 2.8
+    ritmo:
+      primer_corte_escena: 1          # el primer corte justo al empezar el PUESTO 3
+      transiciones: [barrido, circulo, pixelar, disolver, persiana, deslizar-abajo, suave-derecha]
+      transicion_escena: {PUESTO 3: deslizar-izquierda, PUESTO 2: zoom, PUESTO 1: radial}   # cada puesto entra con su transición
+      eventos_ciclo: [desliza-der, desliza-izq, desliza-der, desliza-izq]
+      plano_zoom_2: 4
+    subtitulos:                       # blancos y pequeños, abajo
+      color_texto: "#FFFFFF"
+      color_resalte: "#FFD23F"
+      tamano: 100
+      grosor_borde: 8
+      max_palabras: 4
+      max_caracteres: 22
+      y_centro: 1730
+      y_libre: true
+    memes:
+      cuantos_extra: 1
+      extra: [dinero-rico-ok.jpg]
+    graficos:
+      sin_planta_intro: true
+      items:
+        - {gen: tarjeta, numero: "3", nombre: "???", color: "#CD7F32", escena: INTRO, x: 180, y: 1000, anim: pop, desfase: 0.2, salida: false}
+        - {gen: tarjeta, numero: "2", nombre: "???", color: "#C0C0C0", escena: INTRO, x: 540, y: 1000, anim: pop, desfase: 0.8, salida: false}
+        - {gen: tarjeta, numero: "1", nombre: "???", color: "#FFD23F", escena: INTRO, x: 900, y: 1000, anim: pop, desfase: 1.4, salida: false}
+        - {gen: podio, numero: "3", recorte: mazorcañon.png, nombre: MAZORCAÑÓN, color: "#CD7F32", escena: PUESTO 3, x: 190, y: 1180, anim: izq}
+        - {gen: podio, numero: "2", recorte: seta-miedica.png, nombre: SETA MIEDICA, color: "#C0C0C0", escena: PUESTO 2, x: 190, y: 1180, anim: pop}
+        - {gen: podio, numero: "1", recorte: lanzaguisantes.png, nombre: LANZAGUISANTES, color: "#FFD23F", escena: PUESTO 1, x: 190, y: 1180, anim: der}
+        - {gen: barra, partes: 3, escena: PUESTO 3, hasta: FIN, x: 40, y: 92, ancho: 740, alto: 70, anim: nada}
+        - {gen: barra, partes: 3, casilla: 1, texto: ["3", "2", "1"], color: "#CD7F32", escena: PUESTO 3, hasta: FIN, x: 40, y: 92, ancho: 740, alto: 70, anim: crece}
+        - {gen: barra, partes: 3, casilla: 2, texto: ["3", "2", "1"], color: "#C0C0C0", escena: PUESTO 2, hasta: FIN, x: 40, y: 92, ancho: 740, alto: 70, anim: crece}
+        - {gen: barra, partes: 3, casilla: 3, texto: ["3", "2", "1"], color: "#FFD23F", escena: PUESTO 1, hasta: FIN, x: 40, y: 92, ancho: 740, alto: 70, anim: crece}
+    palabra_por_archivo:
+      calamardo-tonto.jpg: fregar     # «cuando toca fregar»
+      bruh.mp3: fregar
+      calamardo-gigachad.jpg: crack   # «Qué crack»
+      vine-boom.mp3: crack
+      iphone-notificacion.mp3: dime
+    correcciones_voz:
+      zombies: zombis
