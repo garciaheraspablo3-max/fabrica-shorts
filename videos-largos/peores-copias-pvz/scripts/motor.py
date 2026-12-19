@@ -122,7 +122,9 @@ def imagen(path, alto=None, ancho=None, desenfoque=0):
 
 
 def color(rgb, tam=(W, H)):
-    return Fija(Image.new("RGBA", tam, (*rgb, 255)))
+    f = Fija(Image.new("RGBA", tam, (*rgb, 255)))
+    f.liso = True            # color liso (para detectar pantallas vacías)
+    return f
 
 
 def rotulo(texto, tam=120, relleno=(255, 255, 255), borde=(0, 0, 0), grosor=10, fondo=None, pad=30, rot=0):
@@ -138,7 +140,9 @@ def rotulo(texto, tam=120, relleno=(255, 255, 255), borde=(0, 0, 0), grosor=10, 
                      align="center")
     if rot:
         im = im.rotate(rot, expand=True, resample=Image.BICUBIC)
-    return Fija(im)
+    f = Fija(im)
+    f.texto = texto          # para las revisiones automáticas (etiqueta que repite el subtítulo)
+    return f
 
 
 def recuadro(w, h, color=(255, 40, 40), grosor=10):
@@ -319,25 +323,79 @@ CLAVE = {"copia", "copias", "virus", "zombis", "zombi", "bomba", "blanca", "móv
          "pistolas", "explosión", "nota", "nueve", "dos", "cinco", "siete", "marcapasos", "corazón", "zongirasol"}
 
 
-def trozos_subtitulos(clausulas, max_pal=4, max_car=24):
-    out = []
+FUNCION = {"y", "e", "o", "u", "ni", "que", "de", "del", "a", "al", "en", "con", "por", "para", "sin", "el", "la", "los",
+           "las", "lo", "un", "una", "unos", "unas", "mi", "mis", "tu", "su", "se", "me", "te", "le", "les", "nos", "os",
+           "es", "pero", "como", "si", "cuando", "porque", "muy", "tan", "ha", "he", "has", "han", "hay"}
+SUB_MAX_CAR = 30
+
+
+def _limpia(w):
+    return re.sub(r"[^\wáéíóúüñ]", "", w.lower())
+
+
+def trozos_subtitulos(clausulas, min_pal=3, max_pal=6, max_car=SUB_MAX_CAR):
+    """Frases de 3-6 palabras: las cláusulas muy cortas se juntan con la siguiente si van seguidas, y
+    nunca se corta después de una palabra de enlace ("uno," + "Y ahora llega lo" -> mal)."""
+    # 1) bloques de habla: cláusulas unidas si la pausa entre ellas es corta
+    bloques, cur = [], []
     for c in clausulas:
-        ws = c["palabras"]
-        cur = []
-        for w in ws:
-            texto = " ".join(x["w"] for x in cur + [w])
-            if cur and (len(cur) >= max_pal or len(texto) > max_car):
-                out.append(cur)
-                cur = []
-            cur.append(w)
-        if cur:
-            out.append(cur)
+        ws = [dict(w) for w in c["palabras"]]
+        if cur and ws[0]["ini"] - cur[-1]["fin"] < 0.45:
+            cur += ws
+        else:
+            if cur:
+                bloques.append(cur)
+            cur = ws
+    if cur:
+        bloques.append(cur)
+    out = []
+    for ws in bloques:
+        n = len(ws)
+        if n <= max_pal and len(" ".join(w["w"] for w in ws)) <= max_car:
+            out.append(ws)
+            continue
+        # 2) programación dinámica: trozos de min..max palabras con el mejor corte
+        INF = 1e9
+        best = [INF] * (n + 1)
+        prev = [0] * (n + 1)
+        best[0] = 0
+        for j in range(1, n + 1):
+            for i in range(max(0, j - max_pal), j):
+                g = ws[i:j]
+                txt = " ".join(w["w"] for w in g)
+                if len(txt) > max_car and j - i > 1:
+                    continue
+                c = best[i] + 1.0
+                k = j - i
+                if k < min_pal:
+                    c += 3.0 * (min_pal - k)
+                c += 0.15 * abs(k - 4.5)
+                ult = g[-1]["w"]
+                if j < n:
+                    if ult[-1] in ".!?»" or ult.endswith("..."):
+                        c -= 4.0
+                    elif ult[-1] in ",;:":
+                        c -= 1.5
+                    elif _limpia(ult) in FUNCION:
+                        c += 6.0
+                    pausa = ws[j]["ini"] - g[-1]["fin"]
+                    c -= min(pausa, 0.5) * 4
+                if any(w["w"][-1] in ".!?" for w in g[:-1]):
+                    c += 8.0              # no mezclar el final de una frase con el principio de otra
+                if c < best[j]:
+                    best[j], prev[j] = c, i
+        cortes, j = [], n
+        while j > 0:
+            cortes.append((prev[j], j))
+            j = prev[j]
+        for i, j in reversed(cortes):
+            out.append(ws[i:j])
     subs = []
     for i, g in enumerate(out):
         ini = g[0]["ini"]
         fin = g[-1]["fin"]
-        sig = out[i + 1][0]["ini"] if i + 1 < len(out) else fin + 0.3
-        fin = min(sig, fin + 0.35)
+        sig = out[i + 1][0]["ini"] if i + 1 < len(out) else fin + 0.4
+        fin = min(sig, fin + 0.4)
         subs.append((ini, fin, [x["w"] for x in g]))
     return subs
 
@@ -352,26 +410,36 @@ def img_subtitulo(palabras, tam=84):
     f = fuente(tam)
     esp = f.getlength(" ")
     largos = [f.getlength(w) for w in palabras]
-    ancho = int(sum(largos) + esp * (len(palabras) - 1)) + 40
-    alto = tam + 50
+    ancho = int(sum(largos) + esp * (len(palabras) - 1)) + 60
+    alto = tam + 64
     im = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    x = 20
+    sombra = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0))
+    ds, d = ImageDraw.Draw(sombra), ImageDraw.Draw(im)
+    x = 30
+    for w, l in zip(palabras, largos):
+        ds.text((x + 5, 29), w, font=f, fill=(0, 0, 0, 170), stroke_width=12, stroke_fill=(0, 0, 0, 170))
+        x += l + esp
+    sombra = sombra.filter(ImageFilter.GaussianBlur(5))
+    x = 30
     for w, l in zip(palabras, largos):
         col = (255, 225, 53) if es_clave(w) else (255, 255, 255)
-        d.text((x, 18), w, font=f, fill=col, stroke_width=9, stroke_fill=(0, 0, 0))
+        d.text((x, 24), w, font=f, fill=col, stroke_width=11, stroke_fill=(0, 0, 0))
         x += l + esp
-    return im
+    return Image.alpha_composite(sombra, im)
 
 
-def capas_subtitulos(clausulas, t_ini, t_fin, y=H - 120, z=100):
+SUB_Y = H - 110
+
+
+def capas_subtitulos(clausulas, t_ini, t_fin, y=SUB_Y, z=100):
     capas = []
     for ini, fin, pal in trozos_subtitulos(clausulas):
         if fin <= t_ini or ini >= t_fin:
             continue
         im = img_subtitulo(tuple(pal))
-        s = min(1.0, (W - 160) / im.width)
-        capas.append(Capa(ini, fin, Fija(im), pop(W / 2, y, s, entra=0.12, sale=0.0), z=z, nombre="sub"))
+        c = Capa(ini, fin, Fija(im), quieto(W / 2, y), z=z, nombre="sub")
+        c.palabras = list(pal)
+        capas.append(c)
     return capas
 
 
