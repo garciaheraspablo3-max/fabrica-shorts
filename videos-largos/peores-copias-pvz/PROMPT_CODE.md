@@ -16,7 +16,7 @@ Estás en el repo `fabrica-shorts`, que es PÚBLICO y ya tiene mis fábricas de 
 ## De dónde salen los archivos: Google Drive
 
 Mis archivos están en Drive, dentro de la carpeta `FabricaShorts` que ya usa el repo: `FabricaShorts/VideosLargos/PeoresCopiasPvZ/` con estas subcarpetas:
-- `gameplays/`: mis grabaciones (2538, 2539, 2541, 2542, 2544, 2545, 2546).
+- `gameplays/`: mis grabaciones (2538, 2539, 2541, 2542, 2544, 2545, 2546) y la foto `carpeta_4_juegos.jpg`.
 - `gameplay_pvz_normal/`: grabaciones del PvZ de verdad, para usar muy poco.
 - `memes/`: los packs de memes (pantalla verde, imágenes, clips) y los clips cortos.
 - `sfx/`: efectos de sonido (incluye el vídeo con rótulos 8500).
@@ -28,7 +28,7 @@ Para bajarlos usa lo que ya hay en el repo, solo para leer, sin modificarlo: `py
 Archivos (ya descargados en `media/`):
 - `guion_pvz.md`: el guión. Ojo con esto: la carpeta del móvil tiene 9 apps de PvZ, pero 5 (Requiem, Penumbra, PvZ Ultimate, Reflourished y PlantsVsZom..., que es PvZ Fusion) son las que juego yo de verdad. Las otras 4 son las "peores copias" que pruebo, una por cada una de mis grabaciones: Angry Plants, el sandbox de arriba (Sandbox Play...), el sandbox de lado (Plants VS Zo... con el guisante con pistola) y el juego de fusionar plantas (el icono verde con logo, Plants vs Zo...). Léelo entero. La sección "Narración completa para leer" es lo que digo en voz; los textos entre [corchetes] son imagen o sonido que hay que poner. Las secciones "Qué descargar" y "Más clips cortos" son listas de ideas, no archivos.
 - `narracion_tts.txt`: el texto EXACTO que dicen los audios de la narración (con nombres escritos como se pronuncian: Pe Ve Zeta, Angri Plants, guin...). Úsalo para saber qué se dice en cada parte. El `guion_pvz.md` sigue siendo la guía de imágenes y sonidos por secciones, pero la narración que vale es esta, no la del guión.
-- OJO con la parte 2 de la narración: dice "dentro hay 4 juegos", pero en pantalla (`2541` 0:00-0:07) se ven 9 apps. Pon un recuadro o un zoom sobre las 4 copias que pruebo (Sandbox Play..., Angry Plants, Plants vs Zo... y Plants VS Zo...) y atenúa u oscurece las otras 5. Si el resultado queda raro, avísame y yo grabo otra carpeta con solo 4.
+- La carpeta de PvZ: usa la FOTO `carpeta_4_juegos.jpg` (en `gameplays/` de Drive), que ya muestra solo las 4 copias que pruebo (Sandbox Play..., Plants VS Zo..., Plants vs Zo... y Angry Plants). Es una imagen fija: ponla en la parte 2 con un zoom lento hacia dentro y un par de recuadros o flechas en cada icono cuando lo nombro. NO uses el fotograma de `2541` 0:00-0:07, que tiene 9 apps.
 - Mi voz narrando: 7 audios numerados en `narracion/` (01_intro, 02_carpeta, 03_angry, 03b_fusion, 04_sandbox_arriba, 05_sandbox_lado, 06_ranking), una voz de robot generada por mí. Únelos en ese orden en una sola pista y respeta sus pausas. Antes: `narracion.mp3` (si todavía no existe, déjalo preparado con una pista de voz vacía y márcalo).
 
 ## FASE 1: catálogo (una sola vez, se reutiliza en vídeos futuros)
@@ -70,7 +70,7 @@ En mis grabaciones hay momentos en los que NO estoy jugando: me salgo del juego,
 ## FASE 2: montaje
 
 Material de gameplay (mis grabaciones), con lo ya analizado:
-- `2541.mp4` (3:05, vertical): carpeta con 9 apps de PvZ (0:00-0:07), pantalla blanca de carga (0:06-0:09), página de info, tráiler, tienda, anuncio (~0:44) y gameplay de Angry Plants. **Desde ~2:30 aparece Canva con otra cosa: cortar.**
+- `2541.mp4` (3:05, vertical): carpeta con 9 apps de PvZ (0:00-0:07, NO usar: para la carpeta está la foto de 4), pantalla blanca de carga (0:06-0:09), página de info, tráiler, tienda, anuncio (~0:44) y gameplay de Angry Plants. **Desde ~2:30 aparece Canva con otra cosa: cortar.**
 - `2542.mp4` (2:42) y `2546.mp4` (1:38): Angry Plants. Solo hay 2 plantas desbloqueadas y 7 candados, muchos anuncios, tiempos muertos que van bien a x8.
 - `2538.mp4` (3:40, sin audio): sandbox vista desde arriba. Mejor: 0:10-0:20, 0:25-0:36 (TNT), 1:00-1:15, 1:28-1:40, 3:20-3:30. Tiempo muerto: 1:45-2:20 y 2:35-3:00.
 - `2539.mp4` (3:11): sandbox lateral con guisantes armados. Mejor: 0:06-0:30, 0:30-0:36, 0:48-0:57 (anuncio "Ad Break In..1"), 1:11-1:17, 1:36-1:48, 1:54-1:57, 2:30-3:10.
@@ -80,7 +80,7 @@ Material de gameplay (mis grabaciones), con lo ya analizado:
 
 Reglas:
 - La duración total la marca mi voz. El vídeo debe durar lo mismo que la narración, ni más ni menos.
-- Sigue el orden del guión: intro (la gracia del virus con la pantalla blanca de carga de `2541` 0:06-0:09 en cámara lenta) → carpeta de 9 copias → Angry Plants → sandbox vista desde arriba → sandbox lateral → ranking y cierre.
+- Sigue el orden del guión: intro (la gracia del virus con la pantalla blanca de carga de `2541` 0:06-0:09 en cámara lenta) → carpeta de 4 copias (foto) → Angry Plants → sandbox vista desde arriba → sandbox lateral → ranking y cierre.
 - Cada vez que el guión dice [IMAGEN/SFX], elige del catálogo lo que mejor encaje por etiqueta de emoción. Prefiere clips cortos (0,5 a 3 s) y no repitas el mismo meme.
 - Pon cada meme justo en el momento de la frase, no antes ni después. Baja la música cuando hablo (ducking) y sube los efectos solo en el chiste.
 - Memes con riesgo de copyright alto: úsalos, pero dame la lista de los que has usado para que yo decida.
