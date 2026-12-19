@@ -120,6 +120,126 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-19 10:13 UTC
+
+### pvz-009-adivina-jalapeno: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| La pista de vídeo dura lo mismo que el audio (sin congelarse ni cortarse) | ✅ | vídeo 22.87 s, total 22.87 s |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 22.87 s | ✅ | 22.87 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ⚠️ | 22.87 s |
+| El audio no está en silencio | ✅ | volumen medio -15.8 dB, máximo -0.9 dB |
+| El audio no satura | ✅ | máximo -0.9 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 104/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 64/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 66 subtítulos |
+| Ningún tramo usa una pantalla de pausa/menú | ✅ | 5 tramos revisados con OCR |
+| OCR del vídeo final sin 'GAME PAUSED' | ✅ | 0 fotogramas con pausa (revisado cada 0,5 s) |
+| Primer corte a los 8 s como mucho (antes si la voz del GANCHO es corta, para que se vea DATO 1) | ✅ | primer corte en 5.16 s |
+| Solo 7 cortes en todo el Short | ✅ | 7 cortes en t=5.16, 6.96, 9.288, 11.8, 14.071, 16.94, 19.905 s |
+| Entre 2 y 5 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás | ✅ | 4 zooms: plano 0 de 3 a 5.11 s hasta x1.5; plano 3 de 0.2 a 2.46 s hasta x1.5; plano 6 de 0.15 a 2.92 s hasta x2; plano 7 de 0.15 a 2.92 s hasta x2 |
+| Cada plano con movimiento distinto del anterior | ✅ | 8 planos sin repetir seguidos |
+| Encuadres alternados (nunca el mismo en planos seguidos) | ✅ | general / acercamiento / lateral alternados |
+| Solo 7 transiciones distintas en todo el Short | ✅ | 7 distintas (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom) en 7 cortes con transición |
+| Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales) | ✅ | ninguna repite en menos de 6 cortes |
+| Desplazamientos de cámara en vez de cortes | ✅ | 4 zooms y 5 desplazamientos (2 lentos; 3 a la izquierda, 2 a la derecha) |
+| Un sonido en cada corte, en su instante | ⚠️ | 7 cortes; sin sonido en planos [4] |
+| Ningún par de sonidos a menos de 0.7 s (salvo el de un meme) | ✅ | 16 sonidos; separación mínima 0.05 s |
+| Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo | ✅ | golpe medido en 16 efectos |
+| Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca) | ✅ | 0 golpes de zoom |
+| Gráficos del estilo (opciones, contadores, podios...): cada uno entra con pop y su sonido | ⚠️ | 4 tarjetas/insignias: grafico-00-silueta.png 0.1 s, grafico-01-contador.png 3.02 s, grafico-02-contador.png 6.96 s, grafico-03-contador.png 11.8 s |
+| 2 o 3 memes por Short | ✅ | 3 memes: calamardo-tonto.jpg 6.7-9.2 s, calamardo-gigachad.jpg 18.13-20.63 s, gato-sentado-mesa.jpg 11.21-13.71 s |
+| Memes en x=0, y=-550 desde el centro de la pantalla | ✅ | calamardo-tonto.jpg: centro [540, 410] (0, -550), tamaño [688, 519]; calamardo-gigachad.jpg: centro [540, 410] (0, -550), tamaño [521, 519]; gato-sentado-mesa.jpg: centro [540, 410] (0, -550), tamaño [422, 519] |
+| Cada meme dispara su sonido en el mismo instante | ✅ | calamardo-tonto.jpg → bruh.mp3 a 6.7 s; gato-sentado-mesa.jpg → bruh.mp3 a 11.21 s; calamardo-gigachad.jpg → vine-boom.mp3 a 18.126 s |
+| Sin texto principal (nada encima del logo) | ✅ | no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro |
+| Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta) | ✅ | subtítulos centrados en y=960 (intro y=1600); título del almanaque en y=None, debajo de la tarjeta |
+| Ningún subtítulo con caja de fondo | ✅ | 2 estilos, todos con solo borde negro (fuente Luckiest Guy) |
+| Cada sonido tiene su hora exacta | ✅ | 16 sonidos con hora |
+| La música de fondo está en la mezcla, desde el segundo 0 hasta el final | ✅ | sí (volumen 0.85) |
+| Los efectos no tapan la voz | ✅ | pico efectos -1.6 dB, pico voz -1.5 dB |
+
+**Avisos:**
+- Escena GANCHO: el sonido dun-dun-duuuunnnn.mp3 con t=2.54 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena RESPUESTA: el sonido pop-sfx.mp3 con t=4.44 no coincide con ningún corte, zoom, desplazamiento o meme.
+- 11 efectos descartados por quedar a menos de 0.7 s de otro: pop-sfx.mp3 a 0.10 s (entra el gráfico silueta (INTRO)); pop-sfx.mp3 a 3.02 s (entra el gráfico contador (PISTA 1)); pop-sfx.mp3 a 6.96 s (entra el gráfico contador (PISTA 2)); pop-sfx.mp3 a 11.80 s (entra el gráfico contador (PISTA 3)); whoosh-sfx-2.mp3 a 6.96 s (corte a plano 2 (pixelar), en el instante del corte); whoosh.mp3 a 11.80 s (corte a plano 4 (deslizar-derecha), en el instante del corte); transition-sfx.mp3 a 16.94 s (corte a plano 6 (deslizar-izquierda), en el instante del corte); transition.mp3 a 3.00 s (fin de la intro: aparece el gameplay); whoosh-wind-sfx.mp3 a 7.66 s (desplazamiento rápido a la derecha (plano 2)); transition-sfx.mp3 a 9.49 s (desplazamiento rápido a la izquierda (plano 3)); whoosh-sfx-2.mp3 a 12.50 s (desplazamiento rápido a la izquierda (plano 4))
+
+- Voz: la grabada por el usuario (`voces/pvz/009-adivina-jalapeno.mp3`), cortada por escenas; se encontró el 89% de las palabras del guion en el audio. El Short dura lo que la voz (22.87 s).
+- Lo que se oye en la voz (reconocimiento automático, puede tener errores): «adivinas que plantas hoy si fallas te falta cerebro pista 1 me comparan con una pizza picante y no no llevo piña pista 2 llego me hinchó y quemó una fila entera de zombies todos a la barbacoa pista 3 soy rojo pico muchísimo y parezco un pimiento muy enfadado ya lo sabes el javapeño si no lo sabías eres puro retrasado qué planta adivino ahora»
+- La voz se aceleró x1.041 (sin cambiar el tono) para que el Short dure lo que pide el guion; subtítulos y sonidos van con la voz acelerada.
+
+**Planos (8; plano largo inicial y luego un corte cada 1-2 s):**
+
+| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento base | Eventos de cámara (s dentro del plano) | Transición de entrada |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 | 5.16 | GANCHO | `Gameplay Nivel Piscina2.mp4` 1.0–6.6 s | acercamiento | quieta | zoom 3 | — |
+| 1 | 5.16 | 1.80 | PISTA 1 | `Gameplay Techo.mp4` 12.1–14.3 s | general | paneo-izq | desplazamiento izq. 0.7 | barrido |
+| 2 | 6.96 | 2.33 | PISTA 2 | `Gameplay Nivel Final.mp4` 96.5–99.2 s | lateral | quieta | desplazamiento der. 0.7 | pixelar |
+| 3 | 9.29 | 2.51 | PISTA 2 | `Gameplay Nivel Final.mp4` 98.8–101.7 s | acercamiento | paneo | zoom 0.2; desplazamiento izq. 0.2 | circulo |
+| 4 | 11.80 | 2.27 | PISTA 3 | `Gameplay Nivel Piscina.mp4` 10.5–13.2 s | general | quieta | desplazamiento izq. 0.7 | deslizar-derecha |
+| 5 | 14.07 | 2.87 | PISTA 3 | `Gameplay Nivel Piscina.mp4` 12.8–16.0 s | lateral | paneo-izq | desplazamiento der. 0.7 | disolver |
+| 6 | 16.94 | 2.96 | RESPUESTA | `Gameplay Jalapeño 2.mp4` 13.3–16.7 s | acercamiento | quieta | zoom 0.15 | deslizar-izquierda |
+| 7 | 19.91 | 2.96 | RESPUESTA | `Gameplay Jalapeño 2.mp4` 16.3–19.2 s | lateral | quieta | zoom 0.15 | zoom |
+
+Transiciones distintas usadas: **7** (barrido, circulo, deslizar-derecha, deslizar-izquierda, disolver, pixelar, zoom).
+
+**Capas de imagen (hora exacta en el vídeo):**
+
+| Capa | Archivo | Desde | Hasta | Posición |
+|---|---|---|---|---|
+| intro-campo | campo-2300.png | 0.00 s | 3.00 s |  |
+| grafico | grafico-00-silueta.png | 0.10 s | 3.00 s |  |
+| grafico | grafico-01-contador.png | 3.02 s | 6.96 s |  |
+| grafico | grafico-02-contador.png | 6.96 s | 11.80 s |  |
+| grafico | grafico-03-contador.png | 11.80 s | 16.94 s |  |
+| meme | calamardo-tonto.jpg | 6.70 s | 9.20 s | centro [540, 410] = (0, -550) desde el centro; tamaño [688, 519]; esquina sup. izq. [196, 151] |
+| meme | calamardo-gigachad.jpg | 18.13 s | 20.63 s | centro [540, 410] = (0, -550) desde el centro; tamaño [521, 519]; esquina sup. izq. [280, 151] |
+| meme | gato-sentado-mesa.jpg | 11.21 s | 13.71 s | centro [540, 410] = (0, -550) desde el centro; tamaño [422, 519]; esquina sup. izq. [329, 151] |
+
+**Sonidos (16; hora exacta desde el inicio de su escena y del vídeo):**
+
+| Escena | Sonido | t escena | instante de la acción | arranque del archivo | golpe del sonido (s en el archivo, tipo) | Vol. guion | Motivo |
+|---|---|---|---|---|---|---|---|
+| GANCHO | cartoon-boing.mp3 | 0.15 s | 0.15 s | 0.15 s | 0.00 s (seco) | 80.0 | hora fijada en el guion (t=0.151); coincide con entrada de intro-campo |
+| GANCHO | dun-dun-duuuunnnn.mp3 | 2.54 s | 2.54 s | 1.84 s | 0.70 s (whoosh) | 70.0 | en la palabra «cerebro» de la voz (t=2.54); NO coincide con ninguna acción |
+| PISTA 1 | transition-sfx.mp3 | 2.14 s | 5.16 s | 4.76 s | 0.40 s (seco) | auto | corte a plano 1 (barrido), en el instante del corte |
+| PISTA 1 | whoosh.mp3 | 2.84 s | 5.86 s | 5.61 s | 0.25 s (seco) | auto | desplazamiento rápido a la izquierda (plano 1) |
+| PISTA 1 | bruh.mp3 | 3.68 s | 6.70 s | 6.59 s | 0.11 s (seco) | 80.0 | en la palabra «piña» de la voz (t=3.68); coincide con corte · sonido meme de calamardo-tonto.jpg · se oye justo al aparecer (silencio inicial de 0.11 s saltado) y +6 dB |
+| PISTA 2 | pop-sfx.mp3 | 0.48 s | 7.44 s | 7.39 s | 0.05 s (seco) | 80.0 | hora fijada en el guion (t=0.484); coincide con desplazamiento |
+| PISTA 2 | transition.mp3 | 2.33 s | 9.29 s | 9.00 s | 0.29 s (seco) | auto | corte a plano 3 (circulo), en el instante del corte |
+| extra | bruh.mp3 | 11.21 s | 11.21 s | 11.10 s | 0.11 s (seco) | auto | sonido meme: empieza justo cuando aparece el meme gato-sentado-mesa.jpg · se oye justo al aparecer (silencio inicial de 0.11 s saltado) y +6 dB |
+| PISTA 2 | explosion.mp3 | 4.30 s | 11.26 s | 11.22 s | 0.04 s (seco) | 85.0 | con la explosión que se ve en el vídeo (t=4.3) |
+| PISTA 3 | pop-sfx.mp3 | 0.51 s | 12.31 s | 12.26 s | 0.05 s (seco) | 80.0 | hora fijada en el guion (t=0.514); coincide con desplazamiento |
+| PISTA 3 | whoosh-wind-sfx.mp3 | 2.27 s | 14.07 s | 13.96 s | 0.11 s (seco) | auto | corte a plano 5 (disolver), en el instante del corte |
+| PISTA 3 | transition.mp3 | 2.97 s | 14.77 s | 14.48 s | 0.29 s (seco) | auto | desplazamiento rápido a la derecha (plano 5) |
+| PISTA 3 | whoosh.mp3 | 4.94 s | 16.74 s | 16.49 s | 0.25 s (seco) | 75.0 | en la palabra «sabes» de la voz (t=4.94); coincide con corte |
+| RESPUESTA | vine-boom.mp3 | 1.19 s | 18.13 s | 18.04 s | 0.09 s (whoosh) | 85.0 | hora fijada en el guion (t=1.186); coincide con entrada de meme · sonido meme de calamardo-gigachad.jpg · se oye justo al aparecer (silencio inicial de 0.09 s saltado) y +6 dB |
+| RESPUESTA | whoosh.mp3 | 2.96 s | 19.91 s | 19.66 s | 0.25 s (seco) | auto | corte a plano 7 (zoom), en el instante del corte |
+| RESPUESTA | pop-sfx.mp3 | 4.44 s | 21.38 s | 21.33 s | 0.05 s (seco) | 80.0 | en la palabra «adivino» de la voz (t=4.44); NO coincide con ninguna acción |
+
+**Revisión de pausas/menús (OCR) en cada tramo:**
+
+- GANCHO · `Gameplay Nivel Piscina2.mp4` 1.0–4.6 s: sin pausa
+- PISTA 1 · `Gameplay Techo.mp4` 10.0–14.5 s: sin pausa
+- PISTA 2 · `Gameplay Nivel Final.mp4` 96.5–101.9 s: sin pausa
+- PISTA 3 · `Gameplay Nivel Piscina.mp4` 10.5–16.2 s: sin pausa
+- RESPUESTA · `Gameplay Jalapeño 2.mp4` 13.3–19.5 s: sin pausa
+
+Mezcla: pico de voz -1.5 dB · pico de efectos tras bajar con la voz -1.6 dB · volumen medio: voz -18.9 dB, efectos -21.2 dB, música -24.2 dB.
+
+- Escenas: 5 · duración montada: 22.9 s · voz: usuario
+
+BORRADOR (no publicado en el Release del Short): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-19 10:00 UTC
 
 ### pvz-011-ranking-vagas: ✅ OK
