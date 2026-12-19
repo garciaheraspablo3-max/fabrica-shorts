@@ -5685,3 +5685,27 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - Primer render 009: falló la comprobación de zooms. Con el primer corte a los 4.4 s, el zoom del plano 0 duraba 1.35 s. Ahora empieza antes, bajo la intro, y dura al menos 1.5 s.
 - Segundo borrador 009 (run 50116813666): ✅ OK. Al revisarlo, el mazorcañón explotaba fuera del encuadre, así que OPCION 3 pasa al tramo 10.5-18.5 s (explota sobre dos zombis a los 13 s, con foco). Se vuelve a renderizar.
 - Tercer borrador 009 (run 50118365014): ✅ OK. El misil del mazorcañón cae a la vista y deja dos zombis quemados. Enviado al usuario junto al 008; ninguno se publica.
+
+## 009-adivina-jalapeno, 010-error-girasol y 011-ranking-vagas (2026-12-19)
+- Voces: 009-adivina 23.4 s (x1.041), 010 21.8 s (`voces/pvz/010-error-girasol.mp3`, viene de error-novato.mp3) y 011 22.5 s (x1.047).
+- Guiones 009-adivina y 011 copiados en guiones/pvz/. Se quitan los caracteres invisibles (espacio de ancho cero) que iban delante de cada [escena]; el texto no cambia.
+- **010: falta el guion.** El usuario pegó dos veces el del 009-adivina. Se le pide el texto del 010.
+- Nuevo `pipeline/graficos.py`: gráficos por estilo (silueta, contador, podio, barra de progreso, tarjeta, X o tick) y efectos de pantalla (desenfoque con revelación por zoom y destello, bordes de color). Además:
+  - colores por palabra en los subtítulos (`subtitulos.colores_palabra`);
+  - transición fija por escena (`ritmo.transicion_escena`);
+  - primer corte al empezar una escena (`ritmo.primer_corte_escena`);
+  - subtítulos a otra altura (`subtitulos.y_libre`).
+- 011 (estilo ranking):
+  - intro con 3 tarjetas misteriosas (3, 2, 1 con «?»);
+  - podio (bronce, plata, oro) a la izquierda con la planta y el número;
+  - barra de progreso arriba que se llena por casillas;
+  - subtítulos blancos pequeños abajo;
+  - transiciones de cada puesto: deslizar, zoom y radial («giro»).
+  - Borrador (run 50473003616): ✅ OK, revisado y enviado.
+- 009-adivina (estilo adivinanza):
+  - intro con la silueta negra del jalapeño y un «?»;
+  - pistas desenfocadas y oscurecidas, con un contador PISTA 1/2/3 abajo a la izquierda;
+  - en RESPUESTA, destello, zoom y la imagen nítida;
+  - subtítulos amarillos grandes.
+  - Solo 4 vídeos tienen el jalapeño en el campo (búsqueda run 50472822542 más Piscina a ojo). El GANCHO va tapado y usa Piscina2, que lo tiene en la barra de cartas.
+  - Borrador (run 50474514051): ✅ OK, revisado y enviado.
