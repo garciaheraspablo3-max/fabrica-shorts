@@ -1,0 +1,12 @@
+[
+ {"escena": "GANCHO", "video": "Gameplay Nivel Piscina2.mp4", "inicio": 1.0, "fin": 9.0, "puntuacion": 0.5,
+  "nota": "el jalapeño está en la barra de cartas; casi todo lo tapa la silueta de la intro y luego va desenfocado (no hay un 5º vídeo con el jalapeño en el campo); después del GAME PAUSED de los 0 s"},
+ {"escena": "PISTA 1", "video": "Gameplay Techo.mp4", "inicio": 10.0, "fin": 16.9, "puntuacion": 0.767,
+  "nota": "jalapeño en el tejado a los 13 s y fila en llamas a los 14 s (desenfocado); antes del GAME PAUSED de los 17 s", "eventos": [14.0]},
+ {"escena": "PISTA 2", "video": "Gameplay Nivel Final.mp4", "inicio": 96.5, "fin": 104.5, "puntuacion": 0.834,
+  "nota": "la fila arde bajo el Dr. Zomboss a los 100.8 s («todos a la barbacoa»), desenfocado", "eventos": [100.8]},
+ {"escena": "PISTA 3", "video": "Gameplay Nivel Piscina.mp4", "inicio": 10.5, "fin": 17.8, "puntuacion": 0.613,
+  "nota": "fila de abajo en llamas a los 15 s (desenfocado); antes del GAME PAUSED de los 18 s", "eventos": [15.0]},
+ {"escena": "RESPUESTA", "video": "Gameplay Jalapeño 2.mp4", "inicio": 13.3, "fin": 21.3, "puntuacion": 0.79,
+  "nota": "se quita el desenfoque y enseguida todo arde (14 s): se ve el jalapeño de verdad", "eventos": [14.0]}
+]
