@@ -128,7 +128,8 @@ def color(rgb, tam=(W, H)):
 def rotulo(texto, tam=120, relleno=(255, 255, 255), borde=(0, 0, 0), grosor=10, fondo=None, pad=30, rot=0):
     f = fuente(tam)
     d0 = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
-    x0, y0, x1, y1 = d0.multiline_textbbox((0, 0), texto, font=f, stroke_width=grosor, align="center")
+    x0, y0, x1, y1 = [int(round(v)) for v in d0.multiline_textbbox((0, 0), texto, font=f, stroke_width=grosor, align="center")]
+    pad = int(pad)
     im = Image.new("RGBA", (x1 - x0 + 2 * pad, y1 - y0 + 2 * pad), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     if fondo:

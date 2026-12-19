@@ -168,9 +168,96 @@ def alinear(cl, sil, dur):
     return res, sum(1 for b in bordes if b), n
 
 
+def silabas(s):
+    """Núcleos vocálicos aproximados (la voz TTS va a ritmo casi constante por sílaba)."""
+    s = s.lower()
+    n = len(re.findall(r"[aeiouáéíóúü]+", s))
+    n += len(re.findall(r"\d", s)) * 2          # números se leen largos
+    return max(1, n) + 0.15 * len(re.findall(r"[,;:]", s))
+
+
+def alinear2(cl, sil, dur):
+    """Programación dinámica por duración: cada tramo de habla entre dos pausas elegidas debe
+    durar lo que sus sílabas / velocidad. Las fronteras de frase sin pausa se penalizan."""
+    gaps = [(s, e) for s, e in sil if 0.05 < s and e < dur - 0.05]
+    t_ini = sil[0][1] if sil and sil[0][0] < 0.05 else 0.0
+    t_fin = sil[-1][0] if sil and sil[-1][1] > dur - 0.05 else dur
+    # puntos de corte: 0 = inicio, 1..m = huecos, m+1 = final
+    ini_pt = [t_ini] + [e for s, e in gaps] + [None]
+    fin_pt = [None] + [s for s, e in gaps] + [t_fin]
+    m = len(gaps)
+    hab = [0.0]
+    for k in range(m):    # tiempo de habla (sin pausas) hasta el hueco k+1
+        prev = t_ini if k == 0 else gaps[k - 1][1]
+        hab.append(hab[-1] + gaps[k][0] - prev)
+    hab_total = hab[-1] + (t_fin - (gaps[-1][1] if gaps else t_ini))
+    def habla(a, b):     # habla entre punto a (inicio tras hueco a) y punto b (antes de hueco b)
+        hb = hab_total if b == m + 1 else hab[b]
+        return hb - hab[a]
+    S = np.array([silabas(c) for c, _ in cl])
+    rate = hab_total / S.sum()
+    n = len(cl)
+    INF = 1e18
+    dp = np.full((n + 1, m + 2), INF)
+    bt = {}
+    dp[0, 0] = 0
+    for i in range(1, n + 1):
+        for j in range(1, m + 2):
+            best, arg = INF, None
+            for k in range(max(0, i - 4), i):
+                sk = S[k:i].sum() * rate
+                # fronteras internas sin pausa
+                pen = sum(1.5 if cl[q][1] == 2 else 0.25 for q in range(k, i - 1))
+                for g in range(max(0, j - 8), j):
+                    if dp[k, g] >= INF:
+                        continue
+                    d = habla(g, j)
+                    if d <= 0.05:
+                        continue
+                    skipped = j - g - 1
+                    c = dp[k, g] + (d - sk) ** 2 / max(0.3, sk) * 4 + pen + skipped * 0.6
+                    if c < best:
+                        best, arg = c, (k, g)
+            dp[i, j], bt[(i, j)] = best, arg
+    # reconstrucción
+    i, j = n, m + 1
+    tramos = []
+    while i > 0:
+        k, g = bt[(i, j)]
+        tramos.append((k, i, g, j))
+        i, j = k, g
+    tramos.reverse()
+    res = [None] * n
+    ancladas = 0
+    for k, i, g, j in tramos:
+        a, b = ini_pt[g], fin_pt[j]
+        # huecos saltados dentro del tramo: repartir el habla real (sin pausas) por sílabas
+        pts = [(a, None)]
+        for q in range(g + 1, j):
+            pts.append(gaps[q - 1])
+        segs = []
+        t = a
+        for q in range(g + 1, j):
+            segs.append((t, gaps[q - 1][0])); t = gaps[q - 1][1]
+        segs.append((t, b))
+        tot = sum(y - x for x, y in segs)
+        def t_de(frac):
+            obj = frac * tot
+            for x, y in segs:
+                if obj <= y - x:
+                    return x + obj
+                obj -= y - x
+            return segs[-1][1]
+        cum = np.concatenate([[0], np.cumsum(S[k:i])]) / S[k:i].sum()
+        for q in range(k, i):
+            res[q] = (t_de(cum[q - k]), t_de(cum[q - k + 1]))
+        ancladas += 1
+    return res, len(tramos) - 1, n - 1
+
+
 def palabras(texto, ini, fin):
     ws = texto.split()
-    L = np.array([letras(w) for w in ws])
+    L = np.array([silabas(w) + 0.25 for w in ws])
     c = np.concatenate([[0], np.cumsum(L)]) / L.sum()
     return [{"w": w, "ini": round(ini + (fin - ini) * c[i], 3), "fin": round(ini + (fin - ini) * c[i + 1], 3)}
             for i, w in enumerate(ws)]
@@ -196,7 +283,7 @@ def main():
         for nombre, texto in secciones:
             for c, f in clausulas(texto):
                 cl.append((c, f, nombre))
-        tiempos, ancladas, fronteras = alinear([(c, f) for c, f, _ in cl], sil, dur)
+        tiempos, ancladas, fronteras = alinear2([(c, f) for c, f, _ in cl], sil, dur)
         info["partes"].append({"audio": p.name, "inicio": round(t0, 3), "duracion": round(dur, 3),
                                "secciones": [n for n, _ in secciones], "pausas_detectadas": len(sil),
                                "fronteras_ancladas_a_pausa": f"{ancladas}/{fronteras}"})
