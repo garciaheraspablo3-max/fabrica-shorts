@@ -83,6 +83,7 @@ Reglas:
 - La duración total la marca mi voz. El vídeo debe durar lo mismo que la narración, ni más ni menos.
 - Sigue el orden del guión: intro (la gracia del virus con la pantalla blanca de carga de `2541` 0:06-0:09 en cámara lenta) → carpeta de 4 copias (foto) → Angry Plants → sandbox vista desde arriba → sandbox lateral → ranking y cierre.
 - Cada vez que el guión dice [IMAGEN/SFX], elige del catálogo lo que mejor encaje por etiqueta de emoción. Prefiere clips cortos (0,5 a 3 s) y no repitas el mismo meme.
+- Voz: mis audios vienen muy altos (el pico llega a 0 dB y está en mp3 de poca calidad). Antes de mezclar, normaliza y limita la voz (objetivo aprox. -16 LUFS, pico máximo -1 dB) y pon música y efectos por debajo de ella sin que se pise.
 - Pon cada meme justo en el momento de la frase, no antes ni después. Baja la música cuando hablo (ducking) y sube los efectos solo en el chiste.
 - Memes con riesgo de copyright alto: úsalos, pero dame la lista de los que has usado para que yo decida.
 - Los tiempos muertos del gameplay, a velocidad x4 o x8 con un indicador "x8" en pantalla.
