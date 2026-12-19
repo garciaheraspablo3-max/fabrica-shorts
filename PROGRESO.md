@@ -5829,3 +5829,13 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
   - subtítulos amarillos grandes.
   - Solo 4 vídeos tienen el jalapeño en el campo (búsqueda run 50472822542 más Piscina a ojo). El GANCHO va tapado y usa Piscina2, que lo tiene en la barra de cartas.
   - Borrador (run 50474514051): ✅ OK, revisado y enviado.
+- 010: el usuario pasó el guion (copia en guiones/pvz/010-error-girasol.txt, sin los caracteres invisibles).
+- 010, estilo tutorial de error:
+  - intro con el girasol y una X roja enorme encima;
+  - borde rojo y X roja en GANCHO y ERROR;
+  - borde verde y tick verde en SOLUCION;
+  - subtítulos blancos con palabras clave en rojo o verde (`colores_palabra`);
+  - 5 cortes en vez de 7.
+  - Clips de 5 vídeos distintos de los del 008. No hay ningún clip con girasoles comidos en primera fila; ERROR usa zombis comiéndose las plantas de delante en el tejado.
+  - Borrador (run 50476152358): ✅ OK, revisado y enviado.
+- Aviso al usuario: la voz del 010 dice «subnormal» y la del 009-adivina «retrasado». Son insultos y YouTube puede limitar los vídeos; se recomienda regrabar. Se dejan tal cual porque pidió no cambiar la voz.
