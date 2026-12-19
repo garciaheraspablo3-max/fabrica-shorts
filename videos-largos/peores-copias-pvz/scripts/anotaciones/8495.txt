@@ -85,7 +85,8 @@
 101 | helicóptero militar | guerra,accion | cr=bajo
 102 | hombre con las manos en la cabeza (no puede ser) | sorpresa,drama,decepcion | cr=medio
 103 | Rambo disparando | guerra,accion,disparos | cr=alto
-104 | hombre negro sudando nervioso | miedo,suspense,nervios | cr=medio
+m 427.45-429.35 | hombre negro sudando nervioso | miedo,suspense,nervios | cr=medio
+m 429.45-431.15 | señor riéndose a carcajadas (el Risitas) | risa,troll | cr=medio
 105-106 | Homer entra por la puerta (Simpson) | huida,risa | cr=alto
 107 | Homer gritando (Simpson) | miedo,sorpresa | cr=alto
 108 | Homer desapareciendo en el seto (Simpson) | huida,verguenza | cr=alto

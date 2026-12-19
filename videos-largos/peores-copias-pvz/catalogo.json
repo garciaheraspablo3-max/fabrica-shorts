@@ -166,8 +166,8 @@
    "copyright_alto": 87
   },
   "pantalla_verde": {
-   "clips": 198,
-   "verdes": 186,
+   "clips": 199,
+   "verdes": 187,
    "chroma_no_limpio": 4,
    "copyright_alto": 51
   },
@@ -17086,36 +17086,6 @@
    "logos_o_marcas": ""
   },
   {
-   "id": "8495_104",
-   "fuente": "8495",
-   "archivo_fuente": "media/memes/🤣 PACK de MEMES en PANTALLA VERDE 2026 🔥 _ Efectos CHROMA KEY para EDITAR VIDEOS 🟢.webm",
-   "inicio_fuente": 427.45,
-   "fin_fuente": 431.15,
-   "duracion": 3.7,
-   "categoria": "pantalla_verde",
-   "descripcion": "hombre negro sudando nervioso",
-   "emociones": [
-    "miedo",
-    "suspense",
-    "nervios"
-   ],
-   "riesgo_copyright": "medio",
-   "texto_ofensivo": false,
-   "archivo": "clips/memes/pantalla_verde/8495_104.mp4",
-   "tipo": "video",
-   "tiene_audio": true,
-   "ancho": 1280,
-   "alto": 720,
-   "es_verde": true,
-   "color_fondo": "0x00FC00",
-   "chroma_filtro": "colorkey=0x00FC00:0.28:0.08,despill=type=green:mix=0.6:expand=0.1,format=yuva420p",
-   "chroma_restos_verdes": 0.0,
-   "chroma_semitransparente": 0.004,
-   "chroma_limpio": true,
-   "archivo_chroma": "clips/memes/pantalla_verde/8495_104_chroma.webm",
-   "logos_o_marcas": ""
-  },
-  {
    "id": "8495_105-106",
    "fuente": "8495",
    "archivo_fuente": "media/memes/🤣 PACK de MEMES en PANTALLA VERDE 2026 🔥 _ Efectos CHROMA KEY para EDITAR VIDEOS 🟢.webm",
@@ -19526,6 +19496,65 @@
    "chroma_semitransparente": 0.015,
    "chroma_limpio": true,
    "archivo_chroma": "clips/memes/pantalla_verde/8495_210_chroma.webm",
+   "logos_o_marcas": ""
+  },
+  {
+   "id": "8495_m04274",
+   "fuente": "8495",
+   "archivo_fuente": "media/memes/🤣 PACK de MEMES en PANTALLA VERDE 2026 🔥 _ Efectos CHROMA KEY para EDITAR VIDEOS 🟢.webm",
+   "inicio_fuente": 427.45,
+   "fin_fuente": 429.35,
+   "duracion": 1.9,
+   "categoria": "pantalla_verde",
+   "descripcion": "hombre negro sudando nervioso",
+   "emociones": [
+    "miedo",
+    "suspense",
+    "nervios"
+   ],
+   "riesgo_copyright": "medio",
+   "texto_ofensivo": false,
+   "archivo": "clips/memes/pantalla_verde/8495_m04274.mp4",
+   "tipo": "video",
+   "tiene_audio": true,
+   "ancho": 1280,
+   "alto": 720,
+   "es_verde": true,
+   "color_fondo": "0x00FC00",
+   "chroma_filtro": "colorkey=0x00FC00:0.28:0.08,despill=type=green:mix=0.6:expand=0.1,format=yuva420p",
+   "chroma_restos_verdes": 0.0,
+   "chroma_semitransparente": 0.004,
+   "chroma_limpio": true,
+   "archivo_chroma": "clips/memes/pantalla_verde/8495_m04274_chroma.webm",
+   "logos_o_marcas": ""
+  },
+  {
+   "id": "8495_m04294",
+   "fuente": "8495",
+   "archivo_fuente": "media/memes/🤣 PACK de MEMES en PANTALLA VERDE 2026 🔥 _ Efectos CHROMA KEY para EDITAR VIDEOS 🟢.webm",
+   "inicio_fuente": 429.45,
+   "fin_fuente": 431.15,
+   "duracion": 1.7,
+   "categoria": "pantalla_verde",
+   "descripcion": "señor riéndose a carcajadas (el Risitas)",
+   "emociones": [
+    "risa",
+    "troll"
+   ],
+   "riesgo_copyright": "medio",
+   "texto_ofensivo": false,
+   "archivo": "clips/memes/pantalla_verde/8495_m04294.mp4",
+   "tipo": "video",
+   "tiene_audio": true,
+   "ancho": 1280,
+   "alto": 720,
+   "es_verde": true,
+   "color_fondo": "0x00FE00",
+   "chroma_filtro": "colorkey=0x00FE00:0.28:0.08,despill=type=green:mix=0.6:expand=0.1,format=yuva420p",
+   "chroma_restos_verdes": 0.0,
+   "chroma_semitransparente": 0.002,
+   "chroma_limpio": true,
+   "archivo_chroma": "clips/memes/pantalla_verde/8495_m04294_chroma.webm",
    "logos_o_marcas": ""
   },
   {
