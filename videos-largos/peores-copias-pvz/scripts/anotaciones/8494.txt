@@ -1,0 +1,27 @@
+# 8494 animaciones de videojuegos en verde. Las tarjetas negras numeradas ya van fuera.
+0 | MISSION PASSED respect+ (GTA) | victoria,exito | cr=alto
+1 | soldado con ametralladora (Call of Duty) | guerra,disparos | cr=alto
+2 | pantalla "You died" de Minecraft | fail,muerte | cr=alto
+3 | explosión TNT de Minecraft | explosion,impacto | cr=alto
+4 | nivel de Mario con bloques (8 bits) | retro | cr=alto
+5 | barra LOADING (8 bits) | carga,espera | cr=bajo
+6 | logo GTA San Andreas | gta,intro | cr=alto
+7 | CJ de GTA "ah shit, here we go again" | otra_vez,decepcion,risa | cr=alto
+8 | arcade GAME OVER continue? con cuenta atrás | fail,game_over | cr=bajo
+9 | baile de Fortnite | celebracion,risa | cr=alto
+10 | GO! de Mario Kart (solo) | inicio | X nota=incluido en la cuenta atrás
+m 110-115.6 | cuenta atrás de Mario Kart (3, 2, 1, GO!) | inicio,suspense,cuenta_atras | cr=alto
+m 120-126 | transición de encuentro Pokémon (barras negras) | sorpresa,combate,transicion | cr=alto
+m 130-161 | marcador arcade con cuenta atrás (score, player 2) | cuenta_atras,suspense,retro | cr=bajo
+12-14 | logo SEGA | intro,retro | cr=alto
+15 | cara de Bowser verde | miedo,villano | cr=alto
+16 | GAME OVER que cambia de color sobre fondo negro | fail,game_over | cr=bajo nota=fondo negro, no verde: superponer con fusión 'screen'
+17 | GO! | inicio | cr=alto
+18-19 | WASTED de GTA con viñeta | fail,muerte | cr=alto
+20 | YOU DIED de Dark Souls | fail,muerte | cr=alto
+21 | logro desbloqueado (Xbox) | victoria,logro | cr=medio
+22 | FIGHT! de Street Fighter | combate,inicio | cr=alto
+23 | K.O.! de Street Fighter | fail,victoria,combate | cr=alto
+24 | FINAL ROUND | suspense,combate | cr=alto
+25 | FIGHT dorado | combate,inicio | cr=alto
+26 | PERFECT K.O. | victoria | cr=alto
