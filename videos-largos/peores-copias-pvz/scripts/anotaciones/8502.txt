@@ -1,0 +1,65 @@
+# 8502 mezcla de clips y pantalla verde
+0 | Steve de Minecraft bailando (verde) | risa,celebracion | cr=alto verde=1
+1 | Bob Esponja enfadado/asqueado | enfado,decepcion | cr=alto
+2 | Quicksilver corriendo (Marvel) | velocidad,huida | cr=alto
+3 | chica dibujos en una grúa | | cr=alto
+4 | escena Simpson en clase | aburrimiento | cr=alto
+5 | Patricio/dibujos persiguiendo | huida,risa | cr=alto
+6 | personaje 3D serio mirando | serio,sospecha | cr=alto
+7 | Thanos en la oscuridad | drama,serio | cr=alto
+8 | Woody y Buzz (Toy Story) | sorpresa | cr=alto
+9 | Gru preocupado (Mi villano favorito) | miedo,nervios | cr=alto
+10 | personajes dibujos de colores | | cr=alto
+11 | Fry dame mi dinero (Futurama) | dinero,estafa | cr=alto
+12 | Bob Esponja enfadado | enfado | cr=alto
+13 | rótulo "One hour later" (Bob Esponja) | espera,aburrimiento,tiempo | cr=alto
+14 | chico sonriendo nervioso (meme) | nervios,verguenza | cr=medio
+15-16 | señor riendo a carcajadas (El Risitas) | risa | cr=medio
+17 | Simpson personaje con pelo largo | | cr=alto
+18 | hombre de verde de pie (meme) | | cr=medio
+19 | streamer agitando los brazos | sorpresa,drama | cr=medio
+20 | niño enfadado a cámara | enfado | cr=medio
+21 | señor sentado frente a un coche | | cr=medio
+22 | youtuber con brazos cruzados | enfado,serio | cr=medio
+23-27 | ordenador portátil destrozado/teclado roto | enfado,fail,virus | cr=medio
+28 | explosión en un desierto | explosion | cr=medio
+29 | cabra gritando | grito,risa,sorpresa | cr=medio
+30 | escena oscura con animal | suspense | cr=alto
+31 | cantante con guitarra en un escenario | drama | cr=alto
+32 | gente sorprendida en un parque | sorpresa | cr=medio
+33-34 | Cristiano Ronaldo sorprendido en gala | sorpresa,victoria | cr=alto
+35 | streamer riéndose | risa | cr=medio
+36 | hombre de negro con gafas de sol gesticulando | drama | cr=alto
+37 | Toy Story: Hamm y Mr. Potato | | cr=alto
+38 | trollface en negro | troll,risa | cr=bajo
+39-40 | Goku gritando (Dragon Ball) | enfado,poder,drama | cr=alto
+41-42 | Homer Simpson | risa | cr=alto
+43 | Saint Seiya llorando | tristeza,drama | cr=alto
+44 | dibujos pez (Bob Esponja) | sorpresa | cr=alto
+45 | Cell (Dragon Ball) | poder,villano | cr=alto
+46 | streamer tapándose la cara | verguenza,decepcion | cr=medio
+47 | pergamino/biblioteca | | cr=alto
+48 | mano de Shrek abriendo la puerta | | cr=alto
+49 | streamer celebrando | celebracion,victoria | cr=medio
+50 | hombre de pie en despacho | | cr=medio
+51 | streamer de espaldas | | cr=medio
+52 | Patricio con red de cazar medusas | risa | cr=alto
+53-54 | Bob Esponja asustado | miedo,sorpresa | cr=alto
+55 | Bob Esponja lejos en el fondo de bikini | soledad,aburrimiento | cr=alto
+56 | señora mirando con asco | asco,decepcion | cr=medio
+57 | Bob Esponja langostas | | cr=alto
+58 | Kung Fu Panda tumbado | aburrimiento | cr=alto
+59 | MISSION PASSED respect+ (GTA, verde) | victoria,exito | cr=alto verde=1
+60 | Homer Simpson en el sofá | aburrimiento | cr=alto
+61 | trollface bailando (verde) | troll,risa | cr=bajo verde=1
+62 | chico del público sorprendido (boca abierta) | sorpresa | cr=medio
+63 | Shrek en el pantano (cámara lenta) | drama | cr=alto
+64 | señor junto a tablero de ajedrez | estrategia | cr=medio
+65-66 | cielo y destello de luz | revelacion,transicion | cr=bajo
+67 | escena Bob Esponja restaurante | | cr=alto
+68 | Patricio sonriendo | risa | cr=alto
+69 | Woody (Toy Story) | sorpresa | cr=alto
+70 | Patricio y Bob Esponja | | cr=alto
+71 | Patricio (verde) | risa | cr=alto verde=1
+72 | Steve de Minecraft y trollface en fuego | troll,caos | cr=alto
+73 | Bob Esponja triste | tristeza,decepcion | cr=alto

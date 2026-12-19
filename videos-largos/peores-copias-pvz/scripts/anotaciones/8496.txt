@@ -1,0 +1,81 @@
+# 8496 reacciones y memes con gente (sin intro "apóyame" ni descripción final)
+1-16 | youtuber bailando con luces de colores que cambian | celebracion,risa,fiesta | cr=medio
+17 | streamer gordito riéndose a carcajadas | risa | cr=medio
+18-19 | Historias Corrientes: Mordecai y Skips | risa | cr=alto
+20 | vídeo casero de gente en el campo (largo) | risa | cr=medio nota=14.7 s, varios momentos
+21 | hombre corriendo en un jardín | huida | cr=medio
+22 | youtuber con gorra en su cuarto | | cr=medio
+23 | señora riendo (meme) | risa | cr=medio
+24-27 | dos chicas en la calle hablando (serie) | sospecha,drama | cr=alto
+28 | delfín/foca con gorro (meme) | risa | cr=medio
+29 | streamer con cascos señalando | señalar,risa | cr=medio
+30 | chico cantando a cámara | | cr=medio
+31 | Pokéball en el césped | sorpresa,captura | cr=alto
+32 | gente con papel en una oficina (Pulpitar) | | cr=medio nota=logo "Pulpitar" visible
+33 | Vinícius en rueda de prensa | serio | cr=alto nota=logos de patrocinadores
+34 | gente en un salón | | cr=medio
+35 | niño cayéndose (vídeo casero) | fail | cr=medio
+36-37 | elfo malvado de animación | villano,troll | cr=alto
+38 | rey de animación | | cr=alto
+39 | La Roca levantando la ceja | sospecha | cr=medio
+40 | chico con cascos mirando a cámara | sospecha | cr=medio
+41 | inhalador/spray en la hierba | | cr=medio
+42 | soldado en blanco y negro (guerra) | guerra,drama | cr=medio
+43 | personaje de Cartoon Network sonriendo | troll | cr=alto nota=logo CN
+44 | hombre con bombilla (meme) | idea | cr=medio
+45-48 | chico con las manos en la cabeza (no puede ser) | sorpresa,drama,decepcion | cr=medio
+49 | hombre de traje con pulgar arriba | aprobacion | cr=medio
+50-52 | hombres de rayas bailando (Gigachad?) | celebracion,risa | cr=medio
+53 | chico con gafas de sol mirando (cool) | cool | cr=medio
+54 | señores en la calle discutiendo (largo) | drama,risa | cr=medio nota=11.9 s
+55 | hombre asomándose por una puerta | sospecha,miedo | cr=medio
+56 | IShowSpeed gritando con la lengua fuera | sorpresa,drama,risa | cr=medio nota=10 s
+57 | Messi en rueda de prensa | serio | cr=alto nota=logos Qatar/Visa
+58 | streamer celebrando con camiseta amarilla | celebracion,victoria | cr=medio nota=18.7 s, recortar
+59-61 | monos/primates en la oscuridad | suspense,miedo | cr=medio
+62-68 | hombre en un sofá reaccionando en un salón | decepcion,serio | cr=medio
+69 | hombre con gorra mirando serio | sospecha | cr=medio
+70-71 | animal saltando sobre silla gamer | caos,risa | cr=medio
+72 | streamer gesticulando | drama | cr=medio
+73 | streamer llorando de risa (largo) | risa | cr=medio nota=13.4 s
+74 | chicos mirando de lado (meme) | sospecha | cr=medio
+75 | vaca/toro primer plano | | cr=medio
+76 | chico asiático llorando con subtítulos árabes | tristeza,drama | cr=medio nota=texto árabe
+77 | pingüino con gráfico de stonks | dinero,exito | cr=alto
+78 | señor entrevistado en la calle | | cr=medio
+79 | paisaje rocoso de desierto | | cr=medio
+80 | niño caminando (vídeo casero) | | cr=medio
+81-88 | cerebro galáctico expandiéndose | inteligencia,idea,estrategia | cr=bajo
+89 | perro con cara de duda | confusion,sospecha | cr=medio
+90 | perro negro mirando (largo) | sospecha,risa | cr=medio nota=13.3 s
+91 | señor y niño riéndose | risa | cr=medio
+92 | chico en videollamada con subtítulos | | cr=medio nota=subtítulos incrustados
+93 | perro blanco acercándose a cámara | sorpresa,risa | cr=medio
+94-95 | Pingu (pingüino) asustado | miedo,sorpresa | cr=alto
+96 | niños en el coche viendo un móvil | sorpresa | cr=medio
+97 | escena oscura de película | suspense | cr=alto
+98 | hombre calvo mirando | sospecha | cr=medio
+99 | esqueletos sonriendo (largo) | risa,muerte | cr=bajo nota=11.6 s
+100 | hombre con gafas mirando de cerca | sospecha | cr=medio
+101-105 | señor calvo aplaudiendo | aprobacion,celebracion | cr=medio
+106 | Conor McGregor sonriendo | troll,cool | cr=alto
+107 | perro con cara de duda (beagle) | confusion | cr=medio
+108 | chico guapo mirando (película, largo) | sospecha | cr=alto nota=14 s
+109 | hombre en un escenario | drama | cr=alto
+110 | hombre con gorra roja | | cr=medio
+111 | hombre sorprendido en la calle | sorpresa | cr=medio
+112 | alien con dedos en la boca | nervios,miedo | cr=medio
+113 | perro con boca abierta (sorpresa) | sorpresa | cr=medio
+114-115 | hombre con gorra pensando en silla gamer | pensar,estrategia | cr=medio
+116 | Peter Parker llorando (Spider-Man) | tristeza,drama | cr=alto
+117 | perro Cheems serio con texto | sospecha | cr=medio
+118 | chica lamiéndose el dedo | risa | cr=medio
+119 | señora bailando | celebracion | cr=medio
+120 | Twilight Sparkle (My Little Pony) | sorpresa | cr=alto
+121-124 | chico con mochila en un pasillo | | cr=medio
+125 | señor anciano sonriendo en un plató | risa | cr=medio
+126-128 | Invasor Zim en la cama | aburrimiento | cr=alto
+129-134 | rótulo "estoy disimulando" con oso amarillo | verguenza,risa | cr=medio
+135 | Patrick Bateman (American Psycho) | serio,sospecha | cr=alto
+136 | youtuber en su cuarto | | cr=medio
+137 | Phineas y Ferb: Doofenshmirtz con pizarra | villano,estrategia | cr=alto
