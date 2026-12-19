@@ -245,3 +245,56 @@
       iphone-notificacion.mp3: dime
     correcciones_voz:
       zombies: zombis
+
+010-error-girasol:                    # estilo «tutorial de error»: X roja y borde rojo; en SOLUCION tick y borde verde
+  canal:
+    musica_archivo: nintendo-dsi-shop-theme.opus
+  ajustes:
+    ritmo:
+      cortes_total: 5                 # cortes más lentos que en los otros Shorts (7)
+      zooms_extra: 1
+      transiciones: [disolver, barrido, circulo, deslizar-izquierda, zoom, pixelar, deslizar-derecha]
+      eventos_ciclo: [desliza-izq, desliza-der, desliza-izq, desliza-der]
+      plano_zoom_2: 2
+    subtitulos:                       # blancos con borde negro; palabras clave en rojo (error) o verde (solución)
+      color_texto: "#FFFFFF"
+      color_resalte: "#FFFFFF"
+      colores_palabra:
+        esto: "#FF3B30"
+        subnormal: "#FF3B30"
+        pierdes: "#FF3B30"
+        justo: "#FF3B30"
+        comen: "#FF3B30"
+        primeros: "#FF3B30"
+        cartera: "#FF3B30"
+        seguro: "#FF3B30"
+        error: "#FF3B30"
+        arréglalo: "#2BD957"
+        fondo: "#2BD957"
+        atacan: "#2BD957"
+        sobran: "#2BD957"
+        soles: "#2BD957"
+    memes:
+      cuantos_extra: 1
+      extra: [dave-sin-trabajo.jpg]
+    graficos:
+      sin_planta_intro: true
+      items:
+        - {gen: planta, recorte: girasol.png, escena: INTRO, x: 540, y: 960, alto: 820, anim: pop, desfase: 0.1, salida: false}
+        - {gen: marca, tipo: x, escena: INTRO, x: 540, y: 960, tam: 620, anim: pop, desfase: 0.7, salida: false}
+        - {gen: marca, tipo: x, escena: GANCHO, hasta: ERROR, x: 540, y: 1440, tam: 340, anim: pop}
+        - {gen: marca, tipo: tick, escena: SOLUCION, x: 540, y: 1440, tam: 360, anim: pop}
+    efectos_video:
+      bordes:
+        - {escenas: [GANCHO, ERROR], color: "#FF2A2A", grosor: 28, tras_intro: false}
+        - {escenas: [SOLUCION], color: "#2BD957", grosor: 28}
+    palabra_por_archivo:
+      vine-boom.mp3: cuenta           # GANCHO «sin darte cuenta» (el del CIERRE va con el meme)
+      minecraft-eat.mp3: comen
+      calamardo-loco.jpg: lleva       # «Alguien se la lleva seguro»
+      what-the-hell-meme.mp3: lleva
+      money-sound-effect.mp3: atacan
+      calamardo-gigachad.jpg: sobran
+      pop-sfx.mp3: explico
+    correcciones_voz:
+      zombies: zombis

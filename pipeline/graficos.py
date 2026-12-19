@@ -20,7 +20,7 @@ from pathlib import Path
 
 from pipeline.duelo import _circulo, _fuente, _planta, _sombra, _texto, tarjeta
 
-GENERADORES = ("silueta", "contador", "podio", "barra", "tarjeta", "marca")
+GENERADORES = ("silueta", "contador", "podio", "barra", "tarjeta", "marca", "planta")
 
 
 def activo(aj: dict) -> bool:
@@ -153,6 +153,14 @@ def marca(it: dict, destino: Path) -> str:
     return _guardar(lienzo, destino)
 
 
+def planta(it: dict, ruta: str | None, destino: Path) -> str:
+    """La planta sola (recorte de Drive) con contorno negro."""
+    from PIL import Image
+    pl = _planta(ruta, int(it.get("ancho", 760)), int(it.get("alto", 800)))
+    im = _sombra(pl) if pl else Image.new("RGBA", (10, 10), (0, 0, 0, 0))
+    return _guardar(im, destino)
+
+
 def generar(aj: dict, rutas: dict, carpeta: Path) -> tuple[dict, list[str]]:
     nuevas, avisos = {}, []
     if not activo(aj):
@@ -174,6 +182,8 @@ def generar(aj: dict, rutas: dict, carpeta: Path) -> tuple[dict, list[str]]:
             nuevas[nombre] = barra(it, destino)
         elif g == "tarjeta":
             nuevas[nombre] = str(tarjeta(it, r, destino))
+        elif g == "planta":
+            nuevas[nombre] = planta(it, r, destino)
         elif g == "marca":
             nuevas[nombre] = marca(it, destino)
         else:

@@ -1,0 +1,29 @@
+ARCHIVO: 010-error-girasol
+TEMA: error de novato
+FORMATO: 9:16
+DURACION: 22s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+[00-04] GANCHO
+VOZ: Si haces esto así, es que eres subnormal. así pierdes la partida sin darte cuenta.
+CLIP: BUSCAR planta=girasol
+SONIDO: wrong-answer.mp3 volumen=80 t=0.3
+SONIDO: vine-boom.mp3 volumen=85 t=3.2
+[04-09] ERROR
+VOZ: Pones los girasoles justo delante. Los zombis llegan y se los comen los primeros.
+CLIP: BUSCAR planta=girasol
+SONIDO: minecraft-eat.mp3 volumen=80 t=3.5
+[09-13] HUMOR
+VOZ: Es como dejar la cartera en la puerta de casa. Alguien se la lleva seguro.
+CLIP: BUSCAR planta=girasol
+MEME: calamardo-loco.jpg t=2.8
+SONIDO: what-the-hell-meme.mp3 volumen=80 t=2.8
+[13-18] SOLUCION
+VOZ: Arréglalo así: girasoles al fondo y delante, las plantas que atacan.
+CLIP: BUSCAR planta=girasol
+SONIDO: money-sound-effect.mp3 volumen=80 t=3.2
+[18-22] CIERRE
+VOZ: Así te sobran soles. ¿Tú cometías este error? ¿Qué planta explico ahora?
+CLIP: BUSCAR planta=girasol
+MEME: calamardo-gigachad.jpg t=0.8
+SONIDO: vine-boom.mp3 volumen=85 t=0.8
+SONIDO: pop-sfx.mp3 volumen=80 t=3.4
