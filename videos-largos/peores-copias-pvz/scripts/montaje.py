@@ -91,7 +91,11 @@ class Marcas:
             d.rounded_rectangle((cx - w2, cy - h2, cx + w2, cy + h2), radius=14, outline=(*col, 255), width=grosor)
             if txt:
                 f = M.fuente(max(28, int(min(im.size) / 16)))
-                d.text((cx, cy - h2 - 8), txt, font=f, fill=(*col, 255), anchor="md", stroke_width=6,
+                tw = d.textlength(txt, font=f) / 2 + 12
+                m = im.size[0] * 0.07
+                tx = min(max(cx, tw + m), im.size[0] - tw - m)
+                ty = cy - h2 - 8 if cy - h2 - 8 > f.size + 10 else cy + h2 + 8 + f.size
+                d.text((tx, ty), txt, font=f, fill=(*col, 255), anchor="md", stroke_width=6,
                        stroke_fill=(0, 0, 0, 255))
         return im
 
@@ -625,10 +629,12 @@ def angry(P):
     P.meme("8493_m00000", 145.97, 152.38, 1600, 330, ancho=560, sonido=False, z=36,
            anim=M.quieto(1640, 390))
     P.sfx(145.97, "sfx_26_grillos", -27, 0, 6.0)
-    for w, desp, txt in [("café", 145.9, "CAFÉ 1"), ("otro", 147.8, "CAFÉ 2"), ("abuela", 148.5, "LLAMO A LA ABUELA"),
-                         ("cumplo", 149.4, "CUMPLO AÑOS")]:
-        tw = palabra(w, desp)
-        P.texto(tw, min(tw + 1.7, 152.38), txt, 560, 330 + 0 * 1, 90, AMARILLO, sonido=("sfx_51_pop", -22))
+    lista = [("café", 145.9, "CAFÉ 1"), ("otro", 147.8, "CAFÉ 2"), ("abuela", 148.5, "LLAMO A LA ABUELA"),
+             ("cumplo", 149.4, "CUMPLO AÑOS")]
+    ts = [palabra(w, d) for w, d, _ in lista] + [152.38]
+    for k, (w, desp, txt) in enumerate(lista):
+        tw = ts[k]
+        P.texto(tw, min(tw + 1.7, ts[k + 1]), txt, 560, 330 + 0 * 1, 90, AMARILLO, sonido=("sfx_51_pop", -22))
     P.texto(palabra("zombi", 151), 152.38, "0 ZOMBIS", W / 2, 700, 110, ROJO)
     # cuando llega es uno
     t0 = 152.38
@@ -638,7 +644,7 @@ def angry(P):
     P.sfx(palabra("puto", 155.1), "sfx_21_bruh", -19)
     # viene lentísimo... cita previa
     t0 = 157.02
-    P.video("2541", t0, 162.72, 79.5, vel=0.5, anim=M.zoom(1.3, 1.6, W / 2 - 500, H / 2 + 150, W / 2 - 1100, H / 2 + 250))
+    P.video("2541", t0, 162.72, 79.5, vel=0.5, anim=M.zoom(1.3, 1.6, 690, H / 2 + 150, 400, H / 2 + 250))
     P.texto(palabra("lentísimo", 157), 160.7, "x0,5 (LENTÍSIMO)", 520, 130, 80, BLANCO)
     P.sello(palabra("cita", 160.7), 162.72, "CON CITA PREVIA", W / 2, 520, 110, AMARILLO, rot=-4,
             sonido="sfx_46_click")
@@ -700,11 +706,17 @@ def angry(P):
     P.video("2541", t0, 199.0, 38.5, vel=3.0)
     P.video("2546", 199.0, 205.35, 24.0, vel=1.0, tmap=lambda lt: 24.0 + lt * 0.9)
     P.x8(t0, 205.35)
-    P.meme("8494_005", t0, 205.35, W / 2, 470, ancho=1100, anim=M.quieto(W / 2, 470))
-    for w, desp, txt in [("bocadillo", 197.5, "HAGO UN BOCADILLO"), ("comí", 199, "ME LO COMO"),
-                         ("Medicina", 200.5, "EMPIEZO MEDICINA"), ("terminé", 203, "NO LA TERMINO")]:
-        tw = palabra(w, desp)
-        P.texto(tw, min(tw + 1.8, 205.35), txt, W / 2, 820, 90, AMARILLO, sonido=("sfx_51_pop", -22))
+    placa = Image.new("RGBA", (960, 280), (0, 0, 0, 0))
+    ImageDraw.Draw(placa).rounded_rectangle((0, 0, 959, 279), radius=30, fill=(235, 235, 235, 255),
+                                            outline=(255, 255, 255, 255), width=6)
+    P.capa(t0, 205.35, M.Fija(placa), M.pop(W / 2, 460), z=35)
+    P.meme("8494_005", t0, 205.35, W / 2, 470, ancho=1100, anim=M.quieto(W / 2, 470), z=36)
+    lista = [("bocadillo", 197.5, "HAGO UN BOCADILLO"), ("comí", 199, "ME LO COMO"),
+             ("Medicina", 200.5, "EMPIEZO MEDICINA"), ("terminé", 203, "NO LA TERMINO")]
+    ts = [palabra(w, d) for w, d, _ in lista] + [205.35]
+    for k, (w, desp, txt) in enumerate(lista):
+        tw = ts[k]
+        P.texto(tw, min(tw + 1.8, ts[k + 1]), txt, W / 2, 820, 90, AMARILLO, sonido=("sfx_51_pop", -22))
     P.meme("8503_066", palabra("Medicina", 200.5), palabra("terminé", 203), 1600, 760, alto=420)
     P.sello(palabra("anuncio", 205.3), 206.42, "OTRO ANUNCIO", tam=150, sonido=None)
     P.sfx(palabra("anuncio", 205.3), "windows-xp-critical-error.mp3", -19)
@@ -901,9 +913,9 @@ def arriba(P):
     # cajas rojas, rayas amarillas, zombis azules
     t0 = 345.18
     P.video("2538", t0, 351.48, 62.0, anim=M.zoom(1.0, 1.2))
-    P.texto(palabra("cajas", 345.3), 351.48, "CAJAS ROJAS", 420, 140, 80, ROJO, sonido=("sfx_51_pop", -22))
-    P.texto(palabra("rayas", 346.9), 351.48, "RAYAS AMARILLAS", 980, 140, 80, AMARILLO, sonido=("sfx_51_pop", -22))
-    P.texto(palabra("azules", 347.8), 351.48, "ZOMBIS AZULES", 1540, 140, 80, (90, 160, 255), sonido=("sfx_51_pop", -22))
+    P.texto(palabra("cajas", 345.3), 351.48, "CAJAS ROJAS", 400, 140, 76, ROJO, sonido=("sfx_51_pop", -22))
+    P.texto(palabra("rayas", 346.9), 351.48, "RAYAS AMARILLAS", 960, 250, 76, AMARILLO, sonido=("sfx_51_pop", -22))
+    P.texto(palabra("azules", 347.8), 351.48, "ZOMBIS AZULES", 1520, 140, 76, (90, 160, 255), sonido=("sfx_51_pop", -22))
     P.meme("8503_276", palabra("idea", 349.5), 351.48, 1500, 600, alto=520)
     P.sfx(68.8 - 62.0 + t0, "explosion-minecraft.mp3", -20)
     # llega la horda + concierto
@@ -1155,7 +1167,7 @@ def ranking(P):
     # hasta la próxima: apretón de manos
     P.fondo(557.65, T_TOTAL)
     P.capa(557.65, T_TOTAL, girasol_img("1579", 1300), M.desliza((W / 2, H + 700), (W / 2 - 200, 1160)), z=20)
-    P.texto(557.7, T_TOTAL, "¡HASTA LA PRÓXIMA!", 1350, 320, 110, AMARILLO)
+    P.texto(557.7, T_TOTAL, "¡HASTA LA PRÓXIMA!", 1220, 320, 110, AMARILLO)
     P.sfx(557.65, "sfx_69_musica_final_feliz", -21)
 
 
