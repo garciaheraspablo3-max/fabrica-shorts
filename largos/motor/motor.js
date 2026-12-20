@@ -11,6 +11,7 @@ const W = 1920, H = 1080;
 
 // ----------------------------------------------------------------------------------- utilidades
 const U = {
+  mod(a, n) { return ((a % n) + n) % n; },
   lerp: (a, b, t) => a + (b - a) * t,
   clamp: (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)),
   mix(a, b, t) { return a.map((v, i) => v + (b[i] - v) * t); },
@@ -242,10 +243,11 @@ function pintarPlano(capaId, i, t, extra = {}) {
   const c = new Ctx(i, t);
   const p = c.plano;
   // fondo (estático por plano: solo se repinta si cambia)
-  const clave = (p.fondo || "") + "|" + JSON.stringify(p.fv || {});
+  const fv = typeof p.fv === "function" ? p.fv(c) : (p.fv || {});
+  const clave = (p.fondo || "") + "|" + JSON.stringify(fv);
   if (cacheFondo[capaId] !== clave) {
     const fn = FONDOS[p.fondo];
-    capa.querySelector(".fondo").innerHTML = fn ? fn(p.fv || {}) : (p.fondo ? `<rect width="${W}" height="${H}" fill="${p.fondo}"/>` : "");
+    capa.querySelector(".fondo").innerHTML = fn ? fn(fv) : (p.fondo ? `<rect width="${W}" height="${H}" fill="${p.fondo}"/>` : "");
     cacheFondo[capaId] = clave;
   }
   let din = "";
@@ -258,10 +260,96 @@ function pintarPlano(capaId, i, t, extra = {}) {
   capa.querySelector(".cam").setAttribute("filter", sat < 0.999 ? `url(#sat${Math.round(sat * 10)})` : "");
   capa.querySelector(".post").innerHTML = c._post.join("");
   capa.querySelector(".pantalla").innerHTML = c._pantalla.join("");
+  capa.setAttribute("transform", "");
+  capa.style.display = "";
+  rotulosFondo(capa, capaId, i);
+  maquetar(capa);
   const tr = extra.transform || "";
   capa.setAttribute("transform", tr);
   capa.setAttribute("opacity", extra.opacidad !== undefined ? extra.opacidad : 1);
   capa.style.display = "";
+}
+
+// ----------------------------------------------------------------------------------- maquetador
+// Zona segura: 5 % de margen en todos los textos, burbujas y efectos.
+const MARGEN = [Math.round(W * 0.05), Math.round(H * 0.05)];
+function rectPantalla(el) { const r = el.getBoundingClientRect(); return { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom, w: r.width, h: r.height }; }
+// desplaza un elemento dx,dy píxeles de pantalla (convierte al sistema del padre)
+function desplazar(el, dx, dy) {
+  if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) return;
+  const m = el.parentNode.getScreenCTM().inverse();
+  const lx = m.a * dx + m.c * dy, ly = m.b * dx + m.d * dy;
+  const prev = el.getAttribute("transform") || "";
+  el.setAttribute("transform", `translate(${U.f(lx)},${U.f(ly)}) ${prev}`);
+}
+function buscarPersonaje(capa, de) {
+  const [id, n] = de.split("#");
+  const pjs = capa.querySelectorAll(`[data-pj="${id}"]`);
+  const pj = pjs[(parseInt(n) || 1) - 1];
+  if (!pj) return null;
+  return pj.querySelector(".cabeza") || pj;
+}
+function maquetar(capa) {
+  const [mx, my] = MARGEN;
+  for (const el of capa.querySelectorAll(".seguro")) {
+    if (!el.firstElementChild) continue;
+    // 1) anclaje al personaje: la punta de la flecha/cola va a su cabeza y lo sigue
+    const de = el.getAttribute("data-de");
+    if (de) {
+      const cab = buscarPersonaje(capa, de);
+      const punta = el.querySelector(".punta");
+      if (!cab || !punta) { el.setAttribute("display", "none"); continue; }
+      const r = rectPantalla(cab), p = rectPantalla(punta);
+      // si el personaje no está a cuadro, la etiqueta no se muestra
+      const cx = (r.x0 + r.x1) / 2, cy = (r.y0 + r.y1) / 2;
+      if (r.w < 1 || cx < 20 || cx > W - 20 || cy < 20 || cy > H - 20 || r.x1 < 0 || r.x0 > W) { el.setAttribute("display", "none"); continue; }
+      const tipo = el.getAttribute("data-tipo");
+      let tx = cx, ty = r.y0 - 4;
+      // las burbujas apuntan al lado de la cabeza (a la altura de la frente), no encima
+      if (tipo === "bocadilloD") { tx = r.x1 - r.w * 0.12; ty = r.y0 + r.h * 0.32; }
+      if (tipo === "bocadilloI") { tx = r.x0 + r.w * 0.12; ty = r.y0 + r.h * 0.32; }
+      desplazar(el, tx - (p.x0 + p.x1) / 2, ty - (p.y0 + p.y1) / 2);
+    }
+    // 2) zona segura
+    const b = rectPantalla(el);
+    if (b.w < 1) continue;
+    let dx = 0, dy = 0;
+    if (b.w > W - 2 * mx) dx = W / 2 - (b.x0 + b.x1) / 2;
+    else if (b.x0 < mx) dx = mx - b.x0; else if (b.x1 > W - mx) dx = W - mx - b.x1;
+    if (b.h > H - 2 * my) dy = H / 2 - (b.y0 + b.y1) / 2;
+    else if (b.y0 < my) dy = my - b.y0; else if (b.y1 > H - my) dy = H - my - b.y1;
+    desplazar(el, dx, dy);
+  }
+}
+// Rótulos del decorado (class="rotulo"): si en algún momento del plano la cámara los corta
+// o los deja fuera de la zona segura, ese plano se pinta sin ellos (no aparecen cortados).
+const estadoRotulos = { capaA: null, capaB: null };
+function rotulosFondo(capa, capaId, i) {
+  const rs = capa.querySelectorAll(".fondo .rotulo");
+  if (!rs.length) return;
+  const clave = i + "|" + capa.querySelector(".fondo").childElementCount;
+  if (estadoRotulos[capaId] && estadoRotulos[capaId].clave === clave) {
+    rs.forEach((r, j) => r.setAttribute("display", estadoRotulos[capaId].ocultos[j] ? "none" : "inline"));
+    return;
+  }
+  const camG = capa.querySelector(".cam");
+  const actual = camG.getAttribute("transform");
+  const d = TIEMPOS.planos[i].dur;
+  const ocultos = [...rs].map(() => false);
+  rs.forEach(r => r.setAttribute("display", "inline"));
+  for (const f of [0, 0.2, 0.4, 0.6, 0.8, 1]) {
+    const c2 = new Ctx(i, Math.min(d - 0.01, d * f));
+    camG.setAttribute("transform", camara(c2));
+    rs.forEach((r, j) => {
+      const b = rectPantalla(r);
+      const dentro = b.x0 >= MARGEN[0] && b.x1 <= W - MARGEN[0] && b.y0 >= MARGEN[1] && b.y1 <= H - MARGEN[1];
+      const fuera = b.x1 <= 0 || b.x0 >= W || b.y1 <= 0 || b.y0 >= H;
+      if (!dentro && !fuera) ocultos[j] = true;
+    });
+  }
+  camG.setAttribute("transform", actual);
+  rs.forEach((r, j) => r.setAttribute("display", ocultos[j] ? "none" : "inline"));
+  estadoRotulos[capaId] = { clave, ocultos };
 }
 
 function buscarPlano(t) {
@@ -275,7 +363,7 @@ function buscarPlano(t) {
 }
 
 const TRANS = { // duración de cada transición (s), al principio del plano que entra
-  corte: 0, negro: 0.7, fundido: 0.45, barrido: 0.38, barridoIzq: 0.38, zoom: 0.4, pagina: 0.7, flash: 0.25,
+  corte: 0, negro: 0.7, fundido: 0.4, barrido: 0.38, barridoIzq: 0.38, zoom: 0.4, pagina: 0.7, flash: 0.25,
 };
 
 function render(t) {

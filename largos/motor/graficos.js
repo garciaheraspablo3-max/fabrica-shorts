@@ -22,14 +22,22 @@ const G = {
     const s = Math.max(0.001, k);
     return `<g transform="translate(${U.f(x)},${U.f(y)}) rotate(${U.f(rot)}) scale(${U.f(s)})" opacity="${U.f(U.clamp(k * 3))}">${cont}</g>`;
   },
+  // envoltorio para el maquetador: zona segura (5 %) y anclaje a un personaje (o.de = "edgar", "madre#2"...)
+  seguro(svg, o = {}, tipo = "texto") {
+    if (!svg) return "";
+    const de = o.de ? ` data-de="${o.de}" data-tipo="${tipo}"` : "";
+    return `<g class="seguro"${de}>${svg}</g>`;
+  },
+  punta(x, y) { return `<circle class="punta" cx="${U.f(x)}" cy="${U.f(y)}" r="1" opacity="0"/>`; },
   // etiqueta tipo "MOM" del vídeo de referencia (cartelito blanco con borde)
   etiqueta(x, y, txt, k = 1, o = {}) {
-    const tam = o.tam || 34;
+    const tam = Math.max(34, o.tam || 36);
     const w = txt.length * tam * 0.62 + 40, h = tam * 1.45;
     let s = S.rect(-w / 2, -h / 2, w, h, o.fondo || "#fff", h * 0.3, TINTA, 5);
     s += S.texto(0, tam * 0.36, txt, tam, o.color || TINTA, { fuente: "Lilita", peso: 400 });
-    if (o.flecha) s += S.path(`M0,${h / 2} l-12,0 l12,${o.flecha} l12,${-o.flecha} z`, o.fondo || "#fff", TINTA, 5) + S.rect(-14, h / 2 - 6, 28, 8, o.fondo || "#fff");
-    return G.pop(x, y, k, s, o.rot || 0);
+    if (o.de && !o.flecha) o.flecha = 24;
+    if (o.flecha) s += S.path(`M0,${h / 2} l-12,0 l12,${o.flecha} l12,${-o.flecha} z`, o.fondo || "#fff", TINTA, 5) + S.rect(-14, h / 2 - 6, 28, 8, o.fondo || "#fff") + G.punta(0, h / 2 + o.flecha);
+    return G.seguro(G.pop(x, y, k, s, o.rot || 0), o, "etiqueta");
   },
   // titular grande con borde (estilo "THE AGOGE")
   titular(x, y, txt, k = 1, o = {}) {
@@ -37,12 +45,12 @@ const G = {
     let s = S.texto(4, tam * 0.36 + 6, txt, tam, "#000", { fuente: "Lilita", peso: 400, opacidad: 0.35 });
     s += S.texto(0, tam * 0.36, txt, tam, o.color || "#fff", { fuente: "Lilita", peso: 400, borde: o.borde || TINTA, bordeAncho: tam * 0.14 });
     if (o.sub) s += S.texto(0, tam * 0.36 + tam * 0.5, o.sub, tam * 0.32, o.colorSub || "#fff", { fuente: "Fredoka", peso: 600, borde: TINTA, bordeAncho: 6 });
-    return G.pop(x, y, k, s, o.rot || 0);
+    return G.seguro(G.pop(x, y, k, s, o.rot || 0), o);
   },
   // bocadillo de diálogo
   bocadillo(x, y, lineas, k = 1, o = {}) {
     if (typeof lineas === "string") lineas = [lineas];
-    const tam = o.tam || 36;
+    const tam = Math.max(34, o.tam || 38);
     const w = Math.max(...lineas.map(l => l.length)) * tam * 0.55 + 60;
     const h = lineas.length * tam * 1.2 + 34;
     const cola = o.cola || [-40, 70];
@@ -52,13 +60,14 @@ const G = {
     s += S.path(`M${-w * 0.12 + 4},${h / 2 - 6} L${cola[0]},${cola[1] - 4} L${w * 0.08 - 4},${h / 2 - 6} Z`, "#fff");
     s += `</g>`;
     lineas.forEach((l, i) => { s += S.texto(0, -h / 2 + 17 + tam * 0.95 + i * tam * 1.2, l, tam, o.color || TINTA, { fuente: o.fuente || "Lilita", peso: 400 }); });
-    return G.pop(x, y, k, s, o.rot || 0);
+    s += G.punta(cola[0], cola[1]);
+    return G.seguro(G.pop(x, y, k, s, o.rot || 0), o, cola[0] < 0 ? "bocadilloD" : "bocadilloI");
   },
   pensamiento(x, y, cont, k = 1, o = {}) {
     const r = o.r || 120;
     let s = S.circ(-r * 0.9, r * 1.25, 14, "#fff", TINTA, 5) + S.circ(-r * 0.6, r * 0.95, 22, "#fff", TINTA, 5);
     s += S.elip(0, 0, r * 1.2, r, "#fff", TINTA, 6) + cont;
-    return G.pop(x, y, k, s);
+    return G.seguro(G.pop(x, y, k, s), o);
   },
   // flecha dibujada a mano que se traza
   flecha(x1, y1, x2, y2, k = 1, o = {}) {
@@ -158,16 +167,21 @@ const G = {
     s += S.path("M300,520 C600,420 800,640 1100,520 S1500,360 1650,450", "none", "#d9c08a", 34) + S.path("M300,520 C600,420 800,640 1100,520 S1500,360 1650,450", "none", "#fff7e0", 4, `stroke-dasharray="18 16"`);
     s += S.path("M960,220 C940,360 1000,460 980,560 C960,700 900,800 920,930", "none", "#d9c08a", 30);
     // zonas
-    const zona = (x, y, nombre, dib) => dib + S.texto(x, y + 92, nombre, 30, "#5a4630", { fuente: "Lilita", peso: 400 });
-    s += zona(420, 300, "Montaña rusa", S.path("M330,360 C360,250 400,250 420,330 C440,230 480,230 510,360", "none", ROJO, 10) + S.path("M330,360 h180", "none", "#7a5a3a", 8));
-    s += zona(1440, 260, "Noria", noria(1440, 260, 80, 0));
+    const zona = (x, y, nombre, dib) => dib + S.texto(x, y + 100, nombre, 38, "#5a4630", { fuente: "Lilita", peso: 400 });
+    // montaña rusa: rizo con vía, soportes y vagón
+    const mr = S.path("M380,372 L470,372 C540,372 560,300 520,276 C480,252 446,300 480,330 C510,356 560,372 640,372", "none", "#7a5a3a", 18) +
+      S.path("M380,372 L470,372 C540,372 560,300 520,276 C480,252 446,300 480,330 C510,356 560,372 640,372", "none", ROJO, 9) +
+      S.path("M400,374 v34 M440,374 v34 M600,374 v34 M630,374 v34 M520,300 v108", "none", "#7a5a3a", 6) +
+      S.rect(396, 342, 44, 26, "#ffd23f", 6, TINTA, 4) + S.circ(406, 370, 6, TINTA) + S.circ(430, 370, 6, TINTA);
+    s += zona(510, 350, "Montaña rusa", mr);
+    s += zona(1440, 300, "Noria", noria(1440, 260, 80, 0));
     s += zona(620, 760, "Zona Retro", S.rect(560, 700, 120, 80, "#c98bd6", 6, TINTA, 4) + S.path("M550,700 l70,-50 l70,50z", "#8b4fa0", TINTA, 4));
     s += zona(1400, 700, "Lago", "");
     s += zona(980, 600, "", "");
     // tienda de regalos
     s += S.rect(1050, 470, 170, 120, "#ffd9e4", 8, TINTA, 5) + S.path("M1040,474 h190 l-14,-40 h-162z", "#ff6f91", TINTA, 5);
-    s += S.texto(1135, 640, "Tienda de regalos", 32, "#5a4630", { fuente: "Lilita", peso: 400 });
-    s += S.texto(960, 180, "STARR PARK", 72, VINO, { fuente: "Lilita", peso: 400 });
+    s += S.texto(1135, 645, "Tienda de regalos", 40, "#5a4630", { fuente: "Lilita", peso: 400 });
+    s += S.texto(960, 222, "STARR PARK", 72, VINO, { fuente: "Lilita", peso: 400 });
     s += S.texto(1650, 930, "N", 40, "#5a4630", { fuente: "Lora", peso: 700 }) + S.path("M1650,860 l-16,40 l16,-10 l16,10z", "#5a4630");
     // chincheta que cae
     if (kPin > 0) {
@@ -179,25 +193,23 @@ const G = {
   },
   // ------------------------------------------------------------------ contrato con letra diminuta + sello
   contrato(c, kSello, o = {}) {
-    let s = `<g filter="url(#sombraG)">` + S.rect(560, 60, 800, 980, "url(#pPapelG)", 6, TINTA, 6) + `</g>`;
-    s += S.texto(960, 160, "CONTRATO DE TRABAJO", 48, "#2c2218", { fuente: "Lora", peso: 700 });
-    s += S.texto(960, 210, "Tienda de regalos de Starr Park", 28, "#6c5c40", { fuente: "Lora", peso: 500, cursiva: true });
-    const frases = ["El empleado sonreirá a todos los clientes.", "Sueldo: el mínimo. O un poco menos.", "Las horas extra se pagan con experiencia.",
-      "El encargado tiene siempre la razón.", "Romper algo se descuenta del sueldo.", "Prohibido estar triste en horario laboral.",
-      "Los peluches valen más que el empleado.", "Vacaciones: consultar en 2087."];
-    for (let i = 0; i < 26; i++) {
-      const y = 280 + i * 22;
-      const w = 560 + (U.azar(i) - 0.5) * 120;
-      s += S.rect(660, y, w, 6, "#bdb08f", 3);
-    }
-    frases.forEach((f, i) => { s += S.texto(660, 290 + i * 66, (i + 1) + ". " + f, 12, "#6c5c40", { fuente: "Lora", peso: 500, ancla: "start" }); });
-    s += S.path("M660,900 C700,870 720,930 760,890 S840,880 860,900", "none", "#1b3a8a", 4);
-    s += S.path("M660,910 h260", "none", "#6c5c40", 2) + S.texto(660, 940, "Firma del empleado", 18, "#6c5c40", { fuente: "Lora", ancla: "start" });
-    s += S.path("M1060,910 h220", "none", "#6c5c40", 2) + S.texto(1060, 940, "Griff (encargado)", 18, "#6c5c40", { fuente: "Lora", ancla: "start" });
+    // papel grande; solo 3 cláusulas en grande (legibles en móvil), el resto son líneas
+    let s = `<g filter="url(#sombraG)">` + S.rect(380, 60, 1160, 960, "url(#pPapelG)", 6, TINTA, 6) + `</g>`;
+    s += S.texto(960, 165, "CONTRATO DE TRABAJO", 64, "#2c2218", { fuente: "Lora", peso: 700 });
+    s += S.texto(960, 225, "Tienda de regalos de Starr Park", 40, "#6c5c40", { fuente: "Lora", peso: 500, cursiva: true });
+    const frases = ["1. Sueldo: el mínimo. O menos.", "2. Horas extra: se pagan en experiencia.", "3. Vacaciones: consultar en 2087."];
+    frases.forEach((f, i) => {
+      const y = 330 + i * 170;
+      s += S.texto(470, y, f, 46, "#2c2218", { fuente: "Lora", peso: 700, ancla: "start" });
+      for (let j = 0; j < 3; j++) s += S.rect(470, y + 34 + j * 26, 900 - (U.azar(i * 7 + j) * 260), 7, "#cbbf9f", 3);
+    });
+    s += S.path("M470,880 C510,850 530,910 570,870 S650,860 670,880", "none", "#1b3a8a", 5);
+    s += S.path("M470,895 h330", "none", "#6c5c40", 3) + S.texto(470, 945, "Firma del empleado", 40, "#6c5c40", { fuente: "Lora", peso: 500, ancla: "start" });
+    s += S.path("M1060,895 h390", "none", "#6c5c40", 3) + S.texto(1060, 945, "Griff (encargado)", 40, "#6c5c40", { fuente: "Lora", peso: 500, ancla: "start" });
     if (kSello > 0) {
       const ks = 1 + (1 - E.out(U.clamp(kSello))) * 1.6;
       const op = U.clamp(kSello * 4);
-      s += `<g transform="translate(1040,640) rotate(-14) scale(${U.f(ks)})" opacity="${U.f(op)}">` +
+      s += `<g transform="translate(1180,790) rotate(-12) scale(${U.f(ks)})" opacity="${U.f(op)}">` +
         S.rect(-260, -70, 520, 140, "none", 16, ROJO, 12) + S.texto(0, 26, o.sello || "SIN DESCANSOS", 74, ROJO, { fuente: "Lilita", peso: 400, espaciado: 3 }) + `</g>`;
     }
     return s;
@@ -224,12 +236,12 @@ const G = {
     for (let x = -230; x < 230; x += 20) dz += ` l10,14 l10,-14`;
     g += S.path(dz + " z", "#fbfaf6", "none");
     g += S.texto(0, 70, "TIENDA DE REGALOS", 34, "#333", { fuente: "Lora", peso: 700 });
-    g += S.texto(0, 110, "STARR PARK · FACTURA", 22, "#777", { fuente: "Lora" });
+    g += S.texto(0, 112, "FACTURA", 34, "#777", { fuente: "Lora", peso: 700 });
     g += S.path("M-200,140 h400", "none", "#999", 3, `stroke-dasharray="8 8"`);
     items.forEach((it, i) => {
       const yy = 190 + i * 64;
       if (yy > largo - 40) return;
-      g += S.texto(-200, yy, it[0], 30, "#333", { fuente: "Mano", ancla: "start" }) + S.texto(200, yy, it[1], 30, "#333", { fuente: "Mano", ancla: "end" });
+      g += S.texto(-200, yy, it[0], 36, "#333", { fuente: "Mano", ancla: "start" }) + S.texto(200, yy, it[1], 36, "#333", { fuente: "Mano", ancla: "end" });
     });
     const yt = 190 + items.length * 64 + 40;
     if (yt < largo - 40) g += S.path(`M-200,${yt - 40} h400`, "none", "#999", 3, `stroke-dasharray="8 8"`) + S.texto(-200, yt + 20, "TOTAL", 44, "#111", { fuente: "Lilita", ancla: "start" }) + S.texto(200, yt + 20, total, 44, ROJO, { fuente: "Lilita", ancla: "end" });
@@ -241,26 +253,27 @@ const G = {
   },
   // ------------------------------------------------------------------ caja de comentarios ("¿Qué personaje...?")
   comentarios(c, k, o = {}) {
-    let s = `<g filter="url(#sombraG)">` + S.rect(-520, -300, 1040, 600, "#17161d", 26, "#3a3846", 4) + `</g>`;
-    s += S.texto(-470, -220, "¿Qué personaje debería nacer ahora?", 42, "#fff", { fuente: "Lora", peso: 700, ancla: "start" });
-    s += S.rect(-470, -190, 940, 58, "#24232c", 12) + S.texto(-450, -152, "Escribe un comentario…", 26, "#8a8899", { ancla: "start", peso: 400 });
+    // caja grande: todo el texto >= 32 px para que se lea en el móvil
+    let s = `<g filter="url(#sombraG)">` + S.rect(-790, -450, 1580, 900, "#17161d", 30, "#3a3846", 5) + `</g>`;
+    s += S.texto(-730, -350, "¿Qué personaje debería nacer ahora?", 60, "#fff", { fuente: "Lilita", peso: 400, ancla: "start" });
+    s += S.rect(-730, -310, 1460, 76, "#24232c", 14) + S.texto(-700, -258, "Escribe un comentario…", 36, "#8a8899", { ancla: "start", peso: 400 });
     const coms = o.coms || [["Colette", "¡Colette, por favor!", "#d9433b"], ["Spike", "Spike. Pero que no hable.", "#7cc56b"], ["Crow", "Crow y su madre la tóxica", "#4b4a63"], ["Leon", "Leon de pequeño", "#f2b134"], ["Mortis", "MORTIS. Os lo pido.", "#7a4ba0"]];
+    const paso = coms.length > 4 ? 124 : 150;
     coms.forEach((cm, i) => {
       const kk = U.clamp((k * coms.length * 1.2) - i);
       if (kk <= 0) return;
-      const yy = -80 + i * 76;
+      const yy = -150 + i * paso;
       const likes = Math.round((5 - i) * 2.7 * 1000 * (0.4 + 0.6 * k));
-      s += S.op(S.circ(-440, yy, 26, cm[2], "#fff", 3) + S.texto(-440, yy + 10, cm[0][0], 28, "#fff", { fuente: "Lilita" }) +
-        S.texto(-396, yy - 6, "@fan_de_" + cm[0].toLowerCase(), 20, "#9a98aa", { ancla: "start", peso: 600 }) +
-        S.texto(-396, yy + 24, cm[1], 28, "#f0eef6", { ancla: "start", peso: 400 }) +
-        S.texto(460, yy + 10, "♥ " + (likes / 1000).toFixed(1) + " mil", 24, "#ff5a7a", { ancla: "end", peso: 700 }), kk);
+      s += S.op(S.circ(-680, yy, 44, cm[2], "#fff", 4) + S.texto(-680, yy + 16, cm[0][0], 46, "#fff", { fuente: "Lilita" }) +
+        S.texto(-610, yy - 14, "@fan_de_" + cm[0].toLowerCase(), 32, "#9a98aa", { ancla: "start", peso: 600 }) +
+        S.texto(-610, yy + 36, cm[1], 46, "#f0eef6", { ancla: "start", peso: 600 }) +
+        S.texto(730, yy + 14, "♥ " + (likes / 1000).toFixed(1) + " mil", 40, "#ff5a7a", { ancla: "end", peso: 700 }), kk);
     });
     if (o.cuenta !== undefined) {
-      s += S.circ(440, -230, 44, "#c8323c", "#fff", 5) + S.texto(440, -212, String(o.cuenta), 48, "#fff", { fuente: "Lilita" });
+      s += S.circ(690, -370, 50, "#c8323c", "#fff", 5) + S.texto(690, -350, String(o.cuenta), 56, "#fff", { fuente: "Lilita" });
     }
     return s;
   },
-  // ------------------------------------------------------------------ reloj digital
   reloj(x, y, hh, mm, o = {}) {
     let s = S.rect(-210, -90, 420, 180, "#1a1820", 22, TINTA, 6) + S.rect(-186, -66, 372, 132, "#0b0a0e", 12);
     const txt = `${hh}:${String(mm).padStart(2, "0")}`;
@@ -269,7 +282,6 @@ const G = {
     s += S.texto(150, 60, "AM", 22, o.color || "#ff3344", { fuente: "Fredoka", peso: 700 });
     return S.g(s, `translate(${x},${y}) scale(${o.s || 1})`);
   },
-  // ------------------------------------------------------------------ cartel colgado / pegado
   cartel(x, y, lineas, o = {}) {
     const w = o.w || 520, h = o.h || 360;
     let s = `<g filter="url(#sombraG)">` + S.rect(-w / 2, -h / 2, w, h, o.fondo || "#fffbe8", 8, TINTA, 6) + `</g>`;
@@ -325,7 +337,7 @@ const G = {
       d += (i ? "L" : "M") + U.f(Math.cos(a) * r) + "," + U.f(Math.sin(a) * r * 0.7);
     }
     const s = S.path(d + "Z", o.fondo || "#ffd23f", TINTA, 7) + S.texto(0, 24, txt, o.tam || 72, o.color || ROJO, { fuente: "Lilita", borde: "#fff", bordeAncho: 8 });
-    return G.pop(x, y, E.back(U.clamp(k)), s, o.rot || -8);
+    return G.seguro(G.pop(x, y, E.back(U.clamp(k)), s, o.rot || -8), o);
   },
   // nube negra (dibujo infantil con ceras)
   nubeNegra(x, y, s = 1, t = 0) {
@@ -337,7 +349,7 @@ const G = {
   },
   // descargo final
   aviso(c, txt) {
-    return c.pantalla(S.op(S.texto(960, 1040, txt, 24, "#fff", { peso: 600, opacidad: 0.8, borde: "#000", bordeAncho: 4 }), c.in(0.2, 0.5)));
+    return c.pantalla(G.seguro(S.op(S.texto(960, 1000, txt, 40, "#fff", { peso: 600, opacidad: 0.9, borde: "#000", bordeAncho: 6 }), c.in(0.2, 0.5))));
   },
   // caja de cartón
   caja(x, y, s = 1, o = {}) {
@@ -374,8 +386,7 @@ const G = {
   },
   // foto congelada: borde blanco + texto
   congelado(c, txt, k) {
-    c.saturacion = 0.15;
-    return c.post(S.op(S.rect(0, 0, W, H, "none", 0, "#fff", 26) +
-      S.texto(960, 920, txt, 92, "#fff", { fuente: "Lora", peso: 700, cursiva: true, borde: "#000", bordeAncho: 10 }), k));
+    // pausa dramática: mismo estilo de texto que el resto del vídeo (sin marco ni desaturado)
+    return c.pantalla(G.titular(960, 900, txt, k, { tam: 84, color: "#ffd23f" }));
   },
 };

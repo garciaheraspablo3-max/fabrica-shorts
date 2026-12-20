@@ -79,12 +79,22 @@ jobs:
         run: node largos/render.js --ep "$EP" --voz out/voz/voz.json --video out/video.mp4 --fps 30 --workers 4 --crf 18 --preset medium
       - name: Montaje final (-14 LUFS)
         run: |
-          ffmpeg -v error -y -i out/video.mp4 -i out/audio.wav -map 0:v -map 1:a -c:v copy \
-            -af "loudnorm=I=-14:TP=-1.0:LRA=11" -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart "out/$EP.mp4"
+          # loudnorm en dos pasadas (lineal) + limitador con margen para el AAC: ~-14 LUFS y pico verdadero <= -1.5 dBTP tras codificar
+          ffmpeg -hide_banner -i out/audio.wav -af "loudnorm=I=-13.7:TP=-2.5:LRA=11:print_format=json" -f null - 2> out/ln1.txt
+          python3 - <<'PY' > out/ln.txt
+          import json, re
+          t = open("out/ln1.txt").read()
+          m = json.loads(t[t.rindex("{"):t.rindex("}") + 1])
+          print("loudnorm=I=-13.7:TP=-2.5:LRA=11:linear=true:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset},alimiter=limit=0.70:level=false:attack=1:release=50".format(**m))
+          PY
+          cat out/ln.txt
+          ffmpeg -v error -y -i out/audio.wav -af "$(cat out/ln.txt)" -ar 48000 out/audio-norm.wav
+          ffmpeg -v error -y -i out/video.mp4 -i out/audio-norm.wav -map 0:v -map 1:a -c:v copy \
+            -c:a aac -b:a 192k -shortest -movflags +faststart "out/$EP.mp4"
+          ffmpeg -hide_banner -i "out/$EP.mp4" -af ebur128=peak=true -f null - 2>&1 | grep -A12 Summary | tee -a "$GITHUB_STEP_SUMMARY" || true
           ffprobe -v error -show_entries format=duration,size -of default=nw=1 "out/$EP.mp4"
           mkdir -p out/fotos
           for t in 5 60 120 200 300 380; do ffmpeg -v error -y -ss $t -i "out/$EP.mp4" -frames:v 1 -vf scale=960:-1 "out/fotos/f$t.jpg" || true; done
-          ffmpeg -i "out/$EP.mp4" -af ebur128 -f null - 2>&1 | grep -A3 Summary | tee -a "$GITHUB_STEP_SUMMARY" || true
       - name: Publicar en el Release
         env:
           GH_TOKEN: ${{ github.token }}

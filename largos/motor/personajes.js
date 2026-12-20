@@ -174,7 +174,7 @@ function figura(o) {
     S.rect(-10 * P.cabeza, geo.cuello[1] - 6, 20 * P.cabeza, 8, tr.pielSombra || "#d9b5a5", 3);
   const cab = o.cabeza(o, geo);
   const rotCab = (pose.cabezaRot || 0) + (o.cabezaRot || 0) + Math.sin(t * 1.3 + (o.semilla || 0)) * 1.2;
-  arriba += S.g(cab, `translate(${U.f(geo.cuello[0])},${U.f(geo.cuello[1])}) rotate(${U.f(rotCab)}) scale(${P.cabeza})`);
+  arriba += S.g(cab, `translate(${U.f(geo.cuello[0])},${U.f(geo.cuello[1])}) rotate(${U.f(rotCab)}) scale(${P.cabeza})`, `class="cabeza"`);
   arriba += o.cuello ? o.cuello(o, geo) : "";
   if (pose.album && o.objeto) arriba += o.objeto(o, geo);
   if (!pose.cruzados && dD1) arriba += dibBrazo(1);
@@ -185,7 +185,7 @@ function figura(o) {
   const sombra = o.sombra === false ? "" : S.elip(0, 4, 70 * (P.sombra || 1), 13, "#000", "none", 0, `opacity="0.22"`);
   const sx = (o.flip ? -1 : 1) * (o.s || 1);
   const rot = o.rot || 0;
-  return S.g(sombra + cuerpo, `translate(${U.f(o.x || 0)},${U.f(o.y || 0)}) rotate(${U.f(rot)}) scale(${U.f(sx)},${U.f(o.s || 1)})`);
+  return S.g(sombra + cuerpo, `translate(${U.f(o.x || 0)},${U.f(o.y || 0)}) rotate(${U.f(rot)}) scale(${U.f(sx)},${U.f(o.s || 1)})`, `data-pj="${o.id || ""}"`);
 }
 
 // ----------------------------------------------------------------------------------- caras
@@ -390,7 +390,7 @@ function colaBufanda(ancla, modo, t, obj, largo = 240, k = 1) {
  *   cola:{modo, obj:[x,y] (mundo), largo, k, delante}, placa:true, cascos, andar} */
 const P = {
   edgar(o) {
-    o = Object.assign({ t: 0, edad: "adolescente", bufanda: true, semilla: 1 }, o);
+    o = Object.assign({ t: 0, edad: "adolescente", bufanda: true, semilla: 1, id: "edgar" }, o);
     if (o.edad === "bebe") return P.bebeEdgar(o);
     const c = C_EDGAR;
     const edad = o.edad;
@@ -454,14 +454,14 @@ const P = {
     s += S.path("M-50,-140 C-20,-110 20,-110 50,-140 C40,-124 20,-112 0,-110 C-20,-112 -40,-124 -50,-140 Z", "#46425a", TINTA, 4);
     s += S.path("M-60,-40 q60,22 120,0", "none", "#46425a", 6);
     const cab = cabezaEdgar(Object.assign({}, o, { edad: "bebe" }));
-    s += S.g(cab, `translate(0,${-118 + Math.sin(t * 2) * 1.5}) scale(0.62)`);
+    s += S.g(cab, `translate(0,${-118 + Math.sin(t * 2) * 1.5}) scale(0.62)`, `class="cabeza"`);
     const sx = (o.flip ? -1 : 1) * (o.s || 1);
-    return S.g(s, `translate(${U.f(o.x || 0)},${U.f(o.y || 0)}) rotate(${U.f(o.rot || 0)}) scale(${U.f(sx)},${U.f(o.s || 1)})`);
+    return S.g(s, `translate(${U.f(o.x || 0)},${U.f(o.y || 0)}) rotate(${U.f(o.rot || 0)}) scale(${U.f(sx)},${U.f(o.s || 1)})`, `data-pj="${o.id === "edgar" || !o.id ? "bebe" : o.id}"`);
   },
 
   // ------------------------------------------------------------------------------- COLETTE
   colette(o) {
-    o = Object.assign({ t: 0, semilla: 2 }, o);
+    o = Object.assign({ t: 0, semilla: 2, id: "colette" }, o);
     const c = { piel: "#f6d8c6", pielSombra: "#e4b9a3", pelo: "#5b3426", peloBrillo: "#8a5641", polo: "#d9433b", poloSombra: "#b8332d", falda: "#2f3d6b", calcetin: "#fafafa", zapato: "#d9433b" };
     const prop = Object.assign({}, PROP.adulta, { cabeza: 0.98 });
     const cara = o.cara || {};
@@ -533,7 +533,7 @@ const P = {
 
   // ------------------------------------------------------------------------------- GRIFF
   griff(o) {
-    o = Object.assign({ t: 0, semilla: 3 }, o);
+    o = Object.assign({ t: 0, semilla: 3, id: "griff" }, o);
     const c = { piel: "#eec3a3", pielSombra: "#d7a385", pelo: "#c9c8d2", camisa: "#f2f0ea", chaleco: "#2f6e4a", chalecoSombra: "#245839", pantalon: "#5a4535", zapato: "#3d2a1f", visera: "#46a96a" };
     const prop = PROP.robusto;
     const cara = o.cara || {};
@@ -606,7 +606,7 @@ const P = {
 
   // ------------------------------------------------------------------------------- MADRE
   madre(o) {
-    o = Object.assign({ t: 0, semilla: 4 }, o);
+    o = Object.assign({ t: 0, semilla: 4, id: "madre" }, o);
     const c = { piel: "#f2dcd4", pielSombra: "#dcbcb3", pelo: "#24212e", rebeca: "#6b4c8a", rebecaSombra: "#573c73", blusa: "#e9e0f2", falda: "#3b3550", zapato: "#8d6f9e" };
     const prop = PROP.adulta;
     const cara = o.cara || {};
@@ -656,7 +656,7 @@ const P = {
   // ------------------------------------------------------------------------------- PERSONA GENÉRICA
   /* o: {piel, pelo, peinado:'corto'|'coleta'|'calvo'|'gorra'|'pasamontanas'|'rizos', camisa, pantalon, zapato, rayas, prop:'hombre'|'adulta'|'nino', cara, bata, mascarilla} */
   persona(o) {
-    o = Object.assign({ t: 0, semilla: 5, piel: "#e8c0a0", pelo: "#3b2a20", peinado: "corto", camisa: "#4a7fc1", pantalon: "#2e3a55", zapato: "#2a2a2a" }, o);
+    o = Object.assign({ t: 0, semilla: 5, id: "persona", piel: "#e8c0a0", pelo: "#3b2a20", peinado: "corto", camisa: "#4a7fc1", pantalon: "#2e3a55", zapato: "#2a2a2a" }, o);
     const prop = typeof o.prop === "string" ? PROP[o.prop] : (o.prop || PROP.hombre);
     const cara = o.cara || {};
     return figura(Object.assign({}, o, {

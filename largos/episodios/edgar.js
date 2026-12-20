@@ -8,8 +8,8 @@ const EDB = (c, o) => P.edgar(Object.assign({ t: c.t, bufanda: true }, o));
 const COL = (c, o) => P.colette(Object.assign({ t: c.t }, o));
 const GRI = (c, o) => P.griff(Object.assign({ t: c.t }, o));
 const MAD = (c, o) => P.madre(Object.assign({ t: c.t }, o));
-const LADRON = (c, o) => P.persona(Object.assign({ t: c.t, peinado: "pasamontanas", camisa: "#1f1f24", rayas: "#e8e8ee", pantalon: "#2b3550" }, o));
-const NINO = (c, o) => P.persona(Object.assign({ t: c.t, prop: "nino" }, o));
+const LADRON = (c, o) => P.persona(Object.assign({ t: c.t, id: "ladron", peinado: "pasamontanas", camisa: "#1f1f24", rayas: "#e8e8ee", pantalon: "#2b3550" }, o));
+const NINO = (c, o) => P.persona(Object.assign({ t: c.t, id: "nino", prop: "nino" }, o));
 const CAM = (x, y, z, x2, y2, z2, ease) => ({ de: [x, y, z], a: [x2 === undefined ? x : x2, y2 === undefined ? y : y2, z2 === undefined ? z * 1.05 : z2], ease });
 const nubes = c => S.g(F.nube(200, 160, 1.1) + F.nube(1500, 120, 1.3), "", `opacity="0.0"`);
 void nubes;
@@ -107,6 +107,25 @@ function estrellitasMareo(c, x, y) {
   }
   return s;
 }
+// recorta lo que quede por debajo del suelo (personaje escondido tras el mostrador)
+function tras(svg, y = SUELO - 6) {
+  return `<defs><clipPath id="clipSuelo"><rect x="-2000" y="-2000" width="6000" height="${2000 + y}"/></clipPath></defs><g clip-path="url(#clipSuelo)">${svg}</g>`;
+}
+// mesa pequeña de cocina (la taza se apoya encima: tablero a y - 200)
+function mesita(x, y) {
+  let s = S.rect(x - 150, y - 196, 22, 196, "#8a5a3a", 4, TINTA, 5) + S.rect(x + 128, y - 196, 22, 196, "#8a5a3a", 4, TINTA, 5);
+  s += S.rect(x - 160, y - 170, 320, 26, "#94633f", 4, TINTA, 4);
+  s += S.rect(x - 190, y - 220, 380, 34, "#b07a50", 8, TINTA, 6);
+  return s;
+}
+// farola con un cartel atado con cinta
+function farolaCartel(x, y, lineas) {
+  let s = S.rect(x - 9, y - 700, 18, 700, "#2b2b33", 4, TINTA, 4) + S.path(`M${x - 40},${y - 700} L${x + 40},${y - 700} L${x + 26},${y - 740} L${x - 26},${y - 740} Z`, "#3a3a44", TINTA, 4);
+  s += S.circ(x, y - 690, 14, "#ffe08a", TINTA, 3);
+  s += G.cartel(x, y - 440, lineas, { w: 360, h: 240, s: 0.8, rot: 3 });
+  s += S.rect(x - 34, y - 548, 68, 20, "#e8e2c0", 2, "#b5ad8a", 2, `transform="rotate(3 ${x} ${y - 538})"`) + S.rect(x - 34, y - 346, 68, 20, "#e8e2c0", 2, "#b5ad8a", 2, `transform="rotate(3 ${x} ${y - 336})"`);
+  return s;
+}
 function tachar(x, y, w, k, color = "#c8323c") {
   return k > 0 ? S.path(`M${x - w / 2},${y + 8} l${U.f(w * k)},${U.f(-16 * k)}`, "none", color, 12) : "";
 }
@@ -139,7 +158,7 @@ add({
   dibujar(c) {
     c.temblor("@grita", 0.4, 10);
     return GRI(c, { x: 1250, y: SUELO, pose: "senala", flip: true, cara: { boca: "grito", ceja: 24 } }) + EDB(c, { x: 820, y: SUELO, pose: "bolsillos", cara: { boca: "plana", parpado: 0.5 }, cola: { modo: "cuelga" } }) +
-      G.bocadillo(1300, 300, ["¡ESTO SALE DE", "TU SUELDO!"], c.pop("@grita"), { cola: [-60, 110], tam: 40 }) +
+      G.bocadillo(1300, 300, ["¡ESTO SALE DE", "TU SUELDO!"], c.pop("@grita"), { cola: [-60, 110], tam: 40, de: "griff" }) +
       G.etiqueta(760, 330, "SUELDO: 3 MONEDAS", c.pop("@broma"), { tam: 28, rot: -5 });
   },
 });
@@ -173,22 +192,22 @@ add({
   },
 });
 add({
-  voz: "Solo querías que te dejaran en paz.", fondo: "calle", fv: { noche: true },
-  cam: CAM(960, 560, 1.0, 1100, 560, 1.06),
+  voz: "Solo querías que te dejaran en paz.", fondo: "calle", fv: c => ({ noche: true, desp: Math.round(c.t * 150) }),
+  cam: CAM(960, 560, 1.0, 960, 560, 1.04),
   dibujar(c) {
-    const x = 700 + c.t * 90;
-    return EDB(c, { x, y: 990, andar: { vel: 0.8 }, cascos: true, cara: { boca: "plana", parpado: 0.55 }, cola: { modo: "cuelga" } }) + G.etiqueta(x, 410, "EN PAZ", c.pop("@paz"), { tam: 30 });
+    const x = 900;
+    return EDB(c, { x, y: 990, andar: { vel: 0.8 }, cascos: true, cara: { boca: "plana", parpado: 0.55 }, cola: { modo: "cuelga" } }) + G.etiqueta(x, 410, "EN PAZ", c.pop("@paz"), { tam: 42, de: "edgar" });
   },
 });
 add({
-  voz: "Para entender cómo has acabado así, hay que volver al principio.", fondo: "calle", fv: { noche: true }, tras: 0.4,
-  cam: { de: [1100, 560, 1.06], a: [960, 540, 1.6], desde: "@principio-0.6", hasta: "fin", ease: "in" },
+  voz: "Para entender cómo has acabado así, hay que volver al principio.", fondo: "calle", tras: 0.4,
+  fv: c => ({ noche: true, desp: Math.round((TIEMPOS.planos[c.i - 1].dur + Math.min(c.t, c.at("@volver"))) * 150 - 900 * c.in("@volver", 1.2, "in")) }),
+  cam: { de: [960, 560, 1.04], a: [960, 540, 1.6], desde: "@principio-0.6", hasta: "fin", ease: "in" },
   dibujar(c) {
     const reb = c.in("@volver", 1.2, "in");
-    const tv = c.at("@volver");
-    const x = 700 + 90 * Math.min(c.t, tv) - 260 * reb;
+    const x = 900;
     c.saturacion = 1 - reb * 0.7;
-    return EDB(c, { x, y: 990, pose: "quieto", flip: reb > 0, cascos: true, cara: { boca: "plana" }, cola: { modo: "cuelga" } }) +
+    return EDB(c, { x, y: 990, pose: "quieto", andar: c.ya("@volver") ? null : { vel: 0.8 }, flip: reb > 0, cascos: true, cara: { boca: "plana" }, cola: { modo: "cuelga" } }) +
       c.post(S.op(S.texto(960, 160, "◀◀ REBOBINANDO", 54, "#fff", { fuente: "Lilita", borde: "#000", bordeAncho: 8 }), reb));
   },
   sfx: [["rebobinar", "@volver", 0.9]],
@@ -205,8 +224,8 @@ add({
 });
 add({
   voz: "Naces un día nublado.", fondo: "hospital", fv: {}, trans: "fundido",
-  cam: CAM(1440, 330, 1.6, 1200, 450, 1.2),
-  dibujar(c) { return P.bebeEdgar({ x: 760, y: 900, t: c.t, s: 1.2 }) + S.rect(560, 900, 400, 80, "#f4f1fa", 12, TINTA, 6) + G.etiqueta(760, 560, "TÚ, 0 AÑOS", c.pop(0.6)); },
+  cam: CAM(1010, 560, 1.16, 990, 540, 1.06),
+  dibujar(c) { return P.bebeEdgar({ x: 760, y: 900, t: c.t, s: 1.2 }) + S.rect(560, 900, 400, 80, "#f4f1fa", 12, TINTA, 6) + G.etiqueta(760, 560, "TÚ, 0 AÑOS", c.pop(0.4), { tam: 40, de: "bebe" }); },
 });
 add({
   voz: "Para ti, perfecto.", fondo: "hospital", fv: { lluvia: true },
@@ -223,9 +242,9 @@ add({
   cam: CAM(860, 560, 1.15, 860, 520, 1.22), sfx: [["suspiro", "@suspiras", 0.8]],
   dibujar(c) {
     const mira = c.ya("@lampara") ? [-0.2, -1] : c.ya("@medico") ? [1, -0.3] : [0, 0];
-    let s = P.persona({ x: 1280, y: SUELO, t: c.t, bata: true, peinado: "medico", gafas: true, flip: true, pose: "pensando", mascarilla: true }) +
+    let s = P.persona({ x: 1280, y: SUELO, t: c.t, id: "medico", bata: true, peinado: "medico", gafas: true, flip: true, pose: "pensando", mascarilla: true }) +
       S.rect(560, 900, 400, 80, "#f4f1fa", 12, TINTA, 6) + P.bebeEdgar({ x: 760, y: 900, t: c.t, s: 1.2, cara: { mirada: mira, parpado: 0.4 } });
-    s += G.etiqueta(1280, 360, "MÉDICO", c.pop("@medico"), { tam: 28, flecha: 26 });
+    s += G.etiqueta(1280, 360, "MÉDICO", c.pop("@medico"), { tam: 40, flecha: 26, de: "medico" });
     const ks = c.in("@suspiras", 0.9);
     if (ks > 0) s += S.op(S.texto(860 + ks * 60, 640 - ks * 80, "suspiro…", 44, "#7a7a9a", { fuente: "Mano" }), Math.sin(ks * Math.PI));
     return s;
@@ -236,7 +255,7 @@ add({
   cam: CAM(960, 560, 1.1, 980, 540, 1.16),
   dibujar(c) {
     return MAD(c, { x: 960, y: SUELO, pose: "carga", cara: { boca: "sonrisa" } }) + P.bebeEdgar({ x: 1010, y: 800, t: c.t, s: 0.8, cara: { parpado: 0.5 } }) +
-      G.bocadillo(1280, 300, ["¡Qué niño", "tan tranquilo!"], c.pop("@que"), { cola: [-120, 100] }) + G.etiqueta(700, 330, "MAMÁ", c.pop(0.3), { flecha: 28 });
+      G.bocadillo(1280, 300, ["¡Qué niño", "tan tranquilo!"], c.pop("@que"), { cola: [-170, 90], de: "madre" }) + G.etiqueta(700, 330, "MAMÁ", Math.min(c.pop(0.3), c.out("@que-0.3", 0.25)), { flecha: 28, tam: 40, de: "madre" });
   },
 });
 add({
@@ -250,14 +269,14 @@ add({
 });
 
 // ---------------------------------------------------------------- CAPÍTULO I
-add({ fondo: "oscuro", dur: 2.6, trans: "negro", musica: "triste", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO I", "Nadie me entiende"); } });
+add({ fondo: "oscuro", dur: 2.6, trans: "fundido", musica: "triste", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO I", "Nadie me entiende"); } });
 add({
   voz: "A los cinco años te piden que dibujes a tu familia.", fondo: "clase", trans: "fundido",
   cam: CAM(960, 560, 1.05, 900, 560, 1.12),
   dibujar(c) {
     return P.persona({ x: 1300, y: SUELO, t: c.t, prop: "adulta", peinado: "coleta", pelo: "#a0522d", camisa: "#6aa86a", vestido: true, gafas: true, pose: "senala", flip: true, cara: { boca: "sonrisa" } }) +
       NINO(c, { x: 360, y: SUELO, camisa: "#f2b134", pelo: "#a86b3c" }) + ED(c, { x: 620, y: SUELO, edad: "nino", cara: { boca: "plana", parpado: 0.4 } }) + NINO(c, { x: 880, y: SUELO, camisa: "#8fd3ff", peinado: "coleta", pelo: "#3b2a20" }) +
-      G.etiqueta(620, 560, "5 AÑOS", c.pop(0.4), { flecha: 24, tam: 30 });
+      G.etiqueta(620, 560, "5 AÑOS", c.pop(0.4), { flecha: 24, tam: 40, de: "edgar" });
   },
 });
 add({
@@ -276,8 +295,8 @@ add({
   voz: "La profesora llama a casa.", fondo: "clase", sfx: [["telefono", 0.3, 0.6]],
   cam: CAM(1250, 500, 1.6, 1250, 480, 1.7),
   dibujar(c) {
-    return P.persona({ x: 1300, y: SUELO, t: c.t, prop: "adulta", peinado: "coleta", pelo: "#a0522d", camisa: "#6aa86a", vestido: true, gafas: true, pose: "pensando", cara: { boca: "o", sudor: true } }) +
-      telefono(1350, 560, 1) + G.bocadillo(1560, 330, ["¿Señora?", "Tenemos que hablar."], c.pop(0.6), { tam: 32, cola: [-140, 90] });
+    return P.persona({ x: 1300, y: SUELO, t: c.t, id: "profe", prop: "adulta", peinado: "coleta", pelo: "#a0522d", camisa: "#6aa86a", vestido: true, gafas: true, pose: "pensando", cara: { boca: "o", sudor: true } }) +
+      telefono(1350, 560, 1) + G.bocadillo(1560, 330, ["¿Señora?", "Tenemos que hablar."], c.pop(0.6), { tam: 40, cola: [-140, 90], de: "profe" });
   },
 });
 add({
@@ -287,25 +306,25 @@ add({
     let s = "";
     const cols = ["#f2b134", "#8fd3ff", "#ff8fb8", "#b3f28c"];
     for (let i = 0; i < 4; i++) s += NINO(c, { x: 300 + i * 440 - (i > 1 ? 0 : 0), y: SUELO, camisa: cols[i], peinado: i % 2 ? "coleta" : "corto", lleva: "globo", colorGlobo: cols[(i + 2) % 4], pose: "saluda", cara: { boca: "abierta" } });
-    s += mesaCumple(960, SUELO - 10) + G.etiqueta(960, 470, "8 AÑOS", c.pop(0.3), { fondo: "#ffd23f" });
+    s += mesaCumple(960, SUELO - 10) + G.etiqueta(960, 470, "8 AÑOS", c.pop(0.3), { fondo: "#ffd23f", tam: 40 });
     for (let i = 0; i < 3; i++) s += S.op(S.texto(400 + i * 520, 380 + Math.sin(c.t * 3 + i) * 20, "♪", 70, "#ff6f91", { borde: TINTA, bordeAncho: 5 }), 0.9);
     return s;
   },
 });
 add({
   voz: "Tú esperas debajo de la mesa a que se acabe.", fondo: "cumple",
-  cam: CAM(960, 800, 2.0, 960, 820, 2.3),
+  cam: CAM(960, 780, 1.72, 960, 785, 1.84),
   dibujar(c) {
     const ojos = S.g(S.elip(-24, 0, 14, 10, "#fff", TINTA, 4) + S.elip(24, 0, 14, 10, "#fff", TINTA, 4) + S.circ(-20 + Math.sin(c.t) * 4, 2, 5, TINTA) + S.circ(28 + Math.sin(c.t) * 4, 2, 5, TINTA) +
-      S.path("M-40,-14 l30,6 M40,-14 l-30,6", "none", TINTA, 5), `translate(960,880)`);
-    return S.rect(700, 770, 520, 200, "#2a1830", 0, "none", 0, `opacity="0.85"`) + ojos + mesaCumple(960, SUELO - 10) + G.etiqueta(1230, 760, "TÚ", c.pop(0.8), { tam: 26, flecha: 22, rot: 6 });
+      S.path("M-40,-14 l30,6 M40,-14 l-30,6", "none", TINTA, 5), `translate(960,880)`, `class="cabeza"`);
+    return S.rect(700, 770, 520, 200, "#2a1830", 0, "none", 0, `opacity="0.85"`) + S.g(ojos, "", `data-pj="ojos"`) + mesaCumple(960, SUELO - 10) + G.etiqueta(960, 760, "TÚ", c.pop(0.8), { tam: 40, flecha: 30, de: "ojos" });
   },
 });
 add({
   voz: "A los doce descubres la música triste,", fondo: "cuarto", fv: { lluvia: true }, sfx: [["vinilo", 0.2, 0.5]],
   cam: CAM(900, 580, 1.15, 900, 560, 1.22),
   dibujar(c) {
-    return ED(c, { x: 840, y: SUELO, edad: "doce", cascos: true, pose: "bolsillos", cara: { boca: "plana", parpado: 0.6 }, cabezaRot: Math.sin(c.t * 2) * 4 }) + notasMusica(c, 960, 520) + G.etiqueta(840, 380, "12 AÑOS", c.pop(0.3), { flecha: 24 });
+    return ED(c, { x: 840, y: SUELO, edad: "doce", cascos: true, pose: "bolsillos", cara: { boca: "plana", parpado: 0.6 }, cabezaRot: Math.sin(c.t * 2) * 4 }) + notasMusica(c, 960, 520) + G.etiqueta(840, 380, "12 AÑOS", c.pop(0.3), { flecha: 24, tam: 40, de: "edgar" });
   },
 });
 add({
@@ -331,7 +350,7 @@ add({
   cam: CAM(960, 560, 1.05, 960, 540, 1.12),
   dibujar(c) {
     return MAD(c, { x: 1200, y: SUELO, pose: "senala", flip: true, cara: { boca: "sonrisa" } }) + ED(c, { x: 700, y: SUELO, edad: "doce", cascos: true, pose: "bolsillos", cara: { boca: "plana", parpado: 0.6 } }) +
-      G.bocadillo(1300, 300, ["Es una etapa."], c.pop("@etapa-0.4"), { cola: [-60, 100] });
+      G.bocadillo(1300, 300, ["Es una etapa."], c.pop("@etapa-0.4"), { cola: [-60, 100], de: "madre" });
   },
 });
 add({
@@ -349,15 +368,15 @@ add({
 });
 
 // ---------------------------------------------------------------- CAPÍTULO II
-add({ fondo: "oscuro", dur: 2.6, trans: "negro", musica: "alegre", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO II", "El peor empleo del mundo"); } });
+add({ fondo: "oscuro", dur: 2.6, trans: "fundido", musica: "alegre", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO II", "El peor empleo del mundo"); } });
 add({
   voz: "Un día necesitas dinero. No mucho: lo justo para no pedírselo a nadie.", trans: "fundido", sfx: [["pop", "@nadie", 0.6]],
-  cam: CAM(960, 540, 1.0, 1135, 520, 1.5),
+  cam: CAM(960, 540, 1.0, 1080, 560, 1.2),
   dibujar(c) { return G.mapa(c, c.in("@justo", 0.8, "lin")); },
 });
 add({
   voz: "Y ves un cartel: «Se busca personal. Ambiente alegre».", fondo: "fachada", trans: "barrido",
-  cam: CAM(960, 560, 1.0, 1100, 560, 1.3),
+  cam: CAM(960, 540, 1.0, 1060, 505, 1.08),
   dibujar(c) {
     return G.cartel(1260, 560, ["SE BUSCA", "PERSONAL", ["Ambiente alegre", 44, "#c8323c", "Mano"]], { w: 360, h: 300, s: 0.75, rot: 3 }) +
       EDB(c, { bufanda: false, x: 760, y: 1000, pose: "bolsillos", cara: { boca: "plana", mirada: [1, 0], parpado: 0.5 } });
@@ -378,7 +397,7 @@ add({
   cam: CAM(1100, 560, 1.15, 1100, 540, 1.2),
   dibujar(c) {
     return GRI(c, { x: 1100, y: 800, pose: "cruzados", cara: { boca: "mueca", ceja: 14 } }) + mostrador(1100, SUELO) + registradora(1300, SUELO - 280) +
-      G.etiqueta(1100, 220, "GRIFF", c.pop("@griff"), { flecha: 28 }) + G.etiqueta(1100, 300, "el encargado", c.pop("@encargado"), { tam: 22, fondo: "#ffd23f" });
+      G.etiqueta(1100, 220, "GRIFF", c.pop("@griff"), { flecha: 28, tam: 40, de: "griff" }) + G.etiqueta(800, 560, "EL ENCARGADO", c.pop("@encargado"), { tam: 34, fondo: "#ffd23f", rot: -3 });
   },
 });
 add({
@@ -389,12 +408,12 @@ add({
 add({
   voz: "«¿Cobrarías poco?»", fondo: "tienda", sfx: [["ding", 0.1, 0.6]],
   cam: CAM(1150, 520, 1.9, 1150, 500, 2.1),
-  dibujar(c) { return GRI(c, { x: 1150, y: SUELO, flip: true, pose: "senala", cara: { boca: "dientes", ceja: 10, dorado: true } }) + G.bocadillo(1420, 390, ["¿Cobrarías", "poco?"], c.pop(0.05), { cola: [-130, 80], tam: 40 }); },
+  dibujar(c) { return GRI(c, { x: 1150, y: SUELO, flip: true, pose: "senala", cara: { boca: "dientes", ceja: 10, dorado: true } }) + G.bocadillo(1420, 390, ["¿Cobrarías", "poco?"], c.pop(0.05), { cola: [-130, 80], tam: 40, de: "griff" }); },
 });
 add({
   voz: "Dices que te da igual todo.", fondo: "tienda",
   cam: CAM(700, 520, 1.8, 700, 500, 1.9),
-  dibujar(c) { return ED(c, { x: 700, y: SUELO, pose: "hombros", cara: { boca: "plana", parpado: 0.6 } }) + G.bocadillo(920, 300, ["Me da igual todo."], c.pop("@igual-0.2"), { cola: [-110, 90] }); },
+  dibujar(c) { return ED(c, { x: 700, y: SUELO, pose: "hombros", cara: { boca: "plana", parpado: 0.6 } }) + G.bocadillo(920, 300, ["Me da igual todo."], c.pop("@igual-0.2"), { cola: [-110, 90], de: "edgar" }); },
 });
 add({
   voz: "Es la mejor respuesta que ha oído en su vida.", fondo: "tienda", sfx: [["brillo", "@mejor", 0.7]],
@@ -403,7 +422,7 @@ add({
 });
 add({
   voz: "Contratado.", fondo: "mesa", dur: 3.4, sfx: [["sello", 1.2, 1]],
-  cam: CAM(960, 540, 1.0, 1040, 600, 1.15),
+  cam: CAM(960, 540, 1.0, 960, 556, 1.06),
   dibujar(c) { c.temblor(1.2, 0.35, 14); return G.contrato(c, c.in(1.2, 0.25, "lin")); },
 });
 add({
@@ -412,7 +431,7 @@ add({
   dibujar(c) {
     const ent = c.in(0, 0.9);
     return ED(c, { x: 620, y: SUELO, pose: "bolsillos", cara: { boca: "plana", parpado: 0.5, mirada: [1, 0] } }) +
-      COL(c, { x: 1500 - 300 * ent, y: SUELO, flip: true, andar: ent < 1 ? { vel: 1.2 } : null, pose: "saluda", cara: { boca: "sonrisa" } }) + G.etiqueta(1200, 300, "COLETTE", c.pop("@colette"), { flecha: 28, fondo: "#ff8fb8" });
+      COL(c, { x: 1500 - 300 * ent, y: SUELO, flip: true, andar: ent < 1 ? { vel: 1.2 } : null, pose: "saluda", cara: { boca: "sonrisa" } }) + G.etiqueta(1200, 300, "COLETTE", c.pop("@colette"), { flecha: 28, fondo: "#ff8fb8", tam: 40, de: "colette" });
   },
 });
 add({
@@ -425,7 +444,7 @@ add({
   cam: CAM(960, 560, 1.15, 960, 540, 1.2),
   dibujar(c) {
     return ED(c, { x: 680, y: SUELO, pose: "cruzados", cara: { boca: "plana", parpado: 0.5, mirada: [1, 0], sudor: c.ya("@amiga") } }) + COL(c, { x: 1150, y: SUELO, flip: true, pose: "abrazaAlbum", album: true, cara: { boca: "sonrisa" } }) +
-      G.etiqueta(1150, 600, "ÁLBUM", c.pop("@album"), { tam: 24, fondo: "#ff8fb8", rot: -6 }) + G.bocadillo(1350, 280, ["¿Amigos?"], c.pop("@amiga"), { cola: [-110, 90] }) + (c.ya("@amiga") ? corazones(c, 1150, 400) : "");
+      G.etiqueta(1150, 600, "ÁLBUM", c.pop("@album"), { tam: 24, fondo: "#ff8fb8", rot: -6 }) + G.bocadillo(1350, 280, ["¿Amigos?"], c.pop("@amiga"), { cola: [-110, 90], de: "colette" }) + (c.ya("@amiga") ? corazones(c, 1150, 400) : "");
   },
 });
 add({
@@ -435,7 +454,7 @@ add({
 });
 add({
   voz: "auriculares,", fondo: "tienda", cam: CAM(900, 520, 1.5, 900, 520, 1.55), sfx: [["pop", 0.1, 0.6]],
-  dibujar(c) { return ED(c, { x: 700, y: SUELO, cascos: true, pose: "bolsillos", cara: { boca: "plana", parpado: 0.7 } }) + COL(c, { x: 1060, y: SUELO, flip: true, pose: "saluda", cara: { boca: "abierta" } }) + G.bocadillo(1150, 260, ["¿Qué escuchas?"], c.pop(0.3), { cola: [-60, 90], tam: 32 }) + G.etiqueta(700, 260, "1", c.pop(0.05), { tam: 56, fondo: "#ffd23f" }); },
+  dibujar(c) { return ED(c, { x: 700, y: SUELO, cascos: true, pose: "bolsillos", cara: { boca: "plana", parpado: 0.7 } }) + COL(c, { x: 1060, y: SUELO, flip: true, pose: "saluda", cara: { boca: "abierta" } }) + G.bocadillo(1150, 260, ["¿Qué escuchas?"], c.pop(0.3), { cola: [-60, 90], tam: 38, de: "colette" }) + G.etiqueta(700, 260, "1", c.pop(0.05), { tam: 56, fondo: "#ffd23f" }); },
 });
 add({
   voz: "mirada fija,", fondo: "tienda", cam: CAM(880, 460, 2.0, 880, 460, 2.1), sfx: [["pop", 0.1, 0.6]],
@@ -455,12 +474,12 @@ add({
   dibujar(c) {
     const sube = c.in("@ella-0.3", 0.5, "back");
     return COL(c, { x: 1220, y: 990 + (1 - sube) * 400, pose: "saluda", flip: true, cara: { boca: "sonrisa" } }) + G.caja(1220, 1010, 0.9, { abierta: true }) + G.caja(1000, 1000, 0.9) +
-      ED(c, { x: 820, y: 990, pose: c.ya("@ella") ? "asustado" : "agachado", cara: { boca: c.ya("@ella") ? "grito" : "plana", apertura: 1.3 } }) + G.bocadillo(1300, 300, ["¡Hola!"], c.pop("@ella"), { cola: [-80, 100] });
+      ED(c, { x: 820, y: 990, pose: c.ya("@ella") ? "asustado" : "agachado", cara: { boca: c.ya("@ella") ? "grito" : "plana", apertura: 1.3 } }) + G.bocadillo(1300, 300, ["¡Hola!"], c.pop("@ella"), { cola: [-80, 100], de: "colette" });
   },
 });
 
 // ---------------------------------------------------------------- CAPÍTULO III
-add({ fondo: "oscuro", dur: 2.6, trans: "negro", musica: "misterio", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO III", "La bufanda"); } });
+add({ fondo: "oscuro", dur: 2.6, trans: "fundido", musica: "misterio", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO III", "La bufanda"); } });
 add({
   voz: "Un viernes te mandan ordenar las cajas que nadie ha abierto en años.", fondo: "almacen", trans: "fundido",
   cam: CAM(960, 560, 1.0, 1100, 600, 1.15),
@@ -505,7 +524,7 @@ add({
   dibujar(c) { const k = c.in("@mueve", 1.2); return EDB(c, { x: 1000, y: 990, pose: "quieto", cara: { boca: "plana", parpado: 0.2 * (1 - k), apertura: 1 + k * 0.4, mirada: [0.8 * k, -0.8 * k] }, cola: { modo: "alerta", k } }); },
 });
 add({
-  fondo: "liso", fv: { color: "#141118" }, dur: 2.4, musica: "ninguna", sfx: [["pop", 0.3, 1]],
+  fondo: "liso", fv: { color: "#141118" }, dur: 2.4, musica: "ninguna", trans: "fundido", sfx: [["pop", 0.3, 1]],
   cam: CAM(960, 540, 1.0, 960, 540, 1.08),
   dibujar(c) { return G.interrogacion(960, 340, c.pop(0.3, 0.5)); },
 });
@@ -524,7 +543,7 @@ add({
   dibujar(c) {
     const x = 900 + c.t * 260;
     return EDB(c, { x: 500, y: SUELO, pose: "quieto", cara: { boca: "plana", mirada: [1, 0] }, cola: { modo: "alerta" } }) +
-      P.persona({ x, y: SUELO, t: c.t, andar: { correr: true }, peinado: "gorra", colorGorra: "#3a6fd1", camisa: "#f2b134", lleva: "peluche", cara: { boca: "sonrisa" } }) + G.etiqueta(x, 300, "SIN PAGAR", c.pop("@pagar"), { tam: 26, fondo: "#ff8fb8" });
+      P.persona({ x, y: SUELO, t: c.t, andar: { correr: true }, peinado: "gorra", colorGorra: "#3a6fd1", camisa: "#f2b134", lleva: "peluche", cara: { boca: "sonrisa" } }) + G.etiqueta(x, 300, "SIN PAGAR", c.pop("@pagar"), { tam: 36, fondo: "#ff8fb8", de: "persona" });
   },
 });
 add({
@@ -564,7 +583,7 @@ add({
 });
 
 // ---------------------------------------------------------------- CAPÍTULO IV
-add({ fondo: "oscuro", dur: 2.6, trans: "negro", musica: "comica", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO IV", "Problemas de convivencia"); } });
+add({ fondo: "oscuro", dur: 2.6, trans: "fundido", musica: "comica", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO IV", "Problemas de convivencia"); } });
 add({
   voz: "La bufanda tiene carácter.", fondo: "almacen", trans: "fundido", sfx: [["pop", 0.4, 0.6]],
   cam: CAM(960, 560, 1.0, 960, 560, 1.06),
@@ -591,7 +610,7 @@ add({
   dibujar(c) {
     return EDB(c, { x: 760, y: 1000, pose: "bolsillos", cara: { boca: "mueca", parpado: 0.5 }, cola: { modo: "saluda" } }) +
       NINO(c, { x: 1200, y: 1000, camisa: "#8fd3ff", lleva: "globo", pose: "saluda", cara: { boca: "sonrisa" } }) + NINO(c, { x: 1400, y: 1000, camisa: "#ffb3c7", peinado: "coleta", pose: "saluda", cara: { boca: "sonrisa" } }) +
-      G.etiqueta(760, 390, "NO QUIERES", c.pop("@quieres"), { tam: 26 });
+      G.etiqueta(760, 390, "NO QUIERES", c.pop("@quieres"), { tam: 36, de: "edgar" });
   },
 });
 add({
@@ -609,7 +628,7 @@ add({
   dibujar(c) { return ED(c, { x: 700, y: SUELO, pose: "senala", cara: { boca: "sonrisaLeve", ceja: 16 } }) + G.lavadora(1200, SUELO, 1, c.t, c.in(0.6, 0.5)); },
 });
 add({
-  voz: "No se habla del incidente de la lavadora.", fondo: "oscuro", fv: { foco: 0.2 }, sfx: [["sello", "@incidente", 0.9]],
+  voz: "No se habla del incidente de la lavadora.", fondo: "oscuro", fv: { foco: 0.2 }, trans: "fundido", sfx: [["sello", "@incidente", 0.9]],
   cam: CAM(960, 560, 1.1, 960, 540, 1.16),
   dibujar(c) {
     let s = G.lavadora(960, 860, 1.2, c.t * 0.2, 0.3);
@@ -638,18 +657,18 @@ add({
   cam: CAM(960, 520, 1.3, 960, 500, 1.35),
   dibujar(c) {
     return EDB(c, { x: 720, y: SUELO, pose: "relajado", cara: { boca: "plana", parpado: 0.3, mirada: [1, 0] }, cola: { modo: "cuelga" } }) + COL(c, { x: 1180, y: SUELO, flip: true, pose: "saluda", cara: { boca: "abierta" } }) +
-      G.bocadillo(1360, 250, ["…y entonces el gato", "se subió a la noria…"], c.pop(0.2), { cola: [-120, 90], tam: 28 }) + G.bocadillo(560, 300, ["Mm."], c.pop("@contestas"), { cola: [100, 100] });
+      G.bocadillo(1360, 250, ["…y entonces el gato", "se subió a la noria…"], c.pop(0.2), { cola: [-120, 90], tam: 36, de: "colette" }) + G.bocadillo(560, 300, ["Mm."], c.pop("@contestas"), { cola: [100, 100], de: "edgar" });
   },
 });
 add({
   voz: "Con dos.", fondo: "tienda", cam: CAM(720, 480, 1.8, 720, 470, 1.85),
-  dibujar(c) { return EDB(c, { x: 720, y: SUELO, pose: "relajado", cara: { boca: "plana", parpado: 0.2 }, cola: { modo: "cuelga" } }) + G.bocadillo(940, 280, ["Ya, claro."], c.pop(0.1), { cola: [-100, 100] }); },
+  dibujar(c) { return EDB(c, { x: 720, y: SUELO, pose: "relajado", cara: { boca: "plana", parpado: 0.2 }, cola: { modo: "cuelga" } }) + G.bocadillo(940, 280, ["Ya, claro."], c.pop(0.1), { cola: [-100, 100], de: "edgar" }); },
 });
 add({
   voz: "A veces tres.", fondo: "tienda", cam: CAM(960, 500, 1.4, 960, 490, 1.45), sfx: [["brillo", "@tres", 0.6]],
   dibujar(c) {
     return EDB(c, { x: 720, y: SUELO, pose: "relajado", cara: { boca: "sonrisaLeve", parpado: 0.2 }, cola: { modo: "saluda" } }) + COL(c, { x: 1180, y: SUELO - Math.abs(Math.sin(c.t * 6)) * 30, flip: true, pose: "victoria", cara: { boca: "sonrisa" } }) +
-      G.bocadillo(720, 250, ["No está mal."], c.pop(0.1), { cola: [0, 110] }) + chispas(c, 1180, 450, 200, "#ffd6e5");
+      G.bocadillo(720, 250, ["No está mal."], c.pop(0.1), { cola: [-20, 110], de: "edgar" }) + chispas(c, 1180, 450, 200, "#ffd6e5");
   },
 });
 add({
@@ -657,12 +676,12 @@ add({
   cam: CAM(960, 540, 1.0, 960, 540, 1.04), sfx: [["ding", 0.2, 0.7]],
   dibujar(c) {
     const cuenta = Math.max(0, Math.ceil(5 - Math.max(0, c.t - 0.8)));
-    return S.rect(-300, -300, W + 600, H + 600, "#000", 0, "none", 0, `opacity="0.45"`) + S.g(G.comentarios(c, c.in(0.3, 3.5, "lin"), { cuenta }), `translate(960,540) scale(${U.f(0.9 + c.pop(0.1) * 0.1)})`);
+    return S.rect(-300, -300, W + 600, H + 600, "#000", 0, "none", 0, `opacity="0.45"`) + S.g(G.comentarios(c, c.in(0.3, 3.5, "lin"), { cuenta }), `translate(960,540) scale(${U.f(0.94 + c.pop(0.1) * 0.06)})`);
   },
 });
 
 // ---------------------------------------------------------------- CAPÍTULO V
-add({ fondo: "oscuro", dur: 2.6, trans: "negro", musica: "tension", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO V", "La noche de la alarma"); } });
+add({ fondo: "oscuro", dur: 2.6, trans: "fundido", musica: "tension", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO V", "La noche de la alarma"); } });
 add({
   voz: "Griff os obliga a hacer inventario de noche.", fondo: "tienda", fv: { noche: true }, trans: "fundido",
   cam: CAM(960, 560, 1.05, 1000, 540, 1.1),
@@ -674,7 +693,7 @@ add({
 add({
   voz: "Sin cobrar, claro. Lo llama «experiencia».", fondo: "tienda", fv: { noche: true },
   cam: CAM(1100, 500, 1.6, 1100, 480, 1.7),
-  dibujar(c) { return GRI(c, { x: 1100, y: SUELO, pose: "victoria", flip: true, cara: { boca: "sonrisa", dorado: true } }) + G.bocadillo(1340, 250, ["¡Es experiencia!"], c.pop("@experiencia-0.3"), { cola: [-100, 100] }) + G.etiqueta(840, 320, "SUELDO: 0", c.pop("@cobrar"), { fondo: "#ff8fb8", rot: -6, tam: 28 }); },
+  dibujar(c) { return GRI(c, { x: 1100, y: SUELO, pose: "victoria", flip: true, cara: { boca: "sonrisa", dorado: true } }) + G.bocadillo(1340, 250, ["¡Es experiencia!"], c.pop("@experiencia-0.3"), { cola: [-100, 100], de: "griff" }) + G.etiqueta(840, 320, "SUELDO: 0", c.pop("@cobrar"), { fondo: "#ff8fb8", rot: -6, tam: 28 }); },
 });
 add({
   voz: "A las tres suena la alarma.", fondo: "tienda", fv: { noche: true, alarma: true }, sfx: [["alarma", "@alarma-0.1", 1]],
@@ -696,13 +715,13 @@ add({
   dibujar(c) {
     G.alarma(c, 0.6);
     const baja = c.in("@esconde", 0.5);
-    return GRI(c, { x: 1100, y: SUELO + baja * 240, pose: "asustado", cara: { boca: "grito", sudor: true } }) + mostrador(1100, SUELO);
+    return tras(GRI(c, { x: 1100, y: SUELO + baja * 45, pose: "asustado", cara: { boca: "grito", sudor: true } })) + mostrador(1100, SUELO);
   },
 });
 add({
   voz: "a Griff.", fondo: "tienda", fv: { noche: true, alarma: true }, sfx: [["pop", 0.1, 0.8]],
   cam: CAM(1100, 760, 1.8, 1100, 760, 1.9),
-  dibujar(c) { G.alarma(c, 0.6); return GRI(c, { x: 1100, y: SUELO + 240, pose: "asustado", cara: { boca: "grito", sudor: true } }) + mostrador(1100, SUELO) + G.etiqueta(1100, 560, "LO MÁS IMPORTANTE", c.pop(0.1), { fondo: "#ffd23f", tam: 30, flecha: 30 }); },
+  dibujar(c) { G.alarma(c, 0.6); return tras(GRI(c, { x: 1100, y: SUELO + 45, pose: "asustado", cara: { boca: "grito", sudor: true } })) + mostrador(1100, SUELO) + G.etiqueta(1100, 560, "LO MÁS IMPORTANTE", c.pop(0.1), { fondo: "#ffd23f", tam: 36, flecha: 30, de: "griff" }); },
 });
 add({
   voz: "Podrías irte. La puerta está ahí.", fondo: "tienda", fv: { noche: true, alarma: true },
@@ -806,12 +825,12 @@ add({
   dibujar(c) {
     const x = 700 + c.t * 420;
     return LADRON(c, { x, y: 990, andar: { correr: true }, cara: { mirada: [1, 0] } }) + LADRON(c, { x: x - 260, y: 990, andar: { correr: true }, lleva: "peluche" }) +
-      G.cartel(1500, 380, ["SE BUSCA", "FLORISTA"], { w: 360, h: 240, s: 0.8, rot: 4 }) + G.etiqueta(1100, 230, "NUEVA VIDA", c.pop("@profesion"), { fondo: "#b3f28c" });
+      farolaCartel(1560, 990, ["SE BUSCA", "FLORISTA"]) + G.etiqueta(1100, 230, "NUEVA VIDA", c.pop("@profesion"), { fondo: "#b3f28c", tam: 40 });
   },
 });
 
 // ---------------------------------------------------------------- CAPÍTULO VI
-add({ fondo: "oscuro", dur: 2.6, trans: "negro", musica: "suave", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO VI", "La factura"); } });
+add({ fondo: "oscuro", dur: 2.6, trans: "fundido", musica: "suave", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "CAPÍTULO VI", "La factura"); } });
 add({
   voz: "Amanece. Has salvado la tienda, a tu compañera y a tu jefe.", fondo: "tienda", fv: { destrozada: true, escaparateRoto: true }, trans: "fundido", sfx: [["pajaros", 0.1, 0.5]],
   cam: CAM(960, 560, 1.0, 960, 540, 1.08),
@@ -826,24 +845,28 @@ add({
   dibujar(c) {
     const sube = c.in("@sale", 0.8);
     const mira = c.ya("@alrededor") ? Math.sin((c.t - c.at("@alrededor")) * 4) : 0;
-    return GRI(c, { x: 1100, y: SUELO + (1 - sube) * 240, pose: c.ya("@calculadora") ? "quieto" : "relajado", lleva: c.ya("@calculadora") ? "calculadora" : null, calcTexto: "6300", cara: { boca: "mueca", mirada: [mira, 0], ceja: 10 } }) + mostrador(1100, SUELO);
+    return tras(GRI(c, { x: 1100, y: SUELO + (1 - sube) * 240, pose: c.ya("@calculadora") ? "quieto" : "relajado", lleva: c.ya("@calculadora") ? "calculadora" : null, calcTexto: "8800", cara: { boca: "mueca", mirada: [mira, 0], ceja: 10 } })) + mostrador(1100, SUELO) +
+      G.etiqueta(1380, 380, "8.800", c.pop("@calculadora+0.3"), { tam: 64, fondo: "#ff8fb8", rot: 6 });
   },
 });
 add({
-  voz: "Escaparate, estanterías, cuarenta y dos peluches.", fondo: "oscuro", min: 6.0, sfx: [["impresora", 0.1, 0.7]],
+  voz: "Escaparate, estanterías, cuarenta y dos peluches.", fondo: "oscuro", min: 6.0, trans: "fundido", sfx: [["impresora", 0.1, 0.7]],
   cam: CAM(960, 540, 1.0, 960, 540, 1.02),
   dibujar(c) {
     const items = [["Escaparate", "1.200"], ["Estantería 1", "300"], ["Estantería 2", "300"], ["Estantería 3", "300"], ["Torre de peluches", "50"]];
     for (let i = 1; i <= 42; i++) items.push([`Peluche nº ${i}`, "100"]);
     items.push(["Lavadora (incidente)", "450"], ["Daños morales a Griff", "2.000"]);
-    return G.factura(c, c.in(0.2, c.d - 0.4, "lin") * 2.2, items, "8.800");
+    // la factura larga es textura; solo 3 líneas se leen en grande
+    const dest = (a, txt, y, col) => G.etiqueta(1510, y, txt, c.pop(a), { tam: 48, fondo: col, rot: -3 });
+    return G.factura(c, c.in(0.2, c.d - 0.4, "lin") * 2.2, items, "8.800") +
+      dest("@escaparate", "ESCAPARATE: 1.200", 300, "#fff") + dest("@peluches", "42 PELUCHES: 4.200", 470, "#ffd23f") + dest("fin-1.2", "TOTAL: 8.800", 660, "#ff8fb8");
   },
 });
 add({
   voz: "Vas a trabajar gratis hasta los noventa y tres años.", fondo: "tienda", sfx: [["golpeSuave", "@noventa", 0.8]],
   cam: CAM(900, 500, 1.5, 900, 480, 1.6),
   dibujar(c) {
-    return EDB(c, { x: 900, y: SUELO, pose: "relajado", cara: { boca: "plana", parpado: 0.75 }, cola: { modo: "cuelga" } }) + G.titular(900, 330, "HASTA LOS 93", c.pop("@noventa"), { tam: 96, color: "#ffd23f" }) +
+    return EDB(c, { x: 760, y: SUELO, pose: "relajado", cara: { boca: "plana", parpado: 0.75 }, cola: { modo: "cuelga" } }) + c.pantalla(G.titular(1400, 560, "HASTA LOS 93", c.pop("@noventa"), { tam: 100, color: "#ffd23f", rot: -4 })) +
       c.post(S.op(S.rect(0, 0, W, H, "#5a5a6a", 0, "none", 0, `style="mix-blend-mode:saturation"`), 0.6 * c.in("@noventa", 0.6)));
   },
 });
@@ -867,12 +890,12 @@ add({
 add({
   voz: "Dices que es una tontería.", fondo: "tienda",
   cam: CAM(860, 500, 1.6, 860, 490, 1.7),
-  dibujar(c) { return EDB(c, { x: 760, y: SUELO, pose: "cruzados", cara: { boca: "mueca", parpado: 0.3, mirada: [-1, 0], rubor: true }, cola: { modo: "cuelga" } }) + G.bocadillo(980, 270, ["Qué tontería."], c.pop("@tonteria-0.3"), { cola: [-110, 100] }); },
+  dibujar(c) { return EDB(c, { x: 760, y: SUELO, pose: "cruzados", cara: { boca: "mueca", parpado: 0.3, mirada: [-1, 0], rubor: true }, cola: { modo: "cuelga" } }) + G.bocadillo(980, 270, ["Qué tontería."], c.pop("@tonteria-0.3"), { cola: [-110, 100], de: "edgar" }); },
 });
 add({
   voz: "Dices que no lo quieres.", fondo: "tienda",
   cam: CAM(860, 500, 1.7, 860, 490, 1.8),
-  dibujar(c) { return EDB(c, { x: 760, y: SUELO, pose: "cruzados", cara: { boca: "mueca", parpado: 0.3, mirada: [-1, 0], rubor: true }, cola: { modo: "cuelga" } }) + G.bocadillo(980, 270, ["No lo quiero."], c.pop("@quieres-0.3"), { cola: [-110, 100] }); },
+  dibujar(c) { return EDB(c, { x: 760, y: SUELO, pose: "cruzados", cara: { boca: "mueca", parpado: 0.3, mirada: [-1, 0], rubor: true }, cola: { modo: "cuelga" } }) + G.bocadillo(980, 270, ["No lo quiero."], c.pop("@quieres-0.3"), { cola: [-110, 100], de: "edgar" }); },
 });
 add({
   voz: "Lo guardas en el bolsillo de dentro.", fondo: "tienda",
@@ -885,7 +908,7 @@ add({
 });
 
 // ---------------------------------------------------------------- FINAL
-add({ fondo: "oscuro", dur: 2.6, trans: "negro", musica: "emotivo", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "FINAL", "Es una etapa"); } });
+add({ fondo: "oscuro", dur: 2.6, trans: "fundido", musica: "emotivo", sfx: [["golpeSuave", 0.3, 0.8]], dibujar(c) { return G.capitulo(c, "FINAL", "Es una etapa"); } });
 add({
   voz: "Vuelves a casa.", fondo: "calle", fv: { atardecer: true }, trans: "fundido",
   cam: CAM(960, 560, 1.0, 1060, 560, 1.06),
@@ -895,14 +918,14 @@ add({
   voz: "Tu madre te pregunta qué tal el trabajo.", fondo: "cocina", fv: { atardecer: true },
   cam: CAM(960, 560, 1.1, 960, 540, 1.16),
   dibujar(c) {
-    return S.rect(780, 760, 360, 30, "#a8744f", 6, TINTA, 6) + taza(960, 740, 0.7, true) + MAD(c, { x: 1300, y: SUELO, flip: true, pose: "quieto", cara: { boca: "sonrisa" } }) +
-      EDB(c, { x: 620, y: SUELO, pose: "bolsillos", cara: { boca: "plana", parpado: 0.5 }, cola: { modo: "cuelga" } }) + G.bocadillo(1400, 290, ["¿Qué tal el trabajo?"], c.pop("@pregunta"), { cola: [-80, 100], tam: 34 });
+    return mesita(960, SUELO) + taza(960, 740, 0.7, true) + MAD(c, { x: 1300, y: SUELO, flip: true, pose: "quieto", cara: { boca: "sonrisa" } }) +
+      EDB(c, { x: 620, y: SUELO, pose: "bolsillos", cara: { boca: "plana", parpado: 0.5 }, cola: { modo: "cuelga" } }) + G.bocadillo(1400, 290, ["¿Qué tal el trabajo?"], c.pop("@pregunta"), { cola: [-80, 100], tam: 40, de: "madre" });
   },
 });
 add({
   voz: "«Horrible», contestas.", fondo: "cocina", fv: { atardecer: true },
   cam: CAM(680, 480, 1.8, 680, 470, 1.9),
-  dibujar(c) { return EDB(c, { x: 620, y: SUELO, pose: "bolsillos", cara: { boca: "plana", parpado: 0.5 }, cola: { modo: "cuelga" } }) + G.bocadillo(860, 270, ["Horrible."], c.pop(0.05), { cola: [-110, 100] }); },
+  dibujar(c) { return EDB(c, { x: 620, y: SUELO, pose: "bolsillos", cara: { boca: "plana", parpado: 0.5 }, cola: { modo: "cuelga" } }) + G.bocadillo(860, 270, ["Horrible."], c.pop(0.05), { cola: [-110, 100], de: "edgar" }); },
 });
 add({
   voz: "Y estás sonriendo.", fondo: "cocina", fv: { atardecer: true }, sfx: [["brillo", "@sonriendo", 0.5]],
@@ -916,7 +939,7 @@ add({
     const coge = c.in("@guarda-0.3", 0.9);
     const mira = c.ya("@taza") ? [-0.6, 0.6] : c.ya("@mira") ? [-1, 0] : [0, 0];
     const tx = U.lerp(960, 430, coge), ty = U.lerp(740, 360, coge);
-    let s = S.rect(780, 760, 360, 30, "#a8744f", 6, TINTA, 6);
+    let s = mesita(960, SUELO);
     s += MAD(c, { x: U.lerp(1300, 620, c.entre("@taza", "@guarda")), y: SUELO, flip: true, pose: "quieto", cara: { boca: "sonrisaLeve", mirada: mira, lagrima: c.ya("@guarda") } });
     s += S.op(taza(tx, ty, 0.7, true), 1 - c.in("@armario", 0.4));
     s += EDB(c, { x: 1500, y: SUELO, flip: true, pose: "bolsillos", cara: { boca: "sonrisaLeve", parpado: 0.4 }, cola: { modo: "cuelga" } });
@@ -930,7 +953,7 @@ add({
     const k = c.in("@vuelve-0.4", 1.0);
     const tx = U.lerp(150, 760, c.in("@sacar", 0.8)), ty = U.lerp(250, 300, c.in("@sacar", 0.8));
     return EDB(c, { x: 1100, y: SUELO, flip: true, pose: "bolsillos", cara: { boca: "sonrisaLeve", parpado: 0.4 }, cola: { modo: "objetivo", obj: [c.ya("@sacar") ? tx : 150, c.ya("@sacar") ? ty : 250], k, largo: 900, delante: true } }) +
-      (c.ya("@sacar") ? taza(tx + 10, ty + 60, 0.6, true) : "") + G.etiqueta(760, 150, "POR SI ACASO", c.pop("@acaso"), { tam: 26, fondo: "#ffd23f" });
+      (c.ya("@sacar") ? taza(tx + 10, ty + 60, 0.6, true) : "") + G.etiqueta(760, 150, "POR SI ACASO", c.pop("@acaso"), { tam: 38, fondo: "#ffd23f" });
   },
 });
 add({
@@ -942,8 +965,8 @@ add({
   voz: "¿Tú te habrías quedado o habrías salido por la puerta?", fondo: "oscuro", fv: { foco: 0.15 }, trans: "fundido",
   cam: CAM(960, 540, 1.0, 960, 540, 1.05),
   dibujar(c) {
-    return G.pop(560, 540, c.pop("@quedado"), S.rect(-300, -180, 600, 360, "#2f6e4a", 30, "#fff", 8) + S.texto(0, -20, "TE QUEDAS", 64, "#fff", { fuente: "Lilita" }) + S.texto(0, 70, "y salvas a Colette", 34, "#d9ffe6", { fuente: "Mano" }), -3) +
-      G.pop(1360, 540, c.pop("@puerta"), S.rect(-300, -180, 600, 360, "#7d2234", 30, "#fff", 8) + S.texto(0, -20, "TE VAS", 64, "#fff", { fuente: "Lilita" }) + S.texto(0, 70, "por la puerta", 34, "#ffd9df", { fuente: "Mano" }), 3) +
+    return G.pop(560, 540, c.pop("@quedado"), S.rect(-300, -180, 600, 360, "#2f6e4a", 30, "#fff", 8) + S.texto(0, -20, "TE QUEDAS", 64, "#fff", { fuente: "Lilita" }) + S.texto(0, 74, "y salvas a Colette", 46, "#d9ffe6", { fuente: "Mano" }), -3) +
+      G.pop(1360, 540, c.pop("@puerta"), S.rect(-300, -180, 600, 360, "#7d2234", 30, "#fff", 8) + S.texto(0, -20, "TE VAS", 64, "#fff", { fuente: "Lilita" }) + S.texto(0, 74, "por la puerta", 46, "#ffd9df", { fuente: "Mano" }), 3) +
       G.titular(960, 220, "¿Y TÚ?", c.pop(0.1), { tam: 90, color: "#ffd23f" });
   },
 });
@@ -952,7 +975,7 @@ add({
   cam: CAM(960, 540, 1.0, 960, 540, 1.04),
   dibujar(c) {
     G.aviso(c, "Vídeo de fans no oficial, sin relación con Supercell.");
-    return S.g(G.comentarios(c, c.in(0.2, 2.5, "lin"), { coms: [["Colette", "¡Que nazca Colette!", "#d9433b"], ["Griff", "Griff de joven, ya ahorrando", "#2f6e4a"], ["Spike", "Spike.", "#7cc56b"], ["Mortis", "Mortis o nada", "#7a4ba0"]] }), `translate(960,560) scale(1.15)`);
+    return S.g(G.comentarios(c, c.in(0.2, 2.5, "lin"), { coms: [["Colette", "¡Que nazca Colette!", "#d9433b"], ["Griff", "Griff de joven, ya ahorrando", "#2f6e4a"], ["Spike", "Spike.", "#7cc56b"], ["Mortis", "Mortis o nada", "#7a4ba0"]] }), `translate(960,492) scale(0.92)`);
   },
 });
 add({
@@ -962,7 +985,7 @@ add({
     G.aviso(c, "Vídeo de fans no oficial, sin relación con Supercell.");
     return S.op(S.texto(960, 470, "¿Y si nacieras como…?", 86, "#f3e6c8", { fuente: "Lora", peso: 700 }), c.in(0.2, 0.8)) +
       S.op(S.texto(960, 580, "Próximo capítulo: lo eliges tú", 44, "#c9a35b", { fuente: "Lora", peso: 500, cursiva: true }), c.in(1.0, 0.8)) +
-      EDB(c, { x: 960, y: 1010, s: 0.36, pose: "bolsillos", cara: { boca: "sonrisaLeve" }, cola: { modo: "saluda" } });
+      EDB(c, { x: 960, y: 880, s: 0.34, pose: "bolsillos", cara: { boca: "sonrisaLeve" }, cola: { modo: "saluda" } });
   },
 });
 

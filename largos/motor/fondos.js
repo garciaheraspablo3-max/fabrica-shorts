@@ -107,7 +107,7 @@ definirFondo("clase", (o) => {
   let s = F.base("#f0d9a8");
   s += S.rect(-300, -300, W + 600, 480, "#f4e2b9");
   s += S.rect(360, 140, 1000, 420, "#355e4a", 10, "#6b4a33", 18) + S.rect(360, 140, 1000, 420, "none", 10, TINTA, 4);
-  s += S.texto(860, 250, "MI FAMILIA", 70, "#f4f1e6", { fuente: "Mano", peso: 400 }) + S.path("M640,280 L1080,280", "none", "#f4f1e6", 4, `opacity="0.7"`);
+  s += S.g(S.texto(860, 250, "MI FAMILIA", 70, "#f4f1e6", { fuente: "Mano", peso: 400 }) + S.path("M640,280 L1080,280", "none", "#f4f1e6", 4, `opacity="0.7"`), "", `class="rotulo"`);
   s += S.path("M480,420 C520,360 600,360 640,420 M760,460 l60,-80 l60,80 z", "none", "#f4f1e6", 5, `opacity="0.5"`);
   s += S.rect(380, 560, 960, 20, "#8a5a3c", 4, TINTA, 4);
   // dibujos colgados
@@ -135,7 +135,7 @@ definirFondo("cumple", (o) => {
   let band = "";
   for (let i = 0; i < 12; i++) band += S.path(`M${120 + i * 145},${120 + Math.sin(i * 0.6) * 10} l72,0 l-36,70 z`, ["#ff5a7a", "#ffd23f", "#4fc3f7", "#7ed957"][i % 4], TINTA, 4);
   s += S.path("M100,120 Q960,190 1840,120", "none", TINTA, 4) + band;
-  s += S.texto(960, 330, "¡FELIZ CUMPLE!", 96, "#ff5a7a", { fuente: "Lilita", peso: 400, borde: "#fff", bordeAncho: 16 });
+  s += S.g(S.texto(960, 330, "¡FELIZ CUMPLE!", 96, "#ff5a7a", { fuente: "Lilita", peso: 400, borde: "#fff", bordeAncho: 16 }), "", `class="rotulo"`);
   // globos
   const globos = [[200, 420, "#ff5a7a"], [300, 380, "#ffd23f"], [1640, 400, "#4fc3f7"], [1740, 450, "#7ed957"], [1550, 470, "#b98cff"]];
   for (const [x, y, c] of globos) s += S.path(`M${x},${y + 52} q-10,80 10,160 q-10,60 0,130`, "none", "#666", 3) + S.elip(x, y, 46, 56, c, TINTA, 6) + S.elip(x - 14, y - 20, 10, 16, "#fff", "none", 0, `opacity="0.5"`);
@@ -197,7 +197,7 @@ definirFondo("parque", (o) => {
   // arco de entrada
   s += S.rect(560, 360, 40, 300, "#8f63d1", 6, TINTA, 6) + S.rect(1320, 360, 40, 300, "#8f63d1", 6, TINTA, 6);
   s += S.path("M540,380 C700,250 1220,250 1380,380 L1380,430 C1220,300 700,300 540,430 Z", "#b07cff", TINTA, 6);
-  s += S.texto(960, 360, "STARR PARK", 74, "#ffd23f", { fuente: "Lilita", peso: 400, borde: TINTA, bordeAncho: 12 });
+  s += S.g(S.texto(960, 360, "STARR PARK", 74, "#ffd23f", { fuente: "Lilita", peso: 400, borde: TINTA, bordeAncho: 12 }), "", `class="rotulo"`);
   s += estrella(620, 330, 34, "#ffd23f", TINTA, 5) + estrella(1300, 330, 34, "#ffd23f", TINTA, 5);
   if (o.noche) s += F.noche(0.25);
   return s;
@@ -211,7 +211,7 @@ definirFondo("fachada", (o) => {
   for (let x = 300; x < 1620; x += 110) s += S.rect(x, 200, 55, 620, "#ecd7b0", 0, "none", 0, `opacity="0.7"`);
   s += S.path("M260,240 L1660,240 L1600,140 L320,140 Z", "#ff5a7a", TINTA, 7);
   for (let x = 320; x < 1600; x += 80) s += S.path(`M${x},240 q40,50 80,0`, x % 160 ? "#fff" : "#ff5a7a", TINTA, 5);
-  s += S.rect(560, 40, 800, 120, "#8f63d1", 16, TINTA, 7) + S.texto(960, 128, "TIENDA DE REGALOS", 70, "#ffd23f", { fuente: "Lilita", peso: 400, borde: TINTA, bordeAncho: 10 });
+  s += S.g(S.rect(560, 64, 800, 120, "#8f63d1", 16, TINTA, 7) + S.texto(960, 152, "TIENDA DE REGALOS", 70, "#ffd23f", { fuente: "Lilita", peso: 400, borde: TINTA, bordeAncho: 10 }), "", `class="rotulo"`);
   // escaparate
   s += S.rect(380, 380, 560, 340, "#bfe6ff", 6, TINTA, 7);
   s += peluche(500, 660, 1, "#ffb3c7") + peluche(640, 660, 1, "#b3e5ff") + peluche(780, 660, 1, "#c8f7a6") + estrella(640, 480, 50, "#ffd23f");
@@ -257,7 +257,7 @@ definirFondo("tienda", (o) => {
   for (let i = 0; i < 13; i++) band += S.path(`M${40 + i * 150},70 l70,0 l-35,60 z`, ["#ff5a7a", "#ffd23f", "#4fc3f7", "#b07cff"][i % 4], TINTA, 4);
   s += S.path("M20,70 L1900,70", "none", TINTA, 4) + band;
   // cartel
-  s += S.rect(640, 120, 640, 110, "#8f63d1", 14, TINTA, 7) + S.texto(960, 198, "STARR PARK · REGALOS", 56, "#ffd23f", { fuente: "Lilita", peso: 400, borde: TINTA, bordeAncho: 10 });
+  s += S.g(S.rect(640, 120, 640, 110, "#8f63d1", 14, TINTA, 7) + S.texto(960, 198, "STARR PARK · REGALOS", 56, "#ffd23f", { fuente: "Lilita", peso: 400, borde: TINTA, bordeAncho: 10 }), "", `class="rotulo"`);
   // ventana al parque
   s += F.ventana(1440, 160, 380, 300, o.noche ? "gCieloNoche" : "gCieloDia", o.noche ? S.circ(1760, 220, 26, "#f4f1d0") : noria(1640, 330, 110, 0));
   // estanterías
@@ -266,7 +266,7 @@ definirFondo("tienda", (o) => {
   s += estantePeluches(1360, 500, 520, 2, 9, caidos);
   if (o.escaparateRoto) s += S.path("M1440,160 L1560,300 L1500,330 L1640,460 M1560,300 L1700,240 M1500,330 L1450,420", "none", "#fff", 5);
   // pósteres de brawlers (siluetas genéricas con estrellas)
-  s += F.cuadro(700, 420, 150, 200, S.rect(-75, -100, 150, 200, "#4fc3f7") + estrella(0, -10, 50, "#ffd23f") + S.texto(0, 80, "¡OFERTA!", 26, "#fff", { fuente: "Lilita", peso: 400, borde: TINTA, bordeAncho: 6 }), -4, "#ff5a7a");
+  s += S.g(F.cuadro(700, 420, 150, 200, S.rect(-75, -100, 150, 200, "#4fc3f7") + estrella(0, -10, 50, "#ffd23f") + S.texto(0, 80, "¡OFERTA!", 26, "#fff", { fuente: "Lilita", peso: 400, borde: TINTA, bordeAncho: 6 }), -4, "#ff5a7a"), "", `class="rotulo"`);
   s += F.zocalo(830, "#d8b98a");
   s += F.suelo(830, "url(#pBaldosa)");
   if (o.destrozada) {
@@ -316,20 +316,45 @@ definirFondo("almacen", (o) => {
 
 // ----------------------------------------------------------------------------------- CALLE (de noche, volver a casa)
 definirFondo("calle", (o) => {
+  // o.desp: desplazamiento horizontal (px) para travelling con parallax; cada capa se mueve a su ritmo
+  const desp = o.desp || 0;
   const cielo = o.noche ? "gCieloNoche" : o.amanecer ? "gCieloAmanecer" : "gCieloAtardecer";
   let s = S.rect(-300, -300, W + 600, 1200, `url(#${cielo})`);
-  if (o.noche) for (let i = 0; i < 40; i++) s += S.circ((i * 197) % 1920, (i * 131) % 400, 2 + (i % 3), "#fff", "none", 0, `opacity="0.6"`);
-  const casas = [[60, 360, 420, "#c9a7d9"], [540, 300, 380, "#9fc3d9"], [980, 380, 360, "#d9b59f"], [1400, 320, 460, "#a7d9b5"]];
-  for (const [x, y, w, c] of casas) {
-    s += S.rect(x, y, w, 820 - y, c, 4, TINTA, 6) + S.path(`M${x - 30},${y} L${x + w / 2},${y - 140} L${x + w + 30},${y} Z`, "#7a4a5a", TINTA, 6);
-    s += S.rect(x + 50, y + 80, 90, 90, o.noche ? "#ffe08a" : "#bfe6ff", 4, TINTA, 5) + S.rect(x + w - 140, y + 80, 90, 90, o.noche ? "#ffe08a" : "#bfe6ff", 4, TINTA, 5);
-    s += S.rect(x + w / 2 - 50, 820 - 170, 100, 170, "#6b4a33", 4, TINTA, 5);
+  if (o.noche) {
+    const d0 = desp * 0.04;
+    for (let i = 0; i < 40; i++) s += S.circ(U.mod((i * 197) - d0, 1920), (i * 131) % 400, 2 + (i % 3), "#fff", "none", 0, `opacity="0.6"`);
   }
-  // farola
-  s += S.rect(920, 300, 14, 520, "#2b2b33", 4, TINTA, 4) + S.path("M890,300 L964,300 L950,260 L904,260 Z", "#3a3a44", TINTA, 4);
-  if (o.noche) s += S.path("M900,300 L760,820 L1100,820 L954,300 Z", "url(#gRayo)");
+  // capa lejana: siluetas de edificios (parallax 0.35)
+  if (o.desp !== undefined) {
+    const d1 = desp * 0.35, per = 1500;
+    const col = o.noche ? "#2a2540" : "#b58aa6";
+    for (let k = Math.floor((d1 - 400) / per); k <= Math.floor((d1 + W + 400) / per); k++) {
+      const bx = k * per - d1;
+      [[0, 260, 180], [200, 200, 140], [360, 300, 220], [600, 230, 160], [780, 330, 200], [1000, 210, 170], [1190, 280, 240]].forEach(([x, h, w], j) => {
+        s += S.rect(bx + x, 820 - h - 200, w, h + 200, col, 0, "none", 0, `opacity="0.85"`);
+        if (o.noche) for (let v = 0; v < 3; v++) if ((j + v + k) % 2) s += S.rect(bx + x + 30 + v * 40, 820 - h - 160 + v * 60, 18, 24, "#ffe08a", 2, "none", 0, `opacity="0.6"`);
+      });
+    }
+  }
+  const casas = [[60, 360, 420, "#c9a7d9"], [540, 300, 380, "#9fc3d9"], [980, 380, 360, "#d9b59f"], [1400, 320, 460, "#a7d9b5"]];
+  const per = 1920;
+  for (let k = Math.floor((desp - 200) / per); k <= Math.floor((desp + W + 200) / per); k++) {
+    const ox = k * per - desp;
+    casas.forEach(([x0, y, w, c], j) => {
+      const x = x0 + ox;
+      if (x > W + 300 || x + w < -300) return;
+      const cc = k === 0 ? c : casas[U.mod(j + k, 4)][3];
+      s += S.rect(x, y, w, 820 - y, cc, 4, TINTA, 6) + S.path(`M${x - 30},${y} L${x + w / 2},${y - 140} L${x + w + 30},${y} Z`, "#7a4a5a", TINTA, 6);
+      s += S.rect(x + 50, y + 80, 90, 90, o.noche ? "#ffe08a" : "#bfe6ff", 4, TINTA, 5) + S.rect(x + w - 140, y + 80, 90, 90, o.noche ? "#ffe08a" : "#bfe6ff", 4, TINTA, 5);
+      s += S.rect(x + w / 2 - 50, 820 - 170, 100, 170, "#6b4a33", 4, TINTA, 5);
+    });
+    // farola
+    const fx = 920 + ox;
+    s += S.rect(fx, 300, 14, 520, "#2b2b33", 4, TINTA, 4) + S.path(`M${fx - 30},300 L${fx + 44},300 L${fx + 30},260 L${fx - 16},260 Z`, "#3a3a44", TINTA, 4);
+    if (o.noche) s += S.path(`M${fx - 20},300 L${fx - 160},820 L${fx + 180},820 L${fx + 34},300 Z`, "url(#gRayo)");
+  }
   s += S.rect(-300, 820, W + 600, 400, "#5d5a66") + S.rect(-300, 820, W + 600, 6, TINTA) + S.rect(-300, 820, W + 600, 50, "#8a8792");
-  for (let x = -200; x < 2100; x += 220) s += S.rect(x, 960, 120, 14, "#e8e4ee", 4);
+  for (let x = -440 - U.mod(desp, 220); x < 2100; x += 220) s += S.rect(x, 960, 120, 14, "#e8e4ee", 4);
   if (o.noche) s += F.noche(0.3);
   return s;
 });
