@@ -492,7 +492,8 @@ def intro(P):
     al.alpha_composite(a2, ((al.width - a2.width) // 2, a1.height - 40))
     fa = M.Fija(al)
     fa.texto = "¡ALERTA! VIDEOJUEGOS PELIGROSOS"
-    C.capa(0.05, 2.55, fa, M.pop(W / 2, 520), z=55, nombre="txt")
+    # el cartel se va del todo (fundido) antes de que entre el gameplay en 1.66
+    C.capa(0.05, 1.56, fa, M.fundido(M.pop(W / 2, 520, sale=0.0), sale=0.2), z=55, nombre="txt")
     C.sfx(0.0, "sfx_05_sonido_alerta", -19, 0, 1.6)
     # 1. bomba 2545
     t0, t_exp = 1.66, 5.66
@@ -1358,6 +1359,11 @@ def construir():
         sec(P)
     # subtítulos (con las zonas donde suben arriba)
     subs = M.capas_subtitulos(NAR["clausulas"], 0, T_TOTAL)
+    # "Os lo juro por mi maceta." se corta justo cuando acaba la voz (fin de "maceta." en el audio)
+    fin_maceta = NAR["clausulas"][0]["palabras"][-1]["fin"]
+    for c in subs:
+        if c.t0 < 0.01:
+            c.t1 = fin_maceta
     for c in subs:
         for a, b, y in P.subs_y:
             if a - 0.05 <= c.t0 < b:
