@@ -162,10 +162,14 @@ def main():
         todas = [c for c in capas if c.t0 <= t < c.t1]
         vacio = all(c.nombre in ("fondo", "sub") or c.nombre.startswith("girasol") or getattr(c.fuente, "liso", False)
                     for c in todas)
-        if vacio:
-            avisa(("vacio",), t, "pantalla casi vacía (solo fondo/girasol)")
+        if vacio and any(c.nombre.startswith("girasol") for c in todas):
+            avisa(("solo_girasol",), t, "solo el girasol sobre la foto")
+        elif vacio:
+            avisa(("vacio",), t, "pantalla casi vacía (solo fondo / color)")
         t = round(t + PASO, 3)
-    hechos[:] = [h for h in hechos if h[2] != "pantalla casi vacía (solo fondo/girasol)" or h[1] - h[0] >= 0.9]
+    # el girasol reaccionando sobre la foto es una escena válida si es corta (<= 2,5 s); sin girasol, 0,9 s
+    hechos[:] = [h for h in hechos if not ((h[2] == "pantalla casi vacía (solo fondo / color)" and h[1] - h[0] < 0.9) or
+                                           (h[2] == "solo el girasol sobre la foto" and h[1] - h[0] < 2.5))]
     for t0, t1, txt in hechos:
         print(f"{t0:7.1f}-{t1:6.1f}  {txt}")
     print(len(hechos), "avisos")

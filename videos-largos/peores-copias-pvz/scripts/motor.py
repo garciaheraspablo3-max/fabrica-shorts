@@ -99,6 +99,46 @@ class Video:
             self.proc = None
 
 
+class VideoMem(Video):
+    """Como Video, pero carga el tramo entero en memoria la primera vez: admite cualquier orden de
+    tiempos (cámara lenta que vuelve atrás, ping-pong, bucle). bucle: None | "bucle" | "pingpong"
+    (el tiempo de la fuente que sale de [ini, fin] se repite en vez de quedarse en el último fotograma)."""
+
+    def __init__(self, *a, bucle=None, **k):
+        super().__init__(*a, **k)
+        self.bucle, self.frames = bucle, None
+
+    def _cargar(self):
+        self._abrir()
+        self.frames = []
+        while True:
+            buf = self.proc.stdout.read(self.tam_frame)
+            if len(buf) < self.tam_frame:
+                break
+            self.frames.append(np.frombuffer(buf, np.uint8).reshape(self.h, self.w, self.nc))
+        self.proc.kill()
+        self.proc = None
+
+    def __call__(self, lt):
+        if self.frames is None:
+            self._cargar()
+        n = len(self.frames)
+        if n == 0:
+            return Image.new("RGBA", (self.w, self.h), (0, 0, 0, 255))
+        i = int(round((self.tmap(lt) - self.ini) * FPS))
+        if self.bucle == "bucle":
+            i %= n
+        elif self.bucle == "pingpong" and n > 1:
+            i %= 2 * n - 2
+            i = i if i < n else 2 * n - 2 - i
+        i = min(max(i, 0), n - 1)
+        return Image.fromarray(self.frames[i], "RGBA" if self.alfa else "RGB")
+
+    def cerrar(self):
+        super().cerrar()
+        self.frames = None
+
+
 class Fija:
     def __init__(self, img):
         self.img = img
@@ -511,7 +551,7 @@ def catalogo():
     return {k["id"]: k for k in c["clips"]}, {s["id"]: s for s in c["sonidos"]}
 
 
-def meme(mid, alto=None, ancho=None, ini=0.0, dur=None):
+def meme(mid, alto=None, ancho=None, ini=0.0, dur=None, bucle=False, crop=None):
     """Fuente para un meme del catálogo: PNG, vídeo normal o vídeo con chroma (alfa)."""
     k = catalogo()[0][mid]
     if k["tipo"] == "imagen":
@@ -519,10 +559,15 @@ def meme(mid, alto=None, ancho=None, ini=0.0, dur=None):
     verde = k.get("es_verde") and k.get("archivo_chroma")
     path = BASE / (k["archivo_chroma"] if verde else k["archivo"])
     w0, h0 = k["ancho"], k["alto"]
+    if crop:
+        w0, h0 = [int(v) for v in crop.split(":")[:2]]
     if alto:
         tam = (round(w0 * alto / h0) // 2 * 2, alto // 2 * 2)
     else:
         ancho = ancho or w0
         tam = (ancho // 2 * 2, round(h0 * ancho / w0) // 2 * 2)
     d = dur or k["duracion"]
-    return Video(path, ini, min(k["duracion"], ini + d), tam, alfa=bool(verde), ajuste="estirar"), k
+    if bucle:              # la capa dura más que el meme: se repite en bucle, nunca se queda congelado
+        return VideoMem(path, ini, min(k["duracion"], ini + d), tam, alfa=bool(verde), ajuste="estirar",
+                        bucle="bucle", crop=crop), k
+    return Video(path, ini, min(k["duracion"], ini + d), tam, alfa=bool(verde), ajuste="estirar", crop=crop), k
