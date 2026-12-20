@@ -249,6 +249,40 @@ const PROP = {
   hombre:      { cadera: 172, muslo: 88, pierna: 86, torso: 158, hombroAncho: 56, caderaAncho: 28, brazo: 78, antebrazo: 72, grosorBrazo: 27, grosorPierna: 32, cabeza: 0.98, mano: 16, sombra: 1.1 },
 };
 
+// Cabeza de Edgar bebé: cara grande y redonda, ojo grande y abierto, pelo corto y redondeado
+// con un mechón, flequillo negro (mismo pelo y contorno que el Edgar mayor) tapando el ojo derecho.
+function cabezaBebe(o) {
+  const c = C_EDGAR;
+  const cara = o.cara || {};
+  const t = o.t || 0;
+  const bl = parpadeo(t, o.semilla || 1);
+  let s = "";
+  // pelo de atrás: casquete redondo con dos mechones suaves a los lados
+  s += S.path("M-98,-104 C-108,-176 -62,-222 0,-222 C64,-222 108,-178 100,-104 C96,-84 86,-76 74,-74 L-74,-74 C-88,-76 -96,-86 -98,-104 Z", c.pelo, TINTA, GROSOR);
+  s += S.path("M-96,-150 C-114,-150 -118,-130 -104,-118 C-110,-132 -104,-142 -94,-140 Z", c.pelo, TINTA, 4);
+  // oreja
+  s += S.elip(-92, -92, 15, 20, c.piel, TINTA, GROSOR) + S.path("M-95,-100 q-6,8 0,16", "none", c.pielSombra, 4);
+  // cara grande y redonda
+  s += S.path("M-90,-104 C-90,-166 -50,-190 0,-190 C52,-190 92,-166 92,-104 C92,-46 52,-14 0,-14 C-52,-14 -90,-46 -90,-104 Z", c.piel, TINTA, GROSOR);
+  // ojo grande y abierto (sin ojeras), ceja fina y suave
+  const ex = -34, ey = -98;
+  s += ojo(ex, ey, 25, 27, { apertura: cara.apertura !== undefined ? cara.apertura : 1, parpadeo: bl, mirada: cara.mirada || [0.2, 0.1],
+    parpado: cara.parpado !== undefined ? Math.min(0.4, cara.parpado * 0.55) : 0, piel: c.piel, pupila: 15, iris: "#3b3046", brillo2: true, inclinaParpado: 2 });
+  s += ceja(ex + 2, ey - 40, 34, (cara.ceja || 0) * 0.3 + 3, 5);
+  // naricita, mofletes y boca pequeña
+  s += S.path("M-4,-74 q6,5 0,9", "none", c.pielSombra, 4);
+  s += S.elip(-54, -58, 15, 8, "#f3a3ae", "none", 0, `opacity="0.55"`);
+  s += boca(cara.boca || "plana", -8, -46, 16);
+  if (cara.lagrima) s += S.path(`M${ex + 4},${ey + 26} q-8,18 0,26 q8,-8 0,-26z`, "#8fd3ff", TINTA, 3);
+  // flequillo negro tapando el ojo derecho (mismo color y contorno que el pelo)
+  s += S.path("M-58,-170 C-30,-202 40,-206 80,-170 C100,-146 102,-110 94,-76 L80,-90 L72,-62 L58,-96 L44,-78 C40,-108 28,-132 4,-146 C-18,-158 -40,-162 -58,-170 Z", c.pelo, TINTA, GROSOR);
+  s += S.path("M-30,-182 C0,-196 34,-192 60,-174", "none", c.peloBrillo, 6);
+  s += S.path("M50,-140 C62,-124 68,-106 68,-90", "none", c.peloBrillo, 4);
+  // mechón pequeño arriba
+  s += S.path("M-10,-214 C-20,-238 6,-256 30,-242 C16,-240 8,-232 10,-214 Z", c.pelo, TINTA, 4);
+  return s;
+}
+
 function cabezaEdgar(o) {
   const c = C_EDGAR;
   const cara = o.cara || {};
@@ -453,8 +487,8 @@ const P = {
     s += S.path("M-70,0 C-86,-60 -80,-118 -50,-140 L50,-140 C80,-118 86,-60 70,0 Z", "#5d5873", TINTA, GROSOR);
     s += S.path("M-50,-140 C-20,-110 20,-110 50,-140 C40,-124 20,-112 0,-110 C-20,-112 -40,-124 -50,-140 Z", "#46425a", TINTA, 4);
     s += S.path("M-60,-40 q60,22 120,0", "none", "#46425a", 6);
-    const cab = cabezaEdgar(Object.assign({}, o, { edad: "bebe" }));
-    s += S.g(cab, `translate(0,${-118 + Math.sin(t * 2) * 1.5}) scale(0.62)`, `class="cabeza"`);
+    const cab = cabezaBebe(o);
+    s += S.g(cab, `translate(0,${-114 + Math.sin(t * 2) * 1.5}) scale(0.8)`, `class="cabeza"`);
     const sx = (o.flip ? -1 : 1) * (o.s || 1);
     return S.g(s, `translate(${U.f(o.x || 0)},${U.f(o.y || 0)}) rotate(${U.f(o.rot || 0)}) scale(${U.f(sx)},${U.f(o.s || 1)})`, `data-pj="${o.id === "edgar" || !o.id ? "bebe" : o.id}"`);
   },
