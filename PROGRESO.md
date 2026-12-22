@@ -120,6 +120,135 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-22 23:53 UTC
+
+### pvz-012-rapida-contra-lenta: ❌ FALLO (no se sube)
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/pvz/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| La pista de vídeo dura lo mismo que el audio (sin congelarse ni cortarse) | ✅ | vídeo 23.83 s, total 23.83 s |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±1 s de 23.83 s | ✅ | 23.83 s |
+| Duración entre 30 y 45 s (objetivo del canal) | ⚠️ | 23.83 s |
+| El audio no está en silencio | ✅ | volumen medio -15.6 dB, máximo -0.8 dB |
+| El audio no satura | ✅ | máximo -0.8 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 104/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 107/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ✅ | 5 pistas de voz |
+| Subtítulos generados | ✅ | 69 subtítulos |
+| Ningún tramo usa una pantalla de pausa/menú | ✅ | 6 tramos revisados con OCR |
+| OCR del vídeo final sin 'GAME PAUSED' | ❌ | 1 fotogramas con pausa en t=[13.5] |
+| Primer corte a los 8 s como mucho (antes si la voz del GANCHO es corta, para que se vea DATO 1) | ✅ | primer corte en 3.98 s |
+| Solo 4 cortes en todo el Short | ✅ | 4 cortes en t=3.98, 9.12, 14.52, 19.14 s |
+| Entre 2 y 3 zooms en todo el Short, lentos, que duran todo el clip y no vuelven atrás | ✅ | 2 zooms: plano 0 de 2.3 a 3.93 s hasta x1.5; plano 4 de 0.2 a 4.64 s hasta x1.5 |
+| Cada plano con movimiento distinto del anterior | ✅ | 5 planos sin repetir seguidos |
+| Encuadres alternados (nunca el mismo en planos seguidos) | ✅ | general / acercamiento / lateral alternados |
+| Solo 7 transiciones distintas en todo el Short | ✅ | 4 distintas (circulo-cierra, deslizar-izquierda, persiana, puerta-vertical) en 4 cortes con transición |
+| Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales) | ✅ | ninguna repite en menos de 6 cortes |
+| Desplazamientos de cámara en vez de cortes | ✅ | 2 zooms y 7 desplazamientos (4 lentos; 4 a la izquierda, 3 a la derecha) |
+| Un sonido en cada corte, en su instante | ⚠️ | 4 cortes; sin sonido en planos [4] |
+| Ningún par de sonidos a menos de 0.7 s (salvo el de un meme) | ✅ | 15 sonidos; separación mínima 0.88 s |
+| Cada sonido alineado por su golpe (escuchado), no por el inicio del archivo | ✅ | golpe medido en 15 efectos |
+| Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca) | ✅ | 0 golpes de zoom |
+| Gráficos del estilo (opciones, contadores, podios...): cada uno entra con pop y su sonido | ✅ | 3 tarjetas/insignias: grafico-02-texto.png 1.5 s, grafico-03-cronometro.png 4.13 s, grafico-04-cronometro.png 9.27 s |
+| 2 o 3 memes por Short | ✅ | 2 memes: calamardo-tonto.jpg 18.64-21.14 s, bobesponja-meme.jpg 22.52-23.73 s |
+| Memes en x=0, y=-550 desde el centro de la pantalla | ✅ | calamardo-tonto.jpg: centro [540, 410] (0, -550), tamaño [688, 519]; bobesponja-meme.jpg: centro [540, 410] (0, -550), tamaño [673, 519] |
+| Cada meme dispara su sonido en el mismo instante | ✅ | calamardo-tonto.jpg → bruh.mp3 a 18.64 s; bobesponja-meme.jpg → vine-boom.mp3 a 22.517 s |
+| Sin texto principal (nada encima del logo) | ✅ | no se dibuja ningún TEXTO arriba; el único texto fuera de los subtítulos es el título del almanaque en la intro |
+| Subtítulos a mitad de pantalla cuando empiezan los clips (la intro, debajo de la planta) | ✅ | subtítulos centrados en y=960 (intro y=1600); título del almanaque en y=None, debajo de la tarjeta |
+| Ningún subtítulo con caja de fondo | ✅ | 2 estilos, todos con solo borde negro (fuente Luckiest Guy) |
+| Cada sonido tiene su hora exacta | ✅ | 15 sonidos con hora |
+| La música de fondo está en la mezcla, desde el segundo 0 hasta el final | ✅ | sí (volumen 0.85) |
+| Los efectos no tapan la voz | ✅ | pico efectos -3.9 dB, pico voz -1.5 dB |
+
+**Avisos:**
+- Extensión distinta en Drive: pedido 'petacereza.png', se usa 'petacereza.webp' de pvz/recursos/recortes (sin renombrar)
+- Extensión distinta en Drive: pedido 'mazorcañon.png', se usa 'mazorcañon.webp' de pvz/recursos/recortes (sin renombrar)
+- Escena GANCHO: el sonido dun-dun-duuuunnnn.mp3 con t=2.8 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena RAPIDA: el sonido pop-sfx.mp3 con t=1.028 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena LENTA: el sonido whoosh.mp3 con t=1.9 no coincide con ningún corte, zoom, desplazamiento o meme.
+- Escena CIERRE: el sonido pop-sfx.mp3 con t=1.688 no coincide con ningún corte, zoom, desplazamiento o meme.
+- 12 efectos descartados por quedar a menos de 0.7 s de otro: transition-sfx.mp3 a 0.10 s (entra el gráfico planta (INTRO)); whoosh.mp3 a 0.80 s (entra el gráfico planta (INTRO)); whoosh-sfx-2.mp3 a 3.98 s (corte a plano 1 (deslizar-izquierda), en el instante del corte); whoosh.mp3 a 9.12 s (corte a plano 2 (persiana), en el instante del corte); whoosh.mp3 a 19.14 s (corte a plano 4 (circulo-cierra), en el instante del corte); transition.mp3 a 2.30 s (fin de la intro: aparece el gameplay); whoosh-wind-sfx.mp3 a 4.68 s (desplazamiento rápido a la izquierda (plano 1)); transition.mp3 a 6.28 s (desplazamiento rápido a la derecha (plano 1)); whoosh-sfx-2.mp3 a 9.82 s (desplazamiento rápido a la derecha (plano 2)); whoosh-wind-sfx.mp3 a 11.42 s (desplazamiento rápido a la izquierda (plano 2)); transition.mp3 a 13.02 s (desplazamiento rápido a la derecha (plano 2)); whoosh-sfx-2.mp3 a 19.34 s (desplazamiento rápido a la izquierda (plano 4))
+
+- Voz: la grabada por el usuario (`voces/pvz/012-rapida-contra-lenta.mp3`), cortada por escenas; se encontró el 91% de las palabras del guion en el audio. El Short dura lo que la voz (23.83 s).
+- Lo que se oye en la voz (reconocimiento automático, puede tener errores): «Una explota al instante y la otra tarda una eternidad. ¿Cuál mola más? Primera, la petacereza. La planta si pum. Los zombies ni se enteran de que existe. Segunda, el mazor cañón. Misil enorme y luego a esperar. Los zombies ya han merendado. La petacereza es el amigo que contesta al momento. El mazor cañón te deja en visto. ¿Tú con cuál te quedas? Rápida o lenta. ¿Qué planta explico ahora?»
+- La voz se aceleró x1.006 (sin cambiar el tono) para que el Short dure lo que pide el guion; subtítulos y sonidos van con la voz acelerada.
+
+**Planos (5; plano largo inicial y luego un corte cada 1-2 s):**
+
+| Plano | t inicio | Dur. | Escena | Clip (entrada/) y tramo | Encuadre | Movimiento base | Eventos de cámara (s dentro del plano) | Transición de entrada |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 | 3.98 | GANCHO | `gameplay nivel piscina 3.mp4` 43.2–47.6 s | general | quieta | zoom 2.3 | — |
+| 1 | 3.98 | 5.14 | RAPIDA | `Gameplay Nivel Día 2 (distinto al otro).mp4` 87.7–93.2 s | acercamiento | paneo-izq | desplazamiento izq. 0.7; desplazamiento der. 2.3; desplazamiento izq. 3.9 | deslizar-izquierda |
+| 2 | 9.12 | 5.40 | LENTA | `gameplay mazorcañon.mp4` 9.1–14.9 s | general | quieta | desplazamiento der. 0.7; desplazamiento izq. 2.3; desplazamiento der. 3.9 | persiana |
+| 3 | 14.52 | 4.62 | HUMOR | `Gameplay Nivel Día 2 (distinto al otro).mp4 | Gameplay Nivel Día 2.mp4 (de 103.9 a 108.92 s)` 17.0–22.0 s | partida | partida | — | puerta-vertical |
+| 4 | 19.14 | 4.69 | CIERRE | `Gameplay Nivel Día 2.mp4` 12.4–17.1 s | acercamiento | quieta | zoom 0.2; desplazamiento izq. 0.2 | circulo-cierra |
+
+Transiciones distintas usadas: **4** (circulo-cierra, deslizar-izquierda, persiana, puerta-vertical).
+
+**Capas de imagen (hora exacta en el vídeo):**
+
+| Capa | Archivo | Desde | Hasta | Posición |
+|---|---|---|---|---|
+| intro-campo | campo-2300.png | 0.00 s | 2.30 s |  |
+| grafico | grafico-00-planta.png | 0.10 s | 2.30 s |  |
+| grafico | grafico-01-planta.png | 0.80 s | 2.30 s |  |
+| grafico | grafico-02-texto.png | 1.50 s | 2.30 s |  |
+| grafico | grafico-05-chat.png | 14.52 s | 19.14 s |  |
+| grafico | grafico-06-chat.png | 14.52 s | 19.14 s |  |
+| grafico | grafico-07-burbuja.png | 14.92 s | 19.14 s |  |
+| grafico | grafico-08-burbuja.png | 16.04 s | 19.14 s |  |
+| grafico | grafico-09-burbuja.png | 16.60 s | 19.14 s |  |
+| grafico | grafico-10-burbuja.png | 14.92 s | 19.14 s |  |
+| grafico | grafico-11-burbuja.png | 17.58 s | 19.14 s |  |
+| grafico | grafico-12-texto.png | 18.64 s | 19.14 s |  |
+| meme | calamardo-tonto.jpg | 18.64 s | 21.14 s | centro [540, 410] = (0, -550) desde el centro; tamaño [688, 519]; esquina sup. izq. [196, 151] |
+| meme | bobesponja-meme.jpg | 22.52 s | 23.73 s | centro [540, 410] = (0, -550) desde el centro; tamaño [673, 519]; esquina sup. izq. [204, 151] |
+| grafico | grafico-03-cronometro.png | 4.13 s | 9.12 s |  |
+| grafico | grafico-04-cronometro.png | 9.27 s | 14.52 s |  |
+
+**Sonidos (15; hora exacta desde el inicio de su escena y del vídeo):**
+
+| Escena | Sonido | t escena | instante de la acción | arranque del archivo | golpe del sonido (s en el archivo, tipo) | Vol. guion | Motivo |
+|---|---|---|---|---|---|---|---|
+| GANCHO | cartoon-boing.mp3 | 0.20 s | 0.20 s | 0.20 s | 0.00 s (seco) | 80.0 | hora fijada en el guion (t=0.2); coincide con entrada de intro-campo |
+| INTRO | pop-sfx.mp3 | 1.50 s | 1.50 s | 1.45 s | 0.05 s (seco) | auto | entra el gráfico texto (INTRO) |
+| GANCHO | dun-dun-duuuunnnn.mp3 | 2.80 s | 2.80 s | 2.10 s | 0.70 s (whoosh) | 70.0 | en la palabra «cuál» de la voz (t=2.8); NO coincide con ninguna acción |
+| RAPIDA | pop-sfx.mp3 | 0.15 s | 4.13 s | 4.08 s | 0.05 s (seco) | auto | entra el gráfico cronometro (RAPIDA) |
+| RAPIDA | pop-sfx.mp3 | 1.03 s | 5.01 s | 4.96 s | 0.05 s (seco) | 80.0 | hora fijada en el guion (t=1.028); NO coincide con ninguna acción |
+| RAPIDA | explosion.mp3 | 2.50 s | 6.48 s | 6.44 s | 0.04 s (seco) | 90.0 | con la explosión que se ve en el vídeo (t=2.5) |
+| RAPIDA | transition-sfx.mp3 | 3.90 s | 7.88 s | 7.48 s | 0.40 s (seco) | auto | desplazamiento rápido a la izquierda (plano 1) |
+| LENTA | pop-sfx.mp3 | 0.15 s | 9.27 s | 9.22 s | 0.05 s (seco) | auto | entra el gráfico cronometro (LENTA) |
+| LENTA | whoosh.mp3 | 1.90 s | 11.02 s | 10.77 s | 0.25 s (seco) | 75.0 | en la palabra «misil» de la voz (t=1.9); NO coincide con ninguna acción |
+| LENTA | explosion-2.mp3 | 3.90 s | 13.02 s | 12.99 s | 0.03 s (seco) | 85.0 | con la explosión que se ve en el vídeo (t=3.9) |
+| HUMOR | transition-sfx.mp3 | 0.00 s | 14.52 s | 14.12 s | 0.40 s (seco) | auto | corte a plano 3 (puerta-vertical), en el instante del corte |
+| HUMOR | iphone-notificacion.mp3 | 1.52 s | 16.04 s | 16.01 s | 0.03 s (seco) | 75.0 | en la palabra «contesta» de la voz (t=1.52); coincide con entrada de grafico |
+| HUMOR | bruh.mp3 | 4.12 s | 18.64 s | 18.53 s | 0.11 s (seco) | 80.0 | en la palabra «visto» de la voz (t=4.12); coincide con entrada de grafico · sonido meme de calamardo-tonto.jpg · se oye justo al aparecer (silencio inicial de 0.11 s saltado) y +6 dB |
+| CIERRE | pop-sfx.mp3 | 1.69 s | 20.83 s | 20.78 s | 0.05 s (seco) | 80.0 | hora fijada en el guion (t=1.688); NO coincide con ninguna acción |
+| CIERRE | vine-boom.mp3 | 3.38 s | 22.52 s | 22.43 s | 0.09 s (whoosh) | 80.0 | hora fijada en el guion (t=3.377); coincide con entrada de meme · sonido meme de bobesponja-meme.jpg · se oye justo al aparecer (silencio inicial de 0.09 s saltado) y +6 dB |
+
+**Revisión de pausas/menús (OCR) en cada tramo:**
+
+- GANCHO · `gameplay nivel piscina 3.mp4` 43.2–47.8 s: sin pausa
+- RAPIDA · `Gameplay Nivel Día 2 (distinto al otro).mp4` 87.7–93.4 s: sin pausa
+- LENTA · `gameplay mazorcañon.mp4` 9.1–15.1 s: sin pausa
+- HUMOR · `Gameplay Nivel Día 2 (distinto al otro).mp4` 17.0–22.2 s: sin pausa
+- HUMOR (mitad derecha) · `Gameplay Nivel Día 2.mp4` 103.9–109.1 s: sin pausa
+- CIERRE · `Gameplay Nivel Día 2.mp4` 12.4–17.4 s: sin pausa
+
+Mezcla: pico de voz -1.5 dB · pico de efectos tras bajar con la voz -3.9 dB · volumen medio: voz -19.0 dB, efectos -22.2 dB, música -25.0 dB.
+
+- Escenas: 5 · duración montada: 23.8 s · voz: usuario
+
+No se sube al Release porque falló la calidad.
+
+
 #### 2026-12-19 10:35 UTC
 
 ### pvz-010-error-girasol: ✅ OK
