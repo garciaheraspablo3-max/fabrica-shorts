@@ -92,11 +92,16 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             try:
                 from pipeline import pausas
                 en_final = pausas.revisar_tramo(video, 0.0, max(0.5, info["duracion"] - 0.3))
+                # una pausa de verdad dura; una lectura suelta del OCR (texto y gráficos encima del juego) se confirma con los fotogramas de al lado
+                dudosos = [m for m in en_final if not any(x["pausa"] for d in (-0.12, 0.12) for x in pausas.muestrear(video, m["t"] + d, m["t"] + d + 0.05, 0.05)[:1])]
+                en_final = [m for m in en_final if m not in dudosos]
+                if dudosos:
+                    c("Lecturas sueltas del OCR parecidas a una pausa (mirar a ojo)", False, "; ".join(f"t={m['t']}: «{m['texto']}»" for m in dudosos), grave=False)
             except Exception as ex:   # sin tesseract no se puede, y se dice
                 en_final = None
                 c("OCR del vídeo final sin 'GAME PAUSED'", False, f"no se pudo ejecutar el OCR: {str(ex)[:100]}", grave=False)
             if en_final is not None:
-                c("OCR del vídeo final sin 'GAME PAUSED'", not en_final, f"{len(en_final)} fotogramas con pausa" + (f" en t={[m['t'] for m in en_final][:6]}" if en_final else " (revisado cada 0,5 s)"))
+                c("OCR del vídeo final sin 'GAME PAUSED'", not en_final, f"{len(en_final)} fotogramas con pausa" + (f" en t={[m['t'] for m in en_final][:6]}; texto leído: {[m['texto'] for m in en_final][:3]}" if en_final else " (revisado cada 0,5 s)"))
             pc_max = R["primer_corte_s"]
             c(f"Primer corte a los {pc_max:g} s como mucho (antes si la voz del GANCHO es corta, para que se vea DATO 1)",
               len(pl) > 1 and pl[1]["t0"] <= pc_max + 0.06, f"primer corte en {pl[1]['t0'] if len(pl) > 1 else None} s")

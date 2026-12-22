@@ -9,6 +9,7 @@ Etapas: guion -> recursos -> voz -> montaje -> calidad -> release. Cada una se s
 from __future__ import annotations
 
 import argparse
+import shutil
 import hashlib
 import sys
 from datetime import datetime, timezone
@@ -147,6 +148,10 @@ def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, m
     guardar_json(estado, trabajo / "estado.json")
 
     if res["estado"] == "fallo":
+        if borrador and not sin_release and salida.exists():   # para poder mirar qué ha fallado: solo en el Release interno
+            malo = trabajo / f"rechazado-{titulo}.mp4"
+            shutil.copy(salida, malo)
+            release.subir_borrador("informes-sistema", [malo])
         _cerrar(md + "\nNo se sube al Release porque falló la calidad.\n", trabajo, progreso)
         return 2
     if borrador and not sin_release:

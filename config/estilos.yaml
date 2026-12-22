@@ -388,7 +388,7 @@
       calamardo-gigachad.jpg: bien
       minecraft-xp.mp3: bien
       awkward.mp3: miedo
-    correcciones_voz: {zombies: zombis, mierdica: miedica, mierica: miedica, explicó: explico}
+    correcciones_voz: {zombies: zombis, mierdica: miedica, mierica: miedica, mierrica: miedica, medica: miedica, zeta: seta, explicó: explico}
 
 014-test-que-planta-eres:             # estilo «test»: botones A, B y C que se pulsan y subtítulos con recuadro de color por opción
   canal:
@@ -429,5 +429,5 @@
       money-sound-effect.mp3: soles
       calamardo-tonto.jpg: miedica
       bruh.mp3: miedica
-    correcciones_voz: {zombies: zombis, mierdica: miedica, mierica: miedica}
+    correcciones_voz: {zombies: zombis, mierdica: miedica, mierica: miedica, mierrica: miedica, medica: miedica, zeta: seta}
     cambios_voz: {dilo: Escríbelo}     # el guion pone «Dilo» y la voz dice «Escríbelo»
