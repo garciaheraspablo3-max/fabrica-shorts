@@ -1,0 +1,37 @@
+ARCHIVO: 012-rapida-contra-lenta
+TEMA: rápida contra lenta
+FORMATO: 9:16
+DURACION: 24s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-04] GANCHO
+VOZ: Una explota al instante y la otra tarda una eternidad. ¿Cuál mola más?
+CLIP: BUSCAR planta=petacereza
+SONIDO: cartoon-boing.mp3 volumen=80 t=0.2
+SONIDO: dun-dun-duuuunnnn.mp3 volumen=70 t=2.8
+
+[04-09] RAPIDA
+VOZ: Primera, la petacereza. La plantas y pum. Los zombis ni se enteran de que existe.
+CLIP: BUSCAR planta=petacereza
+RECORTE: petacereza.png
+SONIDO: pop-sfx.mp3 volumen=80 t=1.0
+SONIDO: explosion.mp3 volumen=90 t=3.6
+
+[09-14] LENTA
+VOZ: Segunda, el mazorcañón. Misil enorme y luego a esperar. Los zombis ya han merendado.
+CLIP: BUSCAR planta=mazorcanon
+SONIDO: whoosh.mp3 volumen=75 t=1.5
+SONIDO: explosion-2.mp3 volumen=85 t=3.0
+
+[14-19] HUMOR
+VOZ: La petacereza es el amigo que contesta al momento. El mazorcañón te deja en visto.
+CLIP: BUSCAR planta=mazorcanon
+MEME: calamardo-tonto.jpg t=3.8
+SONIDO: iphone-notificacion.mp3 volumen=75 t=1.2
+SONIDO: bruh.mp3 volumen=80 t=3.8
+
+[19-24] CIERRE
+VOZ: ¿Tú con cuál te quedas? ¿Rápida o lenta? ¿Qué planta explico ahora?
+CLIP: BUSCAR planta=petacereza
+SONIDO: pop-sfx.mp3 volumen=80 t=1.8
+SONIDO: vine-boom.mp3 volumen=80 t=3.6

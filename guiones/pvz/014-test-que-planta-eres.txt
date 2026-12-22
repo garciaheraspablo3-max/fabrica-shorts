@@ -1,0 +1,37 @@
+ARCHIVO: 014-test-que-planta-eres
+TEMA: test qué planta eres
+FORMATO: 9:16
+DURACION: 21s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-03] GANCHO
+VOZ: Dime cómo juegas y te digo tu planta. Vamos allá.
+CLIP: BUSCAR planta=lanzaguisantes
+SONIDO: transition-sfx.mp3 volumen=75 t=0.2
+SONIDO: dun-dun-duuuunnnn.mp3 volumen=70 t=2.0
+
+[03-07] OPCION A
+VOZ: Si eres impaciente, eres la petacereza. Quieres que explote todo ya.
+CLIP: BUSCAR planta=petacereza
+SONIDO: whoosh.mp3 volumen=75 t=0.2
+SONIDO: explosion.mp3 volumen=85 t=2.8
+
+[07-11] OPCION B
+VOZ: Si te escondes al primer susto, eres la seta miedica.
+CLIP: BUSCAR planta=seta-miedica
+MEME: calamardo-tonto.jpg t=2.8
+SONIDO: whoosh.mp3 volumen=75 t=0.2
+SONIDO: bruh.mp3 volumen=80 t=2.8
+
+[11-16] OPCION C
+VOZ: Si trabajas sin parar, eres el lanzaguisantes. Y si pides soles, el girasol.
+CLIP: BUSCAR planta=lanzaguisantes
+SONIDO: whoosh.mp3 volumen=75 t=0.2
+SONIDO: money-sound-effect.mp3 volumen=80 t=3.8
+
+[16-21] CIERRE
+VOZ: ¿Cuál eres tú? Dilo en comentarios. Y no vale mentir. ¿Qué planta explico ahora?
+CLIP: BUSCAR planta=girasol
+MEME: calamardo-gigachad.jpg t=1.8
+SONIDO: vine-boom.mp3 volumen=85 t=1.8
+SONIDO: pop-sfx.mp3 volumen=80 t=4.0

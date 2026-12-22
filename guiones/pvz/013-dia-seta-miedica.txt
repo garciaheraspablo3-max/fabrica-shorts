@@ -1,0 +1,37 @@
+ARCHIVO: 013-dia-seta-miedica
+TEMA: un día de la seta miedica
+FORMATO: 9:16
+DURACION: 25s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-04] GANCHO
+VOZ: Un día en la vida de la seta miedica. Dura muy poco.
+CLIP: BUSCAR planta=seta-miedica
+SONIDO: a-few-moments-later.mp3 volumen=80 t=0.2
+SONIDO: cartoon-boing.mp3 volumen=75 t=2.6
+
+[04-10] MAÑANA
+VOZ: Ocho de la mañana. Suena el despertador. Sale un zombi. La seta se esconde otra vez.
+CLIP: BUSCAR planta=seta-miedica
+SONIDO: iphone-notificacion.mp3 volumen=75 t=1.0
+SONIDO: pop-sfx.mp3 volumen=80 t=4.6
+
+[10-14] MEDIODIA
+VOZ: Mediodía. Llega otro zombi. Se esconde. Cena. Llega otro. Se esconde.
+CLIP: BUSCAR planta=seta-miedica
+MEME: calamardo-loco.jpg t=3.0
+SONIDO: pop-sfx.mp3 volumen=80 t=1.0
+SONIDO: vine-boom.mp3 volumen=85 t=3.0
+
+[14-19] ORGULLO
+VOZ: Valiente no es. Pero de lejos sí dispara bien. Eso hay que reconocerlo.
+CLIP: BUSCAR planta=seta-miedica
+MEME: calamardo-gigachad.jpg t=3.0
+SONIDO: whoosh.mp3 volumen=75 t=0.3
+SONIDO: minecraft-xp.mp3 volumen=80 t=3.0
+
+[19-25] CIERRE
+VOZ: Y así acaba el día de la seta. Con mucho miedo. ¿Te pasa igual? ¿Qué planta explico ahora?
+CLIP: BUSCAR planta=seta-miedica
+SONIDO: awkward.mp3 volumen=70 t=1.5
+SONIDO: pop-sfx.mp3 volumen=80 t=4.8
