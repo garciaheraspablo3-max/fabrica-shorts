@@ -6085,3 +6085,14 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
   - Clips de 5 vídeos distintos de los del 008. No hay ningún clip con girasoles comidos en primera fila; ERROR usa zombis comiéndose las plantas de delante en el tejado.
   - Borrador (run 50476152358): ✅ OK, revisado y enviado.
 - Aviso al usuario: la voz del 010 dice «subnormal» y la del 009-adivina «retrasado». Son insultos y YouTube puede limitar los vídeos; se recomienda regrabar. Se dejan tal cual porque pidió no cambiar la voz.
+
+## 012-rapida-contra-lenta, 013-dia-seta-miedica y 014-test-que-planta-eres (2026-12-22)
+- Rama de trabajo: `claude/vigilant-goldberg-p8nwno` (sale de `claude/charming-curie-iim0z6`).
+- Los .txt actualizados no estaban en Drive (en guiones/ solo está el 001): se usó el texto del chat, copiado en guiones/pvz/.
+- Voces: aceleración mínima (012 x1.01, 013 x1.01, 014 x1.04).
+- 014: la voz no dice «¿Qué planta explico ahora?» y añade «Siempre», «Tranquilo, no pasa nada», «a todos», «como yo» y «Escríbelo» (en vez de «Dilo»). Los subtítulos siguen a la voz.
+- Efectos nuevos: cronómetro (rápido o a cámara lenta), pantalla partida con dos clips, chat de «visto», reloj que avanza, transición «pagina», efecto `brillo`, botones A/B/C que se pulsan, subtítulos con recuadro de color por escena, flecha y burbuja de comentarios.
+- 012: solo 3 vídeos tienen petacereza (Día 2, Día 2 (distinto) y piscina 3, que explota en el 46.25). Se repiten dos vídeos en momentos distintos.
+- 013: solo 4 vídeos tienen seta miedica. SetasMiedicas se usa dos veces, en momentos distintos.
+- El primer render del 012 (run 51201317948) lo frenó el control de pausas por un solo fotograma (13.5 s). Ahora cada lectura del OCR se confirma con los fotogramas de al lado; si no se confirma queda como aviso para mirarla a ojo. Un borrador que no pasa la calidad se sube como `rechazado-…mp4` al Release interno para poder verlo.
+- 013 (run 51201321671): ✅ OK, 24.8 s, revisado y enviado. 
