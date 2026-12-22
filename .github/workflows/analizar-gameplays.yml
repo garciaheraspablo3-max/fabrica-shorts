@@ -66,22 +66,9 @@ jobs:
           PASO: ${{ inputs.paso }}
           DESDE: ${{ inputs.desde }}
           HASTA: ${{ inputs.hasta }}
-        run: |
-          python pipeline/analisis_gameplay.py --ruta "$RUTA" --archivo "$ARCHIVO" --paso "$PASO" --desde "$DESDE" --hasta "$HASTA" --salida salida/gameplay
-
-      - name: Fotogramas sueltos a resolución completa
-        if: inputs.fotogramas != ''
-        env:
           FOTOGRAMAS: ${{ inputs.fotogramas }}
         run: |
-          mkdir -p salida/gameplay/fotogramas
-          find -L salida/gameplay/descargas -type f \( -name "*.webm" -o -name "*.mp4" -o -name "*.mkv" \) -size +1M | while read -r v; do
-            nombre=$(basename "$v"); nombre="${nombre%.*}"
-            for t in ${FOTOGRAMAS//,/ }; do
-              ffmpeg -v error -y -ss "$t" -i "$v" -frames:v 1 "salida/gameplay/fotogramas/${nombre// /_}-${t}.png" || true
-            done
-          done
-          ls -la salida/gameplay/fotogramas
+          python pipeline/analisis_gameplay.py --ruta "$RUTA" --archivo "$ARCHIVO" --paso "$PASO" --desde "$DESDE" --hasta "$HASTA" --salida salida/gameplay --fotogramas "$FOTOGRAMAS"
 
       - name: Resumen en el workflow
         if: always()

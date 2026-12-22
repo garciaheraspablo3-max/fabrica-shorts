@@ -55,6 +55,7 @@ canales:
 
     # JUEGO: en cada escena -> logo (en recursos/logos) y año. Se acepta el nombre largo, el corto o el número.
     juegos:
+      gta-1:                 {logo: gta-1-logo.png,                 anio: 1997, alias: [gta1, gta-i, "1"]}
       gta-3:                 {logo: gta-3-logo.png,                 anio: 2001, alias: [gta3, gta-iii, iii, "3"]}
       vice-city:             {logo: gta-vice-city-logo.png,         anio: 2002, alias: [vc, gta-vice-city]}
       san-andreas:           {logo: gta-san-andreas-logo.png,       anio: 2004, alias: [sa, gta-san-andreas]}
