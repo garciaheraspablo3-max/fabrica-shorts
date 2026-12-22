@@ -34,9 +34,17 @@ TRANSICIONES = {           # nombre canónico -> filtro xfade (30 distintas: as�
     "fundido-negro": "fadeblack", "fundido-blanco": "fadewhite", "radial": "radial", "suave-izquierda": "smoothleft",
     "suave-derecha": "smoothright", "suave-arriba": "smoothup", "suave-abajo": "smoothdown", "diagonal-1": "diagtl",
     "diagonal-2": "diagbr", "puerta-horizontal": "horzopen", "puerta-vertical": "vertopen", "persiana-der": "hrslice",
-    "viento": "hlwind", "cubrir-izquierda": "coverleft",
+    "viento": "hlwind", "cubrir-izquierda": "coverleft", "pagina": "custom",
 }
 DURACION_TRANSICION = 0.30
+DURACIONES_ESPECIALES = {"pagina": 0.5, "fundido-negro": 0.5}   # estas necesitan algo más de tiempo para que se entiendan
+# pasar página: la hoja que se va gira sobre el borde izquierdo (se estrecha y se oscurece) y descubre la siguiente, con sombra en el doblez
+EXPR_PAGINA = ("if(lt(X,W*P),if(eq(PLANE,0),a0(X/max(P,0.001),Y)*(0.45+0.55*P),if(eq(PLANE,1),a1(X/max(P,0.001),Y),a2(X/max(P,0.001),Y))),"
+               "if(eq(PLANE,0),B*min(1,0.45+3*(X/W-P)),B))")
+
+
+def duracion_transicion(nombre: str | None) -> float:
+    return DURACIONES_ESPECIALES.get(nombre, DURACION_TRANSICION)
 
 ESCALA_MIN, ESCALA_MAX = 1.0, 4.0
 

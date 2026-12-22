@@ -298,3 +298,136 @@
       pop-sfx.mp3: explico
     correcciones_voz:
       zombies: zombis
+
+012-rapida-contra-lenta:              # estilo «pantalla partida»: cronómetro a toda velocidad / a cámara lenta y chat falso en HUMOR
+  canal:
+    musica_archivo: spongebob-song.opus
+  ajustes:
+    intro:
+      duracion_s: 2.3                 # «VS»: las dos plantas frente a frente; luego 1,7 s del gancho con su explosión
+    ritmo:
+      primer_corte_escena: 1
+      cortes_total: 4                 # un clip entero por escena: así ninguna explosión cae en un corte
+      zooms_extra: 0
+      transiciones: [zoom, barrido, deslizar-derecha, disolver, circulo, pixelar, deslizar-izquierda]
+      transicion_escena: {RAPIDA: deslizar-izquierda, LENTA: persiana, HUMOR: puerta-vertical, CIERRE: circulo-cierra}
+      eventos_ciclo: [desliza-izq, desliza-der, desliza-izq, desliza-der]
+      plano_zoom_2: 4
+    subtitulos:                       # naranja con borde blanco
+      color_texto: "#FF7A00"
+      color_resalte: "#F03A00"
+      color_borde: "#FFFFFF"
+      grosor_borde: 14
+      tamano: 160
+    memes:
+      cuantos_extra: 1
+      extra: [bobesponja-meme.jpg]
+      sonidos: [vine-boom.mp3]        # el extra sale con el vine-boom del CIERRE
+    partida: {alto: 1110, fondo: "#0B141A", zoom: 1.0}
+    graficos:
+      sin_planta_intro: true
+      items:
+        - {gen: planta, recorte: petacereza.png, escena: INTRO, x: 285, y: 640, ancho: 500, alto: 560, anim: izq, desfase: 0.1, salida: false}
+        - {gen: planta, recorte: mazorcañon.png, escena: INTRO, x: 780, y: 1240, ancho: 540, alto: 560, anim: der, desfase: 0.8, salida: false}
+        - {gen: texto, texto: VS, tam: 330, color: "#FF7A00", escena: INTRO, x: 540, y: 940, anim: pop, desfase: 1.5, salida: false}
+        - {gen: cronometro, vueltas_s: 2.3, ritmo: 12, etiqueta: x10, color: "#FF3B30", escena: RAPIDA, x: 400, y: 380, anim: pop, desfase: 0.15, encima: true}
+        - {gen: cronometro, vueltas_s: 0.04, ritmo: 0.1, etiqueta: "x0,1", color: "#2F80FF", escena: LENTA, x: 400, y: 380, anim: pop, desfase: 0.15, encima: true}
+        - {gen: chat, recorte: petacereza.png, nombre: PETACEREZA, estado: en línea, color_estado: "#3CE07A", color: "#FFD9DC", escena: HUMOR, x: 267, y: 1518, ancho: 534, alto: 804, anim: nada, salida: false}
+        - {gen: chat, recorte: mazorcañon.png, nombre: MAZORCAÑÓN, estado: últ. vez ayer, color: "#FFF1BF", escena: HUMOR, x: 813, y: 1518, ancho: 534, alto: 804, anim: nada, salida: false}
+        - {gen: burbuja, texto: "¿Vienes?", hora: "10:00", lado: mio, escena: HUMOR, x: 375, y: 1325, anim: pop, desfase: 0.4, mudo: true, salida: false}
+        - {gen: burbuja, texto: "¡YA VOY!", hora: "10:00", lado: suyo, escena: HUMOR, x: 175, y: 1480, anim: pop, palabra: contesta, mudo: true, salida: false}
+        - {gen: burbuja, texto: "¡PUM!", hora: "10:00", lado: suyo, escena: HUMOR, x: 135, y: 1635, anim: pop, palabra: momento, mudo: true, salida: false}
+        - {gen: burbuja, texto: "¿Vienes?", hora: "10:00", lado: mio, escena: HUMOR, x: 920, y: 1325, anim: pop, desfase: 0.4, mudo: true, salida: false}
+        - {gen: burbuja, texto: "¿Hola?", hora: "13:00", lado: mio, escena: HUMOR, x: 935, y: 1480, anim: pop, palabra: mazorcañón, mudo: true, salida: false}
+        - {gen: texto, texto: VISTO, tam: 120, borde: 10, color: "#53BDEB", escena: HUMOR, x: 813, y: 1660, anim: pop, palabra: visto, mudo: true, salida: false}
+    palabra_por_archivo:
+      calamardo-tonto.jpg: visto
+      bruh.mp3: visto
+      iphone-notificacion.mp3: contesta
+      dun-dun-duuuunnnn.mp3: cuál
+      whoosh.mp3: misil
+    correcciones_voz: {zombies: zombis, sipum: y pum, ipum: y pum, planta: plantas}
+
+013-dia-seta-miedica:                 # estilo «historia con reloj»: reloj en la esquina que avanza y las escenas pasan como páginas
+  canal:
+    musica_archivo: mii-channel-light-music-remix.opus
+  ajustes:
+    intro:
+      duracion_s: 1.6                 # el gancho hablado dura solo 2,9 s
+    ritmo:
+      primer_corte_escena: 1
+      cortes_total: 5
+      no_partir: [MAÑANA, MEDIODIA, ORGULLO]
+      zooms_extra: 1
+      transiciones: [disolver, suave-izquierda, disolver, suave-arriba, disolver, suave-derecha, disolver]
+      transicion_escena: {MAÑANA: pagina, MEDIODIA: pagina, ORGULLO: pagina, CIERRE: fundido-negro}
+      transicion_repetida_ok: true
+      eventos_ciclo: [desliza-der, desliza-izq, desliza-izq, desliza-der]
+      plano_zoom_2: 3
+    subtitulos:                       # morados con borde blanco
+      color_texto: "#7A28E0"
+      color_resalte: "#D01FC4"
+      color_borde: "#FFFFFF"
+      grosor_borde: 14
+      tamano: 160
+    memes: {cuantos_extra: 0}
+    graficos:
+      sin_planta_intro: true          # sale delante de un reloj enorme cuyas agujas corren
+      items:
+        - {gen: reloj, sin_hora: true, claves: [[INTRO, 0.0, "6:00"], [INTRO, 1.6, "18:00"]], escena: INTRO, x: 540, y: 700, escala: 2.1, anim: pop, salida: false}
+        - {gen: planta, recorte: seta-miedica.png, escena: INTRO, x: 540, y: 1180, ancho: 620, alto: 640, anim: pop, desfase: 0.25, salida: false}
+        - {gen: reloj, claves: [[GANCHO, 1.6, "6:30"], [MAÑANA, 0.6, "8:00"], [MEDIODIA, -0.4, "8:20"], [MEDIODIA, 0.7, "12:00"], [ORGULLO, 0.0, "12:30"], [CIERRE, 0.8, "21:00"]],
+           escena: GANCHO, hasta: FIN, x: 205, y: 262, escala: 0.8, anim: pop, encima: true, salida: false}
+    efectos_video:
+      brillo:
+        - {escenas: [ORGULLO], brillo: 0.06, contraste: 1.08, saturacion: 1.25, gamma: 1.3}
+    palabra_por_archivo:
+      iphone-notificacion.mp3: despertador
+      calamardo-loco.jpg: cena
+      vine-boom.mp3: cena
+      calamardo-gigachad.jpg: bien
+      minecraft-xp.mp3: bien
+      awkward.mp3: miedo
+    correcciones_voz: {zombies: zombis, mierdica: miedica, mierica: miedica, explicó: explico}
+
+014-test-que-planta-eres:             # estilo «test»: botones A, B y C que se pulsan y subtítulos con recuadro de color por opción
+  canal:
+    musica_archivo: wii-party-soundtrack-3.opus
+  ajustes:
+    intro:
+      duracion_s: 1.6                 # el gancho hablado dura solo 2,8 s
+    ritmo:
+      primer_corte_escena: 1
+      cortes_total: 5
+      no_partir: [OPCION A, OPCION B]
+      zooms_extra: 1
+      transiciones: [pixelar, disolver, barrido, deslizar-derecha, zoom, suave-arriba, circulo]
+      transicion_escena: {OPCION A: deslizar-arriba, OPCION B: diagonal-1, OPCION C: puerta-horizontal, CIERRE: radial}
+      eventos_ciclo: [desliza-izq, desliza-der, desliza-izq, desliza-der]
+      plano_zoom_2: 4
+    subtitulos:
+      color_texto: "#FFFFFF"
+      color_resalte: "#FFE600"
+      tamano: 135
+      grosor_borde: 9
+      caja_escena: {"*": "#1F2A44", OPCION A: "#E0263B", OPCION B: "#7A35E8", OPCION C: "#12913F"}
+    memes: {cuantos_extra: 0}
+    graficos:
+      sin_planta_intro: true
+      items:
+        - {gen: opcion, letra: A, recorte: petacereza.png, silueta: true, color: "#FF3B4E", escena: INTRO, x: 195, y: 980, ancho: 320, alto: 620, anim: pop, desfase: 0.1, salida: false}
+        - {gen: opcion, letra: B, recorte: seta-miedica.png, silueta: true, color: "#8E44FF", escena: INTRO, x: 540, y: 980, ancho: 320, alto: 620, anim: pop, desfase: 0.45, salida: false}
+        - {gen: opcion, letra: C, recorte: lanzaguisantes.png, silueta: true, color: "#1FBF55", escena: INTRO, x: 885, y: 980, ancho: 320, alto: 620, anim: pop, desfase: 0.8, salida: false}
+        - {gen: boton, letra: A, color: "#FF3B4E", escena: OPCION A, x: 195, y: 230, escala: 0.8, anim: pop, desfase: 0.1, encima: true}
+        - {gen: boton, letra: B, color: "#8E44FF", escena: OPCION B, x: 195, y: 230, escala: 0.8, anim: pop, desfase: 0.1, encima: true}
+        - {gen: boton, letra: C, color: "#1FBF55", escena: OPCION C, x: 195, y: 230, escala: 0.8, anim: pop, desfase: 0.1, encima: true}
+        - {gen: opcion, letra: A, recorte: petacereza.png, color: "#FF3B4E", escena: CIERRE, x: 160, y: 1290, ancho: 250, alto: 440, tam_boton: 180, anim: pop, desfase: 0.3, salida: false}
+        - {gen: opcion, letra: B, recorte: seta-miedica.png, color: "#8E44FF", escena: CIERRE, x: 415, y: 1290, ancho: 250, alto: 440, tam_boton: 180, anim: pop, desfase: 0.5, mudo: true, salida: false}
+        - {gen: opcion, letra: C, recorte: lanzaguisantes.png, color: "#1FBF55", escena: CIERRE, x: 670, y: 1290, ancho: 250, alto: 440, tam_boton: 180, anim: pop, desfase: 0.7, mudo: true, salida: false}
+        - {gen: flecha, angulo: 30, color: "#FFE600", escena: CIERRE, x: 660, y: 1660, anim: pop, palabra: comentarios, desfase: -0.5, oscila: 24, salida: false}
+    palabra_por_archivo:
+      money-sound-effect.mp3: soles
+      calamardo-tonto.jpg: miedica
+      bruh.mp3: miedica
+    correcciones_voz: {zombies: zombis, mierdica: miedica, mierica: miedica}
+    cambios_voz: {dilo: Escríbelo}     # el guion pone «Dilo» y la voz dice «Escríbelo»

@@ -113,7 +113,9 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             trs = [p["transicion_entrada"] for p in pl[1:] if p["transicion_entrada"]]
             c("Solo 7 transiciones distintas en todo el Short", len(set(trs)) <= 7, f"{len(set(trs))} distintas ({', '.join(sorted(set(trs)))}) en {len(trs)} cortes con transición")
             rep_t = [p["indice"] for i, p in enumerate(pl[1:], 1) if p["transicion_entrada"] and any(q["transicion_entrada"] == p["transicion_entrada"] for q in pl[max(0, i - 6):i])]
-            c("Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales)", not rep_t, f"repetidas demasiado pronto en planos {rep_t}" if rep_t else "ninguna repite en menos de 6 cortes")
+            if R.get("transicion_repetida_ok"):     # el estilo pide la misma transición entre escenas (p. ej. pasar página)
+                rep_t = []
+            c("Ninguna transición se repite de forma que se note (mínimo 6 cortes entre iguales)", not rep_t, f"repetidas demasiado pronto en planos {rep_t}" if rep_t else ("se repite a propósito entre escenas (lo pide el estilo)" if R.get("transicion_repetida_ok") else "ninguna repite en menos de 6 cortes"))
             ev_z = [(p["t0"] + z["inicio"], z.get("tipo", "zoom")) for p in pl for z in p["zooms"]]
             ev_s = [(p["t0"] + sl["inicio"], sl["tipo"]) for p in pl for sl in p["slides"]]
             c("Desplazamientos de cámara en vez de cortes", len(ev_s) >= 0.12 * info["duracion"] and sum(1 for _, t_ in ev_s if t_ == "desliza-izq") >= 0.07 * info["duracion"],
@@ -134,7 +136,7 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             c("Sonido en cada golpe de zoom (a ±0,7 s: otro efecto ya lo cubre si estaba más cerca)", all(any(abs(t - z) <= 0.7 for t in sn) for z in zs), f"{len(zs)} golpes de zoom")
             capas = montaje.get("capas", [])
             ent = [x for x in capas if x["tipo"] == "intro-recorte"]
-            duelo_ = [x for x in capas if x["tipo"].startswith("duelo-") or (x["tipo"] == "grafico" and x.get("anim") == "pop")]
+            duelo_ = [x for x in capas if x["tipo"].startswith("duelo-") or (x["tipo"] == "grafico" and x.get("anim") == "pop" and not x.get("mudo"))]
             if duelo_:
                 c("Gráficos del estilo (opciones, contadores, podios...): cada uno entra con pop y su sonido", all(any(abs(t - x["t_on"]) <= 0.35 for t in sn) for x in duelo_),
                   f"{len(duelo_)} tarjetas/insignias: " + ", ".join(f"{x['archivo']} {x['t_on']:g} s" for x in duelo_), grave=False)
@@ -158,7 +160,11 @@ def comprobar(video: Path, duracion_guion: float | None, trabajo: Path, montaje:
             ass_f = Path(trabajo) / "montaje" / "subtitulos.ass"
             estilos = [ln for ln in ass_f.read_text(encoding="utf-8").splitlines() if ln.startswith("Style:")] if ass_f.exists() else []
             cajas = [ln.split(",")[0] for ln in estilos if ln.split(",")[15] != "1"]
-            c("Ningún subtítulo con caja de fondo", bool(estilos) and not cajas, f"{len(estilos)} estilos, todos con solo borde negro (fuente {montaje.get('fuente')})" if not cajas else f"con caja: {cajas}")
+            if aj["subtitulos"].get("caja_escena"):   # el estilo del Short pide recuadro de color detrás del subtítulo
+                n_c = ass_f.read_text(encoding="utf-8").count(",Caja,") if ass_f.exists() else 0
+                c("Subtítulos con recuadro de color por escena (lo pide el estilo)", n_c > 0, f"{n_c} recuadros")
+            else:
+              c("Ningún subtítulo con caja de fondo", bool(estilos) and not cajas, f"{len(estilos)} estilos, todos con solo borde negro (fuente {montaje.get('fuente')})" if not cajas else f"con caja: {cajas}")
             sin_hora = [x for x in montaje.get("sonidos", []) if x.get("inicio") is None]
             c("Cada sonido tiene su hora exacta", not sin_hora, f"{len(montaje.get('sonidos', []))} sonidos con hora")
             mz = montaje.get("mezcla", {})

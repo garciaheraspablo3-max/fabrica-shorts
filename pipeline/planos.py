@@ -100,7 +100,13 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
     cortes = sorted(set(round(c, 3) for c in cortes))
     while len(cortes) < r["cortes_total"]:      # parte por la mitad el plano más largo (nunca el plano largo inicial)
         pts = [0.0] + cortes + [fin_total]
-        i = max(range(1, len(pts) - 1), key=lambda k: pts[k + 1] - pts[k]) if len(pts) > 2 else 0
+        sin_partir = set(r.get("no_partir") or []) | {e["nombre"] for e in plan["escenas"] if e.get("clip2")}
+        def _escena_en(x):
+            return next((e["nombre"] for e, t in zip(plan["escenas"], tiempos) if t["t0"] - 1e-6 <= x < t["t0"] + t["dur"] - 1e-6), None)
+        posibles = [k for k in range(1, len(pts) - 1) if _escena_en(pts[k]) not in sin_partir]
+        if len(pts) > 2 and not posibles:
+            break
+        i = max(posibles, key=lambda k: pts[k + 1] - pts[k]) if len(pts) > 2 else 0
         mid = (pts[i] + pts[i + 1]) / 2
         cand = [o for o in onsets if abs(o - mid) <= r["tolerancia_onset_s"]]
         cortes.append(round(min(cand, key=lambda o: abs(o - mid)) if cand else mid, 3))
@@ -114,6 +120,7 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
         planos.append({"indice": i, "escena": e["nombre"], "escena_indice": e["indice"], "t0": round(a_, 3), "dur": round(b_ - a_, 3),
                        "t0_escena": t["t0"], "largo": i == 0})
     # --- movimiento base / encuadre / transición: sin repetir; una transición distinta en cada corte (las 7)
+    partidas = {p["indice"] for p in planos if next(e for e in plan["escenas"] if e["indice"] == p["escena_indice"]).get("clip2")}   # pantalla partida: cámara quieta
     prev_m, prev_e, k_m = None, None, 0
     orden_t = list(r["transiciones"])
     ciclo, k_ev, golpes = list(r["eventos_ciclo"]), 0, 0
@@ -134,12 +141,15 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
         enc = camara.ENCUADRES[p["indice"] % 3]
         if enc == prev_e:
             enc = camara.ENCUADRES[(p["indice"] + 1) % 3]
+        fijo = (next(e for e in plan["escenas"] if e["indice"] == p["escena_indice"]).get("clip") or {}).get("encuadre")
+        if fijo and fijo != prev_e:     # encuadre elegido a mano en tramos/ (nunca dos iguales seguidos)
+            enc = fijo
         # eventos de cámara dentro del plano: solo 2 zooms en todo el Short (lentos, duran todo el clip y no vuelven atrás);
         # el resto son desplazamientos laterales (uno de cada dos, lento y largo)
         zooms, slides = [], []
         i_z2 = min(r.get("plano_zoom_2", 4), len(planos) - 1)
-        if planos[i_z2]["dur"] < 2.5:     # plano demasiado corto para un zoom lento: el más largo de los del medio
-            medio = [q for q in planos[2:-1] if not q["largo"]] or planos[1:]
+        if planos[i_z2]["dur"] < 2.5 or i_z2 in partidas:     # plano demasiado corto para un zoom lento: el más largo de los del medio
+            medio = [q for q in planos[2:-1] if not q["largo"] and q["indice"] not in partidas] or [q for q in planos[1:] if q["indice"] not in partidas]
             i_z2 = max(medio, key=lambda q: q["dur"])["indice"]
         # zooms extra (pedido del usuario): en vez de desplazamientos, zoom lento hasta la planta muy de cerca, sin volver atrás.
         # Se eligen los planos más largos, sin tocar al plano 0 ni al del segundo zoom, y nunca dos seguidos.
@@ -147,7 +157,7 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
         for q in sorted(planos[1:], key=lambda q: -q["dur"]):
             if len(i_extra) >= r.get("zooms_extra", 0):
                 break
-            if q["largo"] or q["dur"] < 2.5 or any(abs(q["indice"] - j) <= 1 for j in i_extra + [i_z2]):
+            if q["largo"] or q["indice"] in partidas or q["dur"] < 2.5 or any(abs(q["indice"] - j) <= 1 for j in i_extra + [i_z2]):
                 continue
             i_extra.append(q["indice"])
         if r.get("zoom_ultimo_plano") and len(planos) > 1 and not planos[-1]["largo"] and planos[-1]["indice"] != i_z2:
@@ -156,7 +166,9 @@ def construir_planos(plan: dict, tiempos: list[dict], aj: dict) -> list[dict]:
             mov = "quieta"        # sin paneo: solo el zoom, que la cámara no se desplace
             if enc == "general":  # en general quedan franjas borrosas arriba y abajo al acercarse: encuadre a pantalla completa
                 enc = "lateral" if prev_e != "lateral" else "acercamiento"
-        if p["largo"]:      # zoom lento hacia la planta desde que acaba la intro hasta el final del plano
+        if p["indice"] in partidas:
+            mov, enc = "partida", "partida"
+        elif p["largo"]:      # zoom lento hacia la planta desde que acaba la intro hasta el final del plano
             ini = min(float(aj["intro"]["duracion_s"]), max(0.0, p["dur"] - 1.65))   # plano corto (gancho breve): empieza antes, bajo la intro
             zooms.append({"inicio": ini, "fin": round(p["dur"] - 0.05, 2), "escala": 1.5, "centro": {"tipo": "planta"}, "rapido": False,
                           "lento": True, "sin_vuelta": True, "implicito": True, "tipo": "zoom"})
@@ -200,6 +212,8 @@ def construir_capas(plan: dict, tiempos: list[dict], rutas: dict, aj: dict, tota
             recorte = None
     if recorte:   # la planta de la intro (un único pop al inicio); no se vuelve a dibujar ningún recorte durante el vídeo
         capas.append({"tipo": "intro-recorte", "archivo": recorte, "t_on": it["recorte_desde_s"], "t_off": it["duracion_s"]})
+    encima = [c for c in capas if c.get("encima")]     # gráficos que van por delante de los memes (botón, reloj…)
+    capas = [c for c in capas if not c.get("encima")]
     memes = [(e["meme"], e["nombre"], e.get("meme_t") if e.get("meme_t") is not None or not e.get("meme_palabra") else -1.0) for e in esc if e.get("meme")]
     del_guion = {m[0] for m in memes}
     extras = [x for x in me["extra"] if x not in del_guion][: me["cuantos_extra"]]   # nunca el mismo meme dos veces
@@ -245,7 +259,7 @@ def construir_capas(plan: dict, tiempos: list[dict], rutas: dict, aj: dict, tota
             c["t_on"] = round(previo["t_off"] + 0.4, 2)
             c["t_off"] = round(min(c["t_on"] + dur, total - 0.1), 2)
         previo = c
-    return capas
+    return capas + encima
 
 
 def sfx_automaticos(planos: list[dict], capas: list[dict], aj: dict, total: float) -> list[dict]:
@@ -266,7 +280,7 @@ def sfx_automaticos(planos: list[dict], capas: list[dict], aj: dict, total: floa
             ev.append({"archivo": a["recorte_ficha"][0], "t": c["t_on"], "prio": 1, "tipo": "pop", "motivo": "la planta entra con un pop grande (intro)", "escena": "INTRO"})
         if c["tipo"] == "duelo-tarjeta":
             ev.append({"archivo": a["recorte_ficha"][0], "t": c["t_on"], "prio": 1, "tipo": "pop", "motivo": f"entra la opción {c['archivo']} con un pop", "escena": c["escena"]})
-        if c["tipo"] == "grafico" and c.get("anim") != "nada":
+        if c["tipo"] == "grafico" and c.get("anim") != "nada" and not c.get("mudo"):
             ev.append({"archivo": a["recorte_ficha"][0] if c.get("anim") == "pop" else trans(), "t": c["t_on"], "prio": 1, "tipo": "pop" if c.get("anim") == "pop" else "whoosh",
                        "motivo": f"entra el gráfico {c['gen']} ({c['escena']})", "escena": c["escena"]})
         if c["tipo"] == "duelo-insignia":

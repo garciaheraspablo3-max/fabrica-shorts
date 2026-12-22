@@ -84,6 +84,16 @@ def revisar(plan: dict, voz: dict | None, rutas: dict, canal: str, fuente, traba
             from pipeline import planta
             pos = planta.localizar(ruta, ini, min(largo, dur_video - ini), plantillas, area)
         out["escenas"][str(e["indice"])] = {"archivo": clip["archivo"], "inicio": ini, "area": list(area), "planta": pos, "segmentos": segmentos}
+        c2 = e.get("clip2")
+        if c2 and rutas.get(c2["archivo"]):      # mitad derecha de la pantalla partida: misma revisión de pausas
+            r2 = Path(rutas[c2["archivo"]])
+            fin2 = min(c2["inicio"] + largo, inspeccionar(r2)["duracion"])
+            mal2 = pausas.revisar_tramo(r2, c2["inicio"], fin2)
+            out["pausas"].append({"escena": e["nombre"] + " (mitad derecha)", "clip": c2["archivo"], "original": [c2["inicio"], round(fin2, 2)], "detectadas": [],
+                                  "nuevo": None, "estado": "sin pausa" if not mal2 else f"pausa detectada en t={[m['t'] for m in mal2][:6]} y NO se encontró otro tramo"})
+            if mal2:
+                out["errores"].append(f"Escena {e['nombre']}: la mitad derecha ({c2['archivo']}) tiene pantalla de pausa.")
+            out["escenas"][str(e["indice"])]["segundo"] = {"inicio": c2["inicio"], "area": list(area_util(r2, c2["inicio"])), "planta": c2.get("foco")}
         log(f"  {e['nombre']}: {clip['archivo']} {ini:.1f}s · {reg['estado']} · área {list(area)} · planta {pos}")
     guardar_json(out, Path(trabajo) / "clips.json")
     return out

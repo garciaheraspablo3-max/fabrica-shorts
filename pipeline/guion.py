@@ -249,6 +249,11 @@ def resolver_busquedas(plan: dict, avisos: list[str]) -> None:
             e["clip"]["foco"] = t["foco"]
         if t.get("eventos"):
             e["clip"]["eventos"] = [float(x) for x in t["eventos"]]     # explosiones visibles (segundo del vídeo de origen)
+        if t.get("encuadre"):     # general | acercamiento | lateral: encuadre elegido a mano para que se vea la acción
+            e["clip"]["encuadre"] = t["encuadre"]
+        if t.get("segundo"):      # pantalla partida: este tramo va en la mitad izquierda y 'segundo' en la derecha
+            s2 = t["segundo"]
+            e["clip2"] = {"archivo": s2["video"], "inicio": float(s2["inicio"]), "fin": float(s2["fin"]), "foco": s2.get("foco")}
         e["clip_buscado"] = {k: t[k] for k in ("puntuacion", "video") if k in t}
 
 

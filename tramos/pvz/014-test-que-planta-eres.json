@@ -1,0 +1,7 @@
+[
+ {"escena": "GANCHO", "video": "Gameplay Nivel Piscina.mp4", "inicio": 1.0, "fin": 9.0, "puntuacion": 0.7, "nota": "lanzaguisantes disparando junto a los girasoles", "foco": {"x": 0.34, "y": 0.5}},
+ {"escena": "OPCION A", "video": "Gameplay Nivel Día 2.mp4", "inicio": 11.4, "fin": 19.4, "puntuacion": 0.7, "nota": "petacereza a los 13.5 s, «POWIE» a los 14.5 s", "foco": {"x": 0.7, "y": 0.8}, "eventos": [14.5]},
+ {"escena": "OPCION B", "video": "SetasMiedicas.mp4", "inicio": 29.0, "fin": 35.5, "puntuacion": 0.7, "nota": "las setas se esconden cuando llega el zombi (GAME PAUSED a los 36 s)", "foco": {"x": 0.6, "y": 0.55}},
+ {"escena": "OPCION C", "video": "Gameplay Nivel Día.mp4", "inicio": 4.0, "fin": 12.0, "puntuacion": 0.7, "nota": "lanzaguisantes disparando sin parar y girasoles soltando soles", "foco": {"x": 0.34, "y": 0.5}},
+ {"escena": "CIERRE", "video": "Gameplay Nivel Piscina3.mp4", "inicio": 1.2, "fin": 8.6, "puntuacion": 0.7, "nota": "girasoles con muchos soles (menú a los 0 s y GAME PAUSED a los 9 s)", "foco": {"x": 0.3, "y": 0.5}}
+]

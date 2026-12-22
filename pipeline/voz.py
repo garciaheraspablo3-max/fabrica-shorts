@@ -211,6 +211,12 @@ def alinear_con_guion(textos: list[str], reconocidas: list[dict], dur_audio: flo
         for q in range(a1, a2):
             tiempos[q] = (round(ini + (q - a1) * paso, 3), round(ini + (q - a1 + 1) * paso, 3))
         sustituidas.update(range(b1, b2))
+    # frase del guion que NO se dice en el audio (varias palabras seguidas sin hueco donde quepan): no lleva subtítulo
+    for op, a1, a2, b1, b2 in sm.get_opcodes():
+        if op == "delete" and a2 - a1 >= 3:
+            hueco = (reconocidas[b1]["inicio"] if b1 < len(reconocidas) else dur_audio) - (reconocidas[b1 - 1]["fin"] if b1 > 0 else 0.0)
+            if hueco / (a2 - a1) < 0.15:
+                omitidas.update(range(a1, a2))
     # palabras no reconocidas: se reparten entre las vecinas que sí
     for q in omitidas:     # para repartir las no reconocidas: las omitidas ocupan el tiempo de lo que se dijo en su lugar
         tiempos[q] = tiempos[q] or None
@@ -276,8 +282,11 @@ def generar_con_voz_usuario(plan: dict, trabajo: Path, audio: Path) -> dict:
     escenas = [e for e in plan["escenas"]]
     por_escena, frac = alinear_con_guion([e["voz"] for e in escenas], reconocidas, dur_audio)
     corr = {_norm(k): v for k, v in (cargar_ajustes().get("correcciones_voz") or {}).items()}   # p. ej. explicó → explico (palabras fuera del guion)
+    cambios = {_norm(k): v for k, v in (cargar_ajustes().get("cambios_voz") or {}).items()}   # el guion pone una palabra y la voz dice otra: manda la voz
     for ws in por_escena:
         for w in ws:
+            if not w.get("extra") and _norm(w["texto"]) in cambios:
+                w["texto"] = cambios[_norm(w["texto"])]
             if w.get("extra") and _norm(w["texto"]) in corr:
                 fin = re.sub(r"^[\w¿¡]+", "", w["texto"].lstrip("¿¡"))   # conserva la puntuación final
                 w["texto"] = corr[_norm(w["texto"])] + (fin if not fin[:1].isalnum() else "")

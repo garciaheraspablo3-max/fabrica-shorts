@@ -1,0 +1,7 @@
+[
+ {"escena": "GANCHO", "video": "Nivel Noche Setas.mp4", "inicio": 4.0, "fin": 12.0, "puntuacion": 0.7, "nota": "setas miedicas en la tercera columna (de 0 a 1 s tiene GAME PAUSED)", "foco": {"x": 0.4, "y": 0.5}},
+ {"escena": "MAÑANA", "video": "SetasMiedicas.mp4", "inicio": 3.0, "fin": 11.0, "puntuacion": 0.7, "nota": "sale el primer zombi y las setas de la derecha se esconden", "foco": {"x": 0.72, "y": 0.55}},
+ {"escena": "MEDIODIA", "video": "SetasMiedicas.mp4", "inicio": 28.2, "fin": 35.2, "puntuacion": 0.7, "nota": "los zombis llegan hasta las setas y se esconden todas las de delante (segundo tramo de este vídeo: solo hay 4 vídeos con setas miedicas; GAME PAUSED a los 36 s)", "foco": {"x": 0.6, "y": 0.55}},
+ {"escena": "ORGULLO", "video": "Nivel Noche setas Parte2.mp4", "inicio": 1.5, "fin": 9.5, "puntuacion": 0.7, "nota": "las setas disparan de lejos y frenan la horda", "foco": {"x": 0.55, "y": 0.5}},
+ {"escena": "CIERRE", "video": "Nivel Noche setas.mp4", "inicio": 9.0, "fin": 17.0, "puntuacion": 0.7, "nota": "setas al fondo, protegidas detrás de las calabazas", "foco": {"x": 0.36, "y": 0.5}}
+]

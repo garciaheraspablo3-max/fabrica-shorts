@@ -55,6 +55,8 @@ def necesidades(plan: dict) -> list[tuple[str, str, str, str]]:
     for e in plan["escenas"]:
         if e.get("clip"):
             out.append(("CLIP", e["clip"]["archivo"], e["nombre"], "error"))
+        if e.get("clip2"):
+            out.append(("CLIP", e["clip2"]["archivo"], e["nombre"] + " (mitad derecha)", "error"))
         for campo in ("recorte", "almanaque", "meme"):
             if e.get(campo):
                 out.append((campo.upper(), e[campo], e["nombre"], "error"))

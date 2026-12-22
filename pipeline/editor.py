@@ -135,6 +135,8 @@ def renderizar_plano(p: dict, e: dict, ci: dict, rutas: dict, ajustes: dict, can
     clip = e.get("clip")
     ruta_clip = rutas.get(clip["archivo"]) if clip else None
     sin_clip = not ruta_clip
+    if e.get("clip2") and ruta_clip and rutas.get(e["clip2"]["archivo"]) and ci.get("segundo"):
+        return renderizar_partida(p, e, ci, rutas, ajustes, destino, problemas)
     entradas, filtros = [], []
     centro_planta = None
     inicio = None
@@ -164,6 +166,38 @@ def renderizar_plano(p: dict, e: dict, ci: dict, rutas: dict, ajustes: dict, can
                                                        f"y hacen falta {largo:.1f}s; se congela el último fotograma."})
     return {"archivo": str(salida), "sin_clip": sin_clip, "area": area, "centro_planta": centro_planta,
             "clip": (clip["archivo"] if clip else None), "tramo": ([inicio, round(inicio + largo, 2)] if inicio is not None else None)}
+
+
+def renderizar_partida(p: dict, e: dict, ci: dict, rutas: dict, ajustes: dict, destino: Path, problemas: list) -> dict:
+    """Pantalla partida: el clip de la escena en la mitad izquierda y 'clip2' en la derecha, con una línea en medio.
+    Ocupan la parte de arriba (ajustes['partida']['alto']); debajo queda un fondo liso para el dibujo del estilo (chat)."""
+    W, H, FPS = ajustes["video"]["ancho"], ajustes["video"]["alto"], ajustes["video"]["fps"]
+    cfg = ajustes.get("partida") or {}
+    alto, fondo = _par(cfg.get("alto", H)), str(cfg.get("fondo", "#0B141A")).lstrip("#")
+    largo = p["dur"] + p["cola"]
+    entradas, filtros, tramos = [], [], []
+    for k, (nombre, c) in enumerate(((e["clip"]["archivo"], ci), (e["clip2"]["archivo"], ci["segundo"]))):
+        aw, ah, ax, ay = c["area"]
+        ini = round(c["inicio"] + p["t0"] - p["t0_escena"], 3)
+        disponible = inspeccionar(rutas[nombre])["duracion"] - ini
+        if disponible < largo - 0.05:
+            problemas.append({"nivel": "aviso", "msg": f"Plano {p['indice']} ({e['nombre']}): {nombre} solo tiene {max(disponible, 0):.1f}s y hacen falta {largo:.1f}s; se congela el último fotograma."})
+        zoom = float(cfg.get("zoom", 1.0))
+        ch = _par(ah / zoom)
+        cw = _par(ch * (W / 2) / alto)
+        f = c.get("planta") or {"x": 0.5, "y": 0.5}
+        x0, y0 = int(max(0, min(aw - cw, f["x"] * aw - cw / 2))), int(max(0, min(ah - ch, f["y"] * ah - ch / 2)))
+        entradas += ["-ss", f"{ini}", "-t", f"{largo + 0.5:.3f}", "-i", rutas[nombre]]
+        filtros.append(f"[{k}:v]fps={FPS},tpad=stop_mode=clone:stop_duration={largo + 1},crop={aw}:{ah}:{ax}:{ay},crop={cw}:{ch}:{x0}:{y0},"
+                       f"scale={W // 2}:{alto}:flags=lanczos,setsar=1[m{k}]")
+        tramos.append([ini, round(ini + largo, 2)])
+    filtros.append(f"[m0][m1]hstack=shortest=1,pad={W}:{H}:0:0:color=0x{fondo},drawbox=x={W // 2 - 6}:y=0:w=12:h={H}:color=white@1:t=fill,"
+                   f"drawbox=x=0:y={alto - 6}:w={W}:h=12:color=white@1:t=fill,format=yuv420p[v]")
+    salida = destino / f"plano_{p['indice']:02d}.mp4"
+    ejecutar(["ffmpeg", "-y", "-v", "error", *entradas, "-filter_complex", ";".join(filtros), "-map", "[v]", "-an", "-t", f"{largo}", "-r", FPS,
+              "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", salida])
+    return {"archivo": str(salida), "sin_clip": False, "area": ci["area"], "centro_planta": None,
+            "clip": f"{e['clip']['archivo']} | {e['clip2']['archivo']} (de {tramos[1][0]:g} a {tramos[1][1]:g} s)", "tramo": tramos[0]}
 
 
 # ------------------------------------------------------------ capas de imagen ---
@@ -309,9 +343,29 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
         base = t["t0"] + retraso
         for w in por_indice.get(e["indice"], {}).get("palabras", []):
             (palabras_intro if base + w["inicio"] < fin_intro else palabras_resto).append({"texto": w["texto"], "ini": base + w["inicio"], "fin": base + w["fin"], "escena": e["indice"]})
+    cajas = s.get("caja_escena") or {}      # recuadro de color detrás del subtítulo, distinto por escena
+    nombre_de = {e["indice"]: e["nombre"] for e in plan["escenas"]}
+
+    def caja(ini, fin, texto, tam, y, escena):
+        """Recuadro redondeado con borde blanco, del ancho del bloque entero (no salta con cada palabra)."""
+        nonlocal n
+        color = cajas.get(nombre_de.get(escena)) or cajas.get("*")
+        if not color:
+            return
+        maximo = s["ancho_max_px"]
+        w0 = ancho_px(texto, tam, aj)
+        k = min(1.0, maximo / w0)
+        w, h = int(w0 * k + 70), int(tam * k * 0.86 + 56)
+        r = 34
+        c_ = r * 0.45
+        forma = (f"m {r} 0 l {w - r} 0 b {w - c_:.0f} 0 {w} {c_:.0f} {w} {r} l {w} {h - r} b {w} {h - c_:.0f} {w - c_:.0f} {h} {w - r} {h} "
+                 f"l {r} {h} b {c_:.0f} {h} 0 {h - c_:.0f} 0 {h - r} l 0 {r} b 0 {c_:.0f} {c_:.0f} 0 {r} 0")
+        lineas.append(f"Dialogue: 0,{_t(ini)},{_t(fin)},Voz,Caja,0,0,0,,{{\\an5\\pos({W // 2},{y - int(tam * k * 0.04)})\\bord7\\3c&HFFFFFF&\\c{_ass_color(color)}\\p1}}{forma}{{\\p0}}")
     # --- intro: palabra a palabra (máquina de escribir con pop), franja pequeña bajo la planta
-    bloques = trocear([{"texto": w["texto"], "inicio": w["ini"], "fin": w["fin"]} for w in palabras_intro], 3, 14)
+    bloques = trocear([{"texto": w["texto"], "inicio": w["ini"], "fin": w["fin"], "escena": w["escena"]} for w in palabras_intro], 3, 14)
     for b, bloque in enumerate(bloques):
+        caja(bloque[0]["inicio"], min(fin_intro, bloques[b + 1][0]["inicio"] if b + 1 < len(bloques) else fin_intro, bloque[-1]["fin"] + 0.5 if b + 1 < len(bloques) else fin_intro),
+             " ".join(_limpio(x["texto"]).upper() for x in bloque), it["sub_tamano"], it["sub_y"], bloque[0]["escena"])
         for k, w in enumerate(bloque):
             ini = w["inicio"]
             if k + 1 < len(bloque):
@@ -331,10 +385,11 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
             resumen["intro_palabras"] += 1
     # --- subtítulos normales (desde 3 s)
     colores_pal = {_clave_pal(k_): v_ for k_, v_ in (s.get("colores_palabra") or {}).items()}
-    bloques = trocear([{"texto": w["texto"], "inicio": w["ini"], "fin": w["fin"]} for w in palabras_resto], s["max_palabras"], s["max_caracteres"])
+    bloques = trocear([{"texto": w["texto"], "inicio": w["ini"], "fin": w["fin"], "escena": w["escena"]} for w in palabras_resto], s["max_palabras"], s["max_caracteres"])
     for b, bloque in enumerate(bloques):
         siguiente = bloques[b + 1][0]["inicio"] if b + 1 < len(bloques) else bloque[-1]["fin"] + 0.3
         ajuste = _ajustar(" ".join(_limpio(x["texto"]).upper() for x in bloque), s["tamano"], aj, s["ancho_max_px"])
+        caja(max(bloque[0]["inicio"], fin_intro), min(bloque[-1]["fin"] + 0.12, siguiente), " ".join(_limpio(x["texto"]).upper() for x in bloque), s["tamano"], s["y_centro"], bloque[0]["escena"])
         for k, w in enumerate(bloque):
             ini = max(w["inicio"], fin_intro)
             fin = bloque[k + 1]["inicio"] if k + 1 < len(bloque) else min(w["fin"] + 0.12, siguiente)
@@ -632,7 +687,7 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
     from pipeline.planos import DURACION_CORTE_SECO
     for i, pl in enumerate(planos):   # la cola de un plano dura lo que la transición del corte siguiente
         sig = planos[i + 1] if i < len(planos) - 1 else None
-        pl["cola"] = 0.0 if sig is None else (DURACION_CORTE_SECO if sig["corte_seco"] else camara.DURACION_TRANSICION) + 0.1   # +0,1 s de margen
+        pl["cola"] = 0.0 if sig is None else (DURACION_CORTE_SECO if sig["corte_seco"] else camara.duracion_transicion(sig["transicion"])) + 0.1   # +0,1 s de margen
     por_nombre = {e["nombre"]: e for e in plan["escenas"]}
     renders = []
     for pl in planos:
@@ -680,6 +735,7 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
         else:
             problemas.append({"nivel": "error" if c["tipo"] == "intro-recorte" else "aviso",
                               "msg": f"Falta la imagen {c['archivo']!r} ({c['tipo']}); no se dibuja."})
+    graficos.animar(capas, plan, tiempos, aj, tmp / "graficos", FPS)
     nombres = {v: k for k, v in rutas.items()}
     capas_info = [{**c, "archivo": nombres.get(c["archivo"], Path(c["archivo"]).name)} for c in capas]
     for c in capas_info:
@@ -706,7 +762,9 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
         for i in range(1, n):
             seco = planos[i]["corte_seco"]
             xf = "fade" if seco else camara.TRANSICIONES[planos[i]["transicion"]]
-            dx = DURACION_CORTE_SECO if seco else camara.DURACION_TRANSICION
+            dx = DURACION_CORTE_SECO if seco else camara.duracion_transicion(planos[i]["transicion"])
+            if xf == "custom":
+                xf = f"custom:expr='{camara.EXPR_PAGINA}'"
             cadena.append(f"[{acc}][{i}:v]xfade=transition={xf}:duration={dx}:offset={planos[i]['t0']}[x{i}]")
             acc = f"x{i}"
         ultimo = acc
@@ -722,7 +780,10 @@ def montar(trabajo: Path, salida: Path, canal_nombre: str | None = None) -> dict
         if not r_:
             continue
         filtros_c, ov = r_
-        entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{c['t_off'] + 0.5:.2f}", "-i", ruta_c]
+        if c.get("secuencia"):     # gráfico animado: un PNG por fotograma
+            entradas += ["-framerate", str(FPS), "-i", c["secuencia"]]
+        else:
+            entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{c['t_off'] + 0.5:.2f}", "-i", ruta_c]
         cadena += filtros_c
         cadena.append(f"[{ultimo}][ic{idx}]{ov}[ov{idx}]")
         ultimo = f"ov{idx}"
