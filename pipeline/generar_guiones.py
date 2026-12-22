@@ -25,12 +25,13 @@ if __package__ in (None, ""):
 
 from pipeline.comun import CONFIG, RAIZ, cargar_yaml, log
 
-ORDEN = ["gta-3", "vice-city", "san-andreas", "gta-4", "gta-5", "gta-6"]
-NOMBRES = {"gta-3": "GTA III", "vice-city": "VICE CITY", "san-andreas": "SAN ANDREAS", "gta-4": "GTA IV", "gta-5": "GTA V", "gta-6": "GTA VI"}
+ORDEN = ["gta-1", "gta-3", "vice-city", "san-andreas", "gta-4", "gta-5", "gta-6"]
+NOMBRES = {"gta-1": "GTA 1", "gta-3": "GTA III", "vice-city": "VICE CITY", "san-andreas": "SAN ANDREAS", "gta-4": "GTA IV", "gta-5": "GTA V", "gta-6": "GTA VI"}
 SALIDA_DEFECTO = RAIZ / "guiones" / "gta-comparaciones"
 VOCES = RAIZ / "voces" / "gta-comparaciones"
 # cómo se nombra cada juego en la voz (palabras ya normalizadas: minúsculas, sin tildes ni signos)
 MENCIONES = {
+    "gta-1": [("gta", "1"), ("gta", "uno"), ("gta", "i")],
     "gta-3": [("gta", "3"), ("gta", "iii"), ("gta", "tres"), ("2001",)],
     "vice-city": [("vice", "city"), ("bic", "city"), ("vais", "city"), ("vicecity",), ("city",)],
     "san-andreas": [("andreas",), ("andres",)],
@@ -90,6 +91,10 @@ def juegos_de(c: dict) -> list[str]:
     """Juegos de una comparación, en orden cronológico. Puede faltar alguno (ej. GTA III no tiene tele), pero
     hacen falta al menos 5 y GTA VI siempre que exista va el último."""
     js = [j for j in ORDEN if j in c["ventanas"]]
+    if c.get("formato") == "duelo":  # dos juegos cara a cara (ej. GTA 1 vs GTA 6)
+        if len(js) != 2:
+            raise ValueError(f"{c['id']}: un duelo lleva 2 juegos ({js})")
+        return js
     if len(js) < 5:
         raise ValueError(f"{c['id']}: solo {len(js)} juegos ({js}); hacen falta al menos 5")
     return js
@@ -97,10 +102,27 @@ def juegos_de(c: dict) -> list[str]:
 
 def gancho_de(c: dict) -> list[str]:
     """Clips del gancho: los indicados o los 3 juegos más modernos que tenga la comparación."""
-    return c.get("hook_clips") or list(reversed(juegos_de(c)))[:3]
+    if c.get("hook_clips"):
+        return c["hook_clips"]
+    js = list(reversed(juegos_de(c)))
+    return (js * 2)[:3]  # en un duelo: VI, 1, VI (el segundo plano del VI sale de otro momento del clip)
 
 
-def cortes_por_voz(palabras: list[dict], juegos: list[str] = ORDEN) -> list[float]:
+def tema_de(c: dict) -> str:
+    if c.get("formato") == "duelo":
+        return f"{c['titulo']}: " + " vs ".join(NOMBRES[j] for j in juegos_de(c))
+    return f"{c['titulo']} en cada GTA"
+
+
+def inicio_gancho(c: dict, clips: list[str], n: int, gd: float, desp: float) -> float:
+    """Dónde empieza el plano n del gancho dentro de la ventana de su juego (si el juego se repite, del final)."""
+    ini, dur = c["ventanas"][clips[n]]
+    if clips[n] in clips[:n]:
+        return round(ini + max(0.0, dur - gd - 0.2), 2)
+    return ini + min(desp, max(0.0, dur - gd))
+
+
+def cortes_por_voz(palabras: list[dict], juegos: list[str] = ORDEN[1:]) -> list[float]:
     """Segundo en que empieza cada juego: la frase en la que se nombra, un poco antes."""
     n = [_norm(w["texto"]) for w in palabras]
     cortes, desde = [], 0
@@ -145,8 +167,7 @@ def generar_con_voz(c: dict, aj: dict, palabras: list[dict]) -> str:
     hook_clips = gancho_de(c)
     gd = round(cortes[0] / len(hook_clips), 2)
     for n, juego in enumerate(hook_clips):
-        ini, dur = c["ventanas"][juego]
-        ini_g = ini + min(aj["gancho_desplazamiento_s"], max(0.0, dur - gd))
+        ini_g = inicio_gancho(c, hook_clips, n, gd, aj["gancho_desplazamiento_s"])
         a, b = round(n * gd, 2), (round((n + 1) * gd, 2) if n + 1 < len(hook_clips) else cortes[0])
         escenas.append((a, b, f"GANCHO {n + 1}", None, (ini_g, ini_g + (b - a), 1.0), []))
     for k, juego in enumerate(juegos):
@@ -167,7 +188,7 @@ def generar_con_voz(c: dict, aj: dict, palabras: list[dict]) -> str:
         else:
             sonidos = [re.sub(r"en=[\d.]+", f"en={meme_en_pausa(palabras, a, b):g}", x) for x in sonidos_de(c, juego, b - a, aj)]
         escenas.append((a, b, NOMBRES[juego], juego, (ini, ini + (b - a) * vel, vel), sonidos))
-    L = [f"ARCHIVO: {c['id']}", f"TEMA: {c['titulo']} en cada GTA", "FORMATO: 9:16", f"DURACION: {round(fin_total)}s",
+    L = [f"ARCHIVO: {c['id']}", f"TEMA: {tema_de(c)}", "FORMATO: 9:16", f"DURACION: {round(fin_total)}s",
          *([f"ENCUADRE: {c['encuadre_x']:g}"] if c.get("encuadre_x") is not None else []),
          f"# Ajustado a la voz grabada voces/gta-comparaciones/{c['id']}.mp3", ""]
     for a, b, nombre, juego, (ci, cf, vel), sonidos in escenas:
@@ -194,8 +215,7 @@ def generar(c: dict, aj: dict, carpeta_voces: Path = VOCES) -> str:
     escenas, t = [], 0.0
     con_voz = aj.get("gancho_con_voz", True)
     for n, (frase, juego) in enumerate(zip(hook, clips_gancho), 1):
-        ini, dur = c["ventanas"][juego]
-        ini_g = ini + min(gdesp, max(0.0, dur - gd))
+        ini_g = inicio_gancho(c, clips_gancho, n - 1, gd, gdesp)
         escenas.append((t, t + gd, f"GANCHO {n}", None, frase if con_voz else "", (ini_g, ini_g + gd, 1.0), []))
         t += gd
     for juego in juegos:
@@ -205,7 +225,7 @@ def generar(c: dict, aj: dict, carpeta_voces: Path = VOCES) -> str:
         escenas.append((t, t + d, NOMBRES[juego], juego, "", (ini, ini + dur, vel), sonidos_de(c, juego, d, aj, vel)))
         t += d
     total = round(t)
-    L = [f"ARCHIVO: {c['id']}", f"TEMA: {c['titulo']} en cada GTA", "FORMATO: 9:16", f"DURACION: {total}s",
+    L = [f"ARCHIVO: {c['id']}", f"TEMA: {tema_de(c)}", "FORMATO: 9:16", f"DURACION: {total}s",
          *([f"ENCUADRE: {c['encuadre_x']:g}"] if c.get("encuadre_x") is not None else []), ""]
     for a, b, nombre, juego, voz, (ci, cf, vel), sonidos in escenas:
         L.append(f"[{_t(a)}-{_t(b)}] {nombre}")

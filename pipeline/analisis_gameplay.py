@@ -74,6 +74,7 @@ def main(argv=None):
     p.add_argument("--salida", default="salida/gameplay")
     p.add_argument("--local")
     p.add_argument("--cache")
+    p.add_argument("--fotogramas", default="", help="segundos sueltos (coma) a guardar en PNG a resolución completa")
     p.add_argument("--paso", type=float, default=5.0)
     p.add_argument("--desde", type=float, default=0.0)
     p.add_argument("--hasta", type=float, default=0.0)
@@ -115,6 +116,9 @@ def main(argv=None):
         for f in (base / "tmp").glob("*"):
             f.unlink()
         (base / "tmp").rmdir()
+        for t in [x.strip() for x in a.fotogramas.split(",") if x.strip()]:
+            (base / "fotogramas").mkdir(exist_ok=True)
+            ejecutar(["ffmpeg", "-v", "error", "-y", "-ss", t, "-i", ruta, "-frames:v", "1", str(base / "fotogramas" / f"{t}.png")], check=False)
         ruta.unlink(missing_ok=True)
         resumen += [f"## {it['name']}", "", f"- Duración: {info['duracion']:.0f} s ({info['duracion']/60:.1f} min) · {info['video']['ancho']}x{info['video']['alto']} · {info['video']['fps']} fps"
                     f" · audio: {'sí' if info['audio'] else 'no'}", f"- {len(frames)} fotogramas en {len(nombres)} hojas · {len(cortes)} cortes de escena", ""]

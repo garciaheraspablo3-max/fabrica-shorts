@@ -16,6 +16,7 @@ if __package__ in (None, ""):
 from pipeline.comun import canal as cfg_canal
 from pipeline.comun import guardar_json, leer_json, log, normalizar
 
+REPO_LOGOS = Path(__file__).resolve().parent.parent / "recursos" / "logos"
 EXT_IMAGEN = (".png", ".jpg", ".jpeg", ".webp")
 EXT_AUDIO = (".mp3", ".opus", ".ogg", ".wav", ".m4a", ".aac", ".flac")
 
@@ -76,10 +77,12 @@ def resolver(plan: dict, canal: str, fuente, trabajo: Path) -> dict:
             continue
         vistos.add((campo, nombre))
         p, donde = _buscar(fuente, c, campo, nombre, destino)
+        if not p and campo == "LOGO" and (REPO_LOGOS / nombre).is_file():
+            p, donde = REPO_LOGOS / nombre, "repositorio"  # logos que no están en Drive (ej. GTA 1, sacado del gameplay)
         if p:
             rutas[nombre] = str(p)
             esperada = _rutas_candidatas(c, campo)[0]
-            if donde != esperada:
+            if donde not in (esperada, "repositorio"):
                 avisos.append(f"{campo} {nombre!r} estaba en {donde} y no en {esperada}.")
         else:
             msg = f"Falta {campo} {nombre!r} (escena {escena}); se usa el fallback."
