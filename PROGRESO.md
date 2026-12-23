@@ -94,6 +94,40 @@ La música baja poco cuando se habla (`ducking_ratio: 2.5`). Hay 8 transiciones 
 ## Informes automáticos
 <!-- INFORMES -->
 
+#### 2026-12-23 00:12 UTC
+
+### gta-032-gta1-vs-gta6-disparar: ✅ OK
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| El archivo existe | ✅ | trabajo/gta/short.mp4 |
+| El archivo se abre (ffprobe) | ✅ | mov,mp4,m4a,3gp,3g2,mj2 |
+| Resolución 1080x1920 | ✅ | 1080x1920 |
+| 30 fps | ✅ | 30.0 fps |
+| Vídeo H.264 | ✅ | h264 |
+| Audio AAC presente | ✅ | aac |
+| Duración dentro de ±2.5 s de 12 s | ✅ | 12.00 s |
+| Duración entre 33 y 62 s (objetivo del canal) | ⚠️ | 12.00 s |
+| El audio no está en silencio | ✅ | volumen medio -12.9 dB, máximo -0.9 dB |
+| El audio no satura | ✅ | máximo -0.9 dB |
+| Sin fotograma negro al inicio | ✅ | luminosidad 80/255 |
+| Sin fotograma negro al final | ✅ | luminosidad 61/255 |
+| Todas las escenas tienen su clip de gameplay | ✅ | sí |
+| Hay voz en el Short | ⚠️ | 0 pistas de voz |
+| Subtítulos generados | ⚠️ | 0 subtítulos |
+
+**Avisos:**
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+- Carpeta con nombre distinto: pedido 'GTA_Comparaciones', en Drive 'GTA-Comparaciones'
+
+- Escenas: 5 · duración montada: 12.0 s · voz: edge
+
+Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/gta-032-gta1-vs-gta6-disparar
+
+
 #### 2026-12-23 00:09 UTC
 
 ### gta-030-gta1-vs-gta6-caminar: ✅ OK
