@@ -6096,3 +6096,5 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - 013: solo 4 vídeos tienen seta miedica. SetasMiedicas se usa dos veces, en momentos distintos.
 - El primer render del 012 (run 51201317948) lo frenó el control de pausas por un solo fotograma (13.5 s). Ahora cada lectura del OCR se confirma con los fotogramas de al lado; si no se confirma queda como aviso para mirarla a ojo. Un borrador que no pasa la calidad se sube como `rechazado-…mp4` al Release interno para poder verlo.
 - 013 (run 51201321671): ✅ OK, 24.8 s, revisado y enviado. 
+- 014 (run nuevo tras corregir «miérrica» → «miedica»): ✅ OK, 20.9 s, revisado y enviado.
+- 012, segundo render: ✅ en las comprobaciones, pero a ojo la petacereza de RAPIDA quedaba en el borde izquierdo y se veía sobre todo la pared. Foco de x=0.8 a x=0.685 y se vuelve a renderizar.
