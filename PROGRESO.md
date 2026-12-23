@@ -6227,3 +6227,4 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - 013 (run 51201321671): ✅ OK, 24.8 s, revisado y enviado. 
 - 014 (run nuevo tras corregir «miérrica» → «miedica»): ✅ OK, 20.9 s, revisado y enviado.
 - 012, segundo render: ✅ en las comprobaciones, pero a ojo la petacereza de RAPIDA quedaba en el borde izquierdo y se veía sobre todo la pared. Foco de x=0.8 a x=0.685 y se vuelve a renderizar.
+- 012, tercer render (run 51203982368): ✅ OK, 23.8 s; la petacereza explota en el centro justo con «y pum». Enviado. Los 11 tests pasan. Los tres esperan la aprobación del usuario; ninguno publicado.
