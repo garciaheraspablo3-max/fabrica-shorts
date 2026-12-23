@@ -1,0 +1,7 @@
+# Dependencias propias de esta carpeta (no tocar el requirements.txt de la raíz)
+pyyaml>=6.0
+pillow>=10.0
+numpy>=1.26
+requests>=2.31
+google-auth>=2.29
+opencv-python-headless>=4.9
