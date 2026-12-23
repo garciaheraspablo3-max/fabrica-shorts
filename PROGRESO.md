@@ -854,3 +854,9 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/gt
 
 No se sube al Release porque falló la calidad.
 
+
+## Gameplays nuevos (23-12-2026)
+- `GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm` → 18 duelos 030-047 (`formato: duelo`, 2 juegos; gancho VI, 1, VI). Logo de GTA 1 sacado del propio vídeo: `recursos/logos/gta-1-logo.png` (recursos.py lo usa si no está en Drive).
+- `Every GTA Game Has Something Creeppy In It.webm` → 048-sitios-turbios (5 juegos, sin VI; tramos sin los textos en inglés).
+- `GTA-Comparaciones-3.webm` es el mismo vídeo que `GTA-comparaciones.webm` en 720p: no aporta nada.
+- analizar-gameplays tiene un campo `fotogramas` (segundos sueltos en PNG a resolución completa).
