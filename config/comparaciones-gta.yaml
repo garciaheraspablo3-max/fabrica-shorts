@@ -11,6 +11,7 @@ ajustes:
   velocidades: [[6.0, 1.3], [9.0, 1.4]]   # clip de más de 6 s del gameplay -> x1.3; de más de 9 s -> x1.4
   memes_en_fraccion: 0.45       # el sonido meme por defecto suena a esta fracción de la escena
   memes_por_defecto:
+    gta-1: [bruh.mp3, awkward.mp3, wrong-answer.mp3, quack-cartoon.mp3, cartoon-boing.mp3]
     gta-3: [bruh.mp3, quack-cartoon.mp3, cartoon-boing.mp3, roblox-dead-ohhh.mp3, awkward.mp3, wrong-answer.mp3]
     san-andreas: [respect-gta.mp3, money-sound-effect.mp3, minecraft-xp.mp3]
     gta-4: [vine-boom.mp3, dun-dun-duuuunnnn.mp3, thud.mp3]
@@ -428,3 +429,181 @@ comparaciones:
       gta-6: [591.0, 2.9]
     sonidos:
       gta-6: [gunshoot-meme.mp3 en=1.0]
+
+  # ---- GTA 1 vs GTA 6 (formato duelo: 2 juegos; gameplay 'GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm') ----
+  - id: 030-gta1-vs-gta6-caminar
+    titulo: Caminar
+    formato: duelo
+    hook: ["Caminar", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [4.3, 6.1]
+      gta-6: [0.2, 3.9]
+
+  - id: 031-gta1-vs-gta6-conducir
+    titulo: Conducir
+    formato: duelo
+    hook: ["Conducir", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [24.0, 6.8]
+      gta-6: [14.1, 9.7]
+
+  - id: 032-gta1-vs-gta6-disparar
+    titulo: Disparar
+    formato: duelo
+    hook: ["Disparar", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [41.5, 4.6]
+      gta-6: [38.1, 2.9]
+
+  - id: 033-gta1-vs-gta6-robar-coche
+    titulo: Robar un coche
+    formato: duelo
+    hook: ["Robar un coche", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [54.3, 6.7]
+      gta-6: [50.0, 4.0]
+
+  - id: 034-gta1-vs-gta6-playa
+    titulo: La playa
+    formato: duelo
+    hook: ["La playa", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [69.1, 4.4]
+      gta-6: [66.2, 2.7]
+
+  - id: 035-gta1-vs-gta6-moto
+    titulo: Ir en moto
+    formato: duelo
+    hook: ["Ir en moto", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [83.1, 4.6]
+      gta-6: [76.5, 6.5]
+
+  - id: 036-gta1-vs-gta6-ciudad
+    titulo: La ciudad desde arriba
+    formato: duelo
+    hook: ["La ciudad desde arriba", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [118.0, 5.9]
+      gta-6: [112.9, 5.0]
+
+  - id: 037-gta1-vs-gta6-mapa
+    titulo: El mapa
+    formato: duelo
+    hook: ["El mapa", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [132.0, 2.8]
+      gta-6: [129.1, 2.8]
+
+  - id: 038-gta1-vs-gta6-ropa
+    titulo: La ropa
+    formato: duelo
+    hook: ["La ropa", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [142.4, 5.1]
+      gta-6: [137.9, 4.3]
+
+  - id: 039-gta1-vs-gta6-policia
+    titulo: Huir de la policía
+    formato: duelo
+    hook: ["Huir de la policía", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [164.8, 7.6]
+      gta-6: [152.3, 12.0]
+
+  - id: 040-gta1-vs-gta6-agua
+    titulo: El agua
+    formato: duelo
+    hook: ["El agua", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [183.4, 6.5]
+      gta-6: [180.3, 3.0]
+
+  - id: 041-gta1-vs-gta6-pelea
+    titulo: Pelear
+    formato: duelo
+    hook: ["Pelear", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [199.6, 7.3]
+      gta-6: [197.0, 2.5]
+
+  - id: 042-gta1-vs-gta6-logo
+    titulo: El logo
+    formato: duelo
+    hook: ["El logo", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [229.4, 3.2]
+      gta-6: [226.1, 3.1]
+
+  - id: 043-gta1-vs-gta6-telefono
+    titulo: El teléfono
+    formato: duelo
+    hook: ["El teléfono", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [239.3, 5.4]
+      gta-6: [236.1, 3.0]
+
+  - id: 044-gta1-vs-gta6-elegir-personaje
+    titulo: Elegir personaje
+    formato: duelo
+    hook: ["Elegir personaje", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [259.7, 4.9]
+      gta-6: [249.9, 9.6]
+
+  - id: 045-gta1-vs-gta6-protagonistas
+    titulo: Los protagonistas
+    formato: duelo
+    hook: ["Los protagonistas", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [279.9, 5.8]
+      gta-6: [271.9, 7.9]
+
+  - id: 046-gta1-vs-gta6-vista-aerea
+    titulo: La vista desde el cielo
+    formato: duelo
+    hook: ["La vista desde el cielo", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [296.4, 4.1]
+      gta-6: [291.6, 4.7]
+
+  - id: 047-gta1-vs-gta6-tirarse-al-agua
+    titulo: Tirarse al agua
+    formato: duelo
+    hook: ["Tirarse al agua", "GTA 1", "vs GTA 6"]
+    video: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm
+    ventanas:
+      gta-1: [307.7, 5.8]
+      gta-6: [304.9, 2.7]
+    sonidos:
+      gta-1: [roblox-dead-ohhh.mp3 en=3.3]
+  # ---- Sitios turbios (gameplay 'Every GTA Game Has Something Creeppy In It.webm'; sin GTA VI; tramos sin los textos en inglés) ----
+  - id: 048-sitios-turbios
+    titulo: Lo más turbio
+    hook: ["Lo más turbio", "escondido", "en cada GTA"]
+    video: Every GTA Game Has Something Creeppy In It.webm
+    ventanas:
+      gta-3: [24.5, 6.3]
+      vice-city: [55.0, 7.8]
+      san-andreas: [81.2, 8.5]
+      gta-4: [124.8, 9.0]
+      gta-5: [169.2, 7.6]
+    sonidos:
+      gta-4: [dun-dun-duuuunnnn.mp3 en=3.0]

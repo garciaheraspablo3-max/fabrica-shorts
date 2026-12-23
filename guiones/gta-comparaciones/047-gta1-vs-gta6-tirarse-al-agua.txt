@@ -1,0 +1,23 @@
+ARCHIVO: 047-gta1-vs-gta6-tirarse-al-agua
+TEMA: Tirarse al agua: GTA 1 vs GTA VI
+FORMATO: 9:16
+DURACION: 13s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=305.9 fin=307.4
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=308.7 fin=310.2
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=305.9 fin=307.4
+
+[004.5-010.3] GTA 1
+JUEGO: gta-1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=307.7 fin=313.5
+SONIDO: roblox-dead-ohhh.mp3 en=3.3
+
+[010.3-013.0] GTA VI
+JUEGO: gta-6
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=304.9 fin=307.6
+SONIDO: anime-wowwwwww.mp3 en=1.2

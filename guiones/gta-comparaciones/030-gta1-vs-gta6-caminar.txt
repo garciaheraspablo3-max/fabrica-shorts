@@ -1,0 +1,23 @@
+ARCHIVO: 030-gta1-vs-gta6-caminar
+TEMA: Caminar: GTA 1 vs GTA VI
+FORMATO: 9:16
+DURACION: 13s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=1.2 fin=2.7
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=5.3 fin=6.8
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=2.4 fin=3.9
+
+[004.5-009.2] GTA 1
+JUEGO: gta-1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=4.3 fin=10.4 velocidad=1.3
+SONIDO: awkward.mp3 en=2.1
+
+[009.2-013.1] GTA VI
+JUEGO: gta-6
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=0.2 fin=4.1
+SONIDO: anime-wowwwwww.mp3 en=1.8
