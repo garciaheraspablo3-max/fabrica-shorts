@@ -1,0 +1,36 @@
+ARCHIVO: 048-sitios-turbios
+TEMA: Lo más turbio en cada GTA
+FORMATO: 9:16
+DURACION: 34s
+
+[000.0-001.5] GANCHO 1
+CLIP: Every GTA Game Has Something Creeppy In It.webm inicio=170.2 fin=171.7
+
+[001.5-003.0] GANCHO 2
+CLIP: Every GTA Game Has Something Creeppy In It.webm inicio=125.8 fin=127.3
+
+[003.0-004.5] GANCHO 3
+CLIP: Every GTA Game Has Something Creeppy In It.webm inicio=82.2 fin=83.7
+
+[004.5-009.3] GTA III
+JUEGO: gta-3
+CLIP: Every GTA Game Has Something Creeppy In It.webm inicio=24.5 fin=30.8 velocidad=1.3
+SONIDO: roblox-dead-ohhh.mp3 en=2.2
+
+[009.3-015.3] VICE CITY
+JUEGO: vice-city
+CLIP: Every GTA Game Has Something Creeppy In It.webm inicio=55.0 fin=62.8 velocidad=1.3
+
+[015.3-021.8] SAN ANDREAS
+JUEGO: san-andreas
+CLIP: Every GTA Game Has Something Creeppy In It.webm inicio=81.2 fin=89.7 velocidad=1.3
+SONIDO: money-sound-effect.mp3 en=2.9
+
+[021.8-028.7] GTA IV
+JUEGO: gta-4
+CLIP: Every GTA Game Has Something Creeppy In It.webm inicio=124.8 fin=133.8 velocidad=1.3
+SONIDO: dun-dun-duuuunnnn.mp3 en=2.3
+
+[028.7-034.5] GTA V
+JUEGO: gta-5
+CLIP: Every GTA Game Has Something Creeppy In It.webm inicio=169.2 fin=176.8 velocidad=1.3

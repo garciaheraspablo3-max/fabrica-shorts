@@ -1,0 +1,23 @@
+ARCHIVO: 031-gta1-vs-gta6-conducir
+TEMA: Conducir: GTA 1 vs GTA VI
+FORMATO: 9:16
+DURACION: 17s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=15.1 fin=16.6
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=25.0 fin=26.5
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=22.1 fin=23.6
+
+[004.5-009.7] GTA 1
+JUEGO: gta-1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=24.0 fin=30.8 velocidad=1.3
+SONIDO: quack-cartoon.mp3 en=2.3
+
+[009.7-016.6] GTA VI
+JUEGO: gta-6
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=14.1 fin=23.8 velocidad=1.4
+SONIDO: oh-my-gooood.mp3 en=3.1

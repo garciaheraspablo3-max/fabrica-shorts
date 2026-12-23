@@ -1,0 +1,23 @@
+ARCHIVO: 043-gta1-vs-gta6-telefono
+TEMA: El teléfono: GTA 1 vs GTA VI
+FORMATO: 9:16
+DURACION: 13s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=237.1 fin=238.6
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=240.3 fin=241.8
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=237.4 fin=238.9
+
+[004.5-009.9] GTA 1
+JUEGO: gta-1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=239.3 fin=244.7
+SONIDO: quack-cartoon.mp3 en=2.4
+
+[009.9-012.9] GTA VI
+JUEGO: gta-6
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=236.1 fin=239.1
+SONIDO: siuuuu-cr7.mp3 en=1.4

@@ -1,0 +1,23 @@
+ARCHIVO: 033-gta1-vs-gta6-robar-coche
+TEMA: Robar un coche: GTA 1 vs GTA VI
+FORMATO: 9:16
+DURACION: 14s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=51.0 fin=52.5
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=55.3 fin=56.8
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=52.3 fin=53.8
+
+[004.5-009.7] GTA 1
+JUEGO: gta-1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=54.3 fin=61.0 velocidad=1.3
+SONIDO: quack-cartoon.mp3 en=2.3
+
+[009.7-013.7] GTA VI
+JUEGO: gta-6
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=50.0 fin=54.0
+SONIDO: michaeljackson-heee.mp3 en=1.8

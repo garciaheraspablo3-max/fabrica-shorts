@@ -1,0 +1,23 @@
+ARCHIVO: 034-gta1-vs-gta6-playa
+TEMA: La playa: GTA 1 vs GTA VI
+FORMATO: 9:16
+DURACION: 12s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=67.2 fin=68.7
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=70.1 fin=71.6
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=67.2 fin=68.7
+
+[004.5-008.9] GTA 1
+JUEGO: gta-1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=69.1 fin=73.5
+SONIDO: bruh.mp3 en=2
+
+[008.9-011.6] GTA VI
+JUEGO: gta-6
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=66.2 fin=68.9
+SONIDO: oh-my-gooood.mp3 en=1.2

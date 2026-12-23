@@ -1,0 +1,23 @@
+ARCHIVO: 039-gta1-vs-gta6-policia
+TEMA: Huir de la policía: GTA 1 vs GTA VI
+FORMATO: 9:16
+DURACION: 19s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=153.3 fin=154.8
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=165.8 fin=167.3
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=162.6 fin=164.1
+
+[004.5-010.3] GTA 1
+JUEGO: gta-1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=164.8 fin=172.4 velocidad=1.3
+SONIDO: awkward.mp3 en=2.6
+
+[010.3-018.9] GTA VI
+JUEGO: gta-6
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=152.3 fin=164.3 velocidad=1.4
+SONIDO: michaeljackson-heee.mp3 en=3.9

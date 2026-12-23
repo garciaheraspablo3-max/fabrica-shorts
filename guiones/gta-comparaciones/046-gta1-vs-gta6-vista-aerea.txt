@@ -1,0 +1,23 @@
+ARCHIVO: 046-gta1-vs-gta6-vista-aerea
+TEMA: La vista desde el cielo: GTA 1 vs GTA VI
+FORMATO: 9:16
+DURACION: 13s
+
+[000.0-001.5] GANCHO 1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=292.6 fin=294.1
+
+[001.5-003.0] GANCHO 2
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=297.4 fin=298.9
+
+[003.0-004.5] GANCHO 3
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=294.6 fin=296.1
+
+[004.5-008.6] GTA 1
+JUEGO: gta-1
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=296.4 fin=300.5
+SONIDO: quack-cartoon.mp3 en=1.8
+
+[008.6-013.3] GTA VI
+JUEGO: gta-6
+CLIP: GTA 1 VS GTA 6 (30 YEARS COMPARISON).webm inicio=291.6 fin=296.3
+SONIDO: michaeljackson-heee.mp3 en=2.1
