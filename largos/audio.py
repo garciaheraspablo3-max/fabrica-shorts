@@ -145,6 +145,7 @@ TEMAS = {
     "emotivo":  dict(bpm=72,  prog=[[41, 57, 60, 65], [48, 55, 60, 64], [45, 57, 60, 64], [43, 55, 59, 62]], escala=[69, 72, 74, 76, 77, 79, 81], arreglo="emotivo"),
     "barrio":   dict(bpm=92,  prog=[[45, 55, 60, 64], [45, 55, 60, 64], [50, 57, 60, 65], [52, 56, 59, 62]], escala=[69, 72, 74, 76, 79, 81], arreglo="funk"),
     "navidad":  dict(bpm=112, prog=[[48, 60, 64, 67], [41, 57, 60, 65], [50, 57, 62, 65], [43, 55, 59, 62]], escala=[72, 74, 76, 79, 81, 84], arreglo="navidad"),
+    "olimpo":   dict(bpm=104, prog=[[45, 57, 60, 64], [43, 55, 59, 62], [41, 53, 57, 60], [40, 52, 56, 59]], escala=[69, 71, 72, 74, 76, 77, 80, 81], arreglo="pluck"),
     "pausa":    dict(bpm=100, prog=[[48, 60, 64, 67], [45, 57, 60, 64]], escala=[72, 76, 79], arreglo="pausa"),
 }
 
@@ -447,6 +448,17 @@ def sfx_sintetico(nombre: str) -> np.ndarray:
             t = t_(0.12)
             poner(out, lp_rapido(ruido(0.12), 700) * np.exp(-t * 40), k * 0.4)
         return out
+    if nombre == "trueno":
+        t = t_(2.6)
+        x = lp_rapido(ruido(2.6), 260) * np.exp(-t * 1.5) * 2.2
+        c = (ruido(0.25) - lp_rapido(ruido(0.25), 1500)) * np.exp(-np.arange(int(0.25 * SR)) / SR * 22) * 0.7
+        x[: len(c)] += c
+        x *= 0.75 + 0.25 * np.sin(2 * np.pi * 5 * t)
+        return x / np.abs(x).max() * 1.05
+    if nombre == "balido":
+        t = t_(0.8)
+        f = 430 + 22 * np.sign(np.sin(2 * np.pi * 13 * t))
+        return lp_rapido(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 1500) * np.sin(np.linspace(0, np.pi, len(t))) * 0.35
     if nombre == "cascabel":
         out = np.zeros(int(1.5 * SR))
         for k in range(6):

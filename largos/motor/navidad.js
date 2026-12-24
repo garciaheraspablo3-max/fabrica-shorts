@@ -44,7 +44,7 @@ function cabezaNav(o, h) {
     s += boca(cara.boca || "sonrisaLeve", 0, -40, 28);
     s += S.path("M0,-66 C-20,-78 -48,-70 -62,-48 C-44,-44 -16,-44 0,-56 C16,-44 44,-44 62,-48 C48,-70 20,-78 0,-66 Z", pelo, TINTA, 5);
   } else s += boca(cara.boca || "sonrisaLeve", 0, -46, h.nino ? 26 : 28);
-  s += h.barba === "grande" ? S.elip(0, -84, 19, 15, "#e5877c", TINTA, 5) : S.path("M-7,-78 q8,9 15,0", "none", h.sombra, 6);
+  s += h.barba === "grande" ? S.elip(0, -84, 19, 15, h.nariz || "#e5877c", TINTA, 5) : S.path("M-7,-78 q8,9 15,0", "none", h.sombra, 6);
   if (h.pecas) for (const [x, y] of [[-48, -84], [-40, -78], [-56, -76], [48, -84], [40, -78], [56, -76]]) s += S.circ(x, y, 3, h.sombra);
   if (h.gafas) s += S.circ(-30, -106, 25, "#fff", "none", 0, `opacity="0.18"`) + S.circ(30, -106, 25, "#fff", "none", 0, `opacity="0.18"`) + S.circ(-30, -106, 25, "none", h.gafas, 5) + S.circ(30, -106, 25, "none", h.gafas, 5) + S.path("M-6,-108 q6,-6 12,0", "none", h.gafas, 5);
   // pelo por delante
