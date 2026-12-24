@@ -144,5 +144,55 @@ class TestPunteaPunta(unittest.TestCase):
         self.assertTrue(any("GTA-Comparaciones/recursos" in r for r in raros))  # faltan carpetas en el material de prueba
 
 
+class TestZonGirasol(unittest.TestCase):
+    """Montaje nuevo del canal pvz (tabla de planos por frase)."""
+
+    def test_solo_zongirasol(self):
+        from pipeline import zongirasol as z
+        from pipeline.comun import cargar_canales
+        cs = cargar_canales()["canales"]
+        self.assertEqual([k for k, c in cs.items() if c.get("montaje") == "zongirasol"], ["pvz"])
+        self.assertFalse(z.corresponde(cs["gta-comparaciones"], "gta-comparaciones", "cualquiera"))
+        self.assertTrue(z.corresponde(cs["pvz"], "pvz", "007-lanzamaiz"))
+        for f in (z.RAIZ / "guiones/pvz").glob("*.txt"):           # los Shorts ya hechos siguen con su montaje
+            self.assertEqual(z.corresponde(cs["pvz"], "pvz", f.stem), z.ruta_tabla("pvz", f.stem).exists())
+        with self.assertRaises(SystemExit):                          # Short nuevo sin tabla: se para y avisa
+            z.corresponde(cs["pvz"], "pvz", "999-nuevo")
+
+    def test_silencios_y_tiempos(self):
+        from pipeline import zongirasol as z
+        tr = z.tramos_de_voz(10, [[2.0, 2.5], [6.0, 7.0], [9.0, 9.4]], 9.0, [6.5])
+        self.assertEqual(len(tr), 2)                                  # el silencio de la pausa a propósito se deja
+        self.assertAlmostEqual(sum(b - a for a, b in tr), 9 - 0.5 + z.SILENCIO_QUEDA, 3)
+        self.assertAlmostEqual(z.a_tiempo_nuevo(3.0, tr), 2.5 + z.SILENCIO_QUEDA, 3)
+
+    def test_evento_en_su_palabra(self):
+        from pipeline import zongirasol as z
+        cam = [{"s": "inicio", "x": 0.5, "y": 0.5, "ancho": 400}]
+        voz = {"dur": 3.0, "frases": [{"i": 0, "texto": "uno dos tres", "palabras": [
+            {"texto": "uno", "ini": 0.0, "fin": 0.5}, {"texto": "dos", "ini": 1.0, "fin": 1.4}, {"texto": "tres", "ini": 2.0, "fin": 3.0}]}]}
+        tabla = {"frases": [{"texto": "uno dos tres", "planos": [
+            {"accion": "a", "archivo": "v", "camara": cam, "empieza_s": 5.0},
+            {"accion": "b", "archivo": "v", "camara": cam, "desde": "dos", "palabra": "tres", "evento_s": 20.0}]}]}
+        pl, total = z.linea_de_tiempo(tabla, voz)
+        self.assertLessEqual(total - voz["dur"], 0.3)
+        self.assertAlmostEqual(pl[1]["t_evento"], 2.0, 2)
+        self.assertEqual(pl[0]["t1"], pl[1]["t0"])
+        self.assertEqual(z.repetidos(pl, []), [])
+        self.assertTrue(z.repetidos(pl, [("x", "v", 19.0, 19.5)]))
+
+    def test_subtitulos_y_memes(self):
+        from pipeline import zongirasol as z
+        ws = [{"texto": t, "ini": k, "fin": k + 1} for k, t in enumerate("Los zombis de pe uve zeta no tienen ningún sentido.".split())]
+        bl = z.bloques_de({"palabras": ws}, {})
+        self.assertTrue(all(1 <= len(b["palabras"]) <= 3 for b in bl))
+        self.assertIn("PvZ", " ".join(z._escrito(w) for b in bl for w in b["palabras"]))
+        reg = {"usados": [{"video": "a", "fecha": "", "meme": "x.jpg"}], "bloqueados": [{"contiene": "calamardo", "durante_shorts": 10, "shorts_desde_entonces": []}]}
+        m = lambda a, d=1.0: {"archivo": a, "t0": 0, "t1": d}
+        self.assertFalse(z.problemas_memes([m("y.jpg")], "b", reg))
+        for malo in ([m("x.jpg")], [m("calamardo-loco.jpg")], [m("y.jpg", 1.5)], [m("1"), m("2"), m("3")]):
+            self.assertTrue(z.problemas_memes(malo, "b", reg))
+
+
 if __name__ == "__main__":
     unittest.main()

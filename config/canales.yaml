@@ -35,6 +35,12 @@ canales:
     # 0 = izquierda, 0.5 = centro, 1 = derecha del área de juego. 0.27 deja las columnas de plantas (lado izquierdo) a la vista.
     encuadre_x: 0.27
     prefijo_release: pvz
+    # Montaje nuevo (solo este canal): tabla de planos por frase en montajes/pvz/<ARCHIVO>.json. Un Short nuevo sin tabla no se monta.
+    montaje: zongirasol
+    # Shorts hechos con el montaje anterior: siguen igual mientras no tengan tabla
+    montaje_antiguo: [001-lanzaguisantes, 002-jalapeno, 002-lanzaguisantes-nuez, 003-seta-miedica, 004-mazorcañon, 006-petacereza-hermanos, 008-girasol,
+                      009-adivina-jalapeno, 009-duelo-explosivos, 010-error-girasol, 011-ranking-vagas, 012-rapida-contra-lenta, 013-dia-seta-miedica,
+                      014-test-que-planta-eres]
 
   gta-comparaciones:
     nombre: GTA Comparaciones

@@ -1,0 +1,218 @@
+{
+ "titulo": "Explicando el lanzamaíz para novatos",
+ "prueba": true,
+ "registro": "007-lanzamaiz (prueba montaje nuevo)",
+ "formato": "planta para novatos",
+ "duracion": [18, 24],
+ "apertura": "mantequilla-volando",
+ "subtitulos": "completa",
+ "color_clave": "#FFE27A",
+ "musica": "nintendo-dsi-shop-theme.opus",
+ "frases": [
+  {
+   "texto": "Esta planta paraliza a todos los zombis.",
+   "clave": "paraliza",
+   "planos": [
+    {
+     "accion": "Lanzamaíces de cerca lanzando mantequilla",
+     "archivo": "Gameplay Nivel Final.mp4",
+     "mirado": true,
+     "empieza_s": 136.42,
+     "camara": [{"s": "inicio", "x": 0.32, "y": 0.5, "ancho": 300}, {"s": "fin", "x": 0.36, "y": 0.44, "ancho": 320}]
+    },
+    {
+     "accion": "La mantequilla le cae en la cabeza al Gargantúa y se queda quieto",
+     "archivo": "Gameplay Nivel Final.mp4",
+     "mirado": true,
+     "desde": "paraliza",
+     "adelanto": -0.08,
+     "palabra": "paraliza",
+     "evento_s": 137.42,
+     "entrada": "golpe",
+     "temblor": true,
+     "sonido_juego": true,
+     "sonidos": [{"archivo": "thud.mp3", "db": -11}],
+     "camara": [{"s": "inicio", "x": 0.645, "y": 0.36, "ancho": 440}, {"s": "fin", "x": 0.63, "y": 0.34, "ancho": 370}]
+    }
+   ]
+  },
+  {
+   "texto": "Es el lanzamaíz.",
+   "clave": "lanzamaíz",
+   "planos": [
+    {
+     "accion": "Un lanzamaíz señalado con flecha",
+     "archivo": "Gameplay Techo.mp4",
+     "mirado": true,
+     "empieza_s": 10.0,
+     "flecha": {"x": 0.4425, "y": 0.39},
+     "sonidos": [{"archivo": "pop-sfx.mp3", "db": -13, "en": "plano", "mas": 0.24}],
+     "camara": [{"s": "inicio", "x": 0.4425, "y": 0.46, "ancho": 330}, {"s": "fin", "x": 0.4425, "y": 0.46, "ancho": 280}]
+    }
+   ]
+  },
+  {
+   "texto": "Tira granos de maíz a los zombis,",
+   "clave": "granos",
+   "planos": [
+    {
+     "accion": "Los lanzamaíces tiran granos",
+     "archivo": "Gameplay Nivel Final.mp4",
+     "mirado": true,
+     "empieza_s": 44.0,
+     "camara": [{"s": "inicio", "x": 0.28, "y": 0.45, "ancho": 330}]
+    },
+    {
+     "accion": "Los disparos le dan en la cara al robot del Dr. Zombi",
+     "archivo": "Gameplay Nivel Final.mp4",
+     "mirado": true,
+     "desde": "maíz",
+     "palabra": "zombis",
+     "evento_s": 49.7,
+     "entrada": "latigo",
+     "temblor": true,
+     "sonidos": [{"archivo": "whoosh.mp3", "db": -15, "en": "plano"}],
+     "camara": [{"s": "inicio", "x": 0.67, "y": 0.42, "ancho": 486}, {"s": "fin", "x": 0.67, "y": 0.42, "ancho": 430}]
+    }
+   ]
+  },
+  {
+   "texto": "pero a veces se le escapa otra cosa.",
+   "clave": "escapa",
+   "planos": [
+    {
+     "accion": "Un trozo de mantequilla sale volando y la cámara lo sigue hasta el zombi del cono",
+     "archivo": "GameplayNivelTecho.mp4",
+     "mirado": true,
+     "palabra": "escapa",
+     "evento_s": 16.0,
+     "entrada": "latigo",
+     "sonido_juego": true,
+     "sonidos": [{"archivo": "slip-sfx.mp3", "db": -11}],
+     "camara": [
+      {"s": "inicio", "x": 0.38, "y": 0.62, "ancho": 380},
+      {"s": 16.0, "x": 0.36, "y": 0.62, "ancho": 360},
+      {"s": 16.25, "x": 0.41, "y": 0.48, "ancho": 370},
+      {"s": 16.5, "x": 0.46, "y": 0.32, "ancho": 380},
+      {"s": 16.75, "x": 0.52, "y": 0.28, "ancho": 390},
+      {"s": 17.0, "x": 0.57, "y": 0.32, "ancho": 380},
+      {"s": 17.25, "x": 0.63, "y": 0.45, "ancho": 350},
+      {"s": 17.45, "x": 0.645, "y": 0.52, "ancho": 320},
+      {"s": "fin", "x": 0.645, "y": 0.52, "ancho": 300}
+     ]
+    }
+   ]
+  },
+  {"texto": "¡Mantequilla!", "clave": "mantequilla", "planos": []},
+  {
+   "texto": "Un pegote en toda la cara.",
+   "clave": "cara",
+   "planos": [
+    {
+     "accion": "El pegote le cae en la cara a un zombi",
+     "archivo": "Gameplay Nivel Final.mp4",
+     "mirado": true,
+     "palabra": "pegote",
+     "evento_s": 115.45,
+     "entrada": "golpe",
+     "temblor": true,
+     "sonido_juego": true,
+     "sonidos": [{"archivo": "slap-hard.mp3", "db": -9}],
+     "camara": [{"s": "inicio", "x": 0.645, "y": 0.24, "ancho": 330}, {"s": "fin", "x": 0.645, "y": 0.24, "ancho": 270}]
+    }
+   ]
+  },
+  {
+   "texto": "El zombi se queda como tú cuando te pregunta el profe.",
+   "clave": "profe",
+   "planos": [
+    {
+     "accion": "El zombi del cono, tieso, con la mantequilla en la cabeza",
+     "archivo": "GameplayNivelTecho.mp4",
+     "mirado": true,
+     "empieza_s": 17.8,
+     "accion_dentro": true,
+     "camara": [{"s": "inicio", "x": 0.648, "y": 0.54, "ancho": 360}, {"s": "fin", "x": 0.648, "y": 0.52, "ancho": 240}]
+    }
+   ]
+  },
+  {
+   "texto": "Y mientras está pringado, ni anda ni muerde.",
+   "clave": "muerde",
+   "planos": [
+    {
+     "accion": "Zombi pringado que no se mueve del sitio",
+     "archivo": "Gameplay Nivel Final.mp4",
+     "mirado": true,
+     "empieza_s": 90.6,
+     "accion_dentro": true,
+     "camara": [{"s": "inicio", "x": 0.655, "y": 0.27, "ancho": 360}, {"s": "fin", "x": 0.655, "y": 0.27, "ancho": 280}]
+    }
+   ]
+  },
+  {
+   "texto": "Tus otras plantas aprovechan y le dan sin parar.",
+   "clave": "aprovechan",
+   "planos": [
+    {
+     "accion": "Al Gargantúa pringado le cae la línea de fuego del jalapeño",
+     "archivo": "Gameplay Nivel Final.mp4",
+     "mirado": true,
+     "palabra": "aprovechan",
+     "evento_s": 139.45,
+     "empieza_s": 138.95,
+     "entrada": "latigo",
+     "temblor": true,
+     "sonido_juego": true,
+     "sonidos": [{"archivo": "whoosh.mp3", "db": -15, "en": "plano"}],
+     "camara": [{"s": "inicio", "x": 0.62, "y": 0.4, "ancho": 486}, {"s": "fin", "x": 0.63, "y": 0.38, "ancho": 400}]
+    },
+    {
+     "accion": "Los melones le dan en la cara al Dr. Zombi",
+     "archivo": "Gameplay Nivel Final.mp4",
+     "mirado": true,
+     "desde": "dan",
+     "palabra": "parar",
+     "evento_s": 118.4,
+     "temblor": true,
+     "sonidos": [{"archivo": "minecraft-hit.mp3", "db": -11}],
+     "camara": [{"s": "inicio", "x": 0.66, "y": 0.42, "ancho": 486}]
+    }
+   ]
+  },
+  {
+   "texto": "¿Tú eres de maíz o prefieres algo que explote?",
+   "clave": "explote",
+   "planos": [
+    {
+     "accion": "Lanzamaíces de cerca",
+     "archivo": "Gameplay Techo.mp4",
+     "mirado": true,
+     "empieza_s": 15.0,
+     "camara": [{"s": "inicio", "x": 0.4425, "y": 0.5, "ancho": 400}, {"s": "fin", "x": 0.4425, "y": 0.5, "ancho": 340}]
+    },
+    {
+     "accion": "El jalapeño explota y quema toda la fila",
+     "archivo": "Gameplay Techo.mp4",
+     "mirado": true,
+     "desde": "prefieres",
+     "palabra": "explote",
+     "evento_s": 13.95,
+     "entrada": "golpe",
+     "temblor": true,
+     "sonido_juego": true,
+     "sonidos": [{"archivo": "explosion.mp3", "db": -9}],
+     "camara": [
+      {"s": "inicio", "x": 0.495, "y": 0.64, "ancho": 300},
+      {"s": 13.9, "x": 0.495, "y": 0.64, "ancho": 260},
+      {"s": 14.02, "x": 0.55, "y": 0.6, "ancho": 486},
+      {"s": "fin", "x": 0.55, "y": 0.6, "ancho": 486}
+     ]
+    }
+   ]
+  },
+  {"texto": "¿Qué planta explico ahora?", "quitar": true, "planos": []}
+ ],
+ "memes": [{"archivo": "bobesponja-tonto.jpg", "frase": 6, "tras": "profe", "mas": 0.35, "dura": 0.95, "sonido": "windows-xp-critical-error.mp3"}],
+ "dudas": ["La frase «Esta planta paraliza a todos los zombis» es falsa: hay que regrabarla antes de publicar."]
+}

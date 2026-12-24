@@ -18,7 +18,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline import calidad, clips, editor, guion, recursos, release, voz
+from pipeline import calidad, clips, editor, guion, recursos, release, voz, zongirasol
 from pipeline.comun import RAIZ, canal as cfg_canal
 from pipeline.comun import guardar_json, leer_json, log, slug
 from pipeline.drive import abrir_fuente
@@ -66,12 +66,36 @@ def _estado(trabajo: Path) -> dict:
     return leer_json(ruta) if ruta.exists() else {"huella": None, "hechas": []}
 
 
+def _short_zongirasol(canal, cfg, archivo, fuente, trabajo, sin_release, progreso, borrador) -> int:
+    """Montaje nuevo de ZonGirasol. Las tablas marcadas como "prueba" nunca se publican: solo salen como borrador."""
+    r = zongirasol.montar(canal, cfg, archivo, fuente, trabajo)
+    log(r["md"])
+    if not sin_release:
+        nombre = f"{cfg['prefijo_release']}-{slug(archivo)}"
+        if borrador or r["prueba"] or r["fallo"]:
+            base = ("rechazado-" if r["fallo"] else "borrador-") + nombre + "-nuevo"
+            archivos = []
+            for origen, sufijo in ((r["video"], ".mp4"), (r["hojas"][0], "-inicio.png"), (r["hojas"][1], "-completo.png")):
+                archivos.append(Path(shutil.copy(origen, trabajo / f"{base}{sufijo}")))
+            archivos.append(trabajo / f"{base}-informe.md")
+            archivos[-1].write_text(r["md"], encoding="utf-8")
+            r["md"] += f"\nBORRADOR (no publicado): {release.subir_borrador('informes-sistema', archivos)}\n"
+        else:
+            mp4 = Path(shutil.copy(r["video"], trabajo / f"{nombre}.mp4"))
+            r["md"] += f"\nRelease: {release.publicar(nombre, nombre, [mp4], r['md'], prerelease=True)}\n"
+    _cerrar(r["md"], trabajo, progreso)
+    return 2 if r["fallo"] else 0
+
+
 def ejecutar_short(canal: str, archivo: str, trabajo: Path, local: str | None, motor_voz: str | None,
                    sin_release: bool, desde: str | None, progreso: bool, prerelease: bool = False, borrador: bool = False) -> int:
     cfg = cfg_canal(canal)
     trabajo.mkdir(parents=True, exist_ok=True)
     fuente = abrir_fuente(local, None)
     estado = _estado(trabajo)
+
+    if zongirasol.corresponde(cfg, canal, Path(archivo).stem):     # solo ZonGirasol: montaje por tabla de planos
+        return _short_zongirasol(canal, cfg, Path(archivo).stem, fuente, trabajo, sin_release, progreso, borrador)
 
     ruta_guion = guion.leer_guion(canal, archivo, fuente, trabajo)
     huella = hashlib.sha1(ruta_guion.read_bytes() + (motor_voz or "").encode()).hexdigest()
