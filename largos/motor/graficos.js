@@ -255,7 +255,7 @@ const G = {
   comentarios(c, k, o = {}) {
     // caja grande: todo el texto >= 32 px para que se lea en el móvil
     let s = `<g filter="url(#sombraG)">` + S.rect(-790, -450, 1580, 900, "#17161d", 30, "#3a3846", 5) + `</g>`;
-    s += S.texto(-730, -350, "¿Qué personaje debería nacer ahora?", 60, "#fff", { fuente: "Lilita", peso: 400, ancla: "start" });
+    s += S.texto(-730, -350, o.titulo || "¿Qué personaje debería nacer ahora?", 60, "#fff", { fuente: "Lilita", peso: 400, ancla: "start" });
     s += S.rect(-730, -310, 1460, 76, "#24232c", 14) + S.texto(-700, -258, "Escribe un comentario…", 36, "#8a8899", { ancla: "start", peso: 400 });
     const coms = o.coms || [["Colette", "¡Colette, por favor!", "#d9433b"], ["Spike", "Spike. Pero que no hable.", "#7cc56b"], ["Crow", "Crow y su madre la tóxica", "#4b4a63"], ["Leon", "Leon de pequeño", "#f2b134"], ["Mortis", "MORTIS. Os lo pido.", "#7a4ba0"]];
     const paso = coms.length > 4 ? 124 : 150;

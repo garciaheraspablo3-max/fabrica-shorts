@@ -143,6 +143,7 @@ TEMAS = {
     "comica":   dict(bpm=126, prog=[[48, 60, 64, 67], [50, 62, 65, 69], [43, 55, 59, 62], [48, 60, 64, 67]], escala=[72, 74, 76, 77, 79], arreglo="comica"),
     "suave":    dict(bpm=88,  prog=[[43, 55, 59, 62], [40, 55, 59, 64], [36, 55, 60, 64], [38, 54, 57, 62]], escala=[67, 69, 71, 74, 76, 79], arreglo="pluck"),
     "emotivo":  dict(bpm=72,  prog=[[41, 57, 60, 65], [48, 55, 60, 64], [45, 57, 60, 64], [43, 55, 59, 62]], escala=[69, 72, 74, 76, 77, 79, 81], arreglo="emotivo"),
+    "barrio":   dict(bpm=92,  prog=[[45, 55, 60, 64], [45, 55, 60, 64], [50, 57, 60, 65], [52, 56, 59, 62]], escala=[69, 72, 74, 76, 79, 81], arreglo="funk"),
     "pausa":    dict(bpm=100, prog=[[48, 60, 64, 67], [45, 57, 60, 64]], escala=[72, 76, 79], arreglo="pausa"),
 }
 
@@ -228,6 +229,22 @@ def tema_audio(nombre: str, dur: float, semilla: int = 0) -> np.ndarray:
             poner(x, pad(acorde[1:], compas, 0.08, 1400), t0)
             for k in range(4):
                 poner(x, pluck(T["escala"][motivo[(k + c) % 8]], beat * 0.8, 0.22, 0.8), t0 + k * beat)
+        elif arr == "funk":
+            # groove relajado de la costa oeste: bajo sincopado, caja en 2 y 4, charles con swing y acordes de teclado
+            sw = beat * 0.58
+            for k, (dt, m) in enumerate([(0, 0), (beat * 0.75, 0), (beat * 1.5, 7), (beat * 2.5, 10), (beat * 3.25, 12)]):
+                poner(x, bajo(raiz - 12 + m, beat * 0.55, 0.45), t0 + dt)
+            for k in range(4):
+                poner(x, bombo(0.42) if k % 2 == 0 else caja(0.30), t0 + k * beat)
+                poner(x, charles(0.12), t0 + k * beat)
+                poner(x, charles(0.08), t0 + k * beat + sw)
+            for dt in (beat * 0.5, beat * 2.5):
+                for m in acorde[1:]:
+                    poner(x, pluck(m + 12, beat * 0.35, 0.12, 0.3), t0 + dt)
+            if c % 2 == 1:
+                for k in range(3):
+                    m = T["escala"][motivo[(k + c) % 8]]
+                    poner(x, campana(m, beat * 0.9, 0.14), t0 + beat * (1 + k))
         elif arr == "pausa":
             for k in range(4):
                 poner(x, campana(acorde[1 + k % 3] + 12, beat, 0.25), t0 + k * beat)
@@ -367,6 +384,64 @@ def sfx_sintetico(nombre: str) -> np.ndarray:
     if nombre == "congelar":
         t = t_(0.25)
         return (ruido(0.25) * np.exp(-t * 30) + np.sin(2 * np.pi * 2000 * t) * np.exp(-t * 40) * 0.3) * 0.6
+    if nombre == "lluvia":
+        x = lp_rapido(ruido(4.0), 3500) - lp_rapido(ruido(4.0), 500) * 0.6
+        return x * env(len(x), 0.6, 0.1, 1, 0.8) * 0.5
+    if nombre == "disparo":
+        out = np.zeros(int(1.6 * SR))
+        for k, d in enumerate([0, 0.22, 0.38, 0.9]):
+            t = t_(0.35)
+            x = lp_rapido(ruido(0.35), 1800) * np.exp(-t * 18) + np.sin(2 * np.pi * np.cumsum(60 + 120 * np.exp(-t * 30)) / SR) * np.exp(-t * 12) * 0.8
+            poner(out, x * (0.9 - k * 0.15), d)
+        return lp_rapido(out, 2500)
+    if nombre == "sirena":
+        t = t_(3.0)
+        f = 700 + 300 * np.sin(2 * np.pi * 0.8 * t)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.2 * env(len(t), 0.4, 0.1, 1, 0.6)
+    if nombre == "motor":
+        t = t_(2.5)
+        f = 45 + 25 * np.clip(t, 0, 1)
+        x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + lp_rapido(ruido(2.5), 300) * 0.5
+        return lp_rapido(x, 600) * env(len(t), 0.2, 0.1, 1, 0.5)
+    if nombre == "latido":
+        out = np.zeros(int(2.6 * SR))
+        for k in range(3):
+            for d, v in ((0, 1.0), (0.22, 0.7)):
+                t = t_(0.3)
+                poner(out, np.sin(2 * np.pi * np.cumsum(55 + 30 * np.exp(-t * 20)) / SR) * np.exp(-t * 14) * v, k * 0.85 + d)
+        return out
+    if nombre == "rascado":
+        t = t_(0.5)
+        x = np.sin(2 * np.pi * np.cumsum(900 - 1500 * t + 400 * np.sin(2 * np.pi * 9 * t)) / SR) * 0.3 + (ruido(0.5) - lp_rapido(ruido(0.5), 2000)) * 0.3
+        return x * np.exp(-t * 3)
+    if nombre == "risas":
+        out = np.zeros(int(2.0 * SR))
+        for voz_ in range(4):
+            base = 180 + voz_ * 55
+            for k in range(5):
+                t = t_(0.14)
+                f = base * (1.2 if k % 2 == 0 else 1.0)
+                x = (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * 2 * f * t) + 0.3 * np.sin(2 * np.pi * 3 * f * t)) * np.sin(np.linspace(0, np.pi, len(t))) * 0.12
+                poner(out, x, voz_ * 0.05 + k * 0.2 + RNG.uniform(0, 0.03))
+        return out
+    if nombre == "tijeras":
+        out = np.zeros(int(0.9 * SR))
+        for k in range(3):
+            t = t_(0.06)
+            poner(out, (ruido(0.06) - lp_rapido(ruido(0.06), 3000)) * np.exp(-t * 60), k * 0.25)
+        return out
+    if nombre == "puerta":
+        t = t_(1.4)
+        return np.sin(2 * np.pi * np.cumsum(220 + 90 * np.sin(2 * np.pi * 1.3 * t)) / SR) * np.sign(np.sin(2 * np.pi * 30 * t)).clip(0) * 0.12 * env(len(t), 0.1, 0.1, 1, 0.3)
+    if nombre == "pasos":
+        out = np.zeros(int(2.4 * SR))
+        for k in range(6):
+            t = t_(0.12)
+            poner(out, lp_rapido(ruido(0.12), 700) * np.exp(-t * 40), k * 0.4)
+        return out
+    if nombre == "zumbido":
+        t = t_(2.0)
+        return (np.sin(2 * np.pi * 60 * t) + 0.3 * np.sin(2 * np.pi * 120 * t)) * 0.15 * env(len(t), 0.3, 0.1, 1, 0.5)
     return np.zeros(1)
 
 
