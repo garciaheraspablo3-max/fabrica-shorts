@@ -120,6 +120,64 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-24 20:44 UTC
+
+### pvz-007-lanzamaiz (montaje nuevo): ✅ OK, falta mirarlo
+
+Duración 18.60 s · voz original 21.39 s, recortada a 18.375 s
+
+Quitado del final de la voz: ¿Qué planta explico ahora?
+
+| Frase | Acción | Archivo y segundo | En el vídeo | Desfase con su palabra |
+|---|---|---|---|---|
+| Esta planta paraliza a todos los zombis. | Lanzamaíces de cerca lanzando mantequilla | `Gameplay Techo.mp4` 14.72–15.19 s | 0.00–0.47 s | — |
+| Esta planta paraliza a todos los zombis. | La mantequilla le cae en la cabeza al Gargantúa y se queda quieto | `Gameplay Nivel Final.mp4` 137.35–138.95 s | 0.47–2.07 s | «paraliza» +0.00 s |
+| Es el lanzamaíz. | Un lanzamaíz señalado con flecha | `Gameplay Techo.mp4` 10.00–11.17 s | 2.07–3.23 s | — |
+| Tira granos de maíz a los zombis, | Los lanzamaíces tiran granos | `Gameplay Techo.mp4` 11.22–11.85 s | 3.23–3.87 s | — |
+| Tira granos de maíz a los zombis, | Un grano le da a un zombi | `GameplayNivelTecho.mp4` 13.45–14.55 s | 3.87–4.97 s | «zombis» +0.00 s |
+| pero a veces se le escapa otra cosa. | Un trozo de mantequilla sale volando y la cámara lo sigue hasta el zombi del cono | `GameplayNivelTecho.mp4` 15.32–17.75 s | 4.97–7.40 s | «escapa» +0.00 s |
+| Un pegote en toda la cara. | El pegote le cae en la cara a un zombi | `Gameplay Nivel Final.mp4` 115.22–116.69 s | 7.40–8.87 s | «pegote» +0.00 s |
+| El zombi se queda como tú cuando te pregunta el profe. | El zombi del cono, tieso, con la mantequilla en la cabeza | `GameplayNivelTecho.mp4` 17.80–20.43 s | 8.87–11.50 s | — |
+| Y mientras está pringado, ni anda ni muerde. | Zombi pringado que no se mueve del sitio | `Gameplay Nivel Final.mp4` 90.60–92.90 s | 11.50–13.80 s | — |
+| Tus otras plantas aprovechan y le dan sin parar. | Al Gargantúa pringado le cae la línea de fuego del jalapeño | `Gameplay Nivel Final.mp4` 138.95–140.52 s | 13.80–15.37 s | «plantas» -0.04 s |
+| Tus otras plantas aprovechan y le dan sin parar. | Los melones le dan en la cara al Dr. Zombi | `Gameplay Nivel Final.mp4` 118.05–118.95 s | 15.37–16.27 s | «parar» +0.00 s |
+| ¿Tú eres de maíz o prefieres algo que explote? | Lanzamaíces de cerca | `Gameplay Techo.mp4` 15.30–16.07 s | 16.27–17.03 s | — |
+| ¿Tú eres de maíz o prefieres algo que explote? | El jalapeño explota y quema toda la fila | `Gameplay Techo.mp4` 13.11–14.68 s | 17.03–18.60 s | «explote» +0.00 s |
+
+Memes: bobesponja-tonto.jpg (11.07–11.92 s)
+Sonidos: thud.mp3 0.54 s, sonido de la partida 0.54 s, pop-sfx.mp3 2.31 s, whoosh.mp3 3.87 s, minecraft-hit.mp3 4.39 s, slip-sfx.mp3 5.65 s, sonido de la partida 5.65 s, slap-hard.mp3 7.63 s, sonido de la partida 7.63 s, whoosh.mp3 13.8 s, sonido de la partida 14.25 s, minecraft-hit.mp3 15.71 s, explosion.mp3 17.87 s, sonido de la partida 17.87 s, windows-xp-critical-error.mp3 11.07 s · música nintendo-dsi-shop-theme.opus
+
+Dudas y tomas que faltan:
+- La frase «Esta planta paraliza a todos los zombis» es falsa: hay que regrabarla antes de publicar.
+
+- ✅ 1080x1920 a 30 fps
+- ✅ Duración entre 18 y 24 s (18.60 s)
+- ✅ La voz empieza antes de 0,3 s (0.00 s)
+- ✅ Fotograma 0 con partida (ni vacío ni negro) (contraste 55)
+- ✅ Cambio fuerte antes de 0,7 s (cambios medidos: [0.1, 0.13, 0.17, 0.2, 0.23, 0.27, 0.3, 0.33, 0.37, 0.4, 0.47, 0.57])
+- ✅ Segundo plano antes de 2 s
+- ✅ Cambio llamativo entre 3,5 y 5 s
+- ✅ Cada acción cae en su palabra (±0,3 s)
+- ✅ Fotogramas de cada clip mirados antes de elegirlo
+- ✅ Planos ≤ 4 s (≤ 1,5 s sin acción)
+- ✅ Ningún plano borroso (mínimo 603.5)
+- ✅ Sin menús ni GAME PAUSED
+- ✅ Clips sin repetir (ni de los últimos 5 Shorts)
+- ✅ Subtítulos de 1 a 3 palabras, entre el 45 % y el 65 % de la altura
+- ✅ 15 % derecho libre
+- ✅ Memes: máximo 2, cortos y sin repetir (bobesponja-tonto.jpg)
+- ✅ Voz sin silencios de más de 0,25 s
+- ✅ Música entre 18 y 22 dB por debajo de la voz (20.0 dB)
+- ✅ Volumen final ≈ -14 LUFS (-14.1 LUFS)
+- ✅ Pico máximo -1 dBTP (-1.4 dBTP)
+- ✅ Termina ≤ 0,3 s tras la última palabra (0.23 s)
+- ✅ Sin pregunta pidiendo comentarios al final (última frase: «¿Tú eres de maíz o prefieres algo que explote?»)
+- ✅ Apertura distinta a la de los dos Shorts anteriores (mantequilla-volando (antes: campo-vacio-con-dibujo, campo-vacio-con-dibujo))
+- 👀 Contenido de cada plano y parecido con los dos anteriores (se revisa a ojo con inicio.png y completo.png)
+
+BORRADOR (no publicado): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-24 20:15 UTC
 
 ### pvz-007-lanzamaiz (montaje nuevo): ❌ FALLO

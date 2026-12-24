@@ -37,9 +37,15 @@
   {"video": "013-dia-seta-miedica", "fecha": "2026-12-24", "meme": "calamardo-loco.jpg"},
   {"video": "013-dia-seta-miedica", "fecha": "2026-12-24", "meme": "calamardo-gigachad.jpg"},
   {"video": "014-test-que-planta-eres", "fecha": "2026-12-24", "meme": "calamardo-tonto.jpg"},
-  {"video": "014-test-que-planta-eres", "fecha": "2026-12-24", "meme": "calamardo-gigachad.jpg"}
+  {"video": "014-test-que-planta-eres", "fecha": "2026-12-24", "meme": "calamardo-gigachad.jpg"},
+  {"video": "007-lanzamaiz (prueba montaje nuevo)", "fecha": "2026-12-24", "meme": "bobesponja-tonto.jpg", "prueba": true}
  ],
  "bloqueados": [
-  {"contiene": "calamardo", "desde": "2026-12-24", "durante_shorts": 10, "shorts_desde_entonces": []}
+  {
+   "contiene": "calamardo",
+   "desde": "2026-12-24",
+   "durante_shorts": 10,
+   "shorts_desde_entonces": []
+  }
  ]
 }
