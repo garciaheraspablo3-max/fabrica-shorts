@@ -1,0 +1,522 @@
+[
+ {
+  "texto": "Saltar",
+  "inicio": 0.0,
+  "fin": 0.4
+ },
+ {
+  "texto": "en",
+  "inicio": 0.4,
+  "fin": 0.5
+ },
+ {
+  "texto": "GTA",
+  "inicio": 0.5,
+  "fin": 0.66
+ },
+ {
+  "texto": "parece",
+  "inicio": 0.66,
+  "fin": 1.0
+ },
+ {
+  "texto": "fácil,",
+  "inicio": 1.0,
+  "fin": 1.42
+ },
+ {
+  "texto": "hasta",
+  "inicio": 1.66,
+  "fin": 1.9
+ },
+ {
+  "texto": "que",
+  "inicio": 1.9,
+  "fin": 2.06
+ },
+ {
+  "texto": "lo",
+  "inicio": 2.06,
+  "fin": 2.2
+ },
+ {
+  "texto": "ves,",
+  "inicio": 2.2,
+  "fin": 2.44
+ },
+ {
+  "texto": "en",
+  "inicio": 2.68,
+  "fin": 2.86
+ },
+ {
+  "texto": "GTA",
+  "inicio": 2.86,
+  "fin": 3.12
+ },
+ {
+  "texto": "3",
+  "inicio": 3.12,
+  "fin": 3.42
+ },
+ {
+  "texto": "Claude",
+  "inicio": 3.42,
+  "fin": 3.74
+ },
+ {
+  "texto": "no",
+  "inicio": 3.74,
+  "fin": 3.92
+ },
+ {
+  "texto": "habla,",
+  "inicio": 3.92,
+  "fin": 4.18
+ },
+ {
+  "texto": "pero",
+  "inicio": 4.46,
+  "fin": 4.62
+ },
+ {
+  "texto": "salta",
+  "inicio": 4.62,
+  "fin": 4.96
+ },
+ {
+  "texto": "como",
+  "inicio": 4.96,
+  "fin": 5.16
+ },
+ {
+  "texto": "si",
+  "inicio": 5.16,
+  "fin": 5.32
+ },
+ {
+  "texto": "llevara",
+  "inicio": 5.32,
+  "fin": 5.62
+ },
+ {
+  "texto": "el",
+  "inicio": 5.62,
+  "fin": 5.76
+ },
+ {
+  "texto": "pañal",
+  "inicio": 5.76,
+  "fin": 6.0
+ },
+ {
+  "texto": "lleno,",
+  "inicio": 6.0,
+  "fin": 6.28
+ },
+ {
+  "texto": "en",
+  "inicio": 6.52,
+  "fin": 6.7
+ },
+ {
+  "texto": "vices",
+  "inicio": 6.7,
+  "fin": 6.94
+ },
+ {
+  "texto": "y",
+  "inicio": 6.94,
+  "fin": 7.08
+ },
+ {
+  "texto": "titomi",
+  "inicio": 7.08,
+  "fin": 7.32
+ },
+ {
+  "texto": "salta",
+  "inicio": 7.32,
+  "fin": 7.66
+ },
+ {
+  "texto": "muy",
+  "inicio": 7.66,
+  "fin": 7.82
+ },
+ {
+  "texto": "raro,",
+  "inicio": 7.82,
+  "fin": 8.08
+ },
+ {
+  "texto": "parece",
+  "inicio": 8.2,
+  "fin": 8.5
+ },
+ {
+  "texto": "que",
+  "inicio": 8.5,
+  "fin": 8.66
+ },
+ {
+  "texto": "va",
+  "inicio": 8.66,
+  "fin": 8.78
+ },
+ {
+  "texto": "borracho,",
+  "inicio": 8.78,
+  "fin": 9.14
+ },
+ {
+  "texto": "aquí",
+  "inicio": 9.42,
+  "fin": 9.64
+ },
+ {
+  "texto": "Cj",
+  "inicio": 9.64,
+  "fin": 9.94
+ },
+ {
+  "texto": "en",
+  "inicio": 9.94,
+  "fin": 10.18
+ },
+ {
+  "texto": "San",
+  "inicio": 10.18,
+  "fin": 10.28
+ },
+ {
+  "texto": "Andreas",
+  "inicio": 10.28,
+  "fin": 10.68
+ },
+ {
+  "texto": "come",
+  "inicio": 10.68,
+  "fin": 10.96
+ },
+ {
+  "texto": "hamburguesas,",
+  "inicio": 10.96,
+  "fin": 11.6
+ },
+ {
+  "texto": "va",
+  "inicio": 11.88,
+  "fin": 12.04
+ },
+ {
+  "texto": "al",
+  "inicio": 12.04,
+  "fin": 12.2
+ },
+ {
+  "texto": "gimnasio,",
+  "inicio": 12.2,
+  "fin": 12.7
+ },
+ {
+  "texto": "y",
+  "inicio": 12.9,
+  "fin": 13.02
+ },
+ {
+  "texto": "salta",
+  "inicio": 13.02,
+  "fin": 13.28
+ },
+ {
+  "texto": "como",
+  "inicio": 13.28,
+  "fin": 13.48
+ },
+ {
+  "texto": "una",
+  "inicio": 13.48,
+  "fin": 13.7
+ },
+ {
+  "texto": "rana,",
+  "inicio": 13.7,
+  "fin": 13.96
+ },
+ {
+  "texto": "en",
+  "inicio": 14.2,
+  "fin": 14.32
+ },
+ {
+  "texto": "GTA",
+  "inicio": 14.32,
+  "fin": 14.58
+ },
+ {
+  "texto": "4",
+  "inicio": 14.58,
+  "fin": 14.88
+ },
+ {
+  "texto": "Nicopesa",
+  "inicio": 14.88,
+  "fin": 15.4
+ },
+ {
+  "texto": "300",
+  "inicio": 15.4,
+  "fin": 15.7
+ },
+ {
+  "texto": "kilos",
+  "inicio": 15.7,
+  "fin": 16.22
+ },
+ {
+  "texto": "de",
+  "inicio": 16.22,
+  "fin": 16.58
+ },
+ {
+  "texto": "traunas",
+  "inicio": 16.58,
+  "fin": 17.0
+ },
+ {
+  "texto": "cada",
+  "inicio": 17.0,
+  "fin": 17.18
+ },
+ {
+  "texto": "salto",
+  "inicio": 17.18,
+  "fin": 17.54
+ },
+ {
+  "texto": "es",
+  "inicio": 17.54,
+  "fin": 17.68
+ },
+ {
+  "texto": "un",
+  "inicio": 17.68,
+  "fin": 17.82
+ },
+ {
+  "texto": "puto",
+  "inicio": 17.82,
+  "fin": 18.02
+ },
+ {
+  "texto": "terremoto,",
+  "inicio": 18.02,
+  "fin": 18.5
+ },
+ {
+  "texto": "en",
+  "inicio": 18.82,
+  "fin": 18.92
+ },
+ {
+  "texto": "GTA",
+  "inicio": 18.92,
+  "fin": 19.24
+ },
+ {
+  "texto": "5",
+  "inicio": 19.24,
+  "fin": 19.52
+ },
+ {
+  "texto": "Franklin",
+  "inicio": 19.52,
+  "fin": 19.92
+ },
+ {
+  "texto": "por",
+  "inicio": 19.92,
+  "fin": 20.22
+ },
+ {
+  "texto": "fin",
+  "inicio": 20.22,
+  "fin": 20.4
+ },
+ {
+  "texto": "corre",
+  "inicio": 20.4,
+  "fin": 20.66
+ },
+ {
+  "texto": "como",
+  "inicio": 20.66,
+  "fin": 20.96
+ },
+ {
+  "texto": "una",
+  "inicio": 20.96,
+  "fin": 21.2
+ },
+ {
+  "texto": "persona",
+  "inicio": 21.2,
+  "fin": 21.56
+ },
+ {
+  "texto": "normal",
+  "inicio": 21.56,
+  "fin": 21.9
+ },
+ {
+  "texto": "y",
+  "inicio": 21.9,
+  "fin": 22.1
+ },
+ {
+  "texto": "civilizada,",
+  "inicio": 22.1,
+  "fin": 22.64
+ },
+ {
+  "texto": "bueno",
+  "inicio": 22.84,
+  "fin": 22.98
+ },
+ {
+  "texto": "esto",
+  "inicio": 22.98,
+  "fin": 23.26
+ },
+ {
+  "texto": "último",
+  "inicio": 23.26,
+  "fin": 23.6
+ },
+ {
+  "texto": "no",
+  "inicio": 23.6,
+  "fin": 23.8
+ },
+ {
+  "texto": "tanto,",
+  "inicio": 23.8,
+  "fin": 24.02
+ },
+ {
+  "texto": "y",
+  "inicio": 24.3,
+  "fin": 24.48
+ },
+ {
+  "texto": "en",
+  "inicio": 24.48,
+  "fin": 24.56
+ },
+ {
+  "texto": "GTA",
+  "inicio": 24.56,
+  "fin": 24.84
+ },
+ {
+  "texto": "6",
+  "inicio": 24.84,
+  "fin": 25.08
+ },
+ {
+  "texto": "13",
+  "inicio": 25.08,
+  "fin": 25.34
+ },
+ {
+  "texto": "años",
+  "inicio": 25.34,
+  "fin": 25.62
+ },
+ {
+  "texto": "esperando,",
+  "inicio": 25.62,
+  "fin": 25.98
+ },
+ {
+  "texto": "gráficos",
+  "inicio": 26.4,
+  "fin": 26.88
+ },
+ {
+  "texto": "brutales,",
+  "inicio": 26.88,
+  "fin": 27.28
+ },
+ {
+  "texto": "y",
+  "inicio": 27.66,
+  "fin": 27.78
+ },
+ {
+  "texto": "salta",
+  "inicio": 27.78,
+  "fin": 28.02
+ },
+ {
+  "texto": "como",
+  "inicio": 28.02,
+  "fin": 28.22
+ },
+ {
+  "texto": "tu",
+  "inicio": 28.22,
+  "fin": 28.36
+ },
+ {
+  "texto": "padre",
+  "inicio": 28.36,
+  "fin": 28.56
+ },
+ {
+  "texto": "esquivando",
+  "inicio": 28.56,
+  "fin": 29.06
+ },
+ {
+  "texto": "una",
+  "inicio": 29.06,
+  "fin": 29.26
+ },
+ {
+  "texto": "putísima",
+  "inicio": 29.26,
+  "fin": 29.7
+ },
+ {
+  "texto": "mierda,",
+  "inicio": 29.7,
+  "fin": 30.14
+ },
+ {
+  "texto": "¿cuál",
+  "inicio": 30.36,
+  "fin": 30.54
+ },
+ {
+  "texto": "salta",
+  "inicio": 30.54,
+  "fin": 30.78
+ },
+ {
+  "texto": "peor",
+  "inicio": 30.78,
+  "fin": 31.06
+ },
+ {
+  "texto": "para",
+  "inicio": 31.06,
+  "fin": 31.22
+ },
+ {
+  "texto": "ti?",
+  "inicio": 31.22,
+  "fin": 31.38
+ }
+]

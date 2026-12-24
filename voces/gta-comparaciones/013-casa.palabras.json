@@ -1,0 +1,582 @@
+[
+ {
+  "texto": "Así",
+  "inicio": 0.0,
+  "fin": 0.18
+ },
+ {
+  "texto": "vive",
+  "inicio": 0.18,
+  "fin": 0.38
+ },
+ {
+  "texto": "un",
+  "inicio": 0.38,
+  "fin": 0.54
+ },
+ {
+  "texto": "delincuente",
+  "inicio": 0.54,
+  "fin": 1.06
+ },
+ {
+  "texto": "en",
+  "inicio": 1.06,
+  "fin": 1.24
+ },
+ {
+  "texto": "cada",
+  "inicio": 1.24,
+  "fin": 1.38
+ },
+ {
+  "texto": "GTA",
+  "inicio": 1.38,
+  "fin": 1.62
+ },
+ {
+  "texto": "SPOILER,",
+  "inicio": 1.62,
+  "fin": 2.24
+ },
+ {
+  "texto": "sin",
+  "inicio": 2.36,
+  "fin": 2.56
+ },
+ {
+  "texto": "hipopeca,",
+  "inicio": 2.56,
+  "fin": 3.02
+ },
+ {
+  "texto": "en",
+  "inicio": 3.28,
+  "fin": 3.42
+ },
+ {
+  "texto": "GTA",
+  "inicio": 3.42,
+  "fin": 3.66
+ },
+ {
+  "texto": "3",
+  "inicio": 3.66,
+  "fin": 3.98
+ },
+ {
+  "texto": "Cloud",
+  "inicio": 3.98,
+  "fin": 4.2
+ },
+ {
+  "texto": "tiene",
+  "inicio": 4.2,
+  "fin": 4.5
+ },
+ {
+  "texto": "una",
+  "inicio": 4.5,
+  "fin": 4.7
+ },
+ {
+  "texto": "cama",
+  "inicio": 4.7,
+  "fin": 4.92
+ },
+ {
+  "texto": "y",
+  "inicio": 4.92,
+  "fin": 5.04
+ },
+ {
+  "texto": "una",
+  "inicio": 5.04,
+  "fin": 5.18
+ },
+ {
+  "texto": "lavadora,",
+  "inicio": 5.18,
+  "fin": 5.56
+ },
+ {
+  "texto": "ni",
+  "inicio": 5.74,
+  "fin": 5.9
+ },
+ {
+  "texto": "ventanas",
+  "inicio": 5.9,
+  "fin": 6.26
+ },
+ {
+  "texto": "ni",
+  "inicio": 6.26,
+  "fin": 6.5
+ },
+ {
+  "texto": "alegría,",
+  "inicio": 6.5,
+  "fin": 6.98
+ },
+ {
+  "texto": "en",
+  "inicio": 7.24,
+  "fin": 7.4
+ },
+ {
+  "texto": "Bices",
+  "inicio": 7.4,
+  "fin": 7.64
+ },
+ {
+  "texto": "y",
+  "inicio": 7.64,
+  "fin": 7.8
+ },
+ {
+  "texto": "Titomi",
+  "inicio": 7.8,
+  "fin": 8.02
+ },
+ {
+  "texto": "tiene",
+  "inicio": 8.02,
+  "fin": 8.26
+ },
+ {
+  "texto": "una",
+  "inicio": 8.26,
+  "fin": 8.46
+ },
+ {
+  "texto": "mansión",
+  "inicio": 8.46,
+  "fin": 8.84
+ },
+ {
+  "texto": "de",
+  "inicio": 8.84,
+  "fin": 9.02
+ },
+ {
+  "texto": "un",
+  "inicio": 9.02,
+  "fin": 9.14
+ },
+ {
+  "texto": "puto",
+  "inicio": 9.14,
+  "fin": 9.38
+ },
+ {
+  "texto": "narco",
+  "inicio": 9.38,
+  "fin": 9.68
+ },
+ {
+  "texto": "y",
+  "inicio": 9.68,
+  "fin": 9.9
+ },
+ {
+  "texto": "se",
+  "inicio": 9.9,
+  "fin": 10.02
+ },
+ {
+  "texto": "queda",
+  "inicio": 10.02,
+  "fin": 10.22
+ },
+ {
+  "texto": "quieto",
+  "inicio": 10.22,
+  "fin": 10.52
+ },
+ {
+  "texto": "mirando",
+  "inicio": 10.52,
+  "fin": 10.82
+ },
+ {
+  "texto": "el",
+  "inicio": 10.82,
+  "fin": 10.98
+ },
+ {
+  "texto": "sofá,",
+  "inicio": 10.98,
+  "fin": 11.28
+ },
+ {
+  "texto": "aquí",
+  "inicio": 11.5,
+  "fin": 11.7
+ },
+ {
+  "texto": "Cj",
+  "inicio": 11.7,
+  "fin": 11.96
+ },
+ {
+  "texto": "en",
+  "inicio": 11.96,
+  "fin": 12.24
+ },
+ {
+  "texto": "San",
+  "inicio": 12.24,
+  "fin": 12.34
+ },
+ {
+  "texto": "Andreas",
+  "inicio": 12.34,
+  "fin": 12.72
+ },
+ {
+  "texto": "mejora",
+  "inicio": 12.72,
+  "fin": 13.24
+ },
+ {
+  "texto": "mucho",
+  "inicio": 13.24,
+  "fin": 13.44
+ },
+ {
+  "texto": "la",
+  "inicio": 13.44,
+  "fin": 13.62
+ },
+ {
+  "texto": "casa",
+  "inicio": 13.62,
+  "fin": 13.78
+ },
+ {
+  "texto": "y",
+  "inicio": 13.78,
+  "fin": 13.94
+ },
+ {
+  "texto": "las",
+  "inicio": 13.94,
+  "fin": 14.06
+ },
+ {
+  "texto": "sombras,",
+  "inicio": 14.06,
+  "fin": 14.44
+ },
+ {
+  "texto": "absoluto",
+  "inicio": 14.72,
+  "fin": 15.2
+ },
+ {
+  "texto": "de",
+  "inicio": 15.2,
+  "fin": 15.26
+ },
+ {
+  "texto": "cinema.",
+  "inicio": 15.26,
+  "fin": 15.48
+ },
+ {
+  "texto": "En",
+  "inicio": 15.88,
+  "fin": 16.12
+ },
+ {
+  "texto": "GTA",
+  "inicio": 16.12,
+  "fin": 16.4
+ },
+ {
+  "texto": "4",
+  "inicio": 16.4,
+  "fin": 16.66
+ },
+ {
+  "texto": "Nico",
+  "inicio": 16.66,
+  "fin": 16.92
+ },
+ {
+  "texto": "vive",
+  "inicio": 16.92,
+  "fin": 17.14
+ },
+ {
+  "texto": "tan",
+  "inicio": 17.14,
+  "fin": 17.38
+ },
+ {
+  "texto": "a",
+  "inicio": 17.38,
+  "fin": 17.5
+ },
+ {
+  "texto": "oscuras,",
+  "inicio": 17.5,
+  "fin": 17.84
+ },
+ {
+  "texto": "que",
+  "inicio": 18.18,
+  "fin": 18.28
+ },
+ {
+  "texto": "paga",
+  "inicio": 18.28,
+  "fin": 18.48
+ },
+ {
+  "texto": "la",
+  "inicio": 18.48,
+  "fin": 18.62
+ },
+ {
+  "texto": "putísima",
+  "inicio": 18.62,
+  "fin": 19.06
+ },
+ {
+  "texto": "luz",
+  "inicio": 19.06,
+  "fin": 19.22
+ },
+ {
+  "texto": "con",
+  "inicio": 19.22,
+  "fin": 19.44
+ },
+ {
+  "texto": "las",
+  "inicio": 19.44,
+  "fin": 19.6
+ },
+ {
+  "texto": "orejas,",
+  "inicio": 19.6,
+  "fin": 19.9
+ },
+ {
+  "texto": "en",
+  "inicio": 20.28,
+  "fin": 20.42
+ },
+ {
+  "texto": "GTA",
+  "inicio": 20.42,
+  "fin": 20.74
+ },
+ {
+  "texto": "5",
+  "inicio": 20.74,
+  "fin": 21.02
+ },
+ {
+  "texto": "Franklin",
+  "inicio": 21.02,
+  "fin": 21.36
+ },
+ {
+  "texto": "tiene",
+  "inicio": 21.36,
+  "fin": 21.74
+ },
+ {
+  "texto": "un",
+  "inicio": 21.74,
+  "fin": 21.94
+ },
+ {
+  "texto": "caso",
+  "inicio": 21.94,
+  "fin": 22.12
+ },
+ {
+  "texto": "plom",
+  "inicio": 22.12,
+  "fin": 22.4
+ },
+ {
+  "texto": "precioso,",
+  "inicio": 22.4,
+  "fin": 22.88
+ },
+ {
+  "texto": "pero",
+  "inicio": 23.14,
+  "fin": 23.32
+ },
+ {
+  "texto": "su",
+  "inicio": 23.32,
+  "fin": 23.52
+ },
+ {
+  "texto": "tía",
+  "inicio": 23.52,
+  "fin": 23.7
+ },
+ {
+  "texto": "ya",
+  "inicio": 23.7,
+  "fin": 23.86
+ },
+ {
+  "texto": "está",
+  "inicio": 23.86,
+  "fin": 24.08
+ },
+ {
+  "texto": "en",
+  "inicio": 24.08,
+  "fin": 24.24
+ },
+ {
+  "texto": "la",
+  "inicio": 24.24,
+  "fin": 24.34
+ },
+ {
+  "texto": "cocina",
+  "inicio": 24.34,
+  "fin": 24.66
+ },
+ {
+  "texto": "buscando",
+  "inicio": 24.66,
+  "fin": 24.92
+ },
+ {
+  "texto": "pelea,",
+  "inicio": 24.92,
+  "fin": 25.52
+ },
+ {
+  "texto": "y",
+  "inicio": 25.62,
+  "fin": 25.82
+ },
+ {
+  "texto": "en",
+  "inicio": 25.82,
+  "fin": 25.92
+ },
+ {
+  "texto": "GTA",
+  "inicio": 25.92,
+  "fin": 26.14
+ },
+ {
+  "texto": "6",
+  "inicio": 26.14,
+  "fin": 26.46
+ },
+ {
+  "texto": "papel",
+  "inicio": 26.46,
+  "fin": 26.7
+ },
+ {
+  "texto": "de",
+  "inicio": 26.7,
+  "fin": 26.92
+ },
+ {
+  "texto": "flores",
+  "inicio": 26.92,
+  "fin": 27.24
+ },
+ {
+  "texto": "y",
+  "inicio": 27.24,
+  "fin": 27.34
+ },
+ {
+  "texto": "cortinas",
+  "inicio": 27.34,
+  "fin": 27.72
+ },
+ {
+  "texto": "rosas,",
+  "inicio": 27.72,
+  "fin": 28.18
+ },
+ {
+  "texto": "13",
+  "inicio": 28.3,
+  "fin": 28.5
+ },
+ {
+  "texto": "años",
+  "inicio": 28.5,
+  "fin": 28.78
+ },
+ {
+  "texto": "esperando,",
+  "inicio": 28.78,
+  "fin": 29.16
+ },
+ {
+  "texto": "para",
+  "inicio": 29.52,
+  "fin": 29.68
+ },
+ {
+  "texto": "vivir",
+  "inicio": 29.68,
+  "fin": 29.86
+ },
+ {
+  "texto": "en",
+  "inicio": 29.86,
+  "fin": 30.12
+ },
+ {
+  "texto": "casa",
+  "inicio": 30.12,
+  "fin": 30.3
+ },
+ {
+  "texto": "de",
+  "inicio": 30.3,
+  "fin": 30.5
+ },
+ {
+  "texto": "tu",
+  "inicio": 30.5,
+  "fin": 30.6
+ },
+ {
+  "texto": "abuela,",
+  "inicio": 30.6,
+  "fin": 30.9
+ },
+ {
+  "texto": "en",
+  "inicio": 31.1,
+  "fin": 31.26
+ },
+ {
+  "texto": "cual",
+  "inicio": 31.26,
+  "fin": 31.38
+ },
+ {
+  "texto": "vivirías",
+  "inicio": 31.38,
+  "fin": 31.92
+ },
+ {
+  "texto": "tú.",
+  "inicio": 31.92,
+  "fin": 32.08
+ }
+]

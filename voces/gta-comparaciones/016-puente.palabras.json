@@ -1,0 +1,442 @@
+[
+ {
+  "texto": "Como",
+  "inicio": 0.0,
+  "fin": 0.16
+ },
+ {
+  "texto": "se",
+  "inicio": 0.16,
+  "fin": 0.32
+ },
+ {
+  "texto": "cruza",
+  "inicio": 0.32,
+  "fin": 0.62
+ },
+ {
+  "texto": "un",
+  "inicio": 0.62,
+  "fin": 0.76
+ },
+ {
+  "texto": "puente",
+  "inicio": 0.76,
+  "fin": 1.02
+ },
+ {
+  "texto": "en",
+  "inicio": 1.02,
+  "fin": 1.22
+ },
+ {
+  "texto": "cada",
+  "inicio": 1.22,
+  "fin": 1.36
+ },
+ {
+  "texto": "GTA,",
+  "inicio": 1.36,
+  "fin": 1.6
+ },
+ {
+  "texto": "en",
+  "inicio": 1.98,
+  "fin": 2.12
+ },
+ {
+  "texto": "GTA",
+  "inicio": 2.12,
+  "fin": 2.36
+ },
+ {
+  "texto": "3",
+  "inicio": 2.36,
+  "fin": 2.66
+ },
+ {
+  "texto": "niebla,",
+  "inicio": 2.66,
+  "fin": 3.08
+ },
+ {
+  "texto": "atasco",
+  "inicio": 3.2,
+  "fin": 3.56
+ },
+ {
+  "texto": "si",
+  "inicio": 3.56,
+  "fin": 3.7
+ },
+ {
+  "texto": "un",
+  "inicio": 3.7,
+  "fin": 3.84
+ },
+ {
+  "texto": "color",
+  "inicio": 3.84,
+  "fin": 4.04
+ },
+ {
+  "texto": "triste",
+  "inicio": 4.04,
+  "fin": 4.38
+ },
+ {
+  "texto": "hasta",
+  "inicio": 4.38,
+  "fin": 4.64
+ },
+ {
+  "texto": "el",
+  "inicio": 4.64,
+  "fin": 4.8
+ },
+ {
+  "texto": "coche",
+  "inicio": 4.8,
+  "fin": 5.02
+ },
+ {
+  "texto": "quiere",
+  "inicio": 5.02,
+  "fin": 5.26
+ },
+ {
+  "texto": "llorar,",
+  "inicio": 5.26,
+  "fin": 5.62
+ },
+ {
+  "texto": "en",
+  "inicio": 5.86,
+  "fin": 6.0
+ },
+ {
+  "texto": "bices",
+  "inicio": 6.0,
+  "fin": 6.28
+ },
+ {
+  "texto": "y",
+  "inicio": 6.28,
+  "fin": 6.44
+ },
+ {
+  "texto": "titom",
+  "inicio": 6.44,
+  "fin": 6.64
+ },
+ {
+  "texto": "iba",
+  "inicio": 6.64,
+  "fin": 6.82
+ },
+ {
+  "texto": "tan",
+  "inicio": 6.82,
+  "fin": 7.02
+ },
+ {
+  "texto": "feliz",
+  "inicio": 7.02,
+  "fin": 7.28
+ },
+ {
+  "texto": "que",
+  "inicio": 7.28,
+  "fin": 7.46
+ },
+ {
+  "texto": "ni",
+  "inicio": 7.46,
+  "fin": 7.56
+ },
+ {
+  "texto": "frena,",
+  "inicio": 7.56,
+  "fin": 7.88
+ },
+ {
+  "texto": "en",
+  "inicio": 8.08,
+  "fin": 8.22
+ },
+ {
+  "texto": "2004,",
+  "inicio": 8.22,
+  "fin": 8.72
+ },
+ {
+  "texto": "descapotable,",
+  "inicio": 9.18,
+  "fin": 9.86
+ },
+ {
+  "texto": "palmeras",
+  "inicio": 10.02,
+  "fin": 10.46
+ },
+ {
+  "texto": "y",
+  "inicio": 10.46,
+  "fin": 10.56
+ },
+ {
+  "texto": "cero",
+  "inicio": 10.56,
+  "fin": 10.76
+ },
+ {
+  "texto": "preocupaciones,",
+  "inicio": 10.76,
+  "fin": 11.48
+ },
+ {
+  "texto": "que",
+  "inicio": 11.74,
+  "fin": 11.76
+ },
+ {
+  "texto": "locura,",
+  "inicio": 11.76,
+  "fin": 12.14
+ },
+ {
+  "texto": "en",
+  "inicio": 12.38,
+  "fin": 12.48
+ },
+ {
+  "texto": "GTA",
+  "inicio": 12.48,
+  "fin": 12.78
+ },
+ {
+  "texto": "4",
+  "inicio": 12.78,
+  "fin": 13.06
+ },
+ {
+  "texto": "Nico",
+  "inicio": 13.06,
+  "fin": 13.28
+ },
+ {
+  "texto": "cruza",
+  "inicio": 13.28,
+  "fin": 13.66
+ },
+ {
+  "texto": "un",
+  "inicio": 13.66,
+  "fin": 13.8
+ },
+ {
+  "texto": "puente",
+  "inicio": 13.8,
+  "fin": 14.04
+ },
+ {
+  "texto": "gris,",
+  "inicio": 14.04,
+  "fin": 14.36
+ },
+ {
+  "texto": "con",
+  "inicio": 14.62,
+  "fin": 14.78
+ },
+ {
+  "texto": "un",
+  "inicio": 14.78,
+  "fin": 14.9
+ },
+ {
+  "texto": "coche",
+  "inicio": 14.9,
+  "fin": 15.14
+ },
+ {
+  "texto": "gris",
+  "inicio": 15.14,
+  "fin": 15.38
+ },
+ {
+  "texto": "por",
+  "inicio": 15.38,
+  "fin": 15.52
+ },
+ {
+  "texto": "dentro,",
+  "inicio": 15.52,
+  "fin": 15.82
+ },
+ {
+  "texto": "igual",
+  "inicio": 16.02,
+  "fin": 16.22
+ },
+ {
+  "texto": "que",
+  "inicio": 16.22,
+  "fin": 16.46
+ },
+ {
+  "texto": "el.",
+  "inicio": 16.46,
+  "fin": 16.6
+ },
+ {
+  "texto": "En",
+  "inicio": 17.0,
+  "fin": 17.18
+ },
+ {
+  "texto": "GTA",
+  "inicio": 17.18,
+  "fin": 17.48
+ },
+ {
+  "texto": "5",
+  "inicio": 17.48,
+  "fin": 17.78
+ },
+ {
+  "texto": "Franklin",
+  "inicio": 17.78,
+  "fin": 18.16
+ },
+ {
+  "texto": "brilla",
+  "inicio": 18.16,
+  "fin": 18.6
+ },
+ {
+  "texto": "más",
+  "inicio": 18.6,
+  "fin": 18.76
+ },
+ {
+  "texto": "que",
+  "inicio": 18.76,
+  "fin": 18.88
+ },
+ {
+  "texto": "su",
+  "inicio": 18.88,
+  "fin": 19.0
+ },
+ {
+  "texto": "futuro",
+  "inicio": 19.0,
+  "fin": 19.3
+ },
+ {
+  "texto": "XD,",
+  "inicio": 19.3,
+  "fin": 19.78
+ },
+ {
+  "texto": "y",
+  "inicio": 19.96,
+  "fin": 20.12
+ },
+ {
+  "texto": "en",
+  "inicio": 20.12,
+  "fin": 20.2
+ },
+ {
+  "texto": "GTA",
+  "inicio": 20.2,
+  "fin": 20.48
+ },
+ {
+  "texto": "6",
+  "inicio": 20.48,
+  "fin": 20.72
+ },
+ {
+  "texto": "gráficos",
+  "inicio": 20.72,
+  "fin": 21.26
+ },
+ {
+  "texto": "tan",
+  "inicio": 21.26,
+  "fin": 21.38
+ },
+ {
+  "texto": "reales,",
+  "inicio": 21.38,
+  "fin": 21.94
+ },
+ {
+  "texto": "que",
+  "inicio": 22.12,
+  "fin": 22.24
+ },
+ {
+  "texto": "hasta",
+  "inicio": 22.24,
+  "fin": 22.42
+ },
+ {
+  "texto": "te",
+  "inicio": 22.42,
+  "fin": 22.6
+ },
+ {
+  "texto": "dan",
+  "inicio": 22.6,
+  "fin": 22.74
+ },
+ {
+  "texto": "ganas",
+  "inicio": 22.74,
+  "fin": 23.02
+ },
+ {
+  "texto": "de",
+  "inicio": 23.02,
+  "fin": 23.12
+ },
+ {
+  "texto": "poner",
+  "inicio": 23.12,
+  "fin": 23.28
+ },
+ {
+  "texto": "el",
+  "inicio": 23.28,
+  "fin": 23.48
+ },
+ {
+  "texto": "intermitente,",
+  "inicio": 23.48,
+  "fin": 24.2
+ },
+ {
+  "texto": "¿qué",
+  "inicio": 24.46,
+  "fin": 24.58
+ },
+ {
+  "texto": "puente",
+  "inicio": 24.58,
+  "fin": 24.86
+ },
+ {
+  "texto": "cruzarías",
+  "inicio": 24.86,
+  "fin": 25.36
+ },
+ {
+  "texto": "tú?",
+  "inicio": 25.36,
+  "fin": 25.56
+ }
+]
