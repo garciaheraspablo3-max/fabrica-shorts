@@ -6601,3 +6601,9 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - FALTA: pantalla de derrota (todas las partidas acaban en pausa, victoria o corte) y girasol con traje «sin palabras».
 - Alternativa propuesta para la derrota: `ZombisEscaleras.mp4` 2-5 s (la horda tapa el jardín).
 - Encargo extra: F3; subtítulos limpios con «PvZ»; pausa de 0,3 s antes de cada remate; `FAHHHHH.mp3` al final y corte en seco.
+
+## 015-zombis-sin-sentido: BORRADOR hecho, esperando el visto bueno (2026-12-24)
+- El usuario subió `partida-perdida-alfinal.mp4` y la carpeta `recursos/girasol` (enfadado, pensativo, pulgares, saludando; fondo verde). No hay cara «sin palabras»: se usa el pensativo.
+- Borrador `borrador-pvz-015-zombis-sin-sentido-nuevo.mp4` en `informes-sistema` (22,6 s). Voz entera, sin acelerar; pausas añadidas antes de los remates. La de la nuez va en «y se… paran», porque «cerebro y» va pegado y ahí se oiría el corte.
+- Termina con `FAHHHHH.mp3` tras «partida» y corte en seco. No publicado.
+- Dos nombres del girasol llevan «/» en Drive: al descargarlos se cambia por «-» en local (Drive no se toca).
