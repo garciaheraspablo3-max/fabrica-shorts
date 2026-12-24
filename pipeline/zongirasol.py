@@ -135,6 +135,8 @@ def preparar_voz(tabla: dict, audio: Path, trabajo: Path) -> dict:
     sig = por_frase[k][0]["inicio"] if k is not None and por_frase[k] else dur
     hueco = next((s for s in sil if ultima["fin"] - 0.25 <= s[0] and s[1] >= ultima["fin"] and s[0] < sig + 0.1), None)
     fin = hueco[0] + 0.02 if hueco else (min(ultima["fin"] + 0.06, (ultima["fin"] + sig) / 2) if k is not None else min(dur, ultima["fin"] + 0.12))
+    if tabla.get("voz_entera"):
+        return _voz_entera(tabla, x, dur, sil=silencios(base, 0.1), por_frase=por_frase, frac=frac, trabajo=trabajo)
     pausas = [float(p) for p in tabla.get("pausas_a_proposito", [])]
     tramos = tramos_de_voz(dur, sil, fin, pausas)
     trozos, f = [], int(0.006 * SR)
@@ -159,6 +161,48 @@ def preparar_voz(tabla: dict, audio: Path, trabajo: Path) -> dict:
     return res
 
 
+def _voz_entera(tabla: dict, x: np.ndarray, dur: float, sil, por_frase, frac, trabajo: Path) -> dict:
+    """La voz tal cual, sin recortar ni acelerar. «pausas_antes» añade silencio delante de un remate hasta llegar a «total» segundos."""
+    cortes = []
+    for q in tabla.get("pausas_antes", []):
+        ws = por_frase[q["frase"]]
+        k = next(i for i, w in enumerate(ws) if norm(w["texto"]) == norm(q["palabra"]))
+        antes = ws[k - 1] if k else por_frase[q["frase"] - 1][-1]
+        a, b = antes["fin"] - 0.07, ws[k]["inicio"] + 0.05
+        hueco = max((s for s in sil if s[1] > a and s[0] < b), key=lambda s: s[1] - s[0], default=None)
+        if hueco:
+            t, ya = (hueco[0] + hueco[1]) / 2, hueco[1] - hueco[0]
+        else:                       # palabras pegadas: se corta en el punto más flojo entre las dos
+            v, paso = int(0.02 * SR), int(0.004 * SR)
+            ini = range(int(a * SR), max(int(a * SR) + 1, int(b * SR) - v), paso)
+            t, ya = (min(ini, key=lambda i: float((x[i:i + v] ** 2).mean())) + v / 2) / SR, 0.0
+        mas = max(0.0, q.get("total", 0.3) - ya)
+        if mas > 0.01:
+            cortes.append((round(t, 4), round(mas, 3)))
+    cortes.sort()
+    trozos, ini, f = [], 0, int(0.008 * SR)
+    for t, mas in cortes + [(dur, 0.0)]:
+        y = x[ini:int(t * SR)].copy()
+        if ini:
+            y[:f] *= np.linspace(0, 1, f, dtype=np.float32)
+        if mas:
+            y[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
+        trozos += [y, np.zeros(int(mas * SR), np.float32)]
+        ini = int(t * SR)
+    y = np.concatenate(trozos)
+    escribir_wav(y, trabajo / "voz" / "voz.wav")
+
+    def nuevo(t: float, fin: bool) -> float:       # el final de una palabra se queda antes de su pausa y el principio de la siguiente, después
+        return round(t + sum(m for c, m in cortes if (c < t - 0.08 if fin else c <= t + 0.08)), 3)
+    fuera = [{"i": q, "texto": fr["texto"], "palabras": [{"texto": w["texto"], "ini": nuevo(w["inicio"], False), "fin": nuevo(w["fin"], True)} for w in ws]}
+             for q, (fr, ws) in enumerate(zip(tabla["frases"], por_frase))]
+    res = {"archivo": str(trabajo / "voz" / "voz.wav"), "dur_original": round(dur, 2), "dur": fuera[-1]["palabras"][-1]["fin"], "tramos": [[0, dur]], "frases": fuera,
+           "encontradas": round(frac, 3), "quitado": [], "pausas": [c for c, _ in cortes] or [0.0], "entera": True, "pausas_puestas": cortes}
+    guardar_json(res, trabajo / "voz.json")
+    log(f"  Voz entera ({dur:.2f} s), sin recortar ni acelerar. Pausas añadidas: {cortes}")
+    return res
+
+
 # --------------------------------------------------------------------- línea de tiempo ---
 
 def tiempo_palabra(frase: dict, palabra: str) -> float:
@@ -173,7 +217,9 @@ def tiempo_palabra(frase: dict, palabra: str) -> float:
 
 def linea_de_tiempo(tabla: dict, voz: dict) -> tuple[list[dict], float]:
     """Planos con su hora en el vídeo y el segundo del archivo original donde empiezan (el evento cae en su palabra)."""
-    total = math.ceil((voz["dur"] + COLA) * FPS) / FPS
+    fs = tabla.get("sonido_final")        # sonido que cierra el Short: el vídeo se corta en seco cuando acaba su parte
+    cola = max(COLA, fs.get("tras", 0.05) + fs["dura"]) if fs else COLA
+    total = math.ceil((voz["dur"] + cola) * FPS) / FPS
     planos = []
     por_i = {f["i"]: f for f in voz["frases"]}
     for i, fr in enumerate(tabla["frases"]):
@@ -199,6 +245,9 @@ def linea_de_tiempo(tabla: dict, voz: dict) -> tuple[list[dict], float]:
         else:
             p["src0"] = p["empieza_s"]
         p["src1"] = round(p["src0"] + p["dur"] * vel, 3)
+        en = lambda d: tiempo_palabra(por_i[d.get("frase", p["i"])], d["palabra"]) + d.get("mas", 0.0)
+        p["sonidos"] = [{**x_, "t": en(x_)} if x_.get("palabra") else x_ for x_ in p.get("sonidos", [])]
+        p["dibujos"] = [{**d, "t": en(d) if d.get("palabra") else p["t0"], "marcas": [{**m, "t": en(m)} for m in d.get("marcas", [])]} for d in p.get("dibujos", [])]
     return planos, total
 
 
@@ -230,7 +279,8 @@ def camara(p: dict, n: int, aw: int, ah: int) -> np.ndarray:
                 v[:, c] = np.convolve(np.pad(v[:, c], r, mode="edge"), ker, mode="valid")
     v[:, 0] *= aw
     v[:, 1] *= ah
-    v[:, 2] = np.minimum(v[:, 2], ah * W / H)
+    if not p.get("entero"):
+        v[:, 2] = np.minimum(v[:, 2], ah * W / H)
     return v
 
 
@@ -287,6 +337,81 @@ def imagen_bgra(ruta: str, ancho: int, alto_max: int | None = None, marco: int =
     return np.array(im)[:, :, [2, 1, 0, 3]]
 
 
+def recorte_verde(ruta: str, zona: list[float], ancho: int) -> np.ndarray:
+    """Imagen sobre fondo verde puro: se quita el verde, se recorta la zona [x0, y0, x1, y1] (de 0 a 1) y se añade un borde blanco fino."""
+    import cv2
+    from PIL import Image
+    im = np.array(Image.open(ruta).convert("RGB")).astype(np.float32)
+    h, w = im.shape[:2]
+    im = im[int(zona[1] * h):int(zona[3] * h), int(zona[0] * w):int(zona[2] * w)]
+    r_, g, b = im[:, :, 0], im[:, :, 1], im[:, :, 2]
+    otro = np.maximum(r_, b)
+    a = 1 - np.clip((g - otro - 90) / 90, 0, 1)
+    im[:, :, 1] = np.where(a < 0.999, np.minimum(g, otro + 10), g)
+    e = ancho / im.shape[1]
+    tam = (ancho, round(im.shape[0] * e))
+    rgb, a = cv2.resize(im, tam, interpolation=cv2.INTER_AREA), cv2.resize(a.astype(np.float32), tam, interpolation=cv2.INTER_AREA)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))
+    borde = cv2.GaussianBlur(cv2.dilate(a, k), (0, 0), 1)
+    out = rgb * a[:, :, None] + 255 * (1 - a[:, :, None])
+    return np.dstack([out[:, :, ::-1], np.maximum(a, borde) * 255]).clip(0, 255).astype(np.uint8)
+
+
+def recorte_papel(ruta: str, ancho: int) -> np.ndarray:
+    """Carta de los zombis: solo el papel (sin el césped de detrás), ampliado con las letras nítidas."""
+    import cv2
+    from PIL import Image
+    im = np.array(Image.open(ruta).convert("RGB"))[:, :, ::-1].copy()
+    k = 6
+    g = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_LANCZOS4)
+    b_, g_, r_ = (g[:, :, c].astype(int) for c in range(3))
+    papel = ((r_ > 185) & (r_ >= g_) & (g_ > b_)).astype(np.uint8)
+    papel = cv2.morphologyEx(papel, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
+    cs, _ = cv2.findContours(papel, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    c = max(cs, key=cv2.contourArea)
+    m = np.zeros(papel.shape, np.uint8)
+    cv2.drawContours(m, [c], -1, 255, -1)
+    m = cv2.dilate(m, np.ones((9, 9), np.uint8))
+    x, y, w, h = cv2.boundingRect(m)
+    f = g.astype(np.float32) / 255
+    lum = cv2.GaussianBlur(f.mean(axis=2), (0, 0), 2)
+    s_ = suave((lum - 0.32) / 0.34)[:, :, None]             # letras negras y papel limpio
+    f = f * (0.35 + 0.65 * s_) * np.minimum(1, s_ + 0.12)
+    out = np.dstack([(f * 255).clip(0, 255).astype(np.uint8), cv2.GaussianBlur(m, (0, 0), 1.5)])[y:y + h, x:x + w]
+    return cv2.resize(out, (ancho, round(h * ancho / w)), interpolation=cv2.INTER_AREA)
+
+
+def subrayar(im: np.ndarray, caja: list[float]) -> np.ndarray:
+    """Óvalo rojo a mano alrededor de una palabra (caja de 0 a 1 en la imagen)."""
+    import cv2
+    out, (h, w) = im.copy(), im.shape[:2]
+    cx, cy = (caja[0] + caja[2]) / 2 * w, (caja[1] + caja[3]) / 2 * h
+    rx, ry = (caja[2] - caja[0]) / 2 * w * 1.22, (caja[3] - caja[1]) / 2 * h * 1.35
+    t = np.linspace(-2.4, 4.4, 90)
+    k = 1 + 0.05 * np.linspace(-1, 1, 90)
+    pts = np.stack([cx + rx * k * np.cos(t), cy + ry * k * np.sin(t)], 1)
+    cv2.polylines(out, [np.round(pts * 8).astype(np.int32)], False, (25, 25, 235, 255), max(6, w // 110), cv2.LINE_AA, 3)
+    return out
+
+
+def preparar_dibujo(d: dict, ruta: str) -> list[np.ndarray]:
+    """Versiones de la imagen: sin marcas, con la primera marca, con las dos..."""
+    grande = max(d["ancho"])
+    vs = [recorte_papel(ruta, grande) if d.get("recorte") == "papel" else imagen_bgra(ruta, grande)]
+    for m in d.get("marcas", []):
+        vs.append(subrayar(vs[-1], m["caja"]))
+    return vs
+
+
+def fondo_de(fr: np.ndarray) -> np.ndarray:
+    """Relleno oscuro y desenfocado para los planos que enseñan más ancho del que cabe («entero»): solo se ve arriba y abajo."""
+    import cv2
+    h, w = fr.shape[:2]
+    a = int(h * W / H)
+    g = cv2.resize(fr[:, (w - a) // 2:(w - a) // 2 + a], (W // 8, H // 8), interpolation=cv2.INTER_AREA)
+    return (cv2.resize(cv2.GaussianBlur(g, (0, 0), 5), (W, H), interpolation=cv2.INTER_LINEAR) * 0.45).astype(np.uint8)
+
+
 def renderizar(planos: list[dict], total: float, rutas: dict, areas: dict, memes: list[dict], logo: str | None, ass: Path, salida: Path) -> dict:
     """Dibuja todos los fotogramas (cámara, golpes, látigo, flecha, meme y logo) y los codifica con los subtítulos."""
     import cv2
@@ -297,7 +422,7 @@ def renderizar(planos: list[dict], total: float, rutas: dict, areas: dict, memes
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", str(salida)], stdin=subprocess.PIPE)
     fl = flecha_png()
     lg = imagen_bgra(logo, int(W * 0.13)) if logo else None
-    ims = [imagen_bgra(rutas[m["archivo"]], 560, 470, 8) for m in memes]
+    ims = [recorte_verde(rutas[m["archivo"]], m["zona"], m["ancho"]) if m.get("mascota") else imagen_bgra(rutas[m["archivo"]], 560, 470, 8) for m in memes]
     nitidez, hechos = [], 0
     for q, p in enumerate(planos):
         n = min(round(p["t1"] * FPS), n_total) - round(p["t0"] * FPS)
@@ -306,6 +431,7 @@ def renderizar(planos: list[dict], total: float, rutas: dict, areas: dict, memes
         cam = camara(p, n, area[0], area[1])
         sig = planos[q + 1] if q + 1 < len(planos) else None
         nit = []
+        dibs = [(d, preparar_dibujo(d, rutas[d["archivo"]])) for d in p.get("dibujos", [])]
         for k in range(n):
             t = p["t0"] + k / FPS
             cx, cy, ancho = cam[k]
@@ -318,9 +444,14 @@ def renderizar(planos: list[dict], total: float, rutas: dict, areas: dict, memes
             esc = W / ancho
             x0 = min(max(cx - ancho / 2, 0), area[0] - ancho)
             alto = ancho * H / W
-            y0 = min(max(cy - alto * p.get("sujeto_y", SUJETO_Y), 0), area[1] - alto)
+            y0 = min(max(cy - alto * p.get("sujeto_y", SUJETO_Y), 0), area[1] - alto) if not p.get("entero") else cy - alto * p.get("sujeto_y", SUJETO_Y)
             M = np.array([[esc, 0, (0.5 - x0) * esc - 0.5 + dx], [0, esc, (0.5 - y0) * esc - 0.5 + dy]])
             fr = cv2.warpAffine(frs[min(k, len(frs) - 1)], M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            if p.get("entero"):
+                arriba, abajo = int((0 - y0) * esc + dy) + 1, int((area[1] - y0) * esc + dy) - 1
+                fo = fondo_de(frs[min(k, len(frs) - 1)])
+                fr[:max(0, arriba)] = fo[:max(0, arriba)]
+                fr[max(0, abajo):] = fo[max(0, abajo):]
             fr = cv2.addWeighted(fr, 1.4, cv2.GaussianBlur(fr, (0, 0), 2.2), -0.4, 0)
             if k % 10 == 5:
                 nit.append(float(cv2.Laplacian(cv2.cvtColor(cv2.resize(fr, (270, 480), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY), cv2.CV_64F).var()))
@@ -342,8 +473,22 @@ def renderizar(planos: list[dict], total: float, rutas: dict, areas: dict, memes
                 h_, w_ = fl.shape[:2]
                 cae = -260 * (1 - suave(u / 0.14))
                 _pegar(fr, fl, int(px - w_ / 2), int(py - h_ + cae + 12 * math.sin(u * 13)))
+            for d, vs in dibs:                 # carta u otra imagen encima de la partida
+                if t < d["t"]:
+                    continue
+                im = vs[sum(t >= m["t"] for m in d["marcas"])]
+                u = t - d["t"]
+                e = d["ancho"][0] + (d["ancho"][-1] - d["ancho"][0]) * float(suave(u / d.get("crece", 0.5)))
+                if d.get("palabra") and u < 0.16:
+                    e *= 0.35 + 0.75 * u / 0.12 if u < 0.12 else 1.1 - 0.1 * (u - 0.12) / 0.04
+                g = cv2.resize(im, None, fx=e / im.shape[1], fy=e / im.shape[1], interpolation=cv2.INTER_AREA)
+                _pegar(fr, g, int(d.get("x", W / 2) + dx) - g.shape[1] // 2, int(d["y"] + dy) - g.shape[0] // 2)
             for m, im in zip(memes, ims):
-                if m["t0"] <= t < m["t1"]:
+                if m["t0"] <= t < m["t1"] and m.get("mascota"):        # el girasol sube desde abajo y se apoya en el borde
+                    u = (t - m["t0"]) / 0.16
+                    sube = 1.0 if u >= 1.4 else (1.06 * float(suave(u)) if u < 1 else 1.06 - 0.06 * (u - 1) / 0.4)
+                    _pegar(fr, im, int(m.get("x", W / 2)) - im.shape[1] // 2, H - int(im.shape[0] * sube) + max(0, int(8 * math.sin((t - m["t0"]) * 9))))
+                elif m["t0"] <= t < m["t1"]:
                     u = (t - m["t0"]) / 0.12
                     e = 1.0 if u >= 1.6 else (0.5 + 0.6 * u if u < 1 else 1.1 - 0.1 * (u - 1) / 0.6)
                     g = cv2.resize(im, None, fx=e, fy=e, interpolation=cv2.INTER_AREA if e < 1 else cv2.INTER_LINEAR)
@@ -410,11 +555,12 @@ def hacer_ass(tabla: dict, voz: dict, total: float, destino: Path) -> list[dict]
     for f in voz["frases"]:
         fr = tabla["frases"][f["i"]]
         clave = norm(fr.get("clave", ""))
+        ver = {clave} | {norm(x) for x in fr.get("mostrar", [])}         # en «limpia»: palabras que hacen salir su bloque
         for b in bloques_de(f, tabla):
             tiene = any(norm(w["texto"]) == clave for w in b["palabras"]) and clave
-            if limpia and f["i"] > 0 and not tiene:
+            if limpia and f["i"] > 0 and (fr.get("sin_subtitulo") or not any(norm(w["texto"]) in ver - {""} for w in b["palabras"])):
                 continue
-            todos.append({"ini": b["ini"], "fin": b["fin"], "texto": " ".join(_escrito(w) for w in b["palabras"]), "n": len(b["palabras"]),
+            todos.append({"ini": b["ini"], "fin": b["fin"], "texto": " ".join(_escrito(w) for w in b["palabras"]), "n": len(b["palabras"]), "y": fr.get("sub_y", SUB_Y),
                           "ass": " ".join((f"{{\\c{color}}}{_escrito(w)}{{\\c{blanco}}}" if clave and norm(w["texto"]) == clave else _escrito(w)) for w in b["palabras"])})
     if todos:
         todos[0]["ini"] = 0.0
@@ -424,7 +570,7 @@ def hacer_ass(tabla: dict, voz: dict, total: float, destino: Path) -> list[dict]
         b["fin"] = round(sig if sig - b["fin"] < 0.45 else b["fin"] + 0.15, 3)
         aju = _ajustar(b["texto"], SUB_TAM, aj, SUB_ANCHO)
         pop = "{\\fscx80\\fscy80\\t(0,70,\\fscx106\\fscy106)\\t(70,120,\\fscx100\\fscy100)}" if not aju else ""
-        lin.append(f"Dialogue: 1,{_t(b['ini'])},{_t(b['fin'])},Voz,,0,0,0,,{{\\an5\\pos({W // 2},{SUB_Y})}}{pop}{aju}{b['ass']}")
+        lin.append(f"Dialogue: 1,{_t(b['ini'])},{_t(b['fin'])},Voz,,0,0,0,,{{\\an5\\pos({W // 2},{b['y']})}}{pop}{aju}{b['ass']}")
     destino.write_text(f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -444,7 +590,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 
 # --------------------------------------------------------------------------- mezcla ---
 
-def mezclar(voz: dict, planos: list[dict], memes: list[dict], rutas: dict, musica: str | None, total: float, tmp: Path) -> dict:
+def mezclar(voz: dict, planos: list[dict], memes: list[dict], rutas: dict, musica: str | None, total: float, tmp: Path, final: dict | None = None) -> dict:
     n = round(total * SR)
     mix = np.zeros((n, 2), np.float32)
 
@@ -476,6 +622,9 @@ def mezclar(voz: dict, planos: list[dict], memes: list[dict], rutas: dict, music
 
     for p in planos:
         for s in p.get("sonidos", []):
+            if s.get("t") is not None:
+                efecto(s["archivo"], s["t"], s.get("db", -11), p["accion"])
+                continue
             t = p["t_evento"] if s.get("en", "evento") == "evento" and p.get("t_evento") is not None else p["t0"]
             efecto(s["archivo"], t + s.get("mas", 0.0), s.get("db", -11), p["accion"])
         if p.get("sonido_juego") and p.get("t_evento") is not None and inspeccionar(rutas[p["archivo"]])["audio"]:   # el golpe tal como suena en la partida
@@ -485,6 +634,8 @@ def mezclar(voz: dict, planos: list[dict], memes: list[dict], rutas: dict, music
                 env = np.minimum(1, np.minimum(np.arange(len(x)) / (0.03 * SR), (len(x) - np.arange(len(x))) / (0.3 * SR)))
                 poner(x * env[:, None].astype(np.float32), p["t_evento"] - 0.1, 10 ** (-13 / 20) / pico)
                 sonidos.append({"sonido": "sonido de la partida", "t": round(p["t_evento"], 2), "motivo": p["accion"]})
+    if final:
+        efecto(final["archivo"], voz["dur"] + final.get("tras", 0.05), final.get("db", -5), "cierre", final["dura"] + 0.6)
     for m in memes:
         if m.get("sonido"):
             efecto(m["sonido"], m["t0"], -10, "meme", m["t1"] - m["t0"] + 0.3)
@@ -524,7 +675,10 @@ def leer_registro() -> dict:
 
 
 def problemas_memes(memes: list[dict], archivo: str, registro: dict, ultimos: int = 8) -> list[str]:
-    mal = []
+    mal = [f"{m['archivo']} dura {m['t1'] - m['t0']:.2f} s (entre 0,8 y 1,2)" for m in memes if m.get("mascota") and not 0.78 <= m["t1"] - m["t0"] <= 1.22]
+    if sum(bool(m.get("mascota")) for m in memes) > 1:
+        mal.append("el girasol sale más de una vez")
+    memes = [m for m in memes if not m.get("mascota")]          # la mascota es fija del canal: no cuenta como meme repetido
     if len(memes) > 2:
         mal.append(f"hay {len(memes)} memes (máximo 2)")
     otros = [u for u in registro["usados"] if u["video"] != archivo]
@@ -545,7 +699,7 @@ def apuntar_memes(memes: list[dict], archivo: str, prueba: bool) -> None:
     from datetime import date
     r = leer_registro()
     r["usados"] = [u for u in r["usados"] if u["video"] != archivo]
-    r["usados"] += [{"video": archivo, "fecha": date.today().isoformat(), "meme": m["archivo"], **({"prueba": True} if prueba else {})} for m in memes]
+    r["usados"] += [{"video": archivo, "fecha": date.today().isoformat(), "meme": m["archivo"], **({"prueba": True} if prueba else {})} for m in memes if not m.get("mascota")]
     if not prueba:
         for b in r.get("bloqueados", []):
             b["shorts_desde_entonces"] = sorted(set(b.get("shorts_desde_entonces", [])) | {archivo})
@@ -638,7 +792,7 @@ def control(video: Path, tabla: dict, voz: dict, planos, total, subs, memes, mez
     c("Sin menús ni GAME PAUSED", not pausas, "; ".join(pausas))
     rep = repetidos(planos, antes)
     c("Clips sin repetir (ni de los últimos 5 Shorts)", not rep, "; ".join(rep))
-    c("Subtítulos de 1 a 3 palabras, entre el 45 % y el 65 % de la altura", all(b["n"] <= 3 for b in subs) and 0.45 * H <= SUB_Y - SUB_TAM / 2 and SUB_Y + SUB_TAM / 2 <= 0.65 * H)
+    c("Subtítulos de 1 a 3 palabras, entre el 45 % y el 65 % de la altura", all(b["n"] <= 3 for b in subs) and all(0.45 * H <= b["y"] - SUB_TAM / 2 and b["y"] + SUB_TAM / 2 <= 0.65 * H for b in subs))
     c("15 % derecho libre", W / 2 + SUB_ANCHO / 2 <= W * 0.85)
     pm = problemas_memes(memes, tabla["registro"], registro)
     c("Memes: máximo 2, cortos y sin repetir", not pm, "; ".join(pm) or (", ".join(m["archivo"] for m in memes) or "ninguno"))
@@ -648,7 +802,11 @@ def control(video: Path, tabla: dict, voz: dict, planos, total, subs, memes, mez
     i, pk = volumen(video)
     c("Volumen final ≈ -14 LUFS", abs(i - LUFS) <= 1, f"{i:.1f} LUFS")
     c("Pico máximo -1 dBTP", pk <= PICO_MAX + 0.05, f"{pk:.1f} dBTP")
-    c("Termina ≤ 0,3 s tras la última palabra", d - voz["dur"] <= 0.3, f"{d - voz['dur']:.2f} s")
+    fs = tabla.get("sonido_final")
+    if fs:
+        c("Se corta en seco al acabar el sonido final", d - voz["dur"] <= fs.get("tras", 0.05) + fs["dura"] + 0.1, f"{fs['archivo']}, {d - voz['dur']:.2f} s tras la última palabra")
+    else:
+        c("Termina ≤ 0,3 s tras la última palabra", d - voz["dur"] <= 0.3, f"{d - voz['dur']:.2f} s")
     ult = voz["frases"][-1]["texto"].strip()
     c("Sin pregunta pidiendo comentarios al final", not re.search(r"explico|comentarios|suscr|dime|cuál quieres", ult, re.I), f"última frase: «{ult}»")
     c("Apertura distinta a la de los dos Shorts anteriores", tabla["apertura"] not in aperturas, f"{tabla['apertura']} (antes: {', '.join(aperturas) or '—'})")
@@ -670,7 +828,7 @@ def hojas_de_fotogramas(video: Path, base: Path) -> list[Path]:
 
 def informe(titulo: str, tabla: dict, voz, planos, memes, mezcla, ch, total) -> str:
     malo = [x for x in ch if x["estado"] == "fallo"]
-    L = [f"### {titulo} (montaje nuevo): {'❌ FALLO' if malo else '✅ OK, falta mirarlo'}", "", f"Duración {total:.2f} s · voz original {voz['dur_original']} s, recortada a {voz['dur']} s", ""]
+    L = [f"### {titulo} (montaje nuevo): {'❌ FALLO' if malo else '✅ OK, falta mirarlo'}", "", f"Duración {total:.2f} s · voz original {voz['dur_original']} s, " + (f"entera, sin acelerar, con pausas añadidas (segundo, duración): {voz['pausas_puestas']}" if voz.get("entera") else f"recortada a {voz['dur']} s"), ""]
     if voz["quitado"]:
         L += [f"Quitado del final de la voz: {' / '.join(voz['quitado'])}", ""]
     L += ["| Frase | Acción | Archivo y segundo | En el vídeo | Desfase con su palabra |", "|---|---|---|---|---|"]
@@ -708,11 +866,12 @@ def montar(canal: str, cfg: dict, archivo: str, fuente, trabajo: Path) -> dict:
         f = next(x for x in voz["frases"] if x["i"] == m["frase"])
         w = next(w for w in f["palabras"] if norm(w["texto"]) == norm(m["tras"]))
         t0 = round((w["ini"] + m.get("mas", 0.35)) * FPS) / FPS
-        memes.append({"archivo": m["archivo"], "sonido": m.get("sonido"), "t0": t0, "t1": round(t0 + m.get("dura", 0.9), 3), "y": m.get("y", 330)})
+        memes.append({**{k: m[k] for k in ("mascota", "zona", "ancho", "x") if k in m}, "archivo": m["archivo"], "sonido": m.get("sonido"), "t0": t0, "t1": round(t0 + m.get("dura", 0.9), 3), "y": m.get("y", 330)})
 
     log("[recursos] ...")
     rutas, faltan = {}, []
-    pedir = [("CLIP", p["archivo"]) for p in planos] + [("MEME", m["archivo"]) for m in memes] + [("SONIDO", m["sonido"]) for m in memes if m["sonido"]] \
+    pedir = [("CLIP", p["archivo"]) for p in planos] + [("GIRASOL" if m.get("mascota") else "MEME", m["archivo"]) for m in memes] \
+        + [("IMAGEN", d["archivo"]) for p in planos for d in p["dibujos"]] + ([("SONIDO", tabla["sonido_final"]["archivo"])] if tabla.get("sonido_final") else []) + [("SONIDO", m["sonido"]) for m in memes if m["sonido"]] \
         + [("SONIDO", s["archivo"]) for p in planos for s in p.get("sonidos", [])] + [("LOGO", tabla.get("logo", "pvz-1.png"))]
     for campo, nombre in dict.fromkeys(pedir):
         r, _ = _buscar(fuente, cfg, campo, nombre, trabajo / "recursos")
@@ -731,7 +890,7 @@ def montar(canal: str, cfg: dict, archivo: str, fuente, trabajo: Path) -> dict:
     from concurrent.futures import ThreadPoolExecutor
     for p in planos:
         if p["archivo"] not in areas:
-            areas[p["archivo"]] = area_util(rutas[p["archivo"]], p["src0"])
+            areas[p["archivo"]] = tuple((tabla.get("areas") or {}).get(p["archivo"]) or ()) or area_util(rutas[p["archivo"]], p["src0"])
             log(f"  área de juego de {p['archivo']}: {areas[p['archivo']]}")
     with ThreadPoolExecutor(2) as ex:
         for p, m in zip(planos, ex.map(lambda p: mod_pausas.revisar_tramo(Path(rutas[p["archivo"]]), p["src0"], p["src1"]), planos)):
@@ -741,7 +900,7 @@ def montar(canal: str, cfg: dict, archivo: str, fuente, trabajo: Path) -> dict:
     log("[montaje] ...")
     subs = hacer_ass(tabla, voz, total, tmp / "subtitulos.ass")
     rend = renderizar(planos, total, rutas, areas, memes, rutas.get(tabla.get("logo", "pvz-1.png")), tmp / "subtitulos.ass", tmp / "mudo.mp4")
-    mezcla = mezclar(voz, planos, memes, rutas, str(musica) if musica else None, total, tmp)
+    mezcla = mezclar(voz, planos, memes, rutas, str(musica) if musica else None, total, tmp, tabla.get("sonido_final"))
     video = trabajo / "short.mp4"
     ejecutar(["ffmpeg", "-y", "-v", "error", "-i", tmp / "mudo.mp4", "-i", mezcla["archivo"], "-map", "0:v", "-map", "1:a", "-c", "copy", "-t", f"{total:.4f}",
               "-movflags", "+faststart", video])

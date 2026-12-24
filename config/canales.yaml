@@ -18,6 +18,7 @@ canales:
       recortes: recortes
       logo: logo
       memes: memes
+      girasol: girasol          # la mascota del canal: girasol con traje, sobre fondo verde
       sonidos: efectos-sonido   # en Drive se llama así, no 'sonidos'
       musica: musica-fondo-shorts
     # Qué carpeta de recursos se mira primero para cada campo del guion
@@ -29,6 +30,8 @@ canales:
       ALMANAQUE: almanaque
       MEME: memes
       SONIDO: sonidos
+      GIRASOL: girasol
+      IMAGEN: imagenes
     # Música de fondo: archivo de la carpeta 'musica' (si no existe, no se pone música).
     musica_archivo: wii-party-soundtrack.opus
     otras_carpetas: [referencias]   # carpetas que existen en Drive y el sistema no usa

@@ -1,0 +1,616 @@
+{
+ "titulo": "Cosas de los zombis que NO tienen sentido",
+ "registro": "015-zombis-sin-sentido",
+ "formato": "F3 no tiene sentido",
+ "duracion": [
+  20,
+  26
+ ],
+ "apertura": "zombi-flotador-de-cerca",
+ "subtitulos": "limpia",
+ "color_clave": "#FF4FD8",
+ "musica": "yoshi-island.opus",
+ "voz_entera": true,
+ "escribir": {
+  "PvZ": "PvZ"
+ },
+ "areas": {
+  "partida-perdida-alfinal.mp4": [
+   1920,
+   864,
+   0,
+   0
+  ]
+ },
+ "pausas_antes": [
+  {
+   "frase": 3,
+   "palabra": "con",
+   "total": 0.3
+  },
+  {
+   "frase": 7,
+   "palabra": "por",
+   "total": 0.3
+  },
+  {
+   "frase": 9,
+   "palabra": "como",
+   "total": 0.3
+  },
+  {
+   "frase": 11,
+   "palabra": "y",
+   "total": 0.3
+  },
+  {
+   "frase": 13,
+   "palabra": "te",
+   "total": 0.3
+  }
+ ],
+ "sonido_final": {
+  "archivo": "FAHHHHH.mp3",
+  "tras": 0.12,
+  "dura": 1.05,
+  "db": -4
+ },
+ "frases": [
+  {
+   "texto": "Los zombis de PvZ no tienen ningún sentido",
+   "clave": "sentido",
+   "planos": [
+    {
+     "accion": "Zombi con flotador de patito, grande y centrado",
+     "archivo": "gameplay nivel piscina 3.mp4",
+     "mirado": true,
+     "empieza_s": 81.15,
+     "sujeto_y": 0.32,
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.642,
+       "y": 0.632,
+       "ancho": 250
+      },
+      {
+       "s": "fin",
+       "x": 0.642,
+       "y": 0.632,
+       "ancho": 225
+      }
+     ]
+    },
+    {
+     "accion": "Dos zombis con flotador, uno encima del otro",
+     "archivo": "gameplay nivel piscina 3.mp4",
+     "mirado": true,
+     "desde": "de",
+     "empieza_s": 0.2,
+     "entrada": "golpe",
+     "accion_dentro": true,
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -15,
+       "en": "plano"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.603,
+       "y": 0.57,
+       "ancho": 300
+      },
+      {
+       "s": "fin",
+       "x": 0.6,
+       "y": 0.57,
+       "ancho": 285
+      }
+     ]
+    },
+    {
+     "accion": "Zombi con cubo en la cabeza y flotador",
+     "archivo": "gameplay nivel piscina 3.mp4",
+     "mirado": true,
+     "desde": "ningún",
+     "empieza_s": 23.0,
+     "entrada": "latigo",
+     "accion_dentro": true,
+     "sonidos": [
+      {
+       "archivo": "vine-boom.mp3",
+       "db": -9,
+       "palabra": "sentido"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.64,
+       "y": 0.49,
+       "ancho": 290
+      },
+      {
+       "s": "fin",
+       "x": 0.64,
+       "y": 0.49,
+       "ancho": 215
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "no saben hablar",
+   "clave": "hablar",
+   "planos": [
+    {
+     "accion": "Zombis con la boca abierta, sin decir nada; aparece la carta encima",
+     "archivo": "Nivel Día Gameplay.mp4",
+     "mirado": true,
+     "empieza_s": 12.95,
+     "accion_dentro": true,
+     "dibujos": [
+      {
+       "archivo": "carta-zombis.webp",
+       "recorte": "papel",
+       "frase": 2,
+       "palabra": "escriben",
+       "ancho": [
+        880,
+        950
+       ],
+       "y": 620
+      }
+     ],
+     "sonidos": [
+      {
+       "archivo": "pop-sfx.mp3",
+       "db": -9,
+       "frase": 2,
+       "palabra": "escriben"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.69,
+       "y": 0.42,
+       "ancho": 330
+      },
+      {
+       "s": "fin",
+       "x": 0.675,
+       "y": 0.42,
+       "ancho": 290
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "pero te escriben cartas",
+   "clave": "cartas",
+   "planos": []
+  },
+  {
+   "texto": "con faltas",
+   "clave": "faltas",
+   "planos": [
+    {
+     "accion": "La carta de cerca, con «kasa» y «molestiaz» rodeadas en rojo",
+     "archivo": "Nivel Día Gameplay.mp4",
+     "mirado": true,
+     "empieza_s": 15.6,
+     "accion_dentro": true,
+     "entrada": "golpe",
+     "dibujos": [
+      {
+       "archivo": "carta-zombis.webp",
+       "recorte": "papel",
+       "ancho": [
+        960,
+        1070
+       ],
+       "crece": 2.0,
+       "y": 610,
+       "marcas": [
+        {
+         "caja": [
+          0.655,
+          0.255,
+          0.835,
+          0.375
+         ],
+         "palabra": "faltas"
+        },
+        {
+         "caja": [
+          0.065,
+          0.49,
+          0.38,
+          0.615
+         ],
+         "palabra": "faltas",
+         "mas": 0.32
+        }
+       ]
+      }
+     ],
+     "sonidos": [
+      {
+       "archivo": "wrong-answer.mp3",
+       "db": -10,
+       "palabra": "faltas"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.7,
+       "y": 0.45,
+       "ancho": 330
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "pero te las escriben",
+   "planos": []
+  },
+  {
+   "texto": "están muertos",
+   "clave": "muertos",
+   "planos": [
+    {
+     "accion": "A un zombi con flotador se le cae la cabeza",
+     "archivo": "gameplay nivel piscina 3.mp4",
+     "mirado": true,
+     "palabra": "muertos",
+     "evento_s": 79.2,
+     "temblor": true,
+     "entrada": "latigo",
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -15,
+       "en": "plano"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.64,
+       "y": 0.52,
+       "ancho": 330
+      },
+      {
+       "s": "fin",
+       "x": 0.645,
+       "y": 0.52,
+       "ancho": 290
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "y se traen un flotador de patito",
+   "clave": "patito",
+   "mostrar": [
+    "flotador"
+   ],
+   "planos": [
+    {
+     "accion": "Zombi montado en su flotador; la cámara baja hasta el patito",
+     "archivo": "gameplay nivel piscina 3.mp4",
+     "mirado": true,
+     "empieza_s": 81.75,
+     "accion_dentro": true,
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "quack-cartoon.mp3",
+       "db": -8,
+       "palabra": "patito"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.64,
+       "y": 0.63,
+       "ancho": 290
+      },
+      {
+       "s": 82.9,
+       "x": 0.638,
+       "y": 0.65,
+       "ancho": 240
+      },
+      {
+       "s": "fin",
+       "x": 0.625,
+       "y": 0.672,
+       "ancho": 185
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "por si se ahogan",
+   "clave": "ahogan",
+   "planos": [
+    {
+     "accion": "El zombi sin cabeza se hunde con patito y todo",
+     "archivo": "gameplay nivel piscina 3.mp4",
+     "mirado": true,
+     "palabra": "ahogan",
+     "evento_s": 22.3,
+     "entrada": "golpe",
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.622,
+       "y": 0.665,
+       "ancho": 270
+      },
+      {
+       "s": "fin",
+       "x": 0.622,
+       "y": 0.665,
+       "ancho": 230
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "a uno le rompes el periódico",
+   "clave": "periódico",
+   "sub_y": 940,
+   "planos": [
+    {
+     "accion": "Al zombi del periódico se lo rompen y le sale un «?»",
+     "archivo": "gameplay nivel piscina 3.mp4",
+     "mirado": true,
+     "palabra": "rompes",
+     "evento_s": 70.2,
+     "entrada": "latigo",
+     "temblor": true,
+     "sonidos": [
+      {
+       "archivo": "slap-hard.mp3",
+       "db": -9
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.718,
+       "y": 0.9,
+       "ancho": 290
+      },
+      {
+       "s": "fin",
+       "x": 0.714,
+       "y": 0.9,
+       "ancho": 245
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "y se enfada como si le quedara algo por leer",
+   "clave": "enfada",
+   "mostrar": [
+    "leer"
+   ],
+   "sub_y": 940,
+   "planos": [
+    {
+     "accion": "Se le ponen los ojos rojos y sale corriendo furioso",
+     "archivo": "gameplay nivel piscina 3.mp4",
+     "mirado": true,
+     "palabra": "enfada",
+     "evento_s": 71.62,
+     "velocidad": 0.9,
+     "entrada": "golpe",
+     "temblor": true,
+     "sonidos": [
+      {
+       "archivo": "thunder.mp3",
+       "db": -10
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.712,
+       "y": 0.9,
+       "ancho": 245
+      },
+      {
+       "s": 72.25,
+       "x": 0.7,
+       "y": 0.9,
+       "ancho": 240
+      },
+      {
+       "s": 72.75,
+       "x": 0.675,
+       "y": 0.9,
+       "ancho": 235
+      },
+      {
+       "s": 73.25,
+       "x": 0.66,
+       "y": 0.9,
+       "ancho": 235
+      },
+      {
+       "s": "fin",
+       "x": 0.64,
+       "y": 0.9,
+       "ancho": 235
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "vienen a comerse tu cerebro",
+   "clave": "cerebro",
+   "planos": [
+    {
+     "accion": "Un zombi entra por la puerta de tu casa",
+     "archivo": "partida-perdida-alfinal.mp4",
+     "mirado": true,
+     "empieza_s": 12.2,
+     "accion_dentro": true,
+     "entrada": "latigo",
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -15,
+       "en": "plano"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.185,
+       "y": 0.55,
+       "ancho": 400
+      },
+      {
+       "s": "fin",
+       "x": 0.165,
+       "y": 0.56,
+       "ancho": 290
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "y se paran a merendar una nuez",
+   "clave": "nuez",
+   "mostrar": [
+    "merendar"
+   ],
+   "planos": [
+    {
+     "accion": "Un zombi se come una nuez; zoom al mordisco",
+     "archivo": "Nivel.1-4Dia.mp4",
+     "mirado": true,
+     "palabra": "merendar",
+     "evento_s": 256.8,
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "minecraft-eat.mp3",
+       "db": -7
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.64,
+       "y": 0.5,
+       "ancho": 350
+      },
+      {
+       "s": 256.75,
+       "x": 0.638,
+       "y": 0.5,
+       "ancho": 320
+      },
+      {
+       "s": 257.1,
+       "x": 0.63,
+       "y": 0.485,
+       "ancho": 215
+      },
+      {
+       "s": "fin",
+       "x": 0.63,
+       "y": 0.485,
+       "ancho": 195
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "y aun así",
+   "planos": []
+  },
+  {
+   "texto": "te ganan la partida",
+   "clave": "partida",
+   "sin_subtitulo": true,
+   "planos": [
+    {
+     "accion": "Pantalla de derrota: The zombies ate your brains!",
+     "archivo": "partida-perdida-alfinal.mp4",
+     "mirado": true,
+     "palabra": "partida",
+     "evento_s": 19.92,
+     "entrada": "latigo",
+     "temblor": true,
+     "entero": true,
+     "sujeto_y": 0.38,
+     "sonidos": [
+      {
+       "archivo": "windows-xp-critical-error.mp3",
+       "db": -10
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.51,
+       "y": 0.43,
+       "ancho": 900
+      },
+      {
+       "s": "fin",
+       "x": 0.51,
+       "y": 0.43,
+       "ancho": 830
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "memes": [
+  {
+   "archivo": "girasol-pensativo.png",
+   "mascota": true,
+   "zona": [
+    0.19,
+    0,
+    0.95,
+    0.44
+   ],
+   "ancho": 620,
+   "x": 470,
+   "frase": 11,
+   "tras": "nuez",
+   "mas": 0.2,
+   "dura": 1.0,
+   "sonido": null
+  }
+ ],
+ "dudas": [
+  "No hay girasol «sin palabras» en Drive: se usa el pensativo con el «?»."
+ ]
+}

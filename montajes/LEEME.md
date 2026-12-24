@@ -16,3 +16,11 @@ El formato de los guiones `.txt` no cambia.
 - `pausas_a_proposito`: segundos del MP3 original donde un silencio se deja.
 
 `memes_usados.json` y `clips_usados.json` se rellenan solos al terminar un montaje correcto.
+
+Añadidos con el 015:
+- `voz_entera: true`: la voz no se recorta ni se acelera. `pausas_antes` {frase, palabra, total}: silencio que se añade antes de un remate.
+- `dibujos` de un plano: imagen encima de la partida ({archivo, recorte: "papel", frase, palabra, ancho: [de, a], y, marcas: [{caja, palabra, mas}]}).
+- `entero: true`: enseña más ancho del que cabe en vertical (para letreros anchos); arriba y abajo queda la misma escena oscura.
+- `memes` con `mascota: true`: el girasol con traje (`recursos/girasol`, fondo verde). Una vez por vídeo, de 0,8 a 1,2 s; `zona` = trozo de la imagen.
+- `sonido_final` {archivo, tras, dura, db}: suena tras la última palabra y ahí se corta el vídeo.
+- `sonidos` con `palabra` (y `frase`): suenan en esa palabra. `mostrar`: más palabras que salen en subtítulos «limpia»; `sub_y`, `sin_subtitulo`: por frase.
