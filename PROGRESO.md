@@ -6482,3 +6482,10 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - Se quitó «¿Qué planta explico ahora?» solo en el montaje; el MP3 original no se ha tocado.
 - Un montaje se quedó colgado más de 20 min en GitHub sin causa clara; relanzado bien. Tope de 25 min puesto en `pvz.yml`.
 - 012, 013 y 014 siguen sin aprobar y están hechos con el estilo viejo (intro de césped, Calamardo, pregunta final).
+
+## 015-zombis-sin-sentido (2026-12-24): PARADO antes de renderizar, a petición del usuario si faltaba algo
+- Voz del usuario en `voces/pvz/` (20,85 s, sin recortar ni acelerar). Llegó por el chat: en Drive no está. El .txt tampoco (guardado en `guiones/pvz/`).
+- Encontrado: flotador = `gameplay nivel piscina 3.mp4` (0-10 s, 98-102 s); carta = `recursos/imagenes/carta-zombis.webp`; periódico = `gameplay nivel piscina 3.mp4` (se rompe en 70,5 s con «?», sigue sin él hasta 74 s); nuez = `Nivel.1-4Dia.mp4` 253,5-258 s; todos los sonidos y `FAHHHHH.mp3`.
+- FALTA: pantalla de derrota (todas las partidas acaban en pausa, victoria o corte) y girasol con traje «sin palabras».
+- Alternativa propuesta para la derrota: `ZombisEscaleras.mp4` 2-5 s (la horda tapa el jardín).
+- Encargo extra: F3; subtítulos limpios con «PvZ»; pausa de 0,3 s antes de cada remate; `FAHHHHH.mp3` al final y corte en seco.

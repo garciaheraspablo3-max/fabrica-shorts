@@ -1,0 +1,51 @@
+ARCHIVO: 015-zombis-sin-sentido
+TEMA: cosas de los zombis que no tienen sentido
+FORMATO: 9:16
+DURACION: 21s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-03] GANCHO
+VOZ:
+Los zombis de pe uve zeta no tienen ningún sentido
+CLIP: BUSCAR zombi=flotador
+SONIDO: vine-boom.mp3 volumen=85 t=2.4
+
+[03-07] CARTAS
+VOZ:
+No saben hablar
+pero te escriben cartas
+con faltas
+pero te las escriben
+CLIP: BUSCAR escena=carta-zombis
+SONIDO: pop-sfx.mp3 volumen=80 t=0.8
+SONIDO: wrong-answer.mp3 volumen=70 t=2.3
+
+[07-11] FLOTADOR
+VOZ:
+Están muertos
+y se traen un flotador de patito
+por si se ahogan
+CLIP: BUSCAR zombi=flotador
+SONIDO: quack-cartoon.mp3 volumen=85 t=1.9
+
+[11-15] PERIODICO
+VOZ:
+A uno le rompes el periódico
+y se enfada como si le quedara algo por leer
+CLIP: BUSCAR zombi=periodico
+SONIDO: slap-hard.mp3 volumen=80 t=1.0
+SONIDO: thunder.mp3 volumen=75 t=1.8
+
+[15-19] NUEZ
+VOZ:
+Vienen a comerse tu cerebro
+y se paran a merendar una nuez
+CLIP: BUSCAR planta=nuez
+SONIDO: minecraft-eat.mp3 volumen=85 t=2.7
+
+[19-21] FINAL
+VOZ:
+Y aun así
+te ganan la partida
+CLIP: BUSCAR escena=derrota
+SONIDO: windows-xp-critical-error.mp3 volumen=80 t=1.5
