@@ -81,7 +81,7 @@
  },
  {
   "texto": "En",
-  "inicio": 4.26,
+  "inicio": 4.24,
   "fin": 4.36
  },
  {
@@ -141,16 +141,16 @@
  },
  {
   "texto": "En",
-  "inicio": 7.38,
+  "inicio": 7.41,
   "fin": 7.56
  },
  {
-  "texto": "B",
+  "texto": "Vice",
   "inicio": 7.56,
   "fin": 7.68
  },
  {
-  "texto": "-City",
+  "texto": "City",
   "inicio": 7.68,
   "fin": 8.02
  },
@@ -226,7 +226,7 @@
  },
  {
   "texto": "En",
-  "inicio": 11.92,
+  "inicio": 11.9,
   "fin": 12.04
  },
  {
@@ -265,7 +265,7 @@
   "fin": 13.94
  },
  {
-  "texto": "Cj",
+  "texto": "CJ",
   "inicio": 13.94,
   "fin": 14.24
  },
@@ -286,7 +286,7 @@
  },
  {
   "texto": "En",
-  "inicio": 15.42,
+  "inicio": 15.38,
   "fin": 15.52
  },
  {
@@ -300,7 +300,7 @@
   "fin": 16.1
  },
  {
-  "texto": "Nico",
+  "texto": "Niko",
   "inicio": 16.1,
   "fin": 16.34
  },
@@ -371,7 +371,7 @@
  },
  {
   "texto": "En",
-  "inicio": 19.5,
+  "inicio": 19.54,
   "fin": 19.66
  },
  {
@@ -436,7 +436,7 @@
  },
  {
   "texto": "Y",
-  "inicio": 22.76,
+  "inicio": 22.77,
   "fin": 22.9
  },
  {

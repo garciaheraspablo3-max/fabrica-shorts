@@ -1,41 +1,51 @@
 ARCHIVO: 015-subir-coche
 TEMA: Subirse al coche en cada GTA
 FORMATO: 9:16
-DURACION: 39s
+DURACION: 28s
+# Ajustado a la voz grabada voces/gta-comparaciones/015-subir-coche.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones.webm inicio=537.7 fin=539.2
+[000.00-001.41] GANCHO 1
+VOZ: Evolución de subirse a un coche
+CLIP: GTA-comparaciones.webm inicio=537.70 fin=539.11
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=529.8 fin=531.3
+[001.41-002.82] GANCHO 2
+VOZ: en cada GTA, parece una
+CLIP: GTA-comparaciones.webm inicio=529.80 fin=531.21
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones.webm inicio=520.8 fin=522.3
+[002.82-004.24] GANCHO 3
+VOZ: tontería pero no lo es.
+CLIP: GTA-comparaciones.webm inicio=520.80 fin=522.22
 
-[004.5-009.9] GTA III
+[004.24-007.41] GTA III
+VOZ: En GTA 3 Claude abre, entra y se va, ni buenos días.
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=501.3 fin=508.3 velocidad=1.3
-SONIDO: quack-cartoon.mp3 en=2.4
+CLIP: GTA-comparaciones.webm inicio=501.30 fin=506.37 velocidad=1.6
+SONIDO: quack-cartoon.mp3 en=2.8
 
-[009.9-014.9] VICE CITY
+[007.41-011.90] VICE CITY
+VOZ: En Vice City se abre bastante bien, con mucha calma, el cabrón tiene menos cortisol que yo.
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=509.3 fin=514.3
+CLIP: GTA-comparaciones.webm inicio=509.30 fin=514.28 velocidad=1.11
 
-[014.9-018.9] SAN ANDREAS
+[011.90-015.38] SAN ANDREAS
+VOZ: En San Andreas están mirando sus colegas y CJ entra con estilo.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=514.8 fin=518.8
-SONIDO: money-sound-effect.mp3 en=1.8
+CLIP: GTA-comparaciones.webm inicio=514.80 fin=518.80 velocidad=1.15
+SONIDO: money-sound-effect.mp3 en=3.2
 
-[018.9-025.2] GTA IV
+[015.38-019.54] GTA IV
+VOZ: En GTA 4 Niko elige el coche más negro que hay, a juego con su alma XD.
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=519.8 fin=528.0 velocidad=1.3
-SONIDO: vine-boom.mp3 en=2.8
+CLIP: GTA-comparaciones.webm inicio=519.80 fin=526.46 velocidad=1.6
+SONIDO: vine-boom.mp3 en=3.9
 
-[025.2-030.6] GTA V
+[019.54-022.77] GTA V
+VOZ: En GTA 5 Franklin ve un coche rojo y se le olvida todo.
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=528.8 fin=535.8 velocidad=1.3
+CLIP: GTA-comparaciones.webm inicio=528.80 fin=533.97 velocidad=1.6
 
-[030.6-039.2] GTA VI
+[022.77-028.00] GTA VI
+VOZ: Y en GTA 6 el señor tarda tanto en subirse que el dueño ya ha puesto la denuncia.
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=536.7 fin=548.7 velocidad=1.4
-SONIDO: michaeljackson-heee.mp3 en=3.9
+CLIP: GTA-comparaciones.webm inicio=536.70 fin=545.07 velocidad=1.6
+SONIDO: michaeljackson-heee.mp3 en=4.3

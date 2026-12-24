@@ -1,6 +1,6 @@
 [
  {
-  "texto": "Como",
+  "texto": "Cómo",
   "inicio": 0.0,
   "fin": 0.16
  },
@@ -45,7 +45,7 @@
   "fin": 2.46
  },
  {
-  "texto": "GTA",
+  "texto": "GTA,",
   "inicio": 2.46,
   "fin": 2.7
  },
@@ -76,7 +76,7 @@
  },
  {
   "texto": "En",
-  "inicio": 5.18,
+  "inicio": 5.21,
   "fin": 5.34
  },
  {
@@ -90,7 +90,7 @@
   "fin": 5.92
  },
  {
-  "texto": "Cloudy",
+  "texto": "Claude",
   "inicio": 5.92,
   "fin": 6.3
  },
@@ -170,7 +170,7 @@
   "fin": 9.8
  },
  {
-  "texto": "educado",
+  "texto": "educado,",
   "inicio": 9.8,
   "fin": 10.14
  },
@@ -186,7 +186,7 @@
  },
  {
   "texto": "En",
-  "inicio": 10.86,
+  "inicio": 10.85,
   "fin": 10.96
  },
  {
@@ -195,7 +195,7 @@
   "fin": 11.32
  },
  {
-  "texto": "Tomy",
+  "texto": "Tommy",
   "inicio": 11.32,
   "fin": 11.8
  },
@@ -266,7 +266,7 @@
  },
  {
   "texto": "En",
-  "inicio": 15.1,
+  "inicio": 15.07,
   "fin": 15.24
  },
  {
@@ -351,7 +351,7 @@
  },
  {
   "texto": "En",
-  "inicio": 19.4,
+  "inicio": 19.38,
   "fin": 19.52
  },
  {
@@ -365,8 +365,13 @@
   "fin": 20.08
  },
  {
-  "texto": "Nicoló",
+  "texto": "Niko",
   "inicio": 20.08,
+  "fin": 20.3
+ },
+ {
+  "texto": "lo",
+  "inicio": 20.3,
   "fin": 20.52
  },
  {
@@ -526,7 +531,7 @@
  },
  {
   "texto": "Y",
-  "inicio": 28.1,
+  "inicio": 28.38,
   "fin": 28.5
  },
  {
@@ -545,7 +550,7 @@
   "fin": 29.12
  },
  {
-  "texto": "Forcegeo",
+  "texto": "forcejeo,",
   "inicio": 29.12,
   "fin": 29.7
  },
@@ -650,7 +655,7 @@
   "fin": 35.04
  },
  {
-  "texto": "mas",
+  "texto": "más",
   "inicio": 35.04,
   "fin": 35.22
  },

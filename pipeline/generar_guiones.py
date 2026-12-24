@@ -173,7 +173,7 @@ def generar_con_voz(c: dict, aj: dict, palabras: list[dict]) -> str:
     for k, juego in enumerate(juegos):
         a, b = limites[k], limites[k + 1]
         ini, dur = c["ventanas"][juego]
-        if dur / (b - a) < VEL_COMODA and k + 1 < len(juegos):
+        if dur / (b - a) < VEL_COMODA and k + 1 < len(juegos) and not c.get("sin_ampliar"):
             # la voz de este juego dura más que su clip: se usa el gameplay hasta justo antes del siguiente juego
             siguiente = c["ventanas"][juegos[k + 1]][0]
             if c.get("video") and siguiente > ini + dur:

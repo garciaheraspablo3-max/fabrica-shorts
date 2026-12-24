@@ -1,6 +1,6 @@
 [
  {
-  "texto": "Como",
+  "texto": "Cómo",
   "inicio": 0.0,
   "fin": 0.16
  },
@@ -35,12 +35,12 @@
   "fin": 1.36
  },
  {
-  "texto": "GTA,",
+  "texto": "GTA.",
   "inicio": 1.36,
   "fin": 1.6
  },
  {
-  "texto": "en",
+  "texto": "En",
   "inicio": 1.98,
   "fin": 2.12
  },
@@ -60,13 +60,13 @@
   "fin": 3.08
  },
  {
-  "texto": "atasco",
+  "texto": "atascos",
   "inicio": 3.2,
-  "fin": 3.56
+  "fin": 3.45
  },
  {
-  "texto": "si",
-  "inicio": 3.56,
+  "texto": "y",
+  "inicio": 3.45,
   "fin": 3.7
  },
  {
@@ -80,7 +80,7 @@
   "fin": 4.04
  },
  {
-  "texto": "triste",
+  "texto": "triste,",
   "inicio": 4.04,
   "fin": 4.38
  },
@@ -105,33 +105,33 @@
   "fin": 5.26
  },
  {
-  "texto": "llorar,",
+  "texto": "llorar.",
   "inicio": 5.26,
   "fin": 5.62
  },
  {
-  "texto": "en",
-  "inicio": 5.86,
+  "texto": "En",
+  "inicio": 5.85,
   "fin": 6.0
  },
  {
-  "texto": "bices",
+  "texto": "Vice",
   "inicio": 6.0,
-  "fin": 6.28
+  "fin": 6.205
  },
  {
-  "texto": "y",
-  "inicio": 6.28,
-  "fin": 6.44
+  "texto": "City",
+  "inicio": 6.205,
+  "fin": 6.41
  },
  {
-  "texto": "titom",
-  "inicio": 6.44,
-  "fin": 6.64
+  "texto": "Tommy",
+  "inicio": 6.41,
+  "fin": 6.615
  },
  {
-  "texto": "iba",
-  "inicio": 6.64,
+  "texto": "va",
+  "inicio": 6.615,
   "fin": 6.82
  },
  {
@@ -155,13 +155,13 @@
   "fin": 7.56
  },
  {
-  "texto": "frena,",
+  "texto": "frena.",
   "inicio": 7.56,
   "fin": 7.88
  },
  {
-  "texto": "en",
-  "inicio": 8.08,
+  "texto": "En",
+  "inicio": 8.09,
   "fin": 8.22
  },
  {
@@ -195,18 +195,18 @@
   "fin": 11.48
  },
  {
-  "texto": "que",
+  "texto": "qué",
   "inicio": 11.74,
   "fin": 11.76
  },
  {
-  "texto": "locura,",
+  "texto": "locura.",
   "inicio": 11.76,
   "fin": 12.14
  },
  {
-  "texto": "en",
-  "inicio": 12.38,
+  "texto": "En",
+  "inicio": 12.36,
   "fin": 12.48
  },
  {
@@ -220,7 +220,7 @@
   "fin": 13.06
  },
  {
-  "texto": "Nico",
+  "texto": "Niko",
   "inicio": 13.06,
   "fin": 13.28
  },
@@ -260,7 +260,7 @@
   "fin": 15.14
  },
  {
-  "texto": "gris",
+  "texto": "gris,",
   "inicio": 15.14,
   "fin": 15.38
  },
@@ -270,7 +270,7 @@
   "fin": 15.52
  },
  {
-  "texto": "dentro,",
+  "texto": "dentro",
   "inicio": 15.52,
   "fin": 15.82
  },
@@ -285,13 +285,13 @@
   "fin": 16.46
  },
  {
-  "texto": "el.",
+  "texto": "él.",
   "inicio": 16.46,
   "fin": 16.6
  },
  {
   "texto": "En",
-  "inicio": 17.0,
+  "inicio": 17.03,
   "fin": 17.18
  },
  {
@@ -335,13 +335,13 @@
   "fin": 19.3
  },
  {
-  "texto": "XD,",
+  "texto": "XD.",
   "inicio": 19.3,
   "fin": 19.78
  },
  {
-  "texto": "y",
-  "inicio": 19.96,
+  "texto": "Y",
+  "inicio": 20.01,
   "fin": 20.12
  },
  {
@@ -370,7 +370,7 @@
   "fin": 21.38
  },
  {
-  "texto": "reales,",
+  "texto": "reales",
   "inicio": 21.38,
   "fin": 21.94
  },
@@ -415,12 +415,12 @@
   "fin": 23.48
  },
  {
-  "texto": "intermitente,",
+  "texto": "intermitente.",
   "inicio": 23.48,
   "fin": 24.2
  },
  {
-  "texto": "¿qué",
+  "texto": "¿Qué",
   "inicio": 24.46,
   "fin": 24.58
  },

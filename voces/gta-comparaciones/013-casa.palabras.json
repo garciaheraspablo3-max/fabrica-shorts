@@ -30,12 +30,12 @@
   "fin": 1.38
  },
  {
-  "texto": "GTA",
+  "texto": "GTA,",
   "inicio": 1.38,
   "fin": 1.62
  },
  {
-  "texto": "SPOILER,",
+  "texto": "spoiler:",
   "inicio": 1.62,
   "fin": 2.24
  },
@@ -45,13 +45,13 @@
   "fin": 2.56
  },
  {
-  "texto": "hipopeca,",
+  "texto": "hipoteca.",
   "inicio": 2.56,
   "fin": 3.02
  },
  {
-  "texto": "en",
-  "inicio": 3.28,
+  "texto": "En",
+  "inicio": 3.27,
   "fin": 3.42
  },
  {
@@ -65,7 +65,7 @@
   "fin": 3.98
  },
  {
-  "texto": "Cloud",
+  "texto": "Claude",
   "inicio": 3.98,
   "fin": 4.2
  },
@@ -115,28 +115,28 @@
   "fin": 6.5
  },
  {
-  "texto": "alegría,",
+  "texto": "alegría.",
   "inicio": 6.5,
   "fin": 6.98
  },
  {
-  "texto": "en",
-  "inicio": 7.24,
+  "texto": "En",
+  "inicio": 7.21,
   "fin": 7.4
  },
  {
-  "texto": "Bices",
+  "texto": "Vice",
   "inicio": 7.4,
-  "fin": 7.64
+  "fin": 7.607
  },
  {
-  "texto": "y",
-  "inicio": 7.64,
-  "fin": 7.8
+  "texto": "City",
+  "inicio": 7.607,
+  "fin": 7.813
  },
  {
-  "texto": "Titomi",
-  "inicio": 7.8,
+  "texto": "Tommy",
+  "inicio": 7.813,
   "fin": 8.02
  },
  {
@@ -205,17 +205,17 @@
   "fin": 10.98
  },
  {
-  "texto": "sofá,",
+  "texto": "sofá.",
   "inicio": 10.98,
   "fin": 11.28
  },
  {
-  "texto": "aquí",
-  "inicio": 11.5,
+  "texto": "Aquí",
+  "inicio": 11.47,
   "fin": 11.7
  },
  {
-  "texto": "Cj",
+  "texto": "CJ",
   "inicio": 11.7,
   "fin": 11.96
  },
@@ -270,13 +270,8 @@
   "fin": 14.44
  },
  {
-  "texto": "absoluto",
+  "texto": "absolute",
   "inicio": 14.72,
-  "fin": 15.2
- },
- {
-  "texto": "de",
-  "inicio": 15.2,
   "fin": 15.26
  },
  {
@@ -286,7 +281,7 @@
  },
  {
   "texto": "En",
-  "inicio": 15.88,
+  "inicio": 15.96,
   "fin": 16.12
  },
  {
@@ -300,7 +295,7 @@
   "fin": 16.66
  },
  {
-  "texto": "Nico",
+  "texto": "Niko",
   "inicio": 16.66,
   "fin": 16.92
  },
@@ -320,7 +315,7 @@
   "fin": 17.5
  },
  {
-  "texto": "oscuras,",
+  "texto": "oscuras",
   "inicio": 17.5,
   "fin": 17.84
  },
@@ -360,13 +355,13 @@
   "fin": 19.6
  },
  {
-  "texto": "orejas,",
+  "texto": "orejas.",
   "inicio": 19.6,
   "fin": 19.9
  },
  {
-  "texto": "en",
-  "inicio": 20.28,
+  "texto": "En",
+  "inicio": 20.3,
   "fin": 20.42
  },
  {
@@ -395,13 +390,8 @@
   "fin": 21.94
  },
  {
-  "texto": "caso",
+  "texto": "casoplón",
   "inicio": 21.94,
-  "fin": 22.12
- },
- {
-  "texto": "plom",
-  "inicio": 22.12,
   "fin": 22.4
  },
  {
@@ -455,13 +445,13 @@
   "fin": 24.92
  },
  {
-  "texto": "pelea,",
+  "texto": "pelea.",
   "inicio": 24.92,
   "fin": 25.52
  },
  {
-  "texto": "y",
-  "inicio": 25.62,
+  "texto": "Y",
+  "inicio": 25.71,
   "fin": 25.82
  },
  {
@@ -520,7 +510,7 @@
   "fin": 28.78
  },
  {
-  "texto": "esperando,",
+  "texto": "esperando",
   "inicio": 28.78,
   "fin": 29.16
  },
@@ -555,17 +545,17 @@
   "fin": 30.6
  },
  {
-  "texto": "abuela,",
+  "texto": "abuela.",
   "inicio": 30.6,
   "fin": 30.9
  },
  {
-  "texto": "en",
+  "texto": "¿En",
   "inicio": 31.1,
   "fin": 31.26
  },
  {
-  "texto": "cual",
+  "texto": "cuál",
   "inicio": 31.26,
   "fin": 31.38
  },
@@ -575,7 +565,7 @@
   "fin": 31.92
  },
  {
-  "texto": "tú.",
+  "texto": "tú?",
   "inicio": 31.92,
   "fin": 32.08
  }

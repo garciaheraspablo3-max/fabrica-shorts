@@ -1,41 +1,51 @@
 ARCHIVO: 018-mapa
 TEMA: Abrir el mapa en cada GTA
 FORMATO: 9:16
-DURACION: 36s
+DURACION: 34s
+# Ajustado a la voz grabada voces/gta-comparaciones/018-mapa.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones-2.webm inicio=483.1 fin=484.6
+[000.00-001.16] GANCHO 1
+VOZ: Abrir el mapa en cada GTA
+CLIP: GTA-comparaciones-2.webm inicio=485.50 fin=486.66
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones-2.webm inicio=478.1 fin=479.6
+[001.16-002.32] GANCHO 2
+VOZ: parece fácil hasta
+CLIP: GTA-comparaciones-2.webm inicio=479.40 fin=480.56
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones-2.webm inicio=472.6 fin=474.1
+[002.32-003.48] GANCHO 3
+VOZ: que te pierdes.
+CLIP: GTA-comparaciones-2.webm inicio=475.40 fin=476.56
 
-[004.5-009.8] GTA III
+[003.48-006.60] GTA III
+VOZ: En GTA 3 no hay mapa. Piérdete y da las gracias.
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=451.4 fin=456.7
-SONIDO: roblox-dead-ohhh.mp3 en=2.4
+CLIP: GTA-comparaciones-2.webm inicio=453.00 fin=456.81 velocidad=1.22
+SONIDO: roblox-dead-ohhh.mp3 en=2.7
 
-[009.8-015.3] VICE CITY
+[006.60-011.32] VICE CITY
+VOZ: En Vice City ya hay mapa. Parece pintado por un niño con rotuladores, pero hay.
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=457.3 fin=464.4 velocidad=1.3
+CLIP: GTA-comparaciones-2.webm inicio=463.60 fin=465.30 velocidad=0.36
 
-[015.3-020.9] SAN ANDREAS
+[011.32-017.50] SAN ANDREAS
+VOZ: En 2004, mapa enorme y tú sigues yendo al mismo sitio a por la misma hamburguesa para ponerte gordísimo.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=465.2 fin=470.8
-SONIDO: minecraft-xp.mp3 en=2.5
+CLIP: GTA-comparaciones-2.webm inicio=469.90 fin=471.69 velocidad=0.29
+SONIDO: minecraft-xp.mp3 en=5.9
 
-[020.9-025.9] GTA IV
+[017.50-022.80] GTA IV
+VOZ: En GTA 4 Niko abre el mapa, todo negro, como su vida, aunque es bastante grande.
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=471.6 fin=476.6
-SONIDO: dun-dun-duuuunnnn.mp3 en=2.2
+CLIP: GTA-comparaciones-2.webm inicio=474.40 fin=476.89 velocidad=0.47
+SONIDO: dun-dun-duuuunnnn.mp3 en=5
 
-[025.9-030.3] GTA V
+[022.80-027.12] GTA V
+VOZ: En GTA 5 tantas calles que acabas en el monte sin saber cómo has llegado.
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=477.1 fin=481.5
+CLIP: GTA-comparaciones-2.webm inicio=478.40 fin=481.90 velocidad=0.81
 
-[030.3-035.7] GTA VI
+[027.12-034.40] GTA VI
+VOZ: Y en GTA 6 colores bonitos, playa y sol y millones de cosas, aunque siempre acabas en el mismo sitio.
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=482.1 fin=489.1 velocidad=1.3
-SONIDO: anime-wowwwwww.mp3 en=2.4
+CLIP: GTA-comparaciones-2.webm inicio=484.50 fin=490.40 velocidad=0.81
+SONIDO: anime-wowwwwww.mp3 en=6.3

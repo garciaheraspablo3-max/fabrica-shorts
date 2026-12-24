@@ -55,7 +55,7 @@
   "fin": 2.86
  },
  {
-  "texto": "Cloud",
+  "texto": "Claude",
   "inicio": 2.86,
   "fin": 3.06
  },
@@ -91,7 +91,7 @@
  },
  {
   "texto": "En",
-  "inicio": 4.92,
+  "inicio": 4.89,
   "fin": 5.06
  },
  {
@@ -151,7 +151,7 @@
  },
  {
   "texto": "En",
-  "inicio": 7.96,
+  "inicio": 7.91,
   "fin": 8.06
  },
  {
@@ -231,7 +231,7 @@
  },
  {
   "texto": "En",
-  "inicio": 12.92,
+  "inicio": 12.91,
   "fin": 13.04
  },
  {
@@ -351,7 +351,7 @@
  },
  {
   "texto": "Y",
-  "inicio": 19.08,
+  "inicio": 19.13,
   "fin": 19.26
  },
  {
@@ -370,7 +370,7 @@
   "fin": 19.88
  },
  {
-  "texto": "entra",
+  "texto": "entras",
   "inicio": 19.88,
   "fin": 20.16
  },
@@ -385,12 +385,12 @@
   "fin": 20.46
  },
  {
-  "texto": "chicles.",
+  "texto": "chicles",
   "inicio": 20.46,
   "fin": 20.8
  },
  {
-  "texto": "Y",
+  "texto": "y",
   "inicio": 21.12,
   "fin": 21.24
  },

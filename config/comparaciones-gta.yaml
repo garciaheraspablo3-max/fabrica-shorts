@@ -192,6 +192,7 @@ comparaciones:
     titulo: Saltar
     hook: ["¿Cómo cambia", "saltar", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
+    voz_cortes: [2.73, 6.5, 9.42, 14.19, 18.79, 24.35]
     ventanas:
       gta-3: [409.2, 5.6]
       vice-city: [415.6, 5.2]
@@ -208,6 +209,7 @@ comparaciones:
     titulo: La casa del protagonista
     hook: ["¿Cómo cambia", "la casa del protagonista", "en cada GTA?"]
     video: GTA-comparaciones.webm
+    voz_cortes: [3.27, 7.21, 11.47, 15.96, 20.3, 25.71]
     ventanas:
       gta-3: [373.3, 4.1]
       vice-city: [378.2, 5.0]
@@ -222,6 +224,7 @@ comparaciones:
     titulo: Entrar en una tienda
     hook: ["¿Cómo cambia", "entrar en una tienda", "en cada GTA?"]
     video: GTA-comparaciones.webm
+    voz_cortes: [2.14, 4.89, 7.91, 12.91, 15.94, 19.13]
     ventanas:
       gta-3: [471.2, 3.6]
       vice-city: [475.1, 2.5]
@@ -236,6 +239,7 @@ comparaciones:
     titulo: Subirse al coche
     hook: ["¿Cómo cambia", "subirse al coche", "en cada GTA?"]
     video: GTA-comparaciones.webm
+    voz_cortes: [4.24, 7.41, 11.9, 15.38, 19.54, 22.77]
     ventanas:
       gta-3: [501.3, 7.0]
       vice-city: [509.3, 5.0]
@@ -248,6 +252,7 @@ comparaciones:
     titulo: Cruzar el puente en coche
     hook: ["¿Cómo cambia", "cruzar el puente", "en cada GTA?"]
     video: GTA-comparaciones.webm
+    voz_cortes: [1.98, 5.85, 8.09, 12.36, 17.03, 20.01]
     ventanas:
       gta-3: [336.8, 5.2]
       vice-city: [342.7, 5.2]
@@ -260,6 +265,7 @@ comparaciones:
     titulo: Sacar al conductor
     hook: ["¿Qué pasa si sacas", "al conductor", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
+    voz_cortes: [5.21, 10.85, 15.07, 19.38, 23.5, 28.38]
     ventanas:
       gta-3: [3.9, 8.5]
       vice-city: [13.2, 8.2]
@@ -274,13 +280,15 @@ comparaciones:
     titulo: Abrir el mapa
     hook: ["¿Cómo cambia", "el mapa", "en cada GTA?"]
     video: GTA-comparaciones-2.webm
+    voz_cortes: [3.48, 6.6, 11.32, 17.5, 22.8, 27.12]
+    sin_ampliar: true   # solo se enseñan las pantallas de mapa (nada del personaje de pie); GTA III no tiene mapa: sale su menú
     ventanas:
-      gta-3: [451.4, 5.3]
-      vice-city: [457.3, 7.1]
-      san-andreas: [465.2, 5.6]
-      gta-4: [471.6, 5.0]
-      gta-5: [477.1, 4.4]
-      gta-6: [482.1, 7.0]
+      gta-3: [453.0, 3.8]
+      vice-city: [463.6, 1.7]
+      san-andreas: [469.9, 1.8]
+      gta-4: [474.4, 2.5]
+      gta-5: [478.4, 3.5]
+      gta-6: [484.5, 5.9]
 
   # --- Nuevas (16-12-2026): tramos sin usar de los gameplays, medidos segundo a segundo con "analizar gameplays" (paso 1 s)
   - id: 019-tirarse-al-agua

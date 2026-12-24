@@ -40,13 +40,13 @@
   "fin": 2.2
  },
  {
-  "texto": "ves,",
+  "texto": "ves.",
   "inicio": 2.2,
   "fin": 2.44
  },
  {
-  "texto": "en",
-  "inicio": 2.68,
+  "texto": "En",
+  "inicio": 2.73,
   "fin": 2.86
  },
  {
@@ -110,28 +110,28 @@
   "fin": 6.0
  },
  {
-  "texto": "lleno,",
+  "texto": "lleno.",
   "inicio": 6.0,
   "fin": 6.28
  },
  {
-  "texto": "en",
-  "inicio": 6.52,
+  "texto": "En",
+  "inicio": 6.5,
   "fin": 6.7
  },
  {
-  "texto": "vices",
+  "texto": "Vice",
   "inicio": 6.7,
-  "fin": 6.94
+  "fin": 6.907
  },
  {
-  "texto": "y",
-  "inicio": 6.94,
-  "fin": 7.08
+  "texto": "City",
+  "inicio": 6.907,
+  "fin": 7.113
  },
  {
-  "texto": "titomi",
-  "inicio": 7.08,
+  "texto": "Tommy",
+  "inicio": 7.113,
   "fin": 7.32
  },
  {
@@ -165,17 +165,17 @@
   "fin": 8.78
  },
  {
-  "texto": "borracho,",
+  "texto": "borracho.",
   "inicio": 8.78,
   "fin": 9.14
  },
  {
-  "texto": "aquí",
+  "texto": "Aquí",
   "inicio": 9.42,
   "fin": 9.64
  },
  {
-  "texto": "Cj",
+  "texto": "CJ",
   "inicio": 9.64,
   "fin": 9.94
  },
@@ -215,7 +215,7 @@
   "fin": 12.2
  },
  {
-  "texto": "gimnasio,",
+  "texto": "gimnasio",
   "inicio": 12.2,
   "fin": 12.7
  },
@@ -240,13 +240,13 @@
   "fin": 13.7
  },
  {
-  "texto": "rana,",
+  "texto": "rana.",
   "inicio": 13.7,
   "fin": 13.96
  },
  {
-  "texto": "en",
-  "inicio": 14.2,
+  "texto": "En",
+  "inicio": 14.19,
   "fin": 14.32
  },
  {
@@ -260,8 +260,13 @@
   "fin": 14.88
  },
  {
-  "texto": "Nicopesa",
+  "texto": "Niko",
   "inicio": 14.88,
+  "fin": 15.14
+ },
+ {
+  "texto": "pesa",
+  "inicio": 15.14,
   "fin": 15.4
  },
  {
@@ -280,7 +285,7 @@
   "fin": 16.58
  },
  {
-  "texto": "traunas",
+  "texto": "traumas,",
   "inicio": 16.58,
   "fin": 17.0
  },
@@ -310,13 +315,13 @@
   "fin": 18.02
  },
  {
-  "texto": "terremoto,",
+  "texto": "terremoto.",
   "inicio": 18.02,
   "fin": 18.5
  },
  {
-  "texto": "en",
-  "inicio": 18.82,
+  "texto": "En",
+  "inicio": 18.79,
   "fin": 18.92
  },
  {
@@ -380,7 +385,7 @@
   "fin": 22.64
  },
  {
-  "texto": "bueno",
+  "texto": "bueno,",
   "inicio": 22.84,
   "fin": 22.98
  },
@@ -400,13 +405,13 @@
   "fin": 23.8
  },
  {
-  "texto": "tanto,",
+  "texto": "tanto.",
   "inicio": 23.8,
   "fin": 24.02
  },
  {
-  "texto": "y",
-  "inicio": 24.3,
+  "texto": "Y",
+  "inicio": 24.35,
   "fin": 24.48
  },
  {
@@ -490,12 +495,12 @@
   "fin": 29.7
  },
  {
-  "texto": "mierda,",
+  "texto": "mierda.",
   "inicio": 29.7,
   "fin": 30.14
  },
  {
-  "texto": "¿cuál",
+  "texto": "¿Cuál",
   "inicio": 30.36,
   "fin": 30.54
  },
