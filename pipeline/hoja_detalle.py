@@ -21,28 +21,28 @@ from pipeline.comun import canal as cfg_canal
 from pipeline.comun import ejecutar, log, slug
 from pipeline.drive import abrir_fuente
 from pipeline.hoja_entrada import _fuente
-from pipeline.inspeccion import inspeccionar
+from pipeline.inspeccion import area_util, inspeccionar
 
 POR_HOJA, COLUMNAS = 24, 4
 
 
-def hojas(video: Path, nombre: str, cada: float, ancho: int, destino: Path, desde: float = 0.0, hasta: float | None = None, sufijo: str = "") -> list[Path]:
+def hojas(video: Path, nombre: str, cada: float, ancho: int, destino: Path, desde: float = 0.0, hasta: float | None = None, sufijo: str = "", recorte: str = "", columnas: int = COLUMNAS) -> list[Path]:
     info = inspeccionar(video)
     salida = []
     with tempfile.TemporaryDirectory() as t:
         rango = ["-ss", f"{desde}"] + (["-t", f"{hasta - desde}"] if hasta else [])
-        ejecutar(["ffmpeg", "-y", "-v", "error"] + rango + ["-i", video, "-vf", f"fps=1/{cada},scale={ancho}:-2", "-vsync", "vfr", f"{t}/f_%04d.png"])
+        ejecutar(["ffmpeg", "-y", "-v", "error"] + rango + ["-i", video, "-vf", f"fps=1/{cada},{recorte}scale={ancho}:-2", "-vsync", "vfr", f"{t}/f_%04d.png"])
         marcos = sorted(Path(t).glob("f_*.png"))
         for k in range(0, len(marcos), POR_HOJA):
             ims = [Image.open(m).convert("RGB") for m in marcos[k:k + POR_HOJA]]
             alto = ims[0].height
-            filas = -(-len(ims) // COLUMNAS)
-            W, H = COLUMNAS * (ancho + 6) + 6, 50 + filas * (alto + 30)
+            filas = -(-len(ims) // columnas)
+            W, H = columnas * (ancho + 6) + 6, 50 + filas * (alto + 30)
             img = Image.new("RGB", (W, H), (20, 20, 24))
             d = ImageDraw.Draw(img)
             d.text((10, 10), f"{nombre} · {info['duracion']:.0f} s · hoja {k // POR_HOJA + 1}", font=_fuente(26), fill=(255, 255, 255))
             for i, im in enumerate(ims):
-                x, y = 6 + (i % COLUMNAS) * (ancho + 6), 50 + (i // COLUMNAS) * (alto + 30)
+                x, y = 6 + (i % columnas) * (ancho + 6), 50 + (i // columnas) * (alto + 30)
                 img.paste(im, (x, y))
                 s = round(desde + (k + i) * cada, 2)
                 d.text((x + 2, y + alto + 3), f"{int(s) // 60}:{int(s) % 60:02d} ({s:g} s)", font=_fuente(22), fill=(255, 230, 0))
@@ -101,7 +101,10 @@ def main(argv=None):
         if nombre.startswith("recursos/"):
             recurso(fuente, c["carpeta"], nombre[len("recursos/"):], Path(a.salida))
             continue
-        desde, hasta = 0.0, None
+        desde, hasta, rec = 0.0, None, None
+        if "#" in nombre:   # «vídeo.mp4@130-140#0.6,0.5,330»: ese trozo con el encuadre vertical del Short (centro x, y y ancho, como en montajes/)
+            nombre, r = nombre.rsplit("#", 1)
+            rec = [float(x) for x in r.split(",")]
         if "@" in nombre:   # «vídeo.mp4@130-140»: solo ese trozo, a 4 fotogramas por segundo
             nombre, r = nombre.rsplit("@", 1)
             desde, hasta = (float(x) for x in r.split("-"))
@@ -110,6 +113,15 @@ def main(argv=None):
             log(f"NO EXISTE en {ruta}: {nombre}")
             continue
         dur = inspeccionar(f)["duracion"]
+        if hasta and rec:
+            aw, ah, ax, ay = area_util(f, desde)
+            w = min(rec[2], ah * 9 / 16)
+            h = w * 16 / 9
+            x = ax + min(max(rec[0] * aw - w / 2, 0), aw - w)
+            y = ay + min(max(rec[1] * ah - h * 0.36, 0), ah - h)
+            hs = hojas(f, f"{nombre} {r}", 0.25, 200, Path(a.salida), desde, min(hasta, dur), f"-{desde:g}s-v", f"crop={int(w)}:{int(h)}:{int(x)}:{int(y)},", 8)
+            log(f"{nombre}: área {aw}x{ah}, recorte {int(w)}x{int(h)}")
+            continue
         if hasta:
             hs = hojas(f, nombre, 0.25, a.ancho, Path(a.salida), desde, min(hasta, dur), f"-{desde:g}s")
             log(f"{nombre} {desde:g}-{hasta:g} s: {len(hs)} hojas (4 fotogramas por segundo)")
