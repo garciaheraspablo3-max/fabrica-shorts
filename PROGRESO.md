@@ -6473,3 +6473,12 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - 014 (run nuevo tras corregir «miérrica» → «miedica»): ✅ OK, 20.9 s, revisado y enviado.
 - 012, segundo render: ✅ en las comprobaciones, pero a ojo la petacereza de RAPIDA quedaba en el borde izquierdo y se veía sobre todo la pared. Foco de x=0.8 a x=0.685 y se vuelve a renderizar.
 - 012, tercer render (run 51203982368): ✅ OK, 23.8 s; la petacereza explota en el centro justo con «y pum». Enviado. Los 11 tests pasan. Los tres esperan la aprobación del usuario; ninguno publicado.
+
+## Montaje nuevo de ZonGirasol y prueba del lanzamaíz (2026-12-24)
+- Encargo del usuario: ZONGIRASOL_EDICION.md y ZONGIRASOL_REFERENCIAS.md (si chocan, manda REFERENCIAS). Solo canal `pvz`; GTA no cambia y los Shorts 002-014 siguen con el montaje viejo.
+- Código en `pipeline/zongirasol.py`; tabla de planos por Short en `montajes/pvz/` (ver `montajes/LEEME.md`); registros `memes_usados.json` y `clips_usados.json`.
+- 007-lanzamaiz rehecho como PRUEBA INTERNA (18,6 s): borrador `borrador-pvz-007-lanzamaiz-nuevo.mp4` en `informes-sistema`. Controles automáticos sin fallos, revisado a ojo. **Esperando el visto bueno; no hacer el siguiente Short ni publicar antes.**
+- Pendiente del usuario: regrabar «Esta planta paraliza a todos los zombis» (es falsa) antes de publicar; imágenes del girasol con traje (5 caras), que no están en Drive.
+- Se quitó «¿Qué planta explico ahora?» solo en el montaje; el MP3 original no se ha tocado.
+- Un montaje se quedó colgado más de 20 min en GitHub sin causa clara; relanzado bien. Tope de 25 min puesto en `pvz.yml`.
+- 012, 013 y 014 siguen sin aprobar y están hechos con el estilo viejo (intro de césped, Calamardo, pregunta final).
