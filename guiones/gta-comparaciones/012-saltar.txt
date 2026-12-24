@@ -1,43 +1,53 @@
 ARCHIVO: 012-saltar
 TEMA: Saltar en cada GTA
 FORMATO: 9:16
-DURACION: 38s
+DURACION: 32s
+# Ajustado a la voz grabada voces/gta-comparaciones/012-saltar.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones-2.webm inicio=440.8 fin=442.3
+[000.00-000.91] GANCHO 1
+VOZ: Saltar en GTA parece
+CLIP: GTA-comparaciones-2.webm inicio=440.80 fin=441.71
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones-2.webm inicio=435.0 fin=436.5
+[000.91-001.82] GANCHO 2
+VOZ: fácil, hasta
+CLIP: GTA-comparaciones-2.webm inicio=435.00 fin=435.91
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones-2.webm inicio=428.6 fin=430.1
+[001.82-002.73] GANCHO 3
+VOZ: que lo ves.
+CLIP: GTA-comparaciones-2.webm inicio=428.60 fin=429.51
 
-[004.5-010.1] GTA III
+[002.73-006.50] GTA III
+VOZ: En GTA 3 Claude no habla, pero salta como si llevara el pañal lleno.
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=409.2 fin=414.8
-SONIDO: mario-jump-sound.mp3 en=1
+CLIP: GTA-comparaciones-2.webm inicio=409.20 fin=414.82 velocidad=1.49
+SONIDO: mario-jump-sound.mp3 en=0.7
 
-[010.1-015.3] VICE CITY
+[006.50-009.42] VICE CITY
+VOZ: En Vice City Tommy salta muy raro, parece que va borracho.
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=415.6 fin=420.8
-SONIDO: cartoon-boing.mp3 en=1
+CLIP: GTA-comparaciones-2.webm inicio=415.60 fin=420.27 velocidad=1.6
+SONIDO: cartoon-boing.mp3 en=0.6
 
-[015.3-021.1] SAN ANDREAS
+[009.42-014.19] SAN ANDREAS
+VOZ: Aquí CJ en San Andreas come hamburguesas, va al gimnasio y salta como una rana.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=421.3 fin=427.1
-SONIDO: money-sound-effect.mp3 en=2.6
+CLIP: GTA-comparaciones-2.webm inicio=421.30 fin=427.12 velocidad=1.22
+SONIDO: money-sound-effect.mp3 en=2.2
 
-[021.1-027.0] GTA IV
+[014.19-018.79] GTA IV
+VOZ: En GTA 4 Niko pesa 300 kilos de traumas, cada salto es un puto terremoto.
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=427.6 fin=433.5
-SONIDO: thud.mp3 en=2.7
+CLIP: GTA-comparaciones-2.webm inicio=427.60 fin=433.49 velocidad=1.28
+SONIDO: thud.mp3 en=4.3
 
-[027.0-032.3] GTA V
+[018.79-024.35] GTA V
+VOZ: En GTA 5 Franklin por fin corre como una persona normal y civilizada, bueno, esto último no tanto.
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=434.0 fin=439.3
-SONIDO: mario-jump-sound.mp3 en=1.5
+CLIP: GTA-comparaciones-2.webm inicio=434.00 fin=439.28 velocidad=0.95
+SONIDO: mario-jump-sound.mp3 en=1.6
 
-[032.3-038.3] GTA VI
+[024.35-032.40] GTA VI
+VOZ: Y en GTA 6 13 años esperando, gráficos brutales, y salta como tu padre esquivando una putísima mierda. ¿Cuál salta peor para ti?
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=439.8 fin=445.8
-SONIDO: siuuuu-cr7.mp3 en=2.7
+CLIP: GTA-comparaciones-2.webm inicio=439.80 fin=445.84 velocidad=0.75
+SONIDO: siuuuu-cr7.mp3 en=7

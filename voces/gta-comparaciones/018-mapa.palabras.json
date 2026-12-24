@@ -1,0 +1,542 @@
+[
+ {
+  "texto": "Abrir",
+  "inicio": 0.0,
+  "fin": 0.3
+ },
+ {
+  "texto": "el",
+  "inicio": 0.3,
+  "fin": 0.46
+ },
+ {
+  "texto": "mapa",
+  "inicio": 0.46,
+  "fin": 0.62
+ },
+ {
+  "texto": "en",
+  "inicio": 0.62,
+  "fin": 0.88
+ },
+ {
+  "texto": "cada",
+  "inicio": 0.88,
+  "fin": 1.04
+ },
+ {
+  "texto": "GTA",
+  "inicio": 1.04,
+  "fin": 1.3
+ },
+ {
+  "texto": "parece",
+  "inicio": 1.3,
+  "fin": 1.68
+ },
+ {
+  "texto": "fácil",
+  "inicio": 1.68,
+  "fin": 2.12
+ },
+ {
+  "texto": "hasta",
+  "inicio": 2.12,
+  "fin": 2.38
+ },
+ {
+  "texto": "que",
+  "inicio": 2.38,
+  "fin": 2.58
+ },
+ {
+  "texto": "te",
+  "inicio": 2.58,
+  "fin": 2.72
+ },
+ {
+  "texto": "pierdes.",
+  "inicio": 2.72,
+  "fin": 3.16
+ },
+ {
+  "texto": "En",
+  "inicio": 3.48,
+  "fin": 3.62
+ },
+ {
+  "texto": "GTA",
+  "inicio": 3.62,
+  "fin": 3.88
+ },
+ {
+  "texto": "3",
+  "inicio": 3.88,
+  "fin": 4.22
+ },
+ {
+  "texto": "no",
+  "inicio": 4.22,
+  "fin": 4.42
+ },
+ {
+  "texto": "hay",
+  "inicio": 4.42,
+  "fin": 4.58
+ },
+ {
+  "texto": "mapa.",
+  "inicio": 4.58,
+  "fin": 4.8
+ },
+ {
+  "texto": "Piérdete",
+  "inicio": 5.12,
+  "fin": 5.327
+ },
+ {
+  "texto": "y",
+  "inicio": 5.327,
+  "fin": 5.533
+ },
+ {
+  "texto": "da",
+  "inicio": 5.533,
+  "fin": 5.74
+ },
+ {
+  "texto": "las",
+  "inicio": 5.74,
+  "fin": 5.9
+ },
+ {
+  "texto": "gracias.",
+  "inicio": 5.9,
+  "fin": 6.22
+ },
+ {
+  "texto": "En",
+  "inicio": 6.6,
+  "fin": 6.78
+ },
+ {
+  "texto": "Vice",
+  "inicio": 6.78,
+  "fin": 7.04
+ },
+ {
+  "texto": "City",
+  "inicio": 7.04,
+  "fin": 7.3
+ },
+ {
+  "texto": "ya",
+  "inicio": 7.3,
+  "fin": 7.5
+ },
+ {
+  "texto": "hay",
+  "inicio": 7.5,
+  "fin": 7.68
+ },
+ {
+  "texto": "mapa.",
+  "inicio": 7.68,
+  "fin": 7.92
+ },
+ {
+  "texto": "Parece",
+  "inicio": 8.16,
+  "fin": 8.5
+ },
+ {
+  "texto": "pintado",
+  "inicio": 8.5,
+  "fin": 9.02
+ },
+ {
+  "texto": "por",
+  "inicio": 9.02,
+  "fin": 9.2
+ },
+ {
+  "texto": "un",
+  "inicio": 9.2,
+  "fin": 9.34
+ },
+ {
+  "texto": "niño",
+  "inicio": 9.34,
+  "fin": 9.56
+ },
+ {
+  "texto": "con",
+  "inicio": 9.56,
+  "fin": 9.82
+ },
+ {
+  "texto": "rotuladores,",
+  "inicio": 9.82,
+  "fin": 10.4
+ },
+ {
+  "texto": "pero",
+  "inicio": 10.7,
+  "fin": 10.84
+ },
+ {
+  "texto": "hay.",
+  "inicio": 10.84,
+  "fin": 11.08
+ },
+ {
+  "texto": "En",
+  "inicio": 11.32,
+  "fin": 11.46
+ },
+ {
+  "texto": "2004,",
+  "inicio": 11.46,
+  "fin": 12.1
+ },
+ {
+  "texto": "mapa",
+  "inicio": 12.48,
+  "fin": 12.68
+ },
+ {
+  "texto": "enorme",
+  "inicio": 12.68,
+  "fin": 13.08
+ },
+ {
+  "texto": "y",
+  "inicio": 13.08,
+  "fin": 13.28
+ },
+ {
+  "texto": "tú",
+  "inicio": 13.28,
+  "fin": 13.34
+ },
+ {
+  "texto": "sigues",
+  "inicio": 13.34,
+  "fin": 13.7
+ },
+ {
+  "texto": "yendo",
+  "inicio": 13.7,
+  "fin": 14.06
+ },
+ {
+  "texto": "al",
+  "inicio": 14.06,
+  "fin": 14.2
+ },
+ {
+  "texto": "mismo",
+  "inicio": 14.2,
+  "fin": 14.44
+ },
+ {
+  "texto": "sitio",
+  "inicio": 14.44,
+  "fin": 14.76
+ },
+ {
+  "texto": "a",
+  "inicio": 14.76,
+  "fin": 14.92
+ },
+ {
+  "texto": "por",
+  "inicio": 14.92,
+  "fin": 15.06
+ },
+ {
+  "texto": "la",
+  "inicio": 15.06,
+  "fin": 15.18
+ },
+ {
+  "texto": "misma",
+  "inicio": 15.18,
+  "fin": 15.4
+ },
+ {
+  "texto": "hamburguesa",
+  "inicio": 15.4,
+  "fin": 16.06
+ },
+ {
+  "texto": "para",
+  "inicio": 16.06,
+  "fin": 16.22
+ },
+ {
+  "texto": "ponerte",
+  "inicio": 16.22,
+  "fin": 16.64
+ },
+ {
+  "texto": "gordísimo.",
+  "inicio": 16.64,
+  "fin": 17.18
+ },
+ {
+  "texto": "En",
+  "inicio": 17.5,
+  "fin": 17.66
+ },
+ {
+  "texto": "GTA",
+  "inicio": 17.66,
+  "fin": 17.98
+ },
+ {
+  "texto": "4",
+  "inicio": 17.98,
+  "fin": 18.28
+ },
+ {
+  "texto": "Niko",
+  "inicio": 18.28,
+  "fin": 18.54
+ },
+ {
+  "texto": "abre",
+  "inicio": 18.54,
+  "fin": 18.86
+ },
+ {
+  "texto": "el",
+  "inicio": 18.86,
+  "fin": 19.04
+ },
+ {
+  "texto": "mapa,",
+  "inicio": 19.04,
+  "fin": 19.26
+ },
+ {
+  "texto": "todo",
+  "inicio": 19.58,
+  "fin": 19.78
+ },
+ {
+  "texto": "negro,",
+  "inicio": 19.78,
+  "fin": 20.08
+ },
+ {
+  "texto": "como",
+  "inicio": 20.32,
+  "fin": 20.5
+ },
+ {
+  "texto": "su",
+  "inicio": 20.5,
+  "fin": 20.73
+ },
+ {
+  "texto": "vida,",
+  "inicio": 20.73,
+  "fin": 20.96
+ },
+ {
+  "texto": "aunque",
+  "inicio": 21.12,
+  "fin": 21.36
+ },
+ {
+  "texto": "es",
+  "inicio": 21.36,
+  "fin": 21.66
+ },
+ {
+  "texto": "bastante",
+  "inicio": 21.66,
+  "fin": 21.98
+ },
+ {
+  "texto": "grande.",
+  "inicio": 21.98,
+  "fin": 22.46
+ },
+ {
+  "texto": "En",
+  "inicio": 22.8,
+  "fin": 22.94
+ },
+ {
+  "texto": "GTA",
+  "inicio": 22.94,
+  "fin": 23.28
+ },
+ {
+  "texto": "5",
+  "inicio": 23.28,
+  "fin": 23.58
+ },
+ {
+  "texto": "tantas",
+  "inicio": 23.58,
+  "fin": 24.1
+ },
+ {
+  "texto": "calles",
+  "inicio": 24.1,
+  "fin": 24.48
+ },
+ {
+  "texto": "que",
+  "inicio": 24.48,
+  "fin": 24.6
+ },
+ {
+  "texto": "acabas",
+  "inicio": 24.6,
+  "fin": 24.94
+ },
+ {
+  "texto": "en",
+  "inicio": 24.94,
+  "fin": 25.08
+ },
+ {
+  "texto": "el",
+  "inicio": 25.08,
+  "fin": 25.2
+ },
+ {
+  "texto": "monte",
+  "inicio": 25.2,
+  "fin": 25.42
+ },
+ {
+  "texto": "sin",
+  "inicio": 25.42,
+  "fin": 25.7
+ },
+ {
+  "texto": "saber",
+  "inicio": 25.7,
+  "fin": 26.0
+ },
+ {
+  "texto": "cómo",
+  "inicio": 26.0,
+  "fin": 26.3
+ },
+ {
+  "texto": "has",
+  "inicio": 26.3,
+  "fin": 26.48
+ },
+ {
+  "texto": "llegado.",
+  "inicio": 26.48,
+  "fin": 26.92
+ },
+ {
+  "texto": "Y",
+  "inicio": 27.12,
+  "fin": 27.24
+ },
+ {
+  "texto": "en",
+  "inicio": 27.24,
+  "fin": 27.38
+ },
+ {
+  "texto": "GTA",
+  "inicio": 27.38,
+  "fin": 27.62
+ },
+ {
+  "texto": "6",
+  "inicio": 27.62,
+  "fin": 28.1
+ },
+ {
+  "texto": "colores",
+  "inicio": 28.1,
+  "fin": 28.76
+ },
+ {
+  "texto": "bonitos,",
+  "inicio": 28.76,
+  "fin": 29.24
+ },
+ {
+  "texto": "playa",
+  "inicio": 29.46,
+  "fin": 29.8
+ },
+ {
+  "texto": "y",
+  "inicio": 29.8,
+  "fin": 29.86
+ },
+ {
+  "texto": "sol",
+  "inicio": 29.86,
+  "fin": 30.02
+ },
+ {
+  "texto": "y",
+  "inicio": 30.02,
+  "fin": 30.34
+ },
+ {
+  "texto": "millones",
+  "inicio": 30.34,
+  "fin": 30.64
+ },
+ {
+  "texto": "de",
+  "inicio": 30.64,
+  "fin": 30.88
+ },
+ {
+  "texto": "cosas,",
+  "inicio": 30.88,
+  "fin": 31.14
+ },
+ {
+  "texto": "aunque",
+  "inicio": 31.14,
+  "fin": 31.68
+ },
+ {
+  "texto": "siempre",
+  "inicio": 31.68,
+  "fin": 32.0
+ },
+ {
+  "texto": "acabas",
+  "inicio": 32.0,
+  "fin": 32.58
+ },
+ {
+  "texto": "en",
+  "inicio": 32.58,
+  "fin": 32.7
+ },
+ {
+  "texto": "el",
+  "inicio": 32.7,
+  "fin": 32.82
+ },
+ {
+  "texto": "mismo",
+  "inicio": 32.82,
+  "fin": 33.08
+ },
+ {
+  "texto": "sitio.",
+  "inicio": 33.08,
+  "fin": 33.4
+ }
+]

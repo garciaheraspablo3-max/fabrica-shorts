@@ -110,8 +110,8 @@ def parsear(texto: str) -> tuple[dict, list[str]]:
                 if f <= i:
                     raise ValueError(f"Línea {n}: en CLIP, fin debe ser mayor que inicio.")
                 vel = _num(mm.group("v")) if mm.group("v") else 1.0
-                if not 0.5 <= vel <= 2.0:
-                    raise ValueError(f"Línea {n}: en CLIP, velocidad debe estar entre 0.5 y 2.")
+                if not 0.25 <= vel <= 2.0:   # por debajo de 0.5 solo para pantallas casi fijas (mapas)
+                    raise ValueError(f"Línea {n}: en CLIP, velocidad debe estar entre 0.25 y 2.")
                 escena["clip"] = {"archivo": mm.group("n").strip(), "inicio": i, "fin": f}
                 if vel != 1.0:
                     escena["clip"]["velocidad"] = vel

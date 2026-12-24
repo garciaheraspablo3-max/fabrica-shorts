@@ -1,42 +1,52 @@
 ARCHIVO: 013-casa
 TEMA: La casa del protagonista en cada GTA
 FORMATO: 9:16
-DURACION: 37s
+DURACION: 33s
+# Ajustado a la voz grabada voces/gta-comparaciones/013-casa.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones.webm inicio=411.8 fin=413.3
+[000.00-001.09] GANCHO 1
+VOZ: Así vive un delincuente en
+CLIP: GTA-comparaciones.webm inicio=411.80 fin=412.89
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=401.5 fin=403.0
+[001.09-002.18] GANCHO 2
+VOZ: cada GTA, spoiler:
+CLIP: GTA-comparaciones.webm inicio=401.50 fin=402.59
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones.webm inicio=394.0 fin=395.5
+[002.18-003.27] GANCHO 3
+VOZ: sin hipoteca.
+CLIP: GTA-comparaciones.webm inicio=394.00 fin=395.09
 
-[004.5-008.6] GTA III
+[003.27-007.21] GTA III
+VOZ: En GTA 3 Claude tiene una cama y una lavadora, ni ventanas ni alegría.
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=373.3 fin=377.4
-SONIDO: bruh.mp3 en=1.8
+CLIP: GTA-comparaciones.webm inicio=373.30 fin=377.40 velocidad=1.04
+SONIDO: bruh.mp3 en=3.7
 
-[008.6-013.6] VICE CITY
+[007.21-011.47] VICE CITY
+VOZ: En Vice City Tommy tiene una mansión de un puto narco y se queda quieto mirando el sofá.
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=378.2 fin=383.2
+CLIP: GTA-comparaciones.webm inicio=378.20 fin=383.18 velocidad=1.17
 
-[013.6-019.8] SAN ANDREAS
+[011.47-015.96] SAN ANDREAS
+VOZ: Aquí CJ en San Andreas mejora mucho la casa y las sombras, absolute cinema.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=384.1 fin=392.1 velocidad=1.3
-SONIDO: respect-gta.mp3 en=2.8
+CLIP: GTA-comparaciones.webm inicio=384.10 fin=391.28 velocidad=1.6
+SONIDO: respect-gta.mp3 en=4
 
-[019.8-025.0] GTA IV
+[015.96-020.30] GTA IV
+VOZ: En GTA 4 Niko vive tan a oscuras que paga la putísima luz con las orejas.
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=393.0 fin=399.7 velocidad=1.3
-SONIDO: dun-dun-duuuunnnn.mp3 en=2.3
+CLIP: GTA-comparaciones.webm inicio=393.00 fin=399.68 velocidad=1.54
+SONIDO: dun-dun-duuuunnnn.mp3 en=3.9
 
-[025.0-031.9] GTA V
+[020.30-025.71] GTA V
+VOZ: En GTA 5 Franklin tiene un casoplón precioso, pero su tía ya está en la cocina buscando pelea.
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=400.5 fin=410.1 velocidad=1.4
-SONIDO: money-sound-effect.mp3 en=2.1
+CLIP: GTA-comparaciones.webm inicio=400.50 fin=409.16 velocidad=1.6
+SONIDO: money-sound-effect.mp3 en=1.9
 
-[031.9-037.1] GTA VI
+[025.71-033.10] GTA VI
+VOZ: Y en GTA 6 papel de flores y cortinas rosas, 13 años esperando para vivir en casa de tu abuela. ¿En cuál vivirías tú?
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=410.8 fin=416.0
-SONIDO: michaeljackson-heee.mp3 en=2.3
+CLIP: GTA-comparaciones.webm inicio=410.80 fin=415.97 velocidad=0.7
+SONIDO: michaeljackson-heee.mp3 en=6.4

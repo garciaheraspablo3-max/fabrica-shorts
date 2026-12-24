@@ -1,42 +1,52 @@
 ARCHIVO: 017-sacar-conductor
 TEMA: Sacar al conductor en cada GTA
 FORMATO: 9:16
-DURACION: 45s
+DURACION: 37s
+# Ajustado a la voz grabada voces/gta-comparaciones/017-sacar-conductor.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones-2.webm inicio=49.0 fin=50.5
+[000.00-001.74] GANCHO 1
+VOZ: Cómo ha evolucionado pedir prestado un
+CLIP: GTA-comparaciones-2.webm inicio=49.00 fin=50.74
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones-2.webm inicio=42.1 fin=43.6
+[001.74-003.48] GANCHO 2
+VOZ: coche en cada GTA, sin pedirlo
+CLIP: GTA-comparaciones-2.webm inicio=42.10 fin=43.84
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones-2.webm inicio=32.7 fin=34.2
+[003.48-005.21] GANCHO 3
+VOZ: prestado, claro, XD.
+CLIP: GTA-comparaciones-2.webm inicio=32.70 fin=34.43
 
-[004.5-011.0] GTA III
+[005.21-010.85] GTA III
+VOZ: En GTA 3 Claude saca al conductor y lo deja en el suelo sin decir ni una palabra. Muy educado, la verdad.
 JUEGO: gta-3
-CLIP: GTA-comparaciones-2.webm inicio=3.9 fin=12.4 velocidad=1.3
-SONIDO: wrong-answer.mp3 en=2.9
+CLIP: GTA-comparaciones-2.webm inicio=3.90 fin=12.42 velocidad=1.51
+SONIDO: wrong-answer.mp3 en=5.3
 
-[011.0-017.3] VICE CITY
+[010.85-015.07] VICE CITY
+VOZ: En 2002 Tommy lo saca como quien saca la basura XD y se va tan tranquilo.
 JUEGO: vice-city
-CLIP: GTA-comparaciones-2.webm inicio=13.2 fin=21.4 velocidad=1.3
+CLIP: GTA-comparaciones-2.webm inicio=13.20 fin=19.95 velocidad=1.6
 
-[017.3-024.2] SAN ANDREAS
+[015.07-019.38] SAN ANDREAS
+VOZ: En San Andreas no le basta con sacarlo. Encima le deja un puto recuerdo en la cara.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones-2.webm inicio=22.2 fin=31.2 velocidad=1.3
-SONIDO: respect-gta.mp3 en=3.1
+CLIP: GTA-comparaciones-2.webm inicio=22.20 fin=29.10 velocidad=1.6
+SONIDO: respect-gta.mp3 en=4
 
-[024.2-030.7] GTA IV
+[019.38-023.50] GTA IV
+VOZ: En GTA 4 Niko lo arranca del asiento, seguro que le debía dinero a su primo.
 JUEGO: gta-4
-CLIP: GTA-comparaciones-2.webm inicio=31.7 fin=40.1 velocidad=1.3
-SONIDO: vine-boom.mp3 en=2.9
+CLIP: GTA-comparaciones-2.webm inicio=31.70 fin=38.29 velocidad=1.6
+SONIDO: vine-boom.mp3 en=3.8
 
-[030.7-036.7] GTA V
+[023.50-028.38] GTA V
+VOZ: En 2013 Franklin lo tira al suelo y se sube como si el coche fuera suyo de toda la vida.
 JUEGO: gta-5
-CLIP: GTA-comparaciones-2.webm inicio=41.1 fin=47.1
-SONIDO: slap-hard.mp3 en=3
+CLIP: GTA-comparaciones-2.webm inicio=41.10 fin=47.10 velocidad=1.23
+SONIDO: slap-hard.mp3 en=2.4
 
-[036.7-044.9] GTA VI
+[028.38-036.60] GTA VI
+VOZ: Y en GTA 6 forcejeo, gritos y medio cuerpo por la ventanilla, 13 años esperando para ver el robo en alta definición. ¿Cuál ha sido más bestia?
 JUEGO: gta-6
-CLIP: GTA-comparaciones-2.webm inicio=48.0 fin=59.5 velocidad=1.4
-SONIDO: michaeljackson-heee.mp3 en=3.7
+CLIP: GTA-comparaciones-2.webm inicio=48.00 fin=59.51 velocidad=1.4
+SONIDO: michaeljackson-heee.mp3 en=7.3

@@ -1,42 +1,52 @@
 ARCHIVO: 014-tienda
 TEMA: Entrar en una tienda en cada GTA
 FORMATO: 9:16
-DURACION: 31s
+DURACION: 25s
+# Ajustado a la voz grabada voces/gta-comparaciones/014-tienda.mp3
 
-[000.0-001.5] GANCHO 1
-CLIP: GTA-comparaciones.webm inicio=495.4 fin=496.9
+[000.00-000.71] GANCHO 1
+VOZ: Evolución de ir
+CLIP: GTA-comparaciones.webm inicio=495.40 fin=496.11
 
-[001.5-003.0] GANCHO 2
-CLIP: GTA-comparaciones.webm inicio=490.4 fin=491.9
+[000.71-001.42] GANCHO 2
+VOZ: de compras en cada
+CLIP: GTA-comparaciones.webm inicio=490.40 fin=491.11
 
-[003.0-004.5] GANCHO 3
-CLIP: GTA-comparaciones.webm inicio=484.6 fin=486.1
+[001.42-002.14] GANCHO 3
+VOZ: GTA.
+CLIP: GTA-comparaciones.webm inicio=484.60 fin=485.32
 
-[004.5-008.1] GTA III
+[002.14-004.89] GTA III
+VOZ: En GTA 3 Claude entra, mira y no compra nada.
 JUEGO: gta-3
-CLIP: GTA-comparaciones.webm inicio=471.2 fin=474.8
-SONIDO: cartoon-boing.mp3 en=1.6
+CLIP: GTA-comparaciones.webm inicio=471.20 fin=474.80 velocidad=1.31
+SONIDO: cartoon-boing.mp3 en=2.5
 
-[008.1-010.6] VICE CITY
+[004.89-007.91] VICE CITY
+VOZ: En Vice City, Tommy corre por la tienda como si cerraran ya.
 JUEGO: vice-city
-CLIP: GTA-comparaciones.webm inicio=475.1 fin=477.6
+CLIP: GTA-comparaciones.webm inicio=475.10 fin=477.67 velocidad=0.85
 
-[010.6-015.7] SAN ANDREAS
+[007.91-012.91] SAN ANDREAS
+VOZ: En 2004 la espalda de CJ ocupa dos pasillos y no se puede comprar nada todavía.
 JUEGO: san-andreas
-CLIP: GTA-comparaciones.webm inicio=478.0 fin=483.1
-SONIDO: respect-gta.mp3 en=2.3
+CLIP: GTA-comparaciones.webm inicio=478.00 fin=483.10 velocidad=1.02
+SONIDO: respect-gta.mp3 en=4.6
 
-[015.7-020.9] GTA IV
+[012.91-015.94] GTA IV
+VOZ: En GTA 4 Niko va al ciber a mirar el correo de su primo.
 JUEGO: gta-4
-CLIP: GTA-comparaciones.webm inicio=483.6 fin=488.8
-SONIDO: vine-boom.mp3 en=2.3
+CLIP: GTA-comparaciones.webm inicio=483.60 fin=488.45 velocidad=1.6
+SONIDO: vine-boom.mp3 en=2.7
 
-[020.9-025.3] GTA V
+[015.94-019.13] GTA V
+VOZ: Aquí Franklin lleva media hora eligiendo un refresco de mierda.
 JUEGO: gta-5
-CLIP: GTA-comparaciones.webm inicio=489.4 fin=493.8
-SONIDO: money-sound-effect.mp3 en=2
+CLIP: GTA-comparaciones.webm inicio=489.40 fin=493.80 velocidad=1.38
+SONIDO: money-sound-effect.mp3 en=1.4
 
-[025.3-030.7] GTA VI
+[019.13-024.60] GTA VI
+VOZ: Y en GTA 6 entras a por chicles y sales en una puta pelea. ¿Tú en cuál comprarías?
 JUEGO: gta-6
-CLIP: GTA-comparaciones.webm inicio=494.4 fin=499.8
-SONIDO: anime-wowwwwww.mp3 en=2.4
+CLIP: GTA-comparaciones.webm inicio=494.40 fin=499.82 velocidad=0.99
+SONIDO: anime-wowwwwww.mp3 en=4.5
