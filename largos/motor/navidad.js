@@ -30,7 +30,6 @@ function cabezaNav(o, h) {
     s += S.path("M-54,-34 C-50,-14 -40,-2 -30,2 M54,-34 C50,-14 40,-2 30,2 M-10,14 C-6,26 0,32 4,40", "none", h.peloSombra, 5);
   }
   if (h.barba === "corta") s += S.path("M-80,-96 C-58,-66 -34,-68 0,-68 C34,-68 58,-66 80,-96 C80,-40 44,-4 0,-4 C-44,-4 -80,-40 -80,-96 Z", pelo, TINTA, GROSOR);
-  if (h.barba === "pelusa") s += S.path("M-40,-34 q8,14 16,2 q8,16 16,3 q8,16 16,-1 q8,14 16,-3 q8,8 14,-4 C30,-10 -28,-8 -40,-34 Z", pelo, TINTA, 4);
   // ojos y cejas
   const mir = cara.mirada || [0, 0], er = h.nino ? 18 : 14;
   const oo = { apertura: cara.apertura === undefined ? 1 : cara.apertura, parpadeo: bl, mirada: mir, piel: h.piel, pupila: h.nino ? 11 : 8.5, parpado: cara.parpado || 0, brillo2: h.nino };
@@ -114,7 +113,7 @@ function hacerNav(id, base) {
 const PIEL_N = "#f1c7a5", SOMBRA_N = "#cf9874", PIEL_L = "#a86d48", SOMBRA_L = "#83502f";
 const nicoF = hacerNav("nico", (o) => {
   const e = o.edad || "viejo", piel = PIEL_N, sombra = SOMBRA_N;
-  if (e === "nino") return { prop: "ninoN", nino: true, frio: true, piel, sombra, pelo: "#c8743a", peinado: "remolino", barba: o.pelusa === false ? null : "pelusa", cuerpo: { ropa: PINO, pantalon: "#5a4634", bufanda: o.sinBufanda ? null : GRANATE } };
+  if (e === "nino") return { prop: "ninoN", nino: true, frio: true, piel, sombra, pelo: "#c8743a", peinado: "remolino", barba: null, cuerpo: { ropa: PINO, pantalon: "#5a4634", bufanda: o.sinBufanda ? null : GRANATE } };
   const color = o.traje || "rojo", ropa = color === "blanco" ? "#f3efe6" : color === "rosa" ? "#f29aa4" : GRANATE;
   if (e === "joven") return { prop: "robusto", frio: true, piel, sombra, pelo: "#c8743a", peinado: o.gorro ? null : "remolino", barba: "corta", gorro: o.gorro ? ropa : null, cuerpo: { ropa, traje: true, barriga: 8, largo: 30, pantalon: color === "rojo" ? GRANATE_OSC : ropa, zapato: "#3a2a22", guantes: PINO } };
   return { prop: "noel", frio: true, arrugas: true, piel, sombra, pelo: "#fbfaf5", peloSombra: "#d5d8dc", colorCeja: "#fbfaf5", peinado: "mechon", barba: "grande", gorro: o.gorro === false ? null : GRANATE,
@@ -132,7 +131,7 @@ const duendeF = hacerNav("duende", (o) => { const i = o.n || 0; return { prop: "
 
 // bebé Nico envuelto en una manta a cuadros
 function bebeNico(c, x, y, s = 1, cara = {}, o = {}) {
-  const h = { nino: true, frio: true, piel: PIEL_N, sombra: SOMBRA_N, pelo: "#c8743a", peinado: "mechon", barba: "pelusa" };
+  const h = { nino: true, frio: true, piel: PIEL_N, sombra: SOMBRA_N, pelo: "#c8743a", peinado: "mechon", barba: null };
   Object.assign(h, o);
   let g = S.path("M-92,-20 C-130,60 -90,190 0,200 C90,190 130,60 92,-20 C60,30 -60,30 -92,-20 Z", o.manta || PINO, TINTA, GROSOR) + S.path("M-100,60 C-40,90 40,90 100,60 M-96,120 C-40,150 40,150 96,120 M-30,20 V196 M34,20 V194", "none", "#e8dcb8", 6);
   return S.g(g + S.g(cabezaNav({ t: c.t, cara }, h), "", `class="cabeza"`), `translate(${x},${y}) scale(${s})`, `data-pj="nico"`);
@@ -231,13 +230,30 @@ function chimeneaSalon(x, y, t, fuego = true) {
   return S.rect(x - 230, y - 1100, 460, 700, "url(#pLadrillo)", 0, TINTA, 6) + S.rect(x - 270, y - 420, 540, 420, "url(#pLadrillo)", 4, TINTA, 7) + S.path(`M${x - 160},${y} V${y - 210} Q${x},${y - 320} ${x + 160},${y - 210} V${y} Z`, "#1c1418", TINTA, 7) + (fuego ? llamas(x, y - 20, 1.1, t) : "") + S.rect(x - 310, y - 450, 620, 40, "#8a5a3c", 8, TINTA, 6) +
     [-170, 0, 170].map((d, i) => S.path(`M${x + d - 22},${y - 412} h44 v70 q34,12 30,34 q-40,16 -74,-8 z`, COL_REG[i], TINTA, 5) + S.rect(x + d - 27, y - 416, 54, 20, LANA, 8, TINTA, 4)).join("");
 }
+function sillaCena(x, y, asiento = 75, alto = 290, col = "#b98452") { // silla de frente: patas en y, asiento y respaldo
+  let g = ""; for (const k of [-1, 1]) g += S.rect(k * 62 - 8, -asiento, 16, asiento, col, 4, TINTA, 5) + S.rect(k * 66 - 9, -alto, 18, alto - asiento, col, 6, TINTA, 5);
+  for (const yy of [alto - 8, alto - 60]) g += S.rect(-75, -yy, 150, 24, col, 8, TINTA, 5);
+  return S.g(g + S.rect(-80, -asiento - 8, 160, 20, col, 7, TINTA, 5), `translate(${x},${y})`);
+}
+function mesaCena(x, y, w, alto) { // tablero en perspectiva (para apoyar cosas encima) y mantel que cuelga
+  const t = y - alto, a = w / 2; let s = "";
+  for (const k of [-1, 1]) s += S.rect(x + k * (a - 50) - 14, t + 20, 28, alto - 20, "#8a5a3c", 5, TINTA, 6);
+  s += S.path(`M${x - a},${t + 22} v62 q${w / 12},22 ${w / 6},0 t${w / 6},0 t${w / 6},0 t${w / 6},0 t${w / 6},0 t${w / 6},0 v-62 Z`, "#e4dcc8", TINTA, 6);
+  return s + S.path(`M${x - a + 44},${t - 24} H${x + a - 44} L${x + a},${t + 24} H${x - a} Z`, "#f6f1e4", TINTA, 6);
+}
+function tazaCacao(x, y, t = 0) { // (x,y) = base apoyada
+  return S.elip(x + 4, y, 34, 8, "#000", "none", 0, `opacity="0.18"`) + S.path(`M${x + 20},${y - 38} q26,2 22,18 q-4,12 -24,8`, "none", TINTA, 15) + S.path(`M${x + 20},${y - 38} q26,2 22,18 q-4,12 -24,8`, "none", GRANATE, 6) +
+    S.path(`M${x - 25},${y - 50} L${x - 22},${y - 4} Q${x},${y + 6} ${x + 22},${y - 4} L${x + 25},${y - 50} Z`, GRANATE, TINTA, 5) + S.elip(x, y - 50, 25, 8, "#5a3422", TINTA, 5) +
+    S.path(`M${x},${y - 66} q${U.f(-10 + Math.sin(t * 3) * 4)},-16 0,-30 q10,-14 0,-28`, "none", "#fff", 5, `opacity="0.65"`);
+}
 function mueble(x, y, w, h, col) { return S.rect(x, y - h, w, h, col, 8, TINTA, 6) + S.rect(x - 14, y - h - 14, w + 28, 22, "#b98452", 6, TINTA, 5); }
 // ----------------------------------------------------------------------------------- decorados
 definirFondo("pueblo", (o) => {
   const dia = o.hora === "dia", alba = o.hora === "alba"; let s = S.rect(-300, -300, W + 600, H + 600, o.tormenta ? "#3b4458" : dia ? "url(#gCieloDia)" : alba ? "url(#gCieloAmanecer)" : "url(#gPolar)");
   if (o.tormenta) s += F.nube(150, 120, 2.6, "#59647c") + F.nube(900, 60, 3, "#4d576d") + F.nube(1500, 160, 2.6, "#59647c");
-  else if (!dia && !alba) s += estrellas() + S.circ(1530, 190, 74, "#fdf3cf", TINTA, 5);
-  s += S.path("M-300,640 L120,300 L420,560 L760,240 L1180,600 L1500,330 L1880,620 L2220,420 L2220,900 L-300,900 Z", dia ? "#a9c6de" : alba ? "#b9a3bd" : "#2a4470", TINTA, 5) + S.path("M760,240 L660,345 L730,330 L770,370 L830,330 L880,345 Z M120,300 L40,366 L120,350 L190,364 Z M1500,330 L1420,400 L1500,384 L1580,398 Z", "#fff");
+  else if (!dia && !alba) s += estrellas() + S.circ(o.luna ? o.luna[0] : 1530, o.luna ? o.luna[1] : 190, 74, "#fdf3cf", TINTA, 5);
+  let m = S.path("M-300,640 L120,300 L420,560 L760,240 L1180,600 L1500,330 L1880,620 L2220,420 L2220,900 L-300,900 Z", dia ? "#a9c6de" : alba ? "#b9a3bd" : "#2a4470", TINTA, 5) + S.path("M760,240 L660,345 L730,330 L770,370 L830,330 L880,345 Z M120,300 L40,366 L120,350 L190,364 Z M1500,330 L1420,400 L1500,384 L1580,398 Z", "#fff");
+  s += o.montesBajos ? S.g(m, "translate(0,430) scale(1,0.6)") : m;
   s += S.path("M-300,780 C200,700 700,780 1000,740 C1400,700 1800,770 2220,730 L2220,1380 L-300,1380 Z", "url(#gNieve)", TINTA, 6);
   const cs = [[150, 800, 270, "#c97a5a"], [560, 780, 230, "#6a93a8"], [1330, 782, 240, "#c9a05a"], [1750, 806, 280, "#8a6a9a"]];
   cs.forEach(a => { s += casita(a[0], a[1], a[2], a[3], { apagada: o.apagadas }); });

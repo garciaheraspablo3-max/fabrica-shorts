@@ -285,10 +285,10 @@ const G = {
   cartel(x, y, lineas, o = {}) {
     const w = o.w || 520, h = o.h || 360;
     let s = `<g filter="url(#sombraG)">` + S.rect(-w / 2, -h / 2, w, h, o.fondo || "#fffbe8", 8, TINTA, 6) + `</g>`;
-    s += S.circ(0, -h / 2 + 22, 10, ROJO, TINTA, 3);
+    s += S.circ(0, -h / 2 + (o.pin === undefined ? 22 : o.pin), 10, ROJO, TINTA, 3);
     lineas.forEach((l, i) => {
       const [txt, tam, col, fuente] = Array.isArray(l) ? l : [l, 54, TINTA, "Lilita"];
-      s += S.texto(0, -h / 2 + 100 + i * (o.salto || 80), txt, tam || 54, col || TINTA, { fuente: fuente || "Lilita" });
+      s += S.texto(0, -h / 2 + (o.inicio || 100) + i * (o.salto || 80), txt, tam || 54, col || TINTA, { fuente: fuente || "Lilita" });
     });
     return S.g(s, `translate(${x},${y}) rotate(${o.rot || 0}) scale(${o.s || 1})`);
   },
