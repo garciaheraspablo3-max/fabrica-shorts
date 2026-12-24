@@ -144,6 +144,7 @@ TEMAS = {
     "suave":    dict(bpm=88,  prog=[[43, 55, 59, 62], [40, 55, 59, 64], [36, 55, 60, 64], [38, 54, 57, 62]], escala=[67, 69, 71, 74, 76, 79], arreglo="pluck"),
     "emotivo":  dict(bpm=72,  prog=[[41, 57, 60, 65], [48, 55, 60, 64], [45, 57, 60, 64], [43, 55, 59, 62]], escala=[69, 72, 74, 76, 77, 79, 81], arreglo="emotivo"),
     "barrio":   dict(bpm=92,  prog=[[45, 55, 60, 64], [45, 55, 60, 64], [50, 57, 60, 65], [52, 56, 59, 62]], escala=[69, 72, 74, 76, 79, 81], arreglo="funk"),
+    "navidad":  dict(bpm=112, prog=[[48, 60, 64, 67], [41, 57, 60, 65], [50, 57, 62, 65], [43, 55, 59, 62]], escala=[72, 74, 76, 79, 81, 84], arreglo="navidad"),
     "pausa":    dict(bpm=100, prog=[[48, 60, 64, 67], [45, 57, 60, 64]], escala=[72, 76, 79], arreglo="pausa"),
 }
 
@@ -183,6 +184,13 @@ def tema_audio(nombre: str, dur: float, semilla: int = 0) -> np.ndarray:
                 poner(x, campana(m, beat * 1.0, 0.42), t0 + k * beat / 2)
             poner(x, bajo(raiz - 12, beat * 1.8, 0.3), t0)
             poner(x, bajo(raiz - 5, beat * 1.8, 0.25), t0 + beat * 2)
+        elif arr == "navidad":
+            for k in range(4):
+                poner(x, bajo(raiz - 12 + (7 if k % 2 else 0), beat * 0.9, 0.38), t0 + k * beat)
+                poner(x, pluck(acorde[1 + k % 3] + 12, beat * 0.5, 0.28, 0.7), t0 + k * beat + beat / 2)
+                poner(x, campana(T["escala"][motivo[(k + 4 * (c % 2)) % 8]], beat * 1.4, 0.30), t0 + k * beat)
+            for k in range(8):  # cascabeles
+                poner(x, charles(0.16 if k % 2 == 0 else 0.08), t0 + k * beat / 2)
         elif arr in ("pop", "comica"):
             for k in range(4):
                 poner(x, bajo(raiz - 12 + (7 if k % 2 else 0), beat * 0.9, 0.42), t0 + k * beat)
@@ -439,6 +447,22 @@ def sfx_sintetico(nombre: str) -> np.ndarray:
             t = t_(0.12)
             poner(out, lp_rapido(ruido(0.12), 700) * np.exp(-t * 40), k * 0.4)
         return out
+    if nombre == "cascabel":
+        out = np.zeros(int(1.5 * SR))
+        for k in range(6):
+            for m in (100, 103, 107):
+                poner(out, campana(m + int(RNG.integers(0, 2)), 0.25, 0.2), k * 0.2 + RNG.uniform(0, 0.02))
+        return out
+    if nombre == "ladrido":
+        out = np.zeros(int(0.8 * SR))
+        for d in (0, 0.32):
+            t = t_(0.17)
+            x = np.sign(np.sin(2 * np.pi * np.cumsum(520 - 1500 * t) / SR)) * 0.4 + ruido(0.17) * 0.3
+            poner(out, lp_rapido(x, 1800) * np.sin(np.linspace(0, np.pi, len(t))), d)
+        return out
+    if nombre == "viento":
+        x = lp_rapido(ruido(3.0), 700)
+        return x * (0.6 + 0.4 * np.sin(np.linspace(0, 9, len(x)))) * env(len(x), 0.6, 0.1, 1, 0.8)
     if nombre == "zumbido":
         t = t_(2.0)
         return (np.sin(2 * np.pi * 60 * t) + 0.3 * np.sin(2 * np.pi * 120 * t)) * 0.15 * env(len(t), 0.3, 0.1, 1, 0.5)
