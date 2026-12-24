@@ -570,6 +570,8 @@ def hacer_ass(tabla: dict, voz: dict, total: float, destino: Path) -> list[dict]
         b["fin"] = round(sig if sig - b["fin"] < 0.45 else b["fin"] + 0.15, 3)
         aju = _ajustar(b["texto"], SUB_TAM, aj, SUB_ANCHO)
         pop = "{\\fscx80\\fscy80\\t(0,70,\\fscx106\\fscy106)\\t(70,120,\\fscx100\\fscy100)}" if not aju else ""
+        # la letra del canal no tiene minúsculas: la «v» de PvZ se dibuja más pequeña
+        b["ass"] = b["ass"].replace("PvZ", "P{\\fscx72\\fscy72}v{\\fscx100\\fscy100}Z")
         lin.append(f"Dialogue: 1,{_t(b['ini'])},{_t(b['fin'])},Voz,,0,0,0,,{{\\an5\\pos({W // 2},{b['y']})}}{pop}{aju}{b['ass']}")
     destino.write_text(f"""[Script Info]
 ScriptType: v4.00+
