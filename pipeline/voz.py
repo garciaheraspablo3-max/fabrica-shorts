@@ -158,6 +158,10 @@ def generar_con_voz_grabada(plan: dict, trabajo: Path, audio: Path, transcripcio
     dur_audio = inspeccionar(audio)["duracion"]
     out = {"motor": "grabada", "archivo_grabado": str(audio.relative_to(RAIZ)), "escenas": []}
     escenas = plan["escenas"]
+    # Primero a WAV entero y luego se corta: saltar (-ss) dentro de un MP3 deja muda la primera décima de cada trozo
+    # y se comía media palabra cuando el corte caía en mitad de una.
+    completo = destino / "completa.wav"
+    ejecutar(["ffmpeg", "-y", "-v", "error", "-i", audio, "-ar", "48000", "-ac", "1", completo])
     for k, e in enumerate(escenas):
         a = e["inicio"]
         b = e["fin"] if k + 1 < len(escenas) else max(e["fin"], dur_audio)
@@ -167,7 +171,7 @@ def generar_con_voz_grabada(plan: dict, trabajo: Path, audio: Path, transcripcio
             out["escenas"].append({"indice": e["indice"], "archivo": None, "duracion": 0.0, "palabras": [], "motor": None})
             continue
         archivo = destino / f"voz_{e['indice']:02d}.wav"
-        ejecutar(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", audio, "-ar", "48000", "-ac", "1", archivo])
+        ejecutar(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", completo, "-c:a", "pcm_s16le", archivo])
         rel = [{"texto": w["texto"], "inicio": round(max(0.0, w["inicio"] - a), 3), "fin": round(max(0.05, w["fin"] - a), 3)} for w in ws]
         out["escenas"].append({"indice": e["indice"], "archivo": str(archivo), "duracion": round(b - a, 3), "palabras": rel,
                                "motor": "grabada", "tiempos_reales": True, "retraso": 0.0, "exacta": True})

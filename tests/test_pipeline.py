@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import material_prueba
-from pipeline import calidad, editor, fabrica, generar_guiones, guion
+from pipeline import calidad, editor, fabrica, generar_guiones, guion, voz
 from pipeline.comun import cargar_yaml
 from pipeline.drive import FuenteLocal, arbol
 
@@ -174,6 +174,24 @@ class TestGTA(unittest.TestCase):
             if not voces:
                 avisos = [x for x in avisos if not x.startswith("Ninguna escena tiene VOZ")]
             self.assertEqual(avisos, [], c["id"])
+
+    def test_voz_grabada_cortada_sin_huecos(self):
+        """Los trozos de la voz, puestos uno tras otro, son el MP3 original (sin silencios en los cortes)."""
+        import array
+        import subprocess
+        import wave
+        audio = voz.RAIZ / "voces" / "gta-comparaciones" / "018-mapa.mp3"
+        texto = (voz.RAIZ / "guiones" / "gta-comparaciones" / "018-mapa.txt").read_text(encoding="utf-8")
+        plan, _ = guion.construir_plan(texto, "gta-comparaciones")
+        out = voz.generar_con_voz_grabada(plan, self.tmp / "corte", audio, audio.with_suffix(".palabras.json"))
+        crudo = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", "48000", "-f", "s16le", "-"],
+                               check=True, capture_output=True).stdout
+        original = array.array("h", crudo)
+        for e, v in zip(plan["escenas"], out["escenas"]):
+            with wave.open(v["archivo"]) as f:
+                trozo = array.array("h", f.readframes(4800))   # primera décima
+            i = round(e["inicio"] * 48000)
+            self.assertLess(max(abs(x - y) for x, y in zip(trozo, original[i:i + 4800])), 50, e["nombre"])
 
     def test_guion_ajustado_a_voz_grabada(self):
         palabras, t = [], 0.0
