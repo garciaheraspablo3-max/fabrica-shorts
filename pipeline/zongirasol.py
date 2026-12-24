@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -725,6 +726,7 @@ def montar(canal: str, cfg: dict, archivo: str, fuente, trabajo: Path) -> dict:
     musica = fuente.descargar(f"{cfg['carpeta']}/recursos/{cfg['recursos']['musica']}", mus, trabajo / "recursos") if mus else None
 
     log("[clips] pausas y menús ...")
+    os.environ.setdefault("OMP_THREAD_LIMIT", "1")      # varios lectores de texto a la vez: cada uno con un solo hilo, o se estorban
     areas, mal = {}, []
     from concurrent.futures import ThreadPoolExecutor
     for p in planos:
