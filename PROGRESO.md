@@ -120,6 +120,62 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-24 22:32 UTC
+
+### pvz-015-zombis-sin-sentido (montaje nuevo): ✅ OK, falta mirarlo
+
+Duración 22.60 s · voz original 20.8 s, entera, sin acelerar, con pausas añadidas (segundo, duración): [(5.4115, 0.038), (10.34, 0.3), (13.612, 0.3), (16.884, 0.3), (19.3313, 0.191)]
+
+| Frase | Acción | Archivo y segundo | En el vídeo | Desfase con su palabra |
+|---|---|---|---|---|
+| Los zombis de PvZ no tienen ningún sentido | Zombi con flotador de patito, grande y centrado | `gameplay nivel piscina 3.mp4` 81.15–81.68 s | 0.00–0.53 s | — |
+| Los zombis de PvZ no tienen ningún sentido | Dos zombis con flotador, uno encima del otro | `gameplay nivel piscina 3.mp4` 0.20–1.43 s | 0.53–1.77 s | — |
+| Los zombis de PvZ no tienen ningún sentido | Zombi con cubo en la cabeza y flotador | `gameplay nivel piscina 3.mp4` 23.00–24.17 s | 1.77–2.93 s | — |
+| no saben hablar | Zombis con la boca abierta, sin decir nada; aparece la carta encima | `Nivel Día Gameplay.mp4` 12.95–15.52 s | 2.93–5.50 s | — |
+| con faltas | La carta de cerca, con «kasa» y «molestiaz» rodeadas en rojo | `Nivel Día Gameplay.mp4` 15.60–17.67 s | 5.50–7.57 s | — |
+| están muertos | A un zombi con flotador se le cae la cabeza | `gameplay nivel piscina 3.mp4` 78.87–79.74 s | 7.57–8.43 s | «muertos» +0.00 s |
+| y se traen un flotador de patito | Zombi montado en su flotador; la cámara baja hasta el patito | `gameplay nivel piscina 3.mp4` 81.75–84.02 s | 8.43–10.70 s | — |
+| por si se ahogan | El zombi sin cabeza se hunde con patito y todo | `gameplay nivel piscina 3.mp4` 21.82–22.89 s | 10.70–11.77 s | «ahogan» +0.00 s |
+| a uno le rompes el periódico | Al zombi del periódico se lo rompen y le sale un «?» | `gameplay nivel piscina 3.mp4` 69.73–71.23 s | 11.77–13.27 s | «rompes» +0.00 s |
+| y se enfada como si le quedara algo por leer | Se le ponen los ojos rojos y sale corriendo furioso | `gameplay nivel piscina 3.mp4` 71.34–73.92 s | 13.27–16.13 s | «enfada» +0.00 s |
+| vienen a comerse tu cerebro | Un zombi entra por la puerta de tu casa | `partida-perdida-alfinal.mp4` 12.20–13.90 s | 16.13–17.83 s | — |
+| y se paran a merendar una nuez | Un zombi se come una nuez; zoom al mordisco | `Nivel.1-4Dia.mp4` 256.18–258.84 s | 17.83–20.50 s | «merendar» +0.00 s |
+| te ganan la partida | Pantalla de derrota: The zombies ate your brains! | `partida-perdida-alfinal.mp4` 19.43–21.53 s | 20.50–22.60 s | «partida» +0.00 s |
+
+Memes: girasol-pensativo.png (19.23–20.23 s)
+Sonidos: whoosh.mp3 0.53 s, vine-boom.mp3 2.2 s, pop-sfx.mp3 4.3 s, wrong-answer.mp3 5.7 s, whoosh.mp3 7.57 s, quack-cartoon.mp3 10.04 s, slap-hard.mp3 12.24 s, thunder.mp3 13.58 s, whoosh.mp3 16.13 s, minecraft-eat.mp3 18.46 s, windows-xp-critical-error.mp3 20.99 s, FAHHHHH.mp3 21.55 s · música yoshi-island.opus
+
+Dudas y tomas que faltan:
+- No hay girasol «sin palabras» en Drive: se usa el pensativo con el «?».
+
+- ✅ 1080x1920 a 30 fps
+- ✅ Duración entre 20 y 26 s (22.60 s)
+- ✅ La voz empieza antes de 0,3 s (0.00 s)
+- ✅ Fotograma 0 con partida (ni vacío ni negro) (contraste 49)
+- ✅ Cambio fuerte antes de 0,7 s (cambios medidos: [0.53, 1.7, 1.73, 1.77, 1.8, 1.83, 2.93, 4.4, 5.5, 7.5, 7.53, 7.57])
+- ✅ Segundo plano antes de 2 s
+- ✅ Cambio llamativo entre 3,5 y 5 s
+- ✅ Cada acción cae en su palabra (±0,3 s)
+- ✅ Fotogramas de cada clip mirados antes de elegirlo
+- ✅ Planos ≤ 4 s (≤ 1,5 s sin acción)
+- ✅ Ningún plano borroso (mínimo 234.4)
+- ✅ Sin menús ni GAME PAUSED
+- ✅ Clips sin repetir (ni de los últimos 5 Shorts)
+- ✅ Subtítulos de 1 a 3 palabras, entre el 45 % y el 65 % de la altura
+- ✅ 15 % derecho libre
+- ✅ Memes: máximo 2, cortos y sin repetir (girasol-pensativo.png)
+- ✅ Voz sin silencios de más de 0,25 s
+- ✅ Música entre 18 y 22 dB por debajo de la voz (20.0 dB)
+- ✅ Volumen final ≈ -14 LUFS (-14.1 LUFS)
+- ✅ Pico máximo -1 dBTP (-1.5 dBTP)
+- ✅ Se corta en seco al acabar el sonido final (FAHHHHH.mp3, 1.17 s tras la última palabra)
+- ✅ Sin pregunta pidiendo comentarios al final (última frase: «te ganan la partida»)
+- ✅ Apertura distinta a la de los dos Shorts anteriores (zombi-flotador-de-cerca (antes: campo-vacio-con-dibujo, campo-vacio-con-dibujo))
+- 👀 Contenido de cada plano y parecido con los dos anteriores (se revisa a ojo con inicio.png y completo.png)
+
+BORRADOR (no publicado): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-24 20:44 UTC
 
 ### pvz-007-lanzamaiz (montaje nuevo): ✅ OK, falta mirarlo
