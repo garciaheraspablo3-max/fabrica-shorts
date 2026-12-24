@@ -54,7 +54,7 @@ add({ voz: "¿Y si nacieras como Papá Noel?", fondo: "pueblo", fv: { montesBajo
 
 // ================================================================ 1
 add({ fondo: "mesa", dur: 3.6, trans: "fundido", musica: "cuento", sfx: [["libro", 0.3, 0.6], ["pagina", 1.0, 0.5]], cam: CAM(960, 540, 1.0, 1080, 540, 1.12),
-  dibujar: c => G.libro(960, 540, c.entre(0.7, 2.0), { nombre: "Nico", izq: ["El niño", "que lo", "daba todo"], capitulo: "Capítulo 1", derTitulo: "La vida de Nico", pagina: bebeNico(c, 1220, 505, 0.75, { boca: "sonrisa" }), edad: "tú, 0 años" }) });
+  dibujar: c => G.libro(960, 540, c.entre(0.7, 2.0), { nombre: "Nico", izq: ["El niño", "que lo", "daba todo"], capitulo: "Capítulo 1", derTitulo: "La vida de Nico", pagina: bebeNico(c, 1220, 492, 0.66, { boca: "sonrisa" }, { cesta: false }), edad: "tú, 0 años" }) });
 add({ voz: "Naces la noche más larga del año, en un pueblo donde nieva hasta en agosto.", fondo: "pueblo", sfx: [["viento", 0, 0.35]], cam: CAM(960, 480, 1.0, 700, 640, 1.35), dibujar: c => nieva(c) + G.etiqueta(960, 200, "MONTEFRÍO", c.pop("@pueblo"), { tam: 64 }) });
 add({ voz: "Los demás bebés lloran.", fondo: "salonN", sfx: [["llanto", 0.3, 0.4]], cam: CAM(960, 620, 1.15), dibujar: c => [0, 1, 2].map(i => bebeNico(c, 560 + i * 400, 740, 0.85, { boca: "grito", apertura: 0, lagrima: true }, { barba: null, manta: [CIELOLANA, MOSTAZA, "#a86a9a"][i], piel: ["#e9bd94", "#8a5636", "#f3d3b6"][i], pelo: ["#3a2a22", "#1f1a1c", "#d9a84a"][i] })).join("") });
 add({ voz: "Tú dices: jo, jo, jo.", fondo: "salonN", tras: 0.4, sfx: [["pop", "@jo", 0.5], ["pop", "@jo#2", 0.5], ["pop", "@jo#3", 0.5]], cam: CAM(960, 640, 1.5, 960, 640, 1.7),

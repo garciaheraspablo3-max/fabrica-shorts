@@ -133,8 +133,19 @@ const duendeF = hacerNav("duende", (o) => { const i = o.n || 0; return { prop: "
 function bebeNico(c, x, y, s = 1, cara = {}, o = {}) {
   const h = { nino: true, frio: true, piel: PIEL_N, sombra: SOMBRA_N, pelo: "#c8743a", peinado: "mechon", barba: null };
   Object.assign(h, o);
-  let g = S.path("M-92,-20 C-130,60 -90,190 0,200 C90,190 130,60 92,-20 C60,30 -60,30 -92,-20 Z", o.manta || PINO, TINTA, GROSOR) + S.path("M-100,60 C-40,90 40,90 100,60 M-96,120 C-40,150 40,150 96,120 M-30,20 V196 M34,20 V194", "none", "#e8dcb8", 6);
-  return S.g(g + S.g(cabezaNav({ t: c.t, cara }, h), "", `class="cabeza"`), `translate(${x},${y}) scale(${s})`, `data-pj="nico"`);
+  const col = o.manta || PINO, cu = "#e8dcb8";
+  // detrás: capucha de la manta alrededor de la cabeza; delante: cuerpo envuelto que tapa la barbilla
+  const capucha = S.path("M-104,10 C-134,-70 -118,-150 -78,-178 C-40,-204 40,-204 78,-178 C118,-150 134,-70 104,10 Z", col, TINTA, GROSOR);
+  let cuerpo = S.path("M-112,-34 C-70,-14 -34,-26 0,-26 C34,-26 70,-14 112,-34 C142,50 98,190 0,202 C-98,190 -142,50 -112,-34 Z", col, TINTA, GROSOR);
+  cuerpo += S.path("M-118,52 C-40,84 40,84 118,52 M-100,118 C-40,148 40,148 100,118 M-36,-18 C-42,60 -34,140 -24,192 M40,-18 C46,60 38,140 26,192", "none", cu, 6);
+  cuerpo += S.path("M-112,-34 C-60,-6 10,10 62,74 C84,40 104,6 112,-34 C70,-14 34,-26 0,-26 C-34,-26 -70,-14 -112,-34 Z", col, TINTA, 5) + S.path("M-92,-16 C-40,4 20,20 62,58", "none", cu, 5);
+  let cesta = ""; // moisés de mimbre apoyado en el suelo
+  if (o.cesta !== false) {
+    cesta = S.elip(0, 236, 190, 18, "#000", "none", 0, `opacity="0.22"`) + S.path("M-176,104 C-172,190 -150,236 -116,236 L116,236 C150,236 172,190 176,104 Z", "#c99a5b", TINTA, GROSOR);
+    for (let f = 0; f < 3; f++) for (let i = 0; i < 9 - f; i++) cesta += S.path(`M${-140 + f * 14 + i * 34},${146 + f * 30} q12,-12 24,0`, "none", "#9a6e38", 5);
+    cesta += S.rect(-188, 88, 376, 34, "#f6f1e4", 17, TINTA, GROSOR);
+  }
+  return S.g(capucha + S.g(cabezaNav({ t: c.t, cara }, h), "", `class="cabeza"`) + cuerpo + cesta, `translate(${x},${y}) scale(${s})`, `data-pj="nico"`);
 }
 // ----------------------------------------------------------------------------------- animales
 function reno(c, x, y, s = 1, o = {}) { // Ramón: larguirucho, flequillo y ojos de preocupación
