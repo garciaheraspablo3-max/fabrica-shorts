@@ -15,10 +15,10 @@
    "planos": [
     {
      "accion": "Lanzamaíces de cerca lanzando mantequilla",
-     "archivo": "Gameplay Nivel Final.mp4",
+     "archivo": "Gameplay Techo.mp4",
      "mirado": true,
-     "empieza_s": 136.42,
-     "camara": [{"s": "inicio", "x": 0.32, "y": 0.5, "ancho": 300}, {"s": "fin", "x": 0.36, "y": 0.44, "ancho": 320}]
+     "empieza_s": 14.72,
+     "camara": [{"s": "inicio", "x": 0.435, "y": 0.55, "ancho": 330}, {"s": "fin", "x": 0.45, "y": 0.52, "ancho": 300}]
     },
     {
      "accion": "La mantequilla le cae en la cabeza al Gargantúa y se queda quieto",
@@ -45,7 +45,7 @@
      "archivo": "Gameplay Techo.mp4",
      "mirado": true,
      "empieza_s": 10.0,
-     "flecha": {"x": 0.4425, "y": 0.39},
+     "flecha": {"x": 0.4425, "y": 0.37},
      "sonidos": [{"archivo": "pop-sfx.mp3", "db": -13, "en": "plano", "mas": 0.24}],
      "camara": [{"s": "inicio", "x": 0.4425, "y": 0.46, "ancho": 330}, {"s": "fin", "x": 0.4425, "y": 0.46, "ancho": 280}]
     }
@@ -57,22 +57,22 @@
    "planos": [
     {
      "accion": "Los lanzamaíces tiran granos",
-     "archivo": "Gameplay Nivel Final.mp4",
+     "archivo": "Gameplay Techo.mp4",
      "mirado": true,
-     "empieza_s": 44.0,
-     "camara": [{"s": "inicio", "x": 0.28, "y": 0.45, "ancho": 330}]
+     "empieza_s": 11.22,
+     "camara": [{"s": "inicio", "x": 0.445, "y": 0.46, "ancho": 320}, {"s": "fin", "x": 0.46, "y": 0.44, "ancho": 320}]
     },
     {
-     "accion": "Los disparos le dan en la cara al robot del Dr. Zombi",
-     "archivo": "Gameplay Nivel Final.mp4",
+     "accion": "Un grano le da a un zombi",
+     "archivo": "GameplayNivelTecho.mp4",
      "mirado": true,
      "desde": "maíz",
      "palabra": "zombis",
-     "evento_s": 49.7,
+     "evento_s": 13.97,
      "entrada": "latigo",
      "temblor": true,
-     "sonidos": [{"archivo": "whoosh.mp3", "db": -15, "en": "plano"}],
-     "camara": [{"s": "inicio", "x": 0.67, "y": 0.42, "ancho": 486}, {"s": "fin", "x": 0.67, "y": 0.42, "ancho": 430}]
+     "sonidos": [{"archivo": "whoosh.mp3", "db": -15, "en": "plano"}, {"archivo": "minecraft-hit.mp3", "db": -12}],
+     "camara": [{"s": "inicio", "x": 0.6, "y": 0.28, "ancho": 340}, {"s": "fin", "x": 0.6, "y": 0.27, "ancho": 270}]
     }
    ]
   },
@@ -158,8 +158,8 @@
      "accion": "Al Gargantúa pringado le cae la línea de fuego del jalapeño",
      "archivo": "Gameplay Nivel Final.mp4",
      "mirado": true,
-     "palabra": "aprovechan",
-     "evento_s": 139.45,
+     "palabra": "plantas",
+     "evento_s": 139.4,
      "empieza_s": 138.95,
      "entrada": "latigo",
      "temblor": true,
@@ -188,7 +188,7 @@
      "accion": "Lanzamaíces de cerca",
      "archivo": "Gameplay Techo.mp4",
      "mirado": true,
-     "empieza_s": 15.0,
+     "empieza_s": 15.3,
      "camara": [{"s": "inicio", "x": 0.4425, "y": 0.5, "ancho": 400}, {"s": "fin", "x": 0.4425, "y": 0.5, "ancho": 340}]
     },
     {
@@ -213,6 +213,6 @@
   },
   {"texto": "¿Qué planta explico ahora?", "quitar": true, "planos": []}
  ],
- "memes": [{"archivo": "bobesponja-tonto.jpg", "frase": 6, "tras": "profe", "mas": 0.35, "dura": 0.95, "sonido": "windows-xp-critical-error.mp3"}],
+ "memes": [{"archivo": "bobesponja-tonto.jpg", "frase": 6, "tras": "profe", "mas": 0.15, "dura": 0.85, "sonido": "windows-xp-critical-error.mp3", "y": 1440}],
  "dudas": ["La frase «Esta planta paraliza a todos los zombis» es falsa: hay que regrabarla antes de publicar."]
 }

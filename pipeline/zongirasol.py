@@ -373,23 +373,23 @@ def bloques_de(frase: dict, tabla: dict) -> list[dict]:
                 cola = re.search(r"[.,;:!?…]*$", ws[k + len(d) - 1]["texto"]).group(0)
                 ws[k:k + len(d)] = [{"texto": escrito + cola, "ini": ws[k]["ini"], "fin": ws[k + len(d) - 1]["fin"], "tal_cual": True}]
             k += 1
-    out, cur = [], []
-    for w in ws:
-        largo = len(" ".join(x["texto"] for x in cur + [w]).strip(".,;:"))
-        if cur and (len(cur) == 3 or largo > 15):
-            out.append(cur)
-            cur = []
-        cur.append(w)
-        if re.search(r"[.,;:!?…]$", w["texto"]):
-            out.append(cur)
-            cur = []
-    if cur:
-        out.append(cur)
-    # una palabra de enlace no se queda sola al final de un bloque: pasa al siguiente si cabe
-    flojas = {"de", "a", "y", "o", "que", "se", "el", "la", "los", "un", "en", "le", "por", "tu", "tus", "ni", "pero"}
-    for a, b in zip(out, out[1:]):
-        if len(a) > 1 and norm(a[-1]["texto"]) in flojas and len(b) < 3 and len(" ".join(x["texto"] for x in [a[-1]] + b).strip(".,;:")) <= 15:
-            b.insert(0, a.pop())
+    # reparto con menos cortes feos: que un bloque no acabe en una palabra de enlace ni queden palabras sueltas
+    flojas = {"de", "a", "y", "o", "que", "se", "el", "la", "los", "las", "un", "una", "en", "le", "por", "tu", "tus", "ni", "pero", "es", "te", "cuando", "mientras", "algo"}
+    n = len(ws)
+    mejor = [(0.0, 0)] + [(1e9, 0)] * n
+    for j in range(1, n + 1):
+        for i in range(max(0, j - 3), j):
+            b = ws[i:j]
+            largo = len(" ".join(x["texto"] for x in b).strip(".,;:"))
+            if len(b) > 1 and (largo > 16 or any(re.search(r"[.,;:!?…]$", x["texto"]) for x in b[:-1])):
+                continue
+            coste = mejor[i][0] + 1 + (2.5 if norm(b[-1]["texto"]) in flojas else 0) + (0.6 if largo < 4 else 0)
+            if coste < mejor[j][0]:
+                mejor[j] = (coste, i)
+    out, j = [], n
+    while j:
+        out.insert(0, ws[mejor[j][1]:j])
+        j = mejor[j][1]
     return [{"ini": b[0]["ini"], "fin": b[-1]["fin"], "palabras": b} for b in out if b]
 
 
