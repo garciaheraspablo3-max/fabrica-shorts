@@ -350,7 +350,11 @@ def mezclar_audio(voces, efectos, musica, total: float, aj: dict, salida: Path, 
         recorte = f"atrim=0:{ev['max']},asetpts=PTS-STARTPTS," if ev.get("max") else ""
         recorte += ev.get("_fade", "")
         if abs((ev.get("velocidad") or 1.0) - 1.0) > 1e-3:
-            recorte += f"atempo={ev['velocidad']:g},"
+            vel = ev["velocidad"]
+            while vel < 0.5:   # atempo no baja de 0.5: se encadenan varios
+                recorte += "atempo=0.5,"
+                vel /= 0.5
+            recorte += f"atempo={vel:g},"
         filtros.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,{recorte}volume={ev['vol']:.3f},adelay={ms}|{ms}[{etiqueta}]")
         idx += 1
         return True
