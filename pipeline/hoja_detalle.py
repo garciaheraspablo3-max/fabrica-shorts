@@ -53,6 +53,38 @@ def hojas(video: Path, nombre: str, cada: float, ancho: int, destino: Path, desd
     return salida
 
 
+def recurso(fuente, carpeta: str, ruta: str, destino: Path) -> None:
+    """«recursos/<carpeta>[/<nombre>]»: hoja con las imágenes (sobre gris) y las ondas de los sonidos, con su tamaño o duración."""
+    sub, _, nombre = ruta.partition("/")
+    base = f"{carpeta}/recursos/{sub}"
+    nombres = [nombre] if nombre else [i["name"] for i in fuente.listar(base) if not i["is_dir"]]
+    ims = []
+    for n in nombres:
+        f = fuente.descargar(base, n, Path("trabajo/detalle"))
+        if not f:
+            log(f"NO EXISTE en {base}: {n}")
+            continue
+        if f.suffix.lower() in (".mp3", ".wav", ".ogg", ".opus"):
+            onda = Path("trabajo/detalle") / f"{f.stem}-onda.png"
+            ejecutar(["ffmpeg", "-y", "-v", "error", "-i", f, "-filter_complex", "showwavespic=s=700x300", "-frames:v", "1", onda])
+            im, nota = Image.open(onda).convert("RGBA"), f"{inspeccionar(f)['duracion']:.2f} s"
+        else:
+            im = Image.open(f).convert("RGBA")
+            nota = f"{im.width}x{im.height} transparente={im.getextrema()[3][0] == 0}"
+        im.thumbnail((700, 700))
+        lienzo = Image.new("RGB", (710, 750), (110, 110, 120))
+        lienzo.paste(im, (5, 45), im)
+        ImageDraw.Draw(lienzo).text((8, 8), f"{n} {nota}", font=_fuente(24), fill=(255, 230, 0))
+        ims.append(lienzo)
+        log(f"{n}: {nota}")
+    if ims:
+        hoja = Image.new("RGB", (710 * min(2, len(ims)), 750 * -(-len(ims) // 2)))
+        for k, im in enumerate(ims):
+            hoja.paste(im, (710 * (k % 2), 750 * (k // 2)))
+        destino.mkdir(parents=True, exist_ok=True)
+        hoja.save(destino / f"detalle-recurso-{slug(ruta)}.png")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--canal", default="pvz")
@@ -66,6 +98,9 @@ def main(argv=None):
     fuente = abrir_fuente(a.local)
     ruta = f"{c['carpeta']}/{c['entrada']}"
     for nombre in [v.strip() for v in a.videos.split(";") if v.strip()]:
+        if nombre.startswith("recursos/"):
+            recurso(fuente, c["carpeta"], nombre[len("recursos/"):], Path(a.salida))
+            continue
         desde, hasta = 0.0, None
         if "@" in nombre:   # «vídeo.mp4@130-140»: solo ese trozo, a 4 fotogramas por segundo
             nombre, r = nombre.rsplit("@", 1)

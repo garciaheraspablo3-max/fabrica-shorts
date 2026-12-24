@@ -214,7 +214,7 @@ class Drive(FuenteBase):
             return None
         destino = Path(destino)
         destino.mkdir(parents=True, exist_ok=True)
-        salida = destino / it["name"]
+        salida = destino / it["name"].replace("/", "-")      # en Drive un nombre puede llevar «/»; en el disco no
         en_cache = self.cache / "archivos" / it["id"]
         previo = self._manifiesto.get(it["id"])
         if previo and previo.get("version") == it["version"] and en_cache.exists():
