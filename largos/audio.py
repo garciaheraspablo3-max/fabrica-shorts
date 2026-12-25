@@ -455,6 +455,18 @@ def sfx_sintetico(nombre: str) -> np.ndarray:
         x[: len(c)] += c
         x *= 0.75 + 0.25 * np.sin(2 * np.pi * 5 * t)
         return x / np.abs(x).max() * 1.05
+    if nombre == "crece":
+        t = t_(0.9)
+        return (np.sin(2 * np.pi * np.cumsum(240 + 520 * t ** 1.5) / SR) * 0.35 + (ruido(0.9) - lp_rapido(ruido(0.9), 1200)) * (np.sin(2 * np.pi * 17 * t) > 0.3) * 0.18) * np.sin(np.linspace(0, np.pi, len(t))) ** 0.5
+    if nombre == "rebuzno":
+        out = np.zeros(int(1.7 * SR))
+        for d, f, L in ((0, 620, 0.32), (0.38, 300, 0.4), (0.85, 600, 0.3), (1.2, 280, 0.42)):
+            t = t_(L)
+            poner(out, lp_rapido(np.sign(np.sin(2 * np.pi * np.cumsum(f + 25 * np.sin(2 * np.pi * 24 * t)) / SR)) * 0.4 + ruido(L) * 0.12, 1700) * np.sin(np.linspace(0, np.pi, len(t))), d)
+        return out
+    if nombre == "madera":
+        t = t_(0.16)
+        return np.sin(2 * np.pi * np.cumsum(420 + 500 * np.exp(-t * 60)) / SR) * np.exp(-t * 38) * 0.8
     if nombre == "balido":
         t = t_(0.8)
         f = 430 + 22 * np.sign(np.sin(2 * np.pi * 13 * t))

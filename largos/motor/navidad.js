@@ -29,7 +29,7 @@ function cabezaNav(o, h) {
     s += S.path("M-82,-104 C-62,-84 -46,-74 -24,-70 C-8,-66 8,-66 24,-70 C46,-74 62,-84 82,-104 C98,-50 80,4 46,14 C40,36 16,46 0,62 C-16,46 -40,36 -46,14 C-80,4 -98,-50 -82,-104 Z", pelo, TINTA, GROSOR);
     s += S.path("M-54,-34 C-50,-14 -40,-2 -30,2 M54,-34 C50,-14 40,-2 30,2 M-10,14 C-6,26 0,32 4,40", "none", h.peloSombra, 5);
   }
-  if (h.barba === "corta") s += S.path("M-80,-96 C-58,-66 -34,-68 0,-68 C34,-68 58,-66 80,-96 C80,-40 44,-4 0,-4 C-44,-4 -80,-40 -80,-96 Z", pelo, TINTA, GROSOR);
+  if (h.barba === "corta") s += S.path("M-80,-96 C-58,-66 -34,-68 0,-68 C34,-68 58,-66 80,-96 C80,-40 44,-4 0,-4 C-44,-4 -80,-40 -80,-96 Z", h.peloBarba || pelo, TINTA, GROSOR);
   // ojos y cejas
   const mir = cara.mirada || [0, 0], er = h.nino ? 18 : 14;
   const oo = { apertura: cara.apertura === undefined ? 1 : cara.apertura, parpadeo: bl, mirada: mir, piel: h.piel, pupila: h.nino ? 11 : 8.5, parpado: cara.parpado || 0, brillo2: h.nino };
@@ -42,7 +42,7 @@ function cabezaNav(o, h) {
   // boca / bigote / nariz
   if (h.barba === "grande" || h.barba === "corta") {
     s += boca(cara.boca || "sonrisaLeve", 0, -40, 28);
-    s += S.path("M0,-66 C-20,-78 -48,-70 -62,-48 C-44,-44 -16,-44 0,-56 C16,-44 44,-44 62,-48 C48,-70 20,-78 0,-66 Z", pelo, TINTA, 5);
+    s += S.path("M0,-66 C-20,-78 -48,-70 -62,-48 C-44,-44 -16,-44 0,-56 C16,-44 44,-44 62,-48 C48,-70 20,-78 0,-66 Z", h.peloBarba || pelo, TINTA, 5);
   } else s += boca(cara.boca || "sonrisaLeve", 0, -46, h.nino ? 26 : 28);
   s += h.barba === "grande" ? S.elip(0, -84, 19, 15, h.nariz || "#e5877c", TINTA, 5) : S.path("M-7,-78 q8,9 15,0", "none", h.sombra, 6);
   if (h.pecas) for (const [x, y] of [[-48, -84], [-40, -78], [-56, -76], [48, -84], [40, -78], [56, -76]]) s += S.circ(x, y, 3, h.sombra);

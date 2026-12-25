@@ -7,7 +7,7 @@ on:
     inputs:
       ep:
         description: "Episodio (largos/episodios/<ep>.js)"
-        default: "zeus"
+        default: "pinocho"
   push:
     paths:
       - ".github/workflows/largo.yml"
@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: largo-${{ inputs.ep || 'zeus' }}
+  group: largo-${{ inputs.ep || 'pinocho' }}
   cancel-in-progress: true
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      EP: ${{ inputs.ep || 'zeus' }}
+      EP: ${{ inputs.ep || 'pinocho' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
