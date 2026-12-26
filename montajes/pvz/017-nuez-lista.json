@@ -1,0 +1,2003 @@
+{
+ "titulo": "Si la nuez de PvZ fuera más lista",
+ "registro": "017-nuez-lista",
+ "formato": "F5 plantas más listas",
+ "duracion": [
+  18,
+  24
+ ],
+ "apertura": "animacion-nuez-sobre-zombi",
+ "subtitulos": "completa",
+ "color_clave": "#FFD23F",
+ "musica": "mii-channel-light-music-remix.opus",
+ "voz_entera": true,
+ "escribir": {
+  "PvZ": "PvZ"
+ },
+ "frases": [
+  {
+   "texto": "Si la nuez de PvZ fuera más lista",
+   "clave": "lista",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "La nuez, sentada encima del zombi, da un bote",
+     "mirado": true,
+     "accion_dentro": true,
+     "golpes": [
+      0.5
+     ],
+     "sonidos": [
+      {
+       "archivo": "cartoon-boing.mp3",
+       "db": -9,
+       "palabra": "si",
+       "mas": 0.12
+      }
+     ],
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 540,
+        "y": 900,
+        "zoom": 1.12,
+        "c": "suave"
+       },
+       {
+        "t": "fin",
+        "x": 540,
+        "y": 900,
+        "zoom": 1.2,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 940,
+          "y": 775,
+          "rot": 90,
+          "suelo": 1065,
+          "sombra": 1.9,
+          "mareo": 1,
+          "sy": 0.95
+         },
+         {
+          "t": 0.12,
+          "sy": 1.06,
+          "sx": 0.98
+         },
+         {
+          "t": 0.42,
+          "sy": 1.02
+         },
+         {
+          "t": 0.5,
+          "sy": 0.76,
+          "sx": 1.08,
+          "boca": 0.45,
+          "c": "entra"
+         },
+         {
+          "t": 0.95,
+          "sy": 1,
+          "sx": 1,
+          "boca": 0.15,
+          "c": "muelle"
+         }
+        ],
+        "sombra_x": -420
+       },
+       {
+        "pieza": "nuez",
+        "escala": 1.15,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 520,
+          "y": 797,
+          "sombra": 0,
+          "sonrisa": 0.8,
+          "sy": 0.84,
+          "sx": 1.1
+         },
+         {
+          "t": 0.08,
+          "sy": 0.8,
+          "sx": 1.13
+         },
+         {
+          "t": 0.28,
+          "y": 585,
+          "sy": 1.1,
+          "sx": 0.93,
+          "c": "sale"
+         },
+         {
+          "t": 0.5,
+          "y": 797,
+          "sy": 1.05,
+          "sx": 0.96,
+          "c": "entra"
+         },
+         {
+          "t": 0.56,
+          "y": 837,
+          "sy": 0.76,
+          "sx": 1.16
+         },
+         {
+          "t": 1.0,
+          "y": 797,
+          "sy": 1,
+          "sx": 1,
+          "c": "muelle"
+         }
+        ]
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "polvo",
+        "t": 0.5,
+        "x": 520,
+        "y": 1070,
+        "tam": 1.1
+       },
+       {
+        "tipo": "golpe",
+        "t": 0.5,
+        "x": 520,
+        "y": 775
+       }
+      ]
+     }
+    },
+    {
+     "accion": "Primer plano: la nuez sonríe con cara de lista",
+     "mirado": true,
+     "accion_dentro": true,
+     "desde": "fuera",
+     "entrada": "golpe",
+     "palabra": "lista",
+     "sonidos": [
+      {
+       "archivo": "pop-sfx.mp3",
+       "db": -14,
+       "palabra": "lista"
+      }
+     ],
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 560,
+        "y": 700,
+        "zoom": 1.75,
+        "c": "suave"
+       },
+       {
+        "t": "fin",
+        "x": 560,
+        "y": 690,
+        "zoom": 1.95,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 940,
+          "y": 775,
+          "rot": 90,
+          "suelo": 1065,
+          "sombra": 1.9,
+          "mareo": 1,
+          "boca": 0.15
+         }
+        ],
+        "sombra_x": -420
+       },
+       {
+        "pieza": "nuez",
+        "escala": 1.15,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 520,
+          "y": 797,
+          "sombra": 0,
+          "sonrisa": 0.8,
+          "mx": 0.2
+         },
+         {
+          "t": "más",
+          "parpado": 0,
+          "sonrisa": 0.8
+         },
+         {
+          "t": "lista",
+          "parpado": 0.5,
+          "sonrisa": 1,
+          "mx": 0.7,
+          "rot": -5,
+          "c": "sale"
+         }
+        ]
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "brillo",
+        "t": "lista+0.1",
+        "x": 680,
+        "y": 480,
+        "tam": 1.1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "texto": "ahora se pasa la vida dejándose comer",
+   "clave": "comer",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "El zombi se come la nuez a mordiscos y ella no hace nada",
+     "mirado": true,
+     "accion_dentro": true,
+     "entrada": "latigo",
+     "palabra": "comer",
+     "golpes": [
+      "pasa+0.12",
+      "vida+0.12",
+      "comer+0.1"
+     ],
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -16,
+       "en": "plano"
+      },
+      {
+       "archivo": "minecraft-eat.mp3",
+       "db": -8,
+       "palabra": "comer"
+      }
+     ],
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 540,
+        "y": 900,
+        "zoom": 1.05,
+        "c": "suave"
+       },
+       {
+        "t": "fin",
+        "x": 500,
+        "y": 880,
+        "zoom": 1.22,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 885,
+          "y": 1080,
+          "rot": 16,
+          "brazo": 25,
+          "boca": 0.7,
+          "mx": -0.5,
+          "my": 0.4
+         },
+         {
+          "t": "pasa",
+          "rot": 22,
+          "boca": 1
+         },
+         {
+          "t": "pasa+0.12",
+          "rot": 33,
+          "x": 850,
+          "boca": 0,
+          "c": "entra"
+         },
+         {
+          "t": "pasa+0.3",
+          "rot": 20,
+          "x": 885,
+          "boca": 0.3
+         },
+         {
+          "t": "vida",
+          "rot": 22,
+          "boca": 1
+         },
+         {
+          "t": "vida+0.12",
+          "rot": 33,
+          "x": 850,
+          "boca": 0,
+          "c": "entra"
+         },
+         {
+          "t": "vida+0.3",
+          "rot": 20,
+          "x": 885,
+          "boca": 0.3
+         },
+         {
+          "t": "vida+0.42",
+          "boca": 0
+         },
+         {
+          "t": "comer",
+          "rot": 22,
+          "boca": 1
+         },
+         {
+          "t": "comer+0.1",
+          "rot": 33,
+          "x": 850,
+          "boca": 0,
+          "c": "entra"
+         },
+         {
+          "t": "comer+0.3",
+          "rot": 24,
+          "x": 870,
+          "boca": 0.3
+         }
+        ]
+       },
+       {
+        "pieza": "nuez",
+        "escala": 1.15,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 370,
+          "y": 1080
+         },
+         {
+          "t": "pasa",
+          "mordiscos": 0
+         },
+         {
+          "t": "pasa+0.12",
+          "mordiscos": 1,
+          "rot": 5
+         },
+         {
+          "t": "pasa+0.3",
+          "rot": 0
+         },
+         {
+          "t": "vida",
+          "mordiscos": 1
+         },
+         {
+          "t": "vida+0.12",
+          "mordiscos": 2,
+          "rot": 5
+         },
+         {
+          "t": "vida+0.3",
+          "rot": 0
+         },
+         {
+          "t": "comer",
+          "mordiscos": 2
+         },
+         {
+          "t": "comer+0.1",
+          "mordiscos": 3,
+          "rot": 6
+         },
+         {
+          "t": "comer+0.25",
+          "rot": 0
+         }
+        ],
+        "parpadea": [
+         "vida-0.2"
+        ]
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "migas",
+        "t": "pasa+0.1",
+        "x": 545,
+        "y": 740
+       },
+       {
+        "tipo": "migas",
+        "t": "vida+0.1",
+        "x": 545,
+        "y": 780
+       },
+       {
+        "tipo": "migas",
+        "t": "comer+0.08",
+        "x": 545,
+        "y": 770,
+        "tam": 1.3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "texto": "y ni se queja",
+   "clave": "queja",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "Primer plano: la nuez mordida parpadea sin quejarse",
+     "mirado": true,
+     "accion_dentro": true,
+     "desde": "ni",
+     "entrada": "golpe",
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 440,
+        "y": 790,
+        "zoom": 1.75,
+        "c": "suave"
+       },
+       {
+        "t": "fin",
+        "x": 440,
+        "y": 790,
+        "zoom": 1.95,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 885,
+          "y": 1080,
+          "rot": 25,
+          "brazo": 25,
+          "boca": 0.7,
+          "mx": -0.5,
+          "my": 0.4
+         },
+         {
+          "t": 0.18,
+          "boca": 0,
+          "rot": 30
+         },
+         {
+          "t": 0.4,
+          "boca": 0.6,
+          "rot": 26
+         },
+         {
+          "t": 0.58,
+          "boca": 0,
+          "rot": 30
+         },
+         {
+          "t": "fin",
+          "boca": 0.3,
+          "rot": 27
+         }
+        ]
+       },
+       {
+        "pieza": "nuez",
+        "escala": 1.15,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 400,
+          "y": 1080,
+          "mordiscos": 4,
+          "mx": 0
+         },
+         {
+          "t": "queja",
+          "mx": 0
+         },
+         {
+          "t": "queja+0.12",
+          "mx": 0.9
+         },
+         {
+          "t": "fin",
+          "mx": 0.9
+         }
+        ],
+        "parpadea": [
+         "ni+0.05",
+         "queja+0.3"
+        ]
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "migas",
+        "t": 0.2,
+        "x": 560,
+        "y": 760
+       },
+       {
+        "tipo": "migas",
+        "t": 0.62,
+        "x": 560,
+        "y": 800
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "texto": "una nuez lista haría otra cosa",
+   "clave": "lista",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "A otra nuez se le enciende la bombilla mientras llega un zombi",
+     "mirado": true,
+     "accion_dentro": true,
+     "entrada": "latigo",
+     "palabra": "lista",
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -16,
+       "en": "plano"
+      },
+      {
+       "archivo": "pop-sfx.mp3",
+       "db": -9,
+       "palabra": "lista"
+      }
+     ],
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 430,
+        "y": 820,
+        "zoom": 1.5,
+        "c": "suave"
+       },
+       {
+        "t": "haría",
+        "x": 440,
+        "y": 820,
+        "zoom": 1.5,
+        "c": "suave"
+       },
+       {
+        "t": "otra+0.2",
+        "x": 540,
+        "y": 880,
+        "zoom": 1.1,
+        "c": "suave"
+       },
+       {
+        "t": "fin",
+        "x": 540,
+        "y": 880,
+        "zoom": 1.1,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "nuez",
+        "escala": 1.15,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 400,
+          "y": 1080,
+          "sy": 0.85,
+          "sx": 1.1
+         },
+         {
+          "t": 0.3,
+          "sy": 1,
+          "sx": 1,
+          "c": "muelle"
+         },
+         {
+          "t": "lista-0.05",
+          "my": 0
+         },
+         {
+          "t": "lista+0.05",
+          "my": -0.8,
+          "sonrisa": 0.6,
+          "sy": 1.07,
+          "sx": 0.95
+         },
+         {
+          "t": "lista+0.24",
+          "sy": 1,
+          "sx": 1,
+          "c": "muelle"
+         },
+         {
+          "t": "haría",
+          "my": -0.2,
+          "mx": 0
+         },
+         {
+          "t": "otra",
+          "mx": 0.95,
+          "my": -0.2,
+          "sonrisa": 1
+         },
+         {
+          "t": "fin",
+          "parpado": 0.45
+         }
+        ],
+        "parpadea": [
+         0.25
+        ]
+       },
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 1420,
+          "y": 1080,
+          "rot": 4,
+          "brazo": 60,
+          "mx": -0.6,
+          "my": 0.3,
+          "boca": 0.2
+         },
+         {
+          "t": "haría",
+          "x": 1420
+         },
+         {
+          "t": "otra",
+          "x": 1200,
+          "rot": -4
+         },
+         {
+          "t": "cosa",
+          "x": 1060,
+          "rot": 5
+         },
+         {
+          "t": "cosa+0.35",
+          "x": 960,
+          "rot": -3
+         },
+         {
+          "t": "fin",
+          "x": 880,
+          "rot": 4
+         }
+        ]
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "idea",
+        "t": "lista",
+        "hasta": "haría+0.25",
+        "x": 400,
+        "y": 575
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "texto": "espera a que el zombi abra la boca",
+   "clave": "boca",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "El zombi abre la boca del todo y, en el último momento, la nuez salta a un lado",
+     "mirado": true,
+     "accion_dentro": true,
+     "entrada": "golpe",
+     "palabra": "boca",
+     "golpes": [
+      "aparta+0.32"
+     ],
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -8,
+       "frase": 5,
+       "palabra": "aparta",
+       "mas": 0.05
+      }
+     ],
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 540,
+        "y": 880,
+        "zoom": 1.08,
+        "c": "suave"
+       },
+       {
+        "t": "boca",
+        "x": 540,
+        "y": 850,
+        "zoom": 1.3,
+        "c": "suave"
+       },
+       {
+        "t": "aparta",
+        "x": 500,
+        "y": 860,
+        "zoom": 1.25,
+        "c": "suave"
+       },
+       {
+        "t": "aparta+0.3",
+        "x": 430,
+        "y": 880,
+        "zoom": 1.08,
+        "c": "suave"
+       },
+       {
+        "t": "fin",
+        "x": 430,
+        "y": 880,
+        "zoom": 1.08,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "nuez",
+        "escala": 1.15,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 400,
+          "y": 1080,
+          "suelo": 1080,
+          "sonrisa": 0.8,
+          "parpado": 0.45,
+          "mx": 0.9,
+          "my": -0.2
+         },
+         {
+          "t": "boca",
+          "parpado": 0.45
+         },
+         {
+          "t": "boca+0.1",
+          "parpado": 0,
+          "my": -0.5
+         },
+         {
+          "t": "aparta-0.18",
+          "sy": 1,
+          "sx": 1
+         },
+         {
+          "t": "aparta-0.04",
+          "sy": 0.72,
+          "sx": 1.16
+         },
+         {
+          "t": "aparta+0.12",
+          "x": 280,
+          "y": 850,
+          "rot": 14,
+          "sy": 1.12,
+          "sx": 0.92,
+          "c": "sale"
+         },
+         {
+          "t": "aparta+0.3",
+          "x": 165,
+          "y": 1080,
+          "rot": 0,
+          "sy": 1,
+          "sx": 1,
+          "c": "entra"
+         },
+         {
+          "t": "aparta+0.36",
+          "sy": 0.78,
+          "sx": 1.13
+         },
+         {
+          "t": "fin",
+          "sy": 1,
+          "sx": 1,
+          "c": "muelle",
+          "mx": 0.9
+         }
+        ],
+        "parpadea": [
+         "que"
+        ]
+       },
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 900,
+          "y": 1080,
+          "rot": 2,
+          "brazo": 60,
+          "mx": -0.6,
+          "my": 0.4,
+          "boca": 0.1
+         },
+         {
+          "t": "que",
+          "rot": 8,
+          "x": 880
+         },
+         {
+          "t": "zombi",
+          "rot": 5,
+          "x": 860
+         },
+         {
+          "t": "abra",
+          "rot": 6,
+          "boca": 0.15
+         },
+         {
+          "t": "boca+0.1",
+          "rot": 12,
+          "boca": 1.15,
+          "cabeza": -8,
+          "brazo": 95,
+          "c": "sale"
+         },
+         {
+          "t": "aparta",
+          "rot": 14,
+          "boca": 1.15
+         },
+         {
+          "t": "fin",
+          "rot": 17,
+          "boca": 1.2
+         }
+        ]
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "polvo",
+        "t": "aparta",
+        "x": 400,
+        "y": 1080,
+        "tam": 0.8
+       },
+       {
+        "tipo": "polvo",
+        "t": "aparta+0.3",
+        "x": 165,
+        "y": 1080,
+        "tam": 0.7
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "texto": "y se aparta",
+   "clave": "aparta",
+   "sub_y": 1175,
+   "planos": []
+  },
+  {
+   "texto": "el zombi muerde el aire",
+   "clave": "aire",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "El zombi cierra la boca dos veces y no hay nada",
+     "mirado": true,
+     "accion_dentro": true,
+     "entrada": "golpe",
+     "palabra": "aire",
+     "golpes": [
+      "muerde+0.1",
+      "aire+0.06"
+     ],
+     "sonidos": [
+      {
+       "archivo": "coconut-sfx.mp3",
+       "db": -14,
+       "palabra": "muerde",
+       "mas": 0.1
+      },
+      {
+       "archivo": "coconut-sfx.mp3",
+       "db": -14,
+       "palabra": "aire",
+       "mas": 0.06
+      }
+     ],
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 400,
+        "y": 740,
+        "zoom": 1.35,
+        "c": "suave"
+       },
+       {
+        "t": "fin",
+        "x": 410,
+        "y": 740,
+        "zoom": 1.5,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "nuez",
+        "escala": 1.15,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 165,
+          "y": 1080,
+          "mx": 0.9,
+          "my": -0.5,
+          "sonrisa": 1,
+          "parpado": 0.3
+         }
+        ]
+       },
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 850,
+          "y": 1080,
+          "rot": 16,
+          "brazo": 95,
+          "boca": 1.2,
+          "mx": -0.5,
+          "my": 0.5
+         },
+         {
+          "t": "muerde",
+          "rot": 17,
+          "boca": 1.2
+         },
+         {
+          "t": "muerde+0.1",
+          "rot": 27,
+          "boca": 0,
+          "c": "entra"
+         },
+         {
+          "t": "muerde+0.25",
+          "rot": 21,
+          "boca": 0.2
+         },
+         {
+          "t": "aire-0.05",
+          "rot": 19,
+          "boca": 1.1,
+          "mx": 0,
+          "my": 0
+         },
+         {
+          "t": "aire+0.06",
+          "rot": 27,
+          "boca": 0,
+          "c": "entra"
+         },
+         {
+          "t": "fin",
+          "rot": 22,
+          "boca": 0.1,
+          "mx": 0.2,
+          "my": 0
+         }
+        ]
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "golpe",
+        "t": "muerde+0.08",
+        "x": 420,
+        "y": 640,
+        "tam": 0.55
+       },
+       {
+        "tipo": "golpe",
+        "t": "aire+0.05",
+        "x": 420,
+        "y": 640,
+        "tam": 0.6
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "texto": "y se cae de cara",
+   "clave": "cara",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "Pierde el equilibrio y se estampa de cara",
+     "mirado": true,
+     "accion_dentro": true,
+     "desde": "y",
+     "palabra": "cara",
+     "golpes": [
+      "cara",
+      "cara+0.1"
+     ],
+     "sonidos": [
+      {
+       "archivo": "slip-sfx.mp3",
+       "db": -9,
+       "palabra": "cae"
+      },
+      {
+       "archivo": "thud.mp3",
+       "db": -6,
+       "palabra": "cara",
+       "mas": 0.02
+      }
+     ],
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 540,
+        "y": 880,
+        "zoom": 1.05,
+        "c": "suave"
+       },
+       {
+        "t": "cara",
+        "x": 540,
+        "y": 880,
+        "zoom": 1.05,
+        "c": "suave"
+       },
+       {
+        "t": "cara+0.12",
+        "x": 540,
+        "y": 900,
+        "zoom": 1.2,
+        "c": "sale"
+       },
+       {
+        "t": "fin",
+        "x": 540,
+        "y": 900,
+        "zoom": 1.2,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 850,
+          "y": 1080,
+          "suelo": 1065,
+          "rot": 22,
+          "brazo": 95,
+          "boca": 0.2
+         },
+         {
+          "t": "cae-0.05",
+          "rot": -9,
+          "x": 880,
+          "brazo": 140,
+          "boca": 0.6,
+          "mx": 0.3,
+          "my": -0.6
+         },
+         {
+          "t": "cae+0.12",
+          "rot": 2,
+          "brazo": 30,
+          "mx": -0.3,
+          "my": 0.8
+         },
+         {
+          "t": "cara",
+          "x": 940,
+          "y": 775,
+          "rot": 90,
+          "boca": 0.9,
+          "brazo": 130,
+          "sombra": 1.7,
+          "sombra_x": -420,
+          "c": "entra"
+         },
+         {
+          "t": "cara+0.06",
+          "sy": 0.72,
+          "sx": 1.08,
+          "mareo": 1,
+          "sombra": 1.9
+         },
+         {
+          "t": "fin",
+          "sy": 1,
+          "sx": 1,
+          "boca": 0.15,
+          "c": "muelle"
+         }
+        ]
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "polvo",
+        "t": "cara",
+        "x": 420,
+        "y": 1080,
+        "tam": 1.5
+       },
+       {
+        "tipo": "golpe",
+        "t": "cara",
+        "x": 260,
+        "y": 960
+       },
+       {
+        "tipo": "mareo",
+        "t": "cara+0.2",
+        "hasta": "fin",
+        "x": 250,
+        "y": 690
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "texto": "entonces la nuez vuelve",
+   "clave": "vuelve",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "La nuez vuelve dando botes y mira al zombi tumbado",
+     "mirado": true,
+     "accion_dentro": true,
+     "entrada": "latigo",
+     "palabra": "vuelve",
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -16,
+       "en": "plano"
+      },
+      {
+       "archivo": "pop-sfx.mp3",
+       "db": -13,
+       "palabra": "vuelve",
+       "mas": 0.16
+      }
+     ],
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 480,
+        "y": 860,
+        "zoom": 1.15,
+        "c": "suave"
+       },
+       {
+        "t": "fin",
+        "x": 480,
+        "y": 850,
+        "zoom": 1.25,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "nuez",
+        "escala": 1.15,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": -230,
+          "y": 700,
+          "suelo": 700,
+          "mx": 0.6,
+          "sonrisa": 0.6
+         },
+         {
+          "t": "la-0.15",
+          "x": -230
+         },
+         {
+          "t": "la+0.05",
+          "x": -60,
+          "y": 540,
+          "rot": -8,
+          "c": "sale"
+         },
+         {
+          "t": "nuez",
+          "x": 80,
+          "y": 700,
+          "rot": 0,
+          "c": "entra"
+         },
+         {
+          "t": "nuez+0.06",
+          "sy": 0.82,
+          "sx": 1.1
+         },
+         {
+          "t": "vuelve-0.03",
+          "x": 230,
+          "y": 530,
+          "rot": -8,
+          "sy": 1.08,
+          "sx": 0.95,
+          "c": "sale"
+         },
+         {
+          "t": "vuelve+0.16",
+          "x": 360,
+          "y": 700,
+          "rot": 0,
+          "c": "entra",
+          "sy": 1,
+          "sx": 1
+         },
+         {
+          "t": "vuelve+0.22",
+          "sy": 0.8,
+          "sx": 1.12
+         },
+         {
+          "t": "fin",
+          "sy": 1,
+          "sx": 1,
+          "my": 0.9,
+          "mx": 0.1,
+          "parpado": 0.4,
+          "sonrisa": 1,
+          "c": "muelle"
+         }
+        ]
+       },
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 940,
+          "y": 775,
+          "rot": 90,
+          "suelo": 1065,
+          "sombra": 1.9,
+          "mareo": 1,
+          "boca": 0.15,
+          "cabeza": 0
+         },
+         {
+          "t": "la",
+          "cabeza": -6
+         },
+         {
+          "t": "nuez",
+          "cabeza": 0
+         },
+         {
+          "t": "vuelve",
+          "cabeza": -5
+         },
+         {
+          "t": "fin",
+          "cabeza": 0
+         }
+        ],
+        "sombra_x": -420
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "mareo",
+        "t": 0,
+        "hasta": "fin",
+        "x": 250,
+        "y": 690
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "texto": "y se le sienta encima",
+   "clave": "encima",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "La nuez pega un salto enorme y cae sentada encima del zombi",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "encima",
+     "golpes": [
+      "encima+0.03",
+      "encima+0.14"
+     ],
+     "sonidos": [
+      {
+       "archivo": "cartoon-boing.mp3",
+       "db": -8,
+       "palabra": "sienta"
+      },
+      {
+       "archivo": "vine-boom.mp3",
+       "db": -5,
+       "palabra": "encima",
+       "mas": 0.03
+      }
+     ],
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 540,
+        "y": 840,
+        "zoom": 1.05,
+        "c": "suave"
+       },
+       {
+        "t": "encima-0.05",
+        "x": 540,
+        "y": 840,
+        "zoom": 1.05,
+        "c": "suave"
+       },
+       {
+        "t": "encima+0.1",
+        "x": 540,
+        "y": 860,
+        "zoom": 1.38,
+        "c": "sale"
+       },
+       {
+        "t": "fin",
+        "x": 540,
+        "y": 870,
+        "zoom": 1.25,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 940,
+          "y": 775,
+          "rot": 90,
+          "suelo": 1065,
+          "sombra": 1.9,
+          "mareo": 1,
+          "boca": 0.15
+         },
+         {
+          "t": "sienta+0.1",
+          "cabeza": -10,
+          "mareo": 1
+         },
+         {
+          "t": "encima",
+          "cabeza": -10
+         },
+         {
+          "t": "encima+0.07",
+          "sy": 0.52,
+          "sx": 1.16,
+          "boca": 1.1,
+          "brazo": 60,
+          "cabeza": 0
+         },
+         {
+          "t": "fin",
+          "sy": 1,
+          "sx": 1,
+          "boca": 0.35,
+          "brazo": 0,
+          "c": "muelle"
+         }
+        ],
+        "sombra_x": -420
+       },
+       {
+        "pieza": "nuez",
+        "escala": 1.15,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 360,
+          "y": 700,
+          "sombra": 0,
+          "sonrisa": 1,
+          "parpado": 0.4,
+          "my": 0.9
+         },
+         {
+          "t": "sienta-0.12",
+          "sy": 1,
+          "sx": 1
+         },
+         {
+          "t": "sienta-0.02",
+          "sy": 0.66,
+          "sx": 1.2,
+          "parpado": 0
+         },
+         {
+          "t": "sienta+0.24",
+          "x": 500,
+          "y": 60,
+          "sy": 1.22,
+          "sx": 0.86,
+          "my": 0.9,
+          "c": "sale"
+         },
+         {
+          "t": "encima",
+          "x": 520,
+          "y": 797,
+          "sy": 1.12,
+          "sx": 0.92,
+          "c": "entra"
+         },
+         {
+          "t": "encima+0.07",
+          "y": 885,
+          "sy": 0.62,
+          "sx": 1.26,
+          "parpado": 1
+         },
+         {
+          "t": "fin",
+          "y": 797,
+          "sy": 1,
+          "sx": 1,
+          "parpado": 0.3,
+          "my": 0,
+          "mx": 0,
+          "c": "muelle"
+         }
+        ]
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "polvo",
+        "t": "encima+0.03",
+        "x": 520,
+        "y": 1080,
+        "tam": 1.9
+       },
+       {
+        "tipo": "golpe",
+        "t": "encima+0.02",
+        "hasta": "encima+0.24",
+        "x": 520,
+        "y": 775,
+        "tam": 1.3
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "texto": "ni un mordisco",
+   "clave": "mordisco",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "La nuez se da la vuelta para enseñar que está entera",
+     "mirado": true,
+     "accion_dentro": true,
+     "entrada": "golpe",
+     "palabra": "mordisco",
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 540,
+        "y": 660,
+        "zoom": 1.6,
+        "c": "suave"
+       },
+       {
+        "t": "fin",
+        "x": 540,
+        "y": 660,
+        "zoom": 1.75,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 940,
+          "y": 775,
+          "rot": 90,
+          "suelo": 1065,
+          "sombra": 1.9,
+          "mareo": 1,
+          "boca": 0.3
+         },
+         {
+          "t": "mordisco",
+          "sy": 0.94
+         },
+         {
+          "t": "fin",
+          "sy": 1
+         }
+        ],
+        "sombra_x": -420
+       },
+       {
+        "pieza": "nuez",
+        "escala": 1.15,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 520,
+          "y": 797,
+          "sombra": 0,
+          "sonrisa": 0.8
+         },
+         {
+          "t": "un",
+          "rot": 0
+         },
+         {
+          "t": "mordisco-0.05",
+          "rot": 11,
+          "mx": -0.8
+         },
+         {
+          "t": "mordisco+0.22",
+          "rot": -11,
+          "mx": 0.8,
+          "sonrisa": 1
+         },
+         {
+          "t": "fin",
+          "rot": 0,
+          "mx": 0
+         }
+        ],
+        "parpadea": [
+         0.12
+        ]
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "brillo",
+        "t": "mordisco",
+        "x": 640,
+        "y": 470
+       },
+       {
+        "tipo": "brillo",
+        "t": "mordisco+0.2",
+        "x": 400,
+        "y": 600,
+        "tam": 0.8
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "texto": "ni un guisante gastado",
+   "clave": "guisante",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "El lanzaguisantes, aburrido delante: no ha tenido que disparar",
+     "mirado": true,
+     "accion_dentro": true,
+     "entrada": "latigo",
+     "palabra": "guisante",
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -16,
+       "en": "plano"
+      }
+     ],
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 540,
+        "y": 880,
+        "zoom": 1.0,
+        "c": "suave"
+       },
+       {
+        "t": "fin",
+        "x": 520,
+        "y": 900,
+        "zoom": 1.14,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 1030,
+          "y": 470,
+          "rot": 90,
+          "suelo": 650,
+          "sombra": 1.7,
+          "mareo": 1,
+          "boca": 0.2
+         }
+        ],
+        "escala": 0.72,
+        "sombra_x": -300
+       },
+       {
+        "pieza": "nuez",
+        "escala": 0.828,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 720,
+          "y": 486,
+          "sombra": 0,
+          "sonrisa": 1,
+          "parpado": 0.4,
+          "mx": -0.7,
+          "my": 0.5
+         }
+        ]
+       },
+       {
+        "pieza": "lanzaguisantes",
+        "escala": 1.35,
+        "respira": 1.6,
+        "claves": [
+         {
+          "t": 0,
+          "x": 310,
+          "y": 1090,
+          "sy": 0.6,
+          "sx": 1.15
+         },
+         {
+          "t": 0.3,
+          "sy": 1,
+          "sx": 1,
+          "c": "muelle"
+         },
+         {
+          "t": "guisante-0.02",
+          "sy": 1
+         },
+         {
+          "t": "guisante+0.14",
+          "sy": 0.84,
+          "sx": 1.08
+         },
+         {
+          "t": "guisante+0.4",
+          "sy": 1.1,
+          "sx": 0.95
+         },
+         {
+          "t": "gastado+0.1",
+          "sy": 0.86,
+          "sx": 1.08
+         },
+         {
+          "t": "fin",
+          "sy": 1,
+          "sx": 1,
+          "c": "muelle"
+         }
+        ]
+       }
+      ],
+      "efectos": []
+     }
+    }
+   ]
+  },
+  {
+   "texto": "y encima",
+   "clave": "encima",
+   "sub_y": 1175,
+   "planos": [
+    {
+     "accion": "La nuez se acomoda sobre el zombi como en un sofá",
+     "mirado": true,
+     "accion_dentro": true,
+     "entrada": "golpe",
+     "palabra": "encima",
+     "retraso": 0.18,
+     "golpes": [
+      "encima+0.2"
+     ],
+     "sonidos": [
+      {
+       "archivo": "pop-sfx.mp3",
+       "db": -8,
+       "frase": 13,
+       "palabra": "sofá"
+      }
+     ],
+     "animado": {
+      "camara": [
+       {
+        "t": 0,
+        "x": 540,
+        "y": 880,
+        "zoom": 1.18,
+        "c": "suave"
+       },
+       {
+        "t": "encontrado",
+        "x": 540,
+        "y": 890,
+        "zoom": 1.12,
+        "c": "suave"
+       },
+       {
+        "t": "fin",
+        "x": 540,
+        "y": 900,
+        "zoom": 1.12,
+        "c": "suave"
+       }
+      ],
+      "actores": [
+       {
+        "pieza": "zombi",
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 940,
+          "y": 775,
+          "rot": 90,
+          "suelo": 1065,
+          "sombra": 1.9,
+          "mareo": 1,
+          "boca": 0.2
+         },
+         {
+          "t": "encima+0.16",
+          "sy": 1
+         },
+         {
+          "t": "encima+0.22",
+          "sy": 0.84,
+          "sx": 1.05,
+          "boca": 0.5
+         },
+         {
+          "t": "encima+0.6",
+          "sy": 1,
+          "sx": 1,
+          "boca": 0.2,
+          "c": "muelle"
+         },
+         {
+          "t": "sofá-0.02",
+          "sy": 1
+         },
+         {
+          "t": "sofá+0.06",
+          "sy": 0.88,
+          "sx": 1.03,
+          "cabeza": -7
+         },
+         {
+          "t": "fin",
+          "sy": 0.96,
+          "sx": 1.01,
+          "cabeza": 0,
+          "c": "muelle"
+         }
+        ],
+        "sombra_x": -420
+       },
+       {
+        "pieza": "nuez",
+        "escala": 1.15,
+        "respira": 1,
+        "claves": [
+         {
+          "t": 0,
+          "x": 520,
+          "y": 797,
+          "sombra": 0,
+          "sonrisa": 1
+         },
+         {
+          "t": "encima-0.05",
+          "sy": 0.9,
+          "sx": 1.06
+         },
+         {
+          "t": "encima+0.08",
+          "y": 705,
+          "sy": 1.06,
+          "sx": 0.96,
+          "c": "sale"
+         },
+         {
+          "t": "encima+0.2",
+          "y": 815,
+          "sy": 0.84,
+          "sx": 1.12,
+          "c": "entra"
+         },
+         {
+          "t": "encima+0.5",
+          "y": 797,
+          "sy": 1,
+          "sx": 1,
+          "c": "muelle"
+         },
+         {
+          "t": "encontrado",
+          "rot": 0
+         },
+         {
+          "t": "sofá",
+          "rot": -15,
+          "x": 540,
+          "parpado": 0.5,
+          "sonrisa": 1,
+          "c": "suave"
+         },
+         {
+          "t": "sofá+0.1",
+          "sy": 0.92,
+          "sx": 1.05,
+          "parpado": 0.6
+         },
+         {
+          "t": "fin",
+          "sy": 0.97,
+          "sx": 1.02,
+          "rot": -13,
+          "c": "muelle"
+         }
+        ],
+        "parpadea": [
+         "encima+0.55"
+        ]
+       }
+      ],
+      "efectos": [
+       {
+        "tipo": "polvo",
+        "t": "encima+0.18",
+        "x": 520,
+        "y": 1080,
+        "tam": 0.8
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "texto": "ha encontrado sofá",
+   "clave": "sofá",
+   "sub_y": 1175,
+   "planos": []
+  }
+ ],
+ "memes": [
+  {
+   "archivo": "girasol-pulgares-hacia-arriba.png",
+   "mascota": true,
+   "zona": [
+    0,
+    0,
+    1,
+    0.5
+   ],
+   "ancho": 600,
+   "x": 460,
+   "frase": 13,
+   "tras": "encontrado",
+   "mas": 0.02,
+   "dura": 1.0,
+   "sonido": null
+  }
+ ],
+ "dudas": []
+}

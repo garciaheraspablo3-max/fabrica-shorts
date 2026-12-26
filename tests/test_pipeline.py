@@ -193,6 +193,21 @@ class TestZonGirasol(unittest.TestCase):
         for malo in ([m("x.jpg")], [m("calamardo-loco.jpg")], [m("y.jpg", 1.5)], [m("1"), m("2"), m("3")]):
             self.assertTrue(z.problemas_memes(malo, "b", reg))
 
+    def test_animacion_con_piezas(self):
+        from pipeline import animacion as a
+        from pipeline import zongirasol as z
+        voz = {"dur": 1.0, "frases": [{"i": 0, "texto": "salta ya", "palabras": [{"texto": "salta", "ini": 0.0, "fin": 0.4}, {"texto": "ya", "ini": 0.6, "fin": 1.0}]}]}
+        nuez = {"pieza": "nuez", "claves": [{"t": 0, "x": 300, "y": 1080}, {"t": "ya-0.1", "y": 700}, {"t": "ya+0.1", "y": 1080}]}
+        tabla = {"frases": [{"texto": "salta ya", "planos": [{"accion": "salto", "palabra": "ya", "animado": {"camara": [{"t": 0, "x": 540, "y": 960, "zoom": 1}], "actores": [nuez]}}]}]}
+        pl, _ = z.linea_de_tiempo(tabla, voz)
+        an = pl[0]["an"]
+        self.assertAlmostEqual(a.pose(an["actores"][0]["claves"], 0.5)["y"], 700)
+        self.assertEqual(a.pose(an["actores"][0]["claves"], 0.9)["x"], 300)          # lo que una clave no nombra se queda igual
+        self.assertEqual(a.dibujar(an, 0.5).shape, (1920, 1080, 3))
+        nuez["claves"][1]["t"] = "ya+0.3"                                            # poses desordenadas: avisa
+        with self.assertRaises(SystemExit):
+            z.linea_de_tiempo(tabla, voz)
+
 
 if __name__ == "__main__":
     unittest.main()

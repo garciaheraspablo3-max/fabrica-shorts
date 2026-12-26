@@ -235,7 +235,16 @@ def linea_de_tiempo(tabla: dict, voz: dict) -> tuple[list[dict], float]:
         if p["dur"] <= 0.2:
             raise SystemExit(f"El plano {k + 1} ({p['accion']}) dura {p['dur']} s: revisa «desde».")
         vel = p.setdefault("velocidad", 1.0)
-        if p.get("evento_s") is not None:
+        if p.get("animado"):                    # dibujado con piezas (pipeline/animacion.py): no sale de ningún vídeo
+            from pipeline import animacion
+            todas = [w for f in voz["frases"] for w in f["palabras"]]
+            p["archivo"], p["src0"], p["src1"] = "animación", p["t0"], p["t1"]
+            p["an"] = animacion.resolver(p, todas, norm)
+            p["golpes"] = [animacion.segundo(g, p, todas, norm) for g in p.get("golpes", [])]
+            if p.get("palabra"):
+                p["desfase"] = round(p.get("retraso", 0.0), 3)
+                p["t_evento"] = round(tiempo_palabra(por_i[p["i"]], p["palabra"]) + p["desfase"], 3)
+        elif p.get("evento_s") is not None:
             p["t_palabra"] = tiempo_palabra(por_i[p["i"]], p["palabra"]) + p.get("retraso", 0.0)
             p["src0"] = round(p["evento_s"] - (p["t_palabra"] - p["t0"]) * vel, 3)
             if p.get("empieza_s") is not None:            # el trozo no puede empezar antes: el evento se retrasa lo justo
@@ -415,6 +424,7 @@ def fondo_de(fr: np.ndarray) -> np.ndarray:
 def renderizar(planos: list[dict], total: float, rutas: dict, areas: dict, memes: list[dict], logo: str | None, ass: Path, salida: Path) -> dict:
     """Dibuja todos los fotogramas (cámara, golpes, látigo, flecha, meme y logo) y los codifica con los subtítulos."""
     import cv2
+    from pipeline.animacion import dibujar as dibujar_animado
     n_total = round(total * FPS)
     fuentes = RAIZ / "assets"
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -426,33 +436,42 @@ def renderizar(planos: list[dict], total: float, rutas: dict, areas: dict, memes
     nitidez, hechos = [], 0
     for q, p in enumerate(planos):
         n = min(round(p["t1"] * FPS), n_total) - round(p["t0"] * FPS)
-        area = areas[p["archivo"]]
-        frs = leer_plano(rutas[p["archivo"]], area, p, n)
-        cam = camara(p, n, area[0], area[1])
+        animado = p.get("an")
+        if not animado:
+            area = areas[p["archivo"]]
+            frs = leer_plano(rutas[p["archivo"]], area, p, n)
+            cam = camara(p, n, area[0], area[1])
         sig = planos[q + 1] if q + 1 < len(planos) else None
         nit = []
         dibs = [(d, preparar_dibujo(d, rutas[d["archivo"]])) for d in p.get("dibujos", [])]
         for k in range(n):
             t = p["t0"] + k / FPS
-            cx, cy, ancho = cam[k]
+            cx, cy, ancho = (0.0, 0.0, 1.0) if animado else cam[k]
             dx = dy = 0.0
             if p.get("entrada") == "golpe" and k < 6:
                 ancho *= 1 - 0.16 * (1 - suave(k / 6))
             if p.get("temblor") and p.get("t_evento") is not None and 0 <= t - p["t_evento"] < 0.3:
                 q_ = t - p["t_evento"]
                 dx, dy = 22 * (1 - q_ / 0.3) * math.sin(q_ * 75), 16 * (1 - q_ / 0.3) * math.cos(q_ * 90)
-            esc = W / ancho
-            x0 = min(max(cx - ancho / 2, 0), area[0] - ancho)
-            alto = ancho * H / W
-            y0 = min(max(cy - alto * p.get("sujeto_y", SUJETO_Y), 0), area[1] - alto) if not p.get("entero") else cy - alto * p.get("sujeto_y", SUJETO_Y)
-            M = np.array([[esc, 0, (0.5 - x0) * esc - 0.5 + dx], [0, esc, (0.5 - y0) * esc - 0.5 + dy]])
-            fr = cv2.warpAffine(frs[min(k, len(frs) - 1)], M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-            if p.get("entero"):
-                arriba, abajo = int((0 - y0) * esc + dy) + 1, int((area[1] - y0) * esc + dy) - 1
-                fo = fondo_de(frs[min(k, len(frs) - 1)])
-                fr[:max(0, arriba)] = fo[:max(0, arriba)]
-                fr[max(0, abajo):] = fo[max(0, abajo):]
-            fr = cv2.addWeighted(fr, 1.4, cv2.GaussianBlur(fr, (0, 0), 2.2), -0.4, 0)
+            if animado:
+                for g_ in p["golpes"]:
+                    if 0 <= t - g_ < 0.28:
+                        q_ = t - g_
+                        dx, dy = dx + 12 * (1 - q_ / 0.28) * math.sin(q_ * 75), dy + 20 * (1 - q_ / 0.28) * math.cos(q_ * 80)
+                fr = dibujar_animado(animado, t, (dx, dy), 1 / ancho)
+            else:
+                esc = W / ancho
+                x0 = min(max(cx - ancho / 2, 0), area[0] - ancho)
+                alto = ancho * H / W
+                y0 = min(max(cy - alto * p.get("sujeto_y", SUJETO_Y), 0), area[1] - alto) if not p.get("entero") else cy - alto * p.get("sujeto_y", SUJETO_Y)
+                M = np.array([[esc, 0, (0.5 - x0) * esc - 0.5 + dx], [0, esc, (0.5 - y0) * esc - 0.5 + dy]])
+                fr = cv2.warpAffine(frs[min(k, len(frs) - 1)], M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                if p.get("entero"):
+                    arriba, abajo = int((0 - y0) * esc + dy) + 1, int((area[1] - y0) * esc + dy) - 1
+                    fo = fondo_de(frs[min(k, len(frs) - 1)])
+                    fr[:max(0, arriba)] = fo[:max(0, arriba)]
+                    fr[max(0, abajo):] = fo[max(0, abajo):]
+                fr = cv2.addWeighted(fr, 1.4, cv2.GaussianBlur(fr, (0, 0), 2.2), -0.4, 0)
             if k % 10 == 5:
                 nit.append(float(cv2.Laplacian(cv2.cvtColor(cv2.resize(fr, (270, 480), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY), cv2.CV_64F).var()))
             # látigo: barrido rápido hacia un lado (2 fotogramas del plano que sale y 3 del que entra)
@@ -872,7 +891,7 @@ def montar(canal: str, cfg: dict, archivo: str, fuente, trabajo: Path) -> dict:
 
     log("[recursos] ...")
     rutas, faltan = {}, []
-    pedir = [("CLIP", p["archivo"]) for p in planos] + [("GIRASOL" if m.get("mascota") else "MEME", m["archivo"]) for m in memes] \
+    pedir = [("CLIP", p["archivo"]) for p in planos if not p.get("an")] + [("GIRASOL" if m.get("mascota") else "MEME", m["archivo"]) for m in memes] \
         + [("IMAGEN", d["archivo"]) for p in planos for d in p["dibujos"]] + ([("SONIDO", tabla["sonido_final"]["archivo"])] if tabla.get("sonido_final") else []) + [("SONIDO", m["sonido"]) for m in memes if m["sonido"]] \
         + [("SONIDO", s["archivo"]) for p in planos for s in p.get("sonidos", [])] + [("LOGO", tabla.get("logo", "pvz-1.png"))]
     for campo, nombre in dict.fromkeys(pedir):
@@ -890,12 +909,13 @@ def montar(canal: str, cfg: dict, archivo: str, fuente, trabajo: Path) -> dict:
     os.environ.setdefault("OMP_THREAD_LIMIT", "1")      # varios lectores de texto a la vez: cada uno con un solo hilo, o se estorban
     areas, mal = {}, []
     from concurrent.futures import ThreadPoolExecutor
-    for p in planos:
+    de_video = [p for p in planos if not p.get("an")]
+    for p in de_video:
         if p["archivo"] not in areas:
             areas[p["archivo"]] = tuple((tabla.get("areas") or {}).get(p["archivo"]) or ()) or area_util(rutas[p["archivo"]], p["src0"])
             log(f"  área de juego de {p['archivo']}: {areas[p['archivo']]}")
     with ThreadPoolExecutor(2) as ex:
-        for p, m in zip(planos, ex.map(lambda p: mod_pausas.revisar_tramo(Path(rutas[p["archivo"]]), p["src0"], p["src1"]), planos)):
+        for p, m in zip(de_video, ex.map(lambda p: mod_pausas.revisar_tramo(Path(rutas[p["archivo"]]), p["src0"], p["src1"]), de_video)):
             if m:
                 mal.append(f"plano {p['n'] + 1}: {m[0]['texto']!r}")
 
@@ -915,5 +935,5 @@ def montar(canal: str, cfg: dict, archivo: str, fuente, trabajo: Path) -> dict:
     fallo = any(x["estado"] == "fallo" for x in ch)
     if not fallo:
         apuntar_memes(memes, tabla["registro"], bool(tabla.get("prueba")))
-        apuntar_clips(planos, archivo)
+        apuntar_clips(de_video, archivo)
     return {"video": video, "hojas": hojas_de_fotogramas(video, trabajo / "hoja"), "md": md, "fallo": fallo, "titulo": titulo, "prueba": bool(tabla.get("prueba"))}

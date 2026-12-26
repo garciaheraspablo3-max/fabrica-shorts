@@ -1,0 +1,51 @@
+ARCHIVO: 017-nuez-lista
+TEMA: si la nuez fuera más lista
+FORMATO: 9:16
+DURACION: 21s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-03] GANCHO
+VOZ:
+Si la nuez de pe uve zeta fuera más lista
+CLIP: ANIMACION nuez sentada encima del zombi
+SONIDO: cartoon-boing.mp3 volumen=85 t=0.1
+
+[03-07] PROBLEMA
+VOZ:
+Ahora se pasa la vida dejándose comer
+y ni se queja
+CLIP: ANIMACION zombi mordiendo la nuez
+SONIDO: minecraft-eat.mp3 volumen=85 t=1.6
+
+[07-12] PLAN
+VOZ:
+Una nuez lista haría otra cosa
+Espera a que el zombi abra la boca
+y se aparta
+CLIP: ANIMACION zombi abre la boca y la nuez salta a un lado
+SONIDO: whoosh.mp3 volumen=80 t=4.3
+
+[12-15] CAIDA
+VOZ:
+El zombi muerde el aire
+y se cae de cara
+CLIP: ANIMACION zombi muerde el aire y se cae
+SONIDO: slip-sfx.mp3 volumen=85 t=1.4
+SONIDO: thud.mp3 volumen=90 t=2.6
+
+[15-18] VENGANZA
+VOZ:
+Entonces la nuez vuelve
+y se le sienta encima
+CLIP: ANIMACION la nuez salta y aplasta al zombi
+SONIDO: cartoon-boing.mp3 volumen=85 t=1.5
+SONIDO: vine-boom.mp3 volumen=85 t=2.5
+
+[18-21] REMATE
+VOZ:
+Ni un mordisco
+ni un guisante gastado
+Y encima
+ha encontrado sofá
+CLIP: ANIMACION la nuez descansa sobre el zombi
+SONIDO: pop-sfx.mp3 volumen=75 t=2.0

@@ -24,3 +24,6 @@ Añadidos con el 015:
 - `memes` con `mascota: true`: el girasol con traje (`recursos/girasol`, fondo verde). Una vez por vídeo, de 0,8 a 1,2 s; `zona` = trozo de la imagen.
 - `sonido_final` {archivo, tras, dura, db}: suena tras la última palabra y ahí se corta el vídeo.
 - `sonidos` con `palabra` (y `frase`): suenan en esa palabra. `mostrar`: más palabras que salen en subtítulos «limpia»; `sub_y`, `sin_subtitulo`: por frase.
+
+Animación con piezas (formato F5, desde el 017): un plano con `animado` {camara, actores, efectos} no usa vídeo; lo dibuja `pipeline/animacion.py`
+(explicado al principio de ese archivo) con las piezas de `piezas/pvz/`. `golpes`: momentos con temblor de cámara.
