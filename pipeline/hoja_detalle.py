@@ -56,6 +56,8 @@ def hojas(video: Path, nombre: str, cada: float, ancho: int, destino: Path, desd
 def recurso(fuente, carpeta: str, ruta: str, destino: Path) -> None:
     """«recursos/<carpeta>[/<nombre>]»: hoja con las imágenes (sobre gris) y las ondas de los sonidos, con su tamaño o duración."""
     sub, _, nombre = ruta.partition("/")
+    entera = nombre.endswith("!")   # «recursos/imagenes/x.jpg!»: además, la imagen a su tamaño (para despiezarla en piezas/)
+    nombre = nombre.rstrip("!")
     base = f"{carpeta}/recursos/{sub}"
     nombres = [nombre] if nombre else [i["name"] for i in fuente.listar(base) if not i["is_dir"]]
     ims = []
@@ -70,6 +72,9 @@ def recurso(fuente, carpeta: str, ruta: str, destino: Path) -> None:
             im, nota = Image.open(onda).convert("RGBA"), f"{inspeccionar(f)['duracion']:.2f} s"
         else:
             im = Image.open(f).convert("RGBA")
+            if entera:
+                destino.mkdir(parents=True, exist_ok=True)
+                im.save(destino / f"detalle-original-{slug(sub)}-{slug(Path(n).stem)}.png")
             nota = f"{im.width}x{im.height} transparente={im.getextrema()[3][0] == 0}"
         im.thumbnail((700, 700))
         lienzo = Image.new("RGB", (710, 750), (110, 110, 120))
@@ -82,7 +87,7 @@ def recurso(fuente, carpeta: str, ruta: str, destino: Path) -> None:
         for k, im in enumerate(ims):
             hoja.paste(im, (710 * (k % 2), 750 * (k // 2)))
         destino.mkdir(parents=True, exist_ok=True)
-        hoja.save(destino / f"detalle-recurso-{slug(ruta)}.png")
+        hoja.save(destino / f"detalle-recurso-{slug(ruta.rstrip("!"))}.png")
 
 
 def main(argv=None):
