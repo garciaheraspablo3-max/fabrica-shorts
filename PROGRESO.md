@@ -6713,3 +6713,9 @@ Release: https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/pv
 - Borrador `borrador-pvz-015-zombis-sin-sentido-nuevo.mp4` en `informes-sistema` (22,6 s). Voz entera, sin acelerar; pausas añadidas antes de los remates. La de la nuez va en «y se… paran», porque «cerebro y» va pegado y ahí se oiría el corte.
 - Termina con `FAHHHHH.mp3` tras «partida» y corte en seco. No publicado.
 - Dos nombres del girasol llevan «/» en Drive: al descargarlos se cambia por «-» en local (Drive no se toca).
+
+## 017-nuez-lista: BORRADOR hecho, esperando el visto bueno (2026-12-26)
+- Primer F5 (animación 2D). Audio del usuario recibido por el chat (no estaba en Drive): `voces/pvz/017-nuez-lista.mp3`, entero y sin acelerar.
+- Piezas reutilizables en `piezas/pvz/` (zombi despiezado a partir de `imagenes/zombi-normal.jpg`; nuez, lanzaguisantes y césped de Drive). Motor: `pipeline/animacion.py`; poses: `montajes/pvz/017-nuez-lista.json`.
+- Borrador `borrador-pvz-017-nuez-lista-nuevo.mp4` en `informes-sistema` (19,6 s). No publicado. No existe el 016 en el repo.
+- Añadido por mí: el lanzaguisantes en «ni un guisante gastado», la bombilla y un sonido de chasquido al morder el aire.
