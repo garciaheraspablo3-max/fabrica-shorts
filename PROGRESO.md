@@ -120,6 +120,59 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-26 14:13 UTC
+
+### pvz-017-nuez-lista (montaje nuevo): ✅ OK, falta mirarlo
+
+Duración 19.60 s · voz original 19.88 s, entera, sin acelerar, con pausas añadidas (segundo, duración): []
+
+| Frase | Acción | Archivo y segundo | En el vídeo | Desfase con su palabra |
+|---|---|---|---|---|
+| Si la nuez de PvZ fuera más lista | La nuez, sentada encima del zombi, da un bote | `animación` 0.00–1.17 s | 0.00–1.17 s | — |
+| Si la nuez de PvZ fuera más lista | Primer plano: la nuez sonríe con cara de lista | `animación` 1.17–2.33 s | 1.17–2.33 s | «lista» +0.00 s |
+| ahora se pasa la vida dejándose comer | El zombi se come la nuez a mordiscos y ella no hace nada | `animación` 2.33–4.33 s | 2.33–4.33 s | «comer» +0.00 s |
+| y ni se queja | Primer plano: la nuez mordida parpadea sin quejarse | `animación` 4.33–5.17 s | 4.33–5.17 s | — |
+| una nuez lista haría otra cosa | A otra nuez se le enciende la bombilla mientras llega un zombi | `animación` 5.17–7.33 s | 5.17–7.33 s | «lista» +0.00 s |
+| espera a que el zombi abra la boca | El zombi abre la boca del todo y, en el último momento, la nuez salta a un lado | `animación` 7.33–9.90 s | 7.33–9.90 s | «boca» +0.00 s |
+| el zombi muerde el aire | El zombi cierra la boca dos veces y no hay nada | `animación` 9.90–11.07 s | 9.90–11.07 s | «aire» +0.00 s |
+| y se cae de cara | Pierde el equilibrio y se estampa de cara | `animación` 11.07–12.27 s | 11.07–12.27 s | «cara» +0.00 s |
+| entonces la nuez vuelve | La nuez vuelve dando botes y mira al zombi tumbado | `animación` 12.27–13.53 s | 12.27–13.53 s | «vuelve» +0.00 s |
+| y se le sienta encima | La nuez pega un salto enorme y cae sentada encima del zombi | `animación` 13.53–14.97 s | 13.53–14.97 s | «encima» +0.00 s |
+| ni un mordisco | La nuez se da la vuelta para enseñar que está entera | `animación` 14.97–16.00 s | 14.97–16.00 s | «mordisco» +0.00 s |
+| ni un guisante gastado | El lanzaguisantes, aburrido delante: no ha tenido que disparar | `animación` 16.00–17.70 s | 16.00–17.70 s | «guisante» +0.00 s |
+| y encima | La nuez se acomoda sobre el zombi como en un sofá | `animación` 17.70–19.60 s | 17.70–19.60 s | «encima» +0.18 s |
+
+Memes: girasol-pulgares-hacia-arriba.png (18.57–19.57 s)
+Sonidos: cartoon-boing.mp3 0.12 s, pop-sfx.mp3 1.74 s, whoosh.mp3 2.33 s, minecraft-eat.mp3 3.98 s, whoosh.mp3 5.17 s, pop-sfx.mp3 5.72 s, whoosh.mp3 9.27 s, coconut-sfx.mp3 10.52 s, coconut-sfx.mp3 11.0 s, slip-sfx.mp3 11.4 s, thud.mp3 11.8 s, whoosh.mp3 12.27 s, pop-sfx.mp3 13.4 s, cartoon-boing.mp3 13.92 s, vine-boom.mp3 14.33 s, whoosh.mp3 16.0 s, pop-sfx.mp3 19.04 s · música mii-channel-light-music-remix.opus
+
+- ✅ 1080x1920 a 30 fps
+- ✅ Duración entre 18 y 24 s (19.60 s)
+- ✅ La voz empieza antes de 0,3 s (0.00 s)
+- ✅ Fotograma 0 con partida (ni vacío ni negro) (contraste 31)
+- ✅ Cambio fuerte antes de 0,7 s (cambios medidos: [0.53, 0.57, 0.6, 1.17, 2.27, 2.3, 2.33, 2.37, 2.4, 2.43, 4.33, 5.1])
+- ✅ Segundo plano antes de 2 s
+- ✅ Cambio llamativo entre 3,5 y 5 s
+- ✅ Cada acción cae en su palabra (±0,3 s)
+- ✅ Fotogramas de cada clip mirados antes de elegirlo
+- ✅ Planos ≤ 4 s (≤ 1,5 s sin acción)
+- ✅ Ningún plano borroso (mínimo 1072.4)
+- ✅ Sin menús ni GAME PAUSED
+- ✅ Clips sin repetir (ni de los últimos 5 Shorts)
+- ✅ Subtítulos de 1 a 3 palabras, entre el 45 % y el 65 % de la altura
+- ✅ 15 % derecho libre
+- ✅ Memes: máximo 2, cortos y sin repetir (girasol-pulgares-hacia-arriba.png)
+- ✅ Voz sin silencios de más de 0,25 s
+- ✅ Música entre 18 y 22 dB por debajo de la voz (20.0 dB)
+- ✅ Volumen final ≈ -14 LUFS (-14.1 LUFS)
+- ✅ Pico máximo -1 dBTP (-1.4 dBTP)
+- ✅ Termina ≤ 0,3 s tras la última palabra (0.24 s)
+- ✅ Sin pregunta pidiendo comentarios al final (última frase: «ha encontrado sofá»)
+- ✅ Apertura distinta a la de los dos Shorts anteriores (animacion-nuez-sobre-zombi (antes: campo-vacio-con-dibujo, zombi-flotador-de-cerca))
+- 👀 Contenido de cada plano y parecido con los dos anteriores (se revisa a ojo con inicio.png y completo.png)
+
+BORRADOR (no publicado): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-26 14:10 UTC
 
 ### pvz-017-nuez-lista (montaje nuevo): ✅ OK, falta mirarlo
