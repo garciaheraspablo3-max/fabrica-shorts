@@ -77,7 +77,7 @@
      "archivo": "Girasol-soles-noche.mp4",
      "mirado": true,
      "accion_dentro": true,
-     "empieza_s": 24.0,
+     "empieza_s": 33.1,
      "desde": "de",
      "entrada": "golpe",
      "sonidos": [
@@ -510,6 +510,9 @@
   {
    "texto": "a un vecino loco",
    "clave": "loco",
+   "mostrar": [
+    "vecino"
+   ],
    "planos": [
     {
      "accion": "Dave hablando en su tienda",
