@@ -126,6 +126,64 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-27 17:29 UTC
+
+### pvz-018-plantas-sin-sentido (montaje nuevo): ❌ FALLO
+
+Duración 21.93 s · voz original 20.8 s, entera, sin acelerar, con pausas añadidas (segundo, duración): [(4.23, 0.3), (8.15, 0.3), (11.845, 0.3), (16.08, 0.3), (19.03, 0.3)]
+
+| Frase | Acción | Archivo y segundo | En el vídeo | Desfase con su palabra |
+|---|---|---|---|---|
+| Las plantas de PvZ no tienen ningún sentido | El jardín de noche lleno de plantas | `Nivel Noche setas Parte2.mp4` 8.70–9.93 s | 0.00–1.23 s | — |
+| Las plantas de PvZ no tienen ningún sentido | Girasoles moviéndose de noche | `Girasol-soles-noche.mp4` 24.00–24.47 s | 1.23–1.70 s | — |
+| Las plantas de PvZ no tienen ningún sentido | Setas y calabazas de noche | `Nivel Noche setas.mp4` 12.90–14.07 s | 1.70–2.87 s | — |
+| el girasol fabrica soles | Un girasol se ilumina y suelta un sol | `Girasol-soles-noche.mp4` 20.93–22.49 s | 2.87–4.43 s | «soles» +0.00 s |
+| de noche por la cara | Plano abierto: es de noche y siguen saliendo soles | `Girasol-soles-noche.mp4` 35.81–37.08 s | 4.43–5.70 s | «noche» +0.00 s |
+| las setas se duermen de día | Setas dormidas a pleno sol, con sus Z | `seta-solar-grano-cafe-dia.mp4` 7.75–9.08 s | 5.70–7.03 s | — |
+| y las levantas con un café | Le cae un grano de café encima a la seta dormida | `seta-solar-grano-cafe-dia.mp4` 8.59–9.89 s | 7.03–8.33 s | «café» +0.00 s |
+| como a tu padre XD | El café hace efecto y la seta abre los ojos | `seta-solar-grano-cafe-dia.mp4` 10.49–12.33 s | 8.33–10.17 s | «padre» +0.00 s |
+| una se come una tumba entera | La comepiedras cae sobre una tumba y se la empieza a tragar | `SetasMiedicas.mp4` 17.56–19.12 s | 10.17–11.73 s | «come» +0.00 s |
+| y no pregunta de quién era | Se la acaba entera y no queda nada | `SetasMiedicas.mp4` 18.91–20.65 s | 11.73–13.47 s | «era» +0.00 s |
+| otra se traga un zombi de un buen bocado | La carnívora se come un zombi de un bocado | `Plantas Carnívoras.mp4` 12.69–14.85 s | 13.47–15.63 s | «bocado» +0.00 s |
+| y se queda un buen rato masticando | Sigue masticando con el brazo del zombi colgando | `Plantas Carnívoras.mp4` 15.05–17.55 s | 15.63–18.13 s | — |
+| y todo se lo compras | La tienda de Dave: aparece la ventana de comprar | `tienda-dave(no-recortado).mp4` 13.89–15.03 s | 18.13–19.27 s | «compras» +0.00 s |
+| a un vecino loco | Dave hablando en su tienda | `tienda-dave(no-recortado).mp4` 17.05–18.22 s | 19.27–20.43 s | — |
+| con una olla en la cabeza | Zoom a Dave y su olla | `tienda-dave(no-recortado).mp4` 15.68–16.95 s | 20.43–21.93 s | — |
+
+Memes: girasol-sin-palabras.png (12.07–13.07 s)
+Sonidos: whoosh.mp3 1.23 s, dun-dun-duuuunnnn.mp3 2.14 s, pop-sfx.mp3 3.94 s, wrong-answer.mp3 4.62 s, whoosh.mp3 5.7 s, pop-sfx.mp3 8.14 s, cartoon-boing.mp3 9.14 s, thud.mp3 10.56 s, bruh.mp3 13.02 s, slap-hard.mp3 15.2 s, minecraft-eat.mp3 17.24 s, money-sound-effect.mp3 18.92 s, coconut-sfx.mp3 20.88 s · música lost-woods-zelda.opus
+
+Dudas y tomas que faltan:
+- La voz añade «por la cara», «XD», «buen» y «loco» respecto al guion: manda el audio.
+
+- ✅ 1080x1920 a 30 fps
+- ✅ Duración entre 20 y 26 s (21.93 s)
+- ✅ La voz empieza antes de 0,3 s (0.00 s)
+- ✅ Fotograma 0 con partida (ni vacío ni negro) (contraste 57)
+- ❌ Cambio fuerte antes de 0,7 s (cambios medidos: [1.23, 1.33, 1.63, 1.67, 1.7, 1.73, 1.77, 1.8, 2.87, 4.43, 4.5, 4.53])
+- ✅ Segundo plano antes de 2 s
+- ✅ Cambio llamativo entre 3,5 y 5 s
+- ✅ Cada acción cae en su palabra (±0,3 s)
+- ✅ Fotogramas de cada clip mirados antes de elegirlo
+- ✅ Planos ≤ 4 s (≤ 1,5 s sin acción)
+- 👀 Ningún plano borroso (plano 10 (130.1))
+- ✅ Sin menús ni GAME PAUSED
+- ❌ Clips sin repetir (ni de los últimos 5 Shorts) (plano 1: Nivel Noche setas Parte2.mp4 8.7-9.9 s ya salió en 013-dia-seta-miedica; plano 3: Nivel Noche setas.mp4 12.9-14.1 s ya salió en 013-dia-seta-miedica; planos 6 y 7 repiten seta-solar-grano-cafe-dia.mp4; planos 9 y 10 repiten SetasMiedicas.mp4)
+- ✅ Subtítulos de 1 a 3 palabras, entre el 45 % y el 65 % de la altura
+- ✅ 15 % derecho libre
+- ✅ Memes: máximo 2, cortos y sin repetir (girasol-sin-palabras.png)
+- ✅ Voz sin silencios de más de 0,25 s
+- ✅ Música entre 18 y 22 dB por debajo de la voz (20.0 dB)
+- ✅ Volumen final ≈ -14 LUFS (-14.2 LUFS)
+- ✅ Pico máximo -1 dBTP (-1.4 dBTP)
+- ✅ Termina ≤ 0,3 s tras la última palabra (0.23 s)
+- ✅ Sin pregunta pidiendo comentarios al final (última frase: «con una olla en la cabeza»)
+- ✅ Apertura distinta a la de los dos Shorts anteriores (jardin-de-noche (antes: zombi-flotador-de-cerca, animacion-nuez-sobre-zombi))
+- 👀 Contenido de cada plano y parecido con los dos anteriores (se revisa a ojo con inicio.png y completo.png)
+
+BORRADOR (no publicado): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-26 14:13 UTC
 
 ### pvz-017-nuez-lista (montaje nuevo): ✅ OK, falta mirarlo
