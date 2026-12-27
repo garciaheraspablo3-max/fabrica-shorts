@@ -66,6 +66,9 @@ def recurso(fuente, carpeta: str, ruta: str, destino: Path) -> None:
         if not f:
             log(f"NO EXISTE en {base}: {n}")
             continue
+        if f.suffix.lower() in (".mp4", ".webm", ".mov"):
+            hojas(f, n, 0.5, 400, destino)
+            continue
         if f.suffix.lower() in (".mp3", ".wav", ".ogg", ".opus"):
             onda = Path("trabajo/detalle") / f"{f.stem}-onda.png"
             ejecutar(["ffmpeg", "-y", "-v", "error", "-i", f, "-filter_complex", "showwavespic=s=700x300", "-frames:v", "1", onda])
