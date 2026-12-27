@@ -2,12 +2,11 @@
 
 Última actualización: Etapa 1 verificada con Drive real; Etapa 2 PARADA esperando decisiones del usuario (ver abajo).
 
-## Short 018-plantas-sin-sentido (F3): PARADO antes de renderizar, falta Dave en partida (27-12-2026)
+## Short 018-plantas-sin-sentido (F3): borrador en marcha (27-12-2026)
 - Voz: `voces/pvz/018-plantas-sin-sentido.mp3` (llegó por el chat, 20,85 s). Dice «de noche por la cara» y «un vecino loco»; manda el audio.
 - Normas nuevas (REFERENCIAS del 27-12): 4 chistes y 3 escenarios como mínimo, primer fotograma sin contar el final, subtítulos «limpia», palabra absurda en verde, otro remate.
 - Clips encontrados: girasol de noche `Girasol-soles-noche.mp4` 22-23,5 s y 27-27,75 s; café `seta-solar-grano-cafe-dia.mp4` 9,5-11,75 s y 20,5-23 s (abre los ojos); comepiedras `SetasMiedicas.mp4` 10,5-13 s (y `Girasol-soles-noche.mp4` 3,25-8,25 s); carnívora `Plantas Carnívoras.mp4` bocado 14,25-14,75 s, encuadre más a la izquierda.
-- FALTA: ningún vídeo de Drive enseña a Dave en el juego; solo hay imágenes (`recursos/dave/dave-normal.png`, `dave-taco.png`). Tampoco hay girasol con traje «sin palabras»; el más parecido es `girasol-pensativo.png`.
-- Pregunta hecha al usuario: subir clip de Dave o usar la imagen con movimiento.
+- Dave: el usuario subió `tienda-dave(no-recortado).mp4` (compra 14,6-15,6 s; Dave hablando 17-19 s; sin globo 15,65-16,9 s) y `girasol/girasol-sin-palabras.png`.
 
 ## Estado por etapas
 | Etapa | Estado |

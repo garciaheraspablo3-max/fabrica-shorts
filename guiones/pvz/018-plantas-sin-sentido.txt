@@ -1,0 +1,48 @@
+ARCHIVO: 018-plantas-sin-sentido
+TEMA: cosas de las plantas que no tienen sentido
+FORMATO: 9:16
+DURACION: 22s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-03] GANCHO
+VOZ:
+Las plantas de pe uve zeta no tienen ningún sentido
+CLIP: BUSCAR escena=noche-setas
+SONIDO: dun-dun-duuuunnnn.mp3 volumen=70 t=2.1
+
+[03-05] GIRASOL
+VOZ:
+El girasol fabrica soles
+de noche por la cara
+CLIP: BUSCAR planta=girasol
+SONIDO: pop-sfx.mp3 volumen=80 t=0.9
+
+[05-10] CAFE
+VOZ:
+Las setas se duermen de día
+y las levantas con un café
+como a tu padre XD
+CLIP: BUSCAR planta=seta-solar
+SONIDO: cartoon-boing.mp3 volumen=80 t=3.4
+
+[10-13] TUMBA
+VOZ:
+Una se come una tumba entera
+y no pregunta de quién era
+CLIP: BUSCAR planta=comepiedras
+SONIDO: thud.mp3 volumen=80 t=0.4
+
+[13-18] CARNIVORA
+VOZ:
+Otra se traga un zombi de un buen bocado
+y se queda un buen rato masticando
+CLIP: BUSCAR planta=planta-carnivora
+SONIDO: minecraft-eat.mp3 volumen=85 t=3.7
+
+[18-22] DAVE
+VOZ:
+Y todo se lo compras
+a un vecino loco
+con una olla en la cabeza
+CLIP: BUSCAR escena=tienda-dave
+SONIDO: coconut-sfx.mp3 volumen=85 t=2.7

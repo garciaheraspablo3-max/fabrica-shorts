@@ -170,7 +170,9 @@ def _voz_entera(tabla: dict, x: np.ndarray, dur: float, sil, por_frase, frac, tr
         antes = ws[k - 1] if k else por_frase[q["frase"] - 1][-1]
         a, b = antes["fin"] - 0.07, ws[k]["inicio"] + 0.05
         hueco = max((s for s in sil if s[1] > a and s[0] < b), key=lambda s: s[1] - s[0], default=None)
-        if hueco:
+        if q.get("t"):              # punto exacto del MP3, comprobado a mano
+            t, ya = float(q["t"]), 0.0
+        elif hueco:
             t, ya = (hueco[0] + hueco[1]) / 2, hueco[1] - hueco[0]
         else:                       # palabras pegadas: se corta en el punto más flojo entre las dos
             v, paso = int(0.02 * SR), int(0.004 * SR)

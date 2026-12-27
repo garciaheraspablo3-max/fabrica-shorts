@@ -1,0 +1,605 @@
+{
+ "titulo": "Las PLANTAS de PvZ no tienen NINGÚN sentido",
+ "registro": "018-plantas-sin-sentido",
+ "formato": "F3 no tiene sentido",
+ "duracion": [
+  20,
+  26
+ ],
+ "apertura": "jardin-de-noche",
+ "subtitulos": "limpia",
+ "color_clave": "#6BFF2E",
+ "musica": "lost-woods-zelda.opus",
+ "voz_entera": true,
+ "escribir": {
+  "PvZ": "PvZ"
+ },
+ "pausas_antes": [
+  {
+   "frase": 2,
+   "palabra": "de",
+   "total": 0.3,
+   "t": 4.23
+  },
+  {
+   "frase": 5,
+   "palabra": "como",
+   "total": 0.3,
+   "t": 8.15
+  },
+  {
+   "frase": 7,
+   "palabra": "de",
+   "total": 0.3,
+   "t": 11.845
+  },
+  {
+   "frase": 9,
+   "palabra": "masticando",
+   "total": 0.3,
+   "t": 16.08
+  },
+  {
+   "frase": 12,
+   "palabra": "con",
+   "total": 0.3,
+   "t": 19.03
+  }
+ ],
+ "frases": [
+  {
+   "texto": "Las plantas de PvZ no tienen ningún sentido",
+   "clave": "sentido",
+   "planos": [
+    {
+     "accion": "El jardín de noche lleno de plantas",
+     "archivo": "Nivel Noche setas Parte2.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 8.7,
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.35,
+       "y": 0.5,
+       "ancho": 486
+      },
+      {
+       "s": "fin",
+       "x": 0.35,
+       "y": 0.5,
+       "ancho": 440
+      }
+     ]
+    },
+    {
+     "accion": "Girasoles moviéndose de noche",
+     "archivo": "Girasol-soles-noche.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 24.0,
+     "desde": "no",
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -15,
+       "en": "plano"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.31,
+       "y": 0.5,
+       "ancho": 330
+      },
+      {
+       "s": "fin",
+       "x": 0.31,
+       "y": 0.5,
+       "ancho": 300
+      }
+     ]
+    },
+    {
+     "accion": "Setas y calabazas de noche",
+     "archivo": "Nivel Noche setas.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 12.9,
+     "desde": "ningún",
+     "entrada": "latigo",
+     "sonidos": [
+      {
+       "archivo": "dun-dun-duuuunnnn.mp3",
+       "db": -12,
+       "palabra": "sentido"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.575,
+       "y": 0.52,
+       "ancho": 340
+      },
+      {
+       "s": "fin",
+       "x": 0.585,
+       "y": 0.52,
+       "ancho": 260
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "el girasol fabrica soles",
+   "clave": "soles",
+   "planos": [
+    {
+     "accion": "Un girasol se ilumina y suelta un sol",
+     "archivo": "Girasol-soles-noche.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "soles",
+     "evento_s": 22.0,
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "pop-sfx.mp3",
+       "db": -9
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.32,
+       "y": 0.56,
+       "ancho": 290
+      },
+      {
+       "s": "fin",
+       "x": 0.32,
+       "y": 0.54,
+       "ancho": 230
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "de noche por la cara",
+   "clave": "noche",
+   "planos": [
+    {
+     "accion": "Plano abierto: es de noche y siguen saliendo soles",
+     "archivo": "Girasol-soles-noche.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "noche",
+     "evento_s": 36.0,
+     "entrada": "golpe",
+     "temblor": true,
+     "sonidos": [
+      {
+       "archivo": "wrong-answer.mp3",
+       "db": -12
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.23,
+       "y": 0.52,
+       "ancho": 486
+      },
+      {
+       "s": "fin",
+       "x": 0.23,
+       "y": 0.52,
+       "ancho": 450
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "las setas se duermen de día",
+   "clave": "duermen",
+   "planos": [
+    {
+     "accion": "Setas dormidas a pleno sol, con sus Z",
+     "archivo": "seta-solar-grano-cafe-dia.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 7.75,
+     "entrada": "latigo",
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -15,
+       "en": "plano"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.293,
+       "y": 0.86,
+       "ancho": 250
+      },
+      {
+       "s": "fin",
+       "x": 0.293,
+       "y": 0.86,
+       "ancho": 215
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "y las levantas con un café",
+   "clave": "café",
+   "planos": [
+    {
+     "accion": "Le cae un grano de café encima a la seta dormida",
+     "archivo": "seta-solar-grano-cafe-dia.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "café",
+     "evento_s": 9.7,
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "pop-sfx.mp3",
+       "db": -9
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.27,
+       "y": 0.7,
+       "ancho": 235
+      },
+      {
+       "s": "fin",
+       "x": 0.267,
+       "y": 0.7,
+       "ancho": 205
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "como a tu padre XD",
+   "clave": "padre",
+   "mostrar": [
+    "XD"
+   ],
+   "planos": [
+    {
+     "accion": "El café hace efecto y la seta abre los ojos",
+     "archivo": "seta-solar-grano-cafe-dia.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "padre",
+     "evento_s": 11.3,
+     "entrada": "golpe",
+     "temblor": true,
+     "sonidos": [
+      {
+       "archivo": "cartoon-boing.mp3",
+       "db": -10
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.267,
+       "y": 0.7,
+       "ancho": 200
+      },
+      {
+       "s": "fin",
+       "x": 0.266,
+       "y": 0.705,
+       "ancho": 170
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "una se come una tumba entera",
+   "clave": "tumba",
+   "planos": [
+    {
+     "accion": "La comepiedras cae sobre una tumba y se la empieza a tragar",
+     "archivo": "SetasMiedicas.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "come",
+     "evento_s": 17.95,
+     "entrada": "latigo",
+     "sonidos": [
+      {
+       "archivo": "thud.mp3",
+       "db": -9
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.683,
+       "y": 0.7,
+       "ancho": 300
+      },
+      {
+       "s": "fin",
+       "x": 0.683,
+       "y": 0.7,
+       "ancho": 250
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "y no pregunta de quién era",
+   "clave": "era",
+   "sub_y": 940,
+   "planos": [
+    {
+     "accion": "Se la acaba entera y no queda nada",
+     "archivo": "SetasMiedicas.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "era",
+     "evento_s": 20.2,
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "bruh.mp3",
+       "db": -9
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.683,
+       "y": 0.7,
+       "ancho": 235
+      },
+      {
+       "s": "fin",
+       "x": 0.683,
+       "y": 0.69,
+       "ancho": 215
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "otra se traga un zombi de un buen bocado",
+   "clave": "bocado",
+   "planos": [
+    {
+     "accion": "La carnívora se come un zombi de un bocado",
+     "archivo": "Plantas Carnívoras.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "bocado",
+     "evento_s": 14.42,
+     "entrada": "latigo",
+     "temblor": true,
+     "sonidos": [
+      {
+       "archivo": "slap-hard.mp3",
+       "db": -9
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.665,
+       "y": 0.2,
+       "ancho": 300
+      },
+      {
+       "s": 14.2,
+       "x": 0.66,
+       "y": 0.2,
+       "ancho": 275
+      },
+      {
+       "s": 14.5,
+       "x": 0.655,
+       "y": 0.2,
+       "ancho": 225
+      },
+      {
+       "s": "fin",
+       "x": 0.65,
+       "y": 0.2,
+       "ancho": 220
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "y se queda un buen rato masticando",
+   "clave": "masticando",
+   "mostrar": [
+    "rato"
+   ],
+   "planos": [
+    {
+     "accion": "Sigue masticando con el brazo del zombi colgando",
+     "archivo": "Plantas Carnívoras.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 15.05,
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "minecraft-eat.mp3",
+       "db": -8,
+       "palabra": "masticando"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.628,
+       "y": 0.2,
+       "ancho": 235
+      },
+      {
+       "s": "fin",
+       "x": 0.628,
+       "y": 0.21,
+       "ancho": 180
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "y todo se lo compras",
+   "clave": "compras",
+   "planos": [
+    {
+     "accion": "La tienda de Dave: aparece la ventana de comprar",
+     "archivo": "tienda-dave(no-recortado).mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "compras",
+     "evento_s": 14.68,
+     "entrada": "latigo",
+     "entero": true,
+     "sujeto_y": 0.4,
+     "sonidos": [
+      {
+       "archivo": "money-sound-effect.mp3",
+       "db": -10
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.42,
+       "y": 0.5,
+       "ancho": 1000
+      },
+      {
+       "s": "fin",
+       "x": 0.42,
+       "y": 0.5,
+       "ancho": 940
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "a un vecino loco",
+   "clave": "loco",
+   "planos": [
+    {
+     "accion": "Dave hablando en su tienda",
+     "archivo": "tienda-dave(no-recortado).mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 17.05,
+     "entrada": "golpe",
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.27,
+       "y": 0.45,
+       "ancho": 460
+      },
+      {
+       "s": "fin",
+       "x": 0.27,
+       "y": 0.45,
+       "ancho": 420
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "con una olla en la cabeza",
+   "clave": "olla",
+   "planos": [
+    {
+     "accion": "Zoom a Dave y su olla",
+     "archivo": "tienda-dave(no-recortado).mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 15.68,
+     "velocidad": 0.85,
+     "entrada": "golpe",
+     "temblor": true,
+     "sonidos": [
+      {
+       "archivo": "coconut-sfx.mp3",
+       "db": -6,
+       "palabra": "olla"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.262,
+       "y": 0.4,
+       "ancho": 330
+      },
+      {
+       "s": 15.95,
+       "x": 0.26,
+       "y": 0.39,
+       "ancho": 235
+      },
+      {
+       "s": "fin",
+       "x": 0.257,
+       "y": 0.38,
+       "ancho": 205
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "memes": [
+  {
+   "archivo": "girasol-sin-palabras.png",
+   "mascota": true,
+   "zona": [
+    0.03,
+    0,
+    1,
+    0.46
+   ],
+   "ancho": 560,
+   "x": 540,
+   "frase": 7,
+   "tras": "pregunta",
+   "mas": 0.1,
+   "dura": 1.0,
+   "sonido": null
+  }
+ ],
+ "dudas": [
+  "La voz añade «por la cara», «XD», «buen» y «loco» respecto al guion: manda el audio."
+ ]
+}
