@@ -56,7 +56,7 @@
      "archivo": "Nivel Noche setas Parte2.mp4",
      "mirado": true,
      "accion_dentro": true,
-     "empieza_s": 8.7,
+     "empieza_s": 9.55,
      "camara": [
       {
        "s": "inicio",
@@ -78,7 +78,7 @@
      "mirado": true,
      "accion_dentro": true,
      "empieza_s": 24.0,
-     "desde": "no",
+     "desde": "de",
      "entrada": "golpe",
      "sonidos": [
       {
@@ -107,7 +107,7 @@
      "archivo": "Nivel Noche setas.mp4",
      "mirado": true,
      "accion_dentro": true,
-     "empieza_s": 12.9,
+     "empieza_s": 17.1,
      "desde": "ningún",
      "entrada": "latigo",
      "sonidos": [
@@ -120,15 +120,15 @@
      "camara": [
       {
        "s": "inicio",
-       "x": 0.575,
+       "x": 0.6,
        "y": 0.52,
        "ancho": 340
       },
       {
        "s": "fin",
-       "x": 0.585,
+       "x": 0.615,
        "y": 0.52,
-       "ancho": 260
+       "ancho": 265
       }
      ]
     }
@@ -214,7 +214,7 @@
      "archivo": "seta-solar-grano-cafe-dia.mp4",
      "mirado": true,
      "accion_dentro": true,
-     "empieza_s": 7.75,
+     "empieza_s": 18.2,
      "entrada": "latigo",
      "sonidos": [
       {
@@ -324,7 +324,7 @@
      "mirado": true,
      "accion_dentro": true,
      "palabra": "come",
-     "evento_s": 17.95,
+     "evento_s": 17.7,
      "entrada": "latigo",
      "sonidos": [
       {
@@ -352,7 +352,6 @@
   {
    "texto": "y no pregunta de quién era",
    "clave": "era",
-   "sub_y": 940,
    "planos": [
     {
      "accion": "Se la acaba entera y no queda nada",
@@ -480,8 +479,8 @@
      "archivo": "tienda-dave(no-recortado).mp4",
      "mirado": true,
      "accion_dentro": true,
-     "palabra": "compras",
-     "evento_s": 14.68,
+     "palabra": "se",
+     "evento_s": 14.72,
      "entrada": "latigo",
      "entero": true,
      "sujeto_y": 0.4,
@@ -496,13 +495,13 @@
        "s": "inicio",
        "x": 0.42,
        "y": 0.5,
-       "ancho": 1000
+       "ancho": 940
       },
       {
        "s": "fin",
        "x": 0.42,
        "y": 0.5,
-       "ancho": 940
+       "ancho": 900
       }
      ]
     }
@@ -565,15 +564,15 @@
       },
       {
        "s": 15.95,
-       "x": 0.26,
-       "y": 0.39,
-       "ancho": 235
+       "x": 0.257,
+       "y": 0.4,
+       "ancho": 270
       },
       {
        "s": "fin",
-       "x": 0.257,
-       "y": 0.38,
-       "ancho": 205
+       "x": 0.25,
+       "y": 0.39,
+       "ancho": 240
       }
      ]
     }
