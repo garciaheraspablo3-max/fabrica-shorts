@@ -2,7 +2,8 @@
 
 Última actualización: Etapa 1 verificada con Drive real; Etapa 2 PARADA esperando decisiones del usuario (ver abajo).
 
-## Short 018-plantas-sin-sentido (F3): borrador en marcha (27-12-2026)
+## Short 018-plantas-sin-sentido (F3): BORRADOR hecho, esperando el visto bueno (27-12-2026)
+- 21,9 s, voz entera con 5 pausas de 0,3 s en puntos comprobados; todos los controles bien. Palabra absurda en verde, remate `coconut-sfx.mp3` en «olla». Sin publicar.
 - Voz: `voces/pvz/018-plantas-sin-sentido.mp3` (llegó por el chat, 20,85 s). Dice «de noche por la cara» y «un vecino loco»; manda el audio.
 - Normas nuevas (REFERENCIAS del 27-12): 4 chistes y 3 escenarios como mínimo, primer fotograma sin contar el final, subtítulos «limpia», palabra absurda en verde, otro remate.
 - Clips encontrados: girasol de noche `Girasol-soles-noche.mp4` 22-23,5 s y 27-27,75 s; café `seta-solar-grano-cafe-dia.mp4` 9,5-11,75 s y 20,5-23 s (abre los ojos); comepiedras `SetasMiedicas.mp4` 10,5-13 s (y `Girasol-soles-noche.mp4` 3,25-8,25 s); carnívora `Plantas Carnívoras.mp4` bocado 14,25-14,75 s, encuadre más a la izquierda.
