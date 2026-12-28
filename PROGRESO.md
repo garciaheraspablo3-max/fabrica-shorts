@@ -2,6 +2,14 @@
 
 Última actualización: Etapa 1 verificada con Drive real; Etapa 2 PARADA esperando decisiones del usuario (ver abajo).
 
+
+## Short 019-zombis-siguen-sin-sentido (28-12): BORRADOR hecho, esperando el visto bueno
+
+- Audio del chat «sin-sentido-2.mp3» entero; una pausa de 0,3 s antes de «y se da la vuelta» (MP3 en 19,20 s). Sin publicar.
+- Clips nuevos en Drive: `nivel-niebla(con minero).mp4`, `nivel-noche.mp4`, `nivel-ultimo-noche.mp4`.
+- Puerta en el tejado de noche, bailón y plantorcha en el jardín de noche (no hay otro clip), cactus de día, minero en la piscina con niebla.
+- En la grabación el minero se gira hacia la derecha pero no llega a andar: tiene una seta delante y se la empieza a comer.
+
 ## Short 018-plantas-sin-sentido (F3): BORRADOR hecho, esperando el visto bueno (27-12-2026)
 - 21,9 s, voz entera con 5 pausas de 0,3 s en puntos comprobados; todos los controles bien. Palabra absurda en verde, remate `coconut-sfx.mp3` en «olla». Sin publicar.
 - Voz: `voces/pvz/018-plantas-sin-sentido.mp3` (llegó por el chat, 20,85 s). Dice «de noche por la cara» y «un vecino loco»; manda el audio.
