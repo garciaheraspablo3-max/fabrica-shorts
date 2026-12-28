@@ -127,6 +127,63 @@ Faltan 4 recursos y hay un problema de contenido:
 
 <!-- INFORMES -->
 
+#### 2026-12-28 18:02 UTC
+
+### pvz-019-zombis-siguen-sin-sentido (montaje nuevo): ✅ OK, falta mirarlo
+
+Duración 21.03 s · voz original 20.98 s, entera, sin acelerar, con pausas añadidas (segundo, duración): [(19.2, 0.3)]
+
+| Frase | Acción | Archivo y segundo | En el vídeo | Desfase con su palabra |
+|---|---|---|---|---|
+| Los zombis de PvZ siguen sin tener sentido | Zombis raros avanzando, con los de la puerta a la vista | `nivel-ultimo-noche.mp4` 70.90–71.43 s | 0.00–0.53 s | — |
+| Los zombis de PvZ siguen sin tener sentido | Un zombi conduciendo una máquina de hielo | `Gameplay Nivel Piscina.mp4` 0.22–0.95 s | 0.53–1.27 s | — |
+| Los zombis de PvZ siguen sin tener sentido | Un zombi con una escalera por el tejado | `GameplayNivelTecho.mp4` 6.40–8.13 s | 1.27–3.00 s | — |
+| uno viene a tu casa con su propia puerta | El robot deja en el tejado a un zombi con una puerta mosquitera | `Gameplay Nivel Final.mp4` 91.93–92.54 s | 3.00–3.87 s | — |
+| uno viene a tu casa con su propia puerta | De cerca: el zombi avanza detrás de su puerta | `Gameplay Nivel Final.mp4` 92.57–93.90 s | 3.87–5.20 s | «propia» +0.00 s |
+| por si la tuya no le gusta XD | La puerta de tu casa, con dos zombis delante | `partida-perdida-alfinal.mp4` 10.02–12.05 s | 5.20–7.23 s | — |
+| otro llega bailando con varios bailarines | El bailón entra y saca a sus cuatro bailarines de la tierra | `nivel-ultimo-noche.mp4` 57.39–59.96 s | 7.23–9.80 s | «bailarines» +0.00 s |
+| a una invasión | El bailón y los cuatro bailarines, más de cerca | `nivel-ultimo-noche.mp4` 60.05–61.15 s | 9.80–10.90 s | — |
+| se come un cactus con pinchos y todo | Un zombi se come un cactus a mordiscos | `Gameplay Nivel Día 2 (distinto al otro).mp4` 218.90–221.07 s | 10.90–13.07 s | «cactus» +0.00 s |
+| y un tronco ardiendo sin soplar | Un zombi muerde una plantorcha encendida | `nivel-noche.mp4` 9.17–11.13 s | 13.07–15.03 s | «ardiendo» +0.00 s |
+| pero el peor es el minero | La piscina con niebla: se empieza a mover la tierra | `nivel-niebla(con minero).mp4` 0.05–1.28 s | 15.03–16.27 s | — |
+| cava un túnel entero | La tierra avanza por el jardín hacia la casa | `nivel-niebla(con minero).mp4` 1.40–2.73 s | 16.27–17.60 s | — |
+| sale justo al lado de tu casa | El minero sale de la tierra pegado a la casa | `nivel-niebla(con minero).mp4` 4.18–5.98 s | 17.60–19.40 s | «casa» +0.00 s |
+| y se da la vuelta XD | El minero se gira y anda hacia la derecha, de espaldas a la casa | `nivel-niebla(con minero).mp4` 5.98–7.61 s | 19.40–21.03 s | — |
+
+Memes: girasol-sin-palabras.png (14.80–15.80 s)
+Sonidos: whoosh.mp3 0.53 s, vine-boom.mp3 2.24 s, whoosh.mp3 3.0 s, thud.mp3 4.58 s, wrong-answer.mp3 6.2 s, michaeljackson-heee.mp3 7.72 s, bruh.mp3 10.12 s, minecraft-eat.mp3 11.5 s, minecraft-hit.mp3 13.7 s, whoosh.mp3 15.03 s, pop-sfx.mp3 18.92 s, slip-sfx.mp3 19.92 s · música wii-party-soundtrack-3.opus
+
+Dudas y tomas que faltan:
+- El bailón y la plantorcha son los dos en el jardín de noche: no hay otro clip de ninguno de los dos.
+
+- ✅ 1080x1920 a 30 fps
+- ✅ Duración entre 20 y 26 s (21.03 s)
+- ✅ La voz empieza antes de 0,3 s (0.00 s)
+- ✅ Fotograma 0 con partida (ni vacío ni negro) (contraste 42)
+- ✅ Cambio fuerte antes de 0,7 s (cambios medidos: [0.4, 0.53, 0.57, 0.6, 0.63, 0.67, 0.7, 1.2, 1.23, 1.27, 1.3, 1.33])
+- ✅ Segundo plano antes de 2 s
+- ✅ Cambio llamativo entre 3,5 y 5 s
+- ✅ Cada acción cae en su palabra (±0,3 s)
+- ✅ Fotogramas de cada clip mirados antes de elegirlo
+- ✅ Planos ≤ 4 s (≤ 1,5 s sin acción)
+- ✅ Ningún plano borroso (mínimo 238.0)
+- ✅ Sin menús ni GAME PAUSED
+- ✅ Clips sin repetir (ni de los últimos 5 Shorts)
+- ✅ Subtítulos de 1 a 3 palabras, entre el 45 % y el 65 % de la altura
+- ✅ 15 % derecho libre
+- ✅ Memes: máximo 2, cortos y sin repetir (girasol-sin-palabras.png)
+- ✅ Voz sin silencios de más de 0,25 s
+- ✅ Música entre 18 y 22 dB por debajo de la voz (20.0 dB)
+- ✅ Volumen final ≈ -14 LUFS (-14.1 LUFS)
+- ✅ Pico máximo -1 dBTP (-1.4 dBTP)
+- ✅ Termina ≤ 0,3 s tras la última palabra (0.23 s)
+- ✅ Sin pregunta pidiendo comentarios al final (última frase: «y se da la vuelta XD»)
+- ✅ Apertura distinta a la de los dos Shorts anteriores (zombis-con-puerta (antes: animacion-nuez-sobre-zombi, jardin-de-noche))
+- 👀 Contenido de cada plano y parecido con los dos anteriores (se revisa a ojo con inicio.png y completo.png)
+
+BORRADOR (no publicado): https://github.com/garciaheraspablo3-max/fabrica-shorts/releases/tag/informes-sistema
+
+
 #### 2026-12-28 17:58 UTC
 
 ### pvz-019-zombis-siguen-sin-sentido (montaje nuevo): ❌ FALLO
