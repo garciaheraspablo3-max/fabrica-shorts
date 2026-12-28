@@ -40,19 +40,19 @@
      "archivo": "nivel-ultimo-noche.mp4",
      "mirado": true,
      "accion_dentro": true,
-     "empieza_s": 69.9,
+     "empieza_s": 70.9,
      "camara": [
       {
        "s": "inicio",
-       "x": 0.7,
-       "y": 0.45,
-       "ancho": 486
+       "x": 0.71,
+       "y": 0.4,
+       "ancho": 440
       },
       {
        "s": "fin",
-       "x": 0.69,
-       "y": 0.42,
-       "ancho": 440
+       "x": 0.7,
+       "y": 0.36,
+       "ancho": 390
       }
      ]
     },
@@ -61,7 +61,7 @@
      "archivo": "Gameplay Nivel Piscina.mp4",
      "mirado": true,
      "accion_dentro": true,
-     "empieza_s": 3.05,
+     "empieza_s": 0.22,
      "desde": "de",
      "entrada": "golpe",
      "sonidos": [
@@ -74,15 +74,15 @@
      "camara": [
       {
        "s": "inicio",
-       "x": 0.6,
-       "y": 0.62,
+       "x": 0.65,
+       "y": 0.68,
        "ancho": 420
       },
       {
        "s": "fin",
-       "x": 0.6,
-       "y": 0.62,
-       "ancho": 370
+       "x": 0.65,
+       "y": 0.68,
+       "ancho": 380
       }
      ]
     },
@@ -127,7 +127,8 @@
      "archivo": "Gameplay Nivel Final.mp4",
      "mirado": true,
      "accion_dentro": true,
-     "empieza_s": 91.68,
+     "empieza_s": 91.93,
+     "velocidad": 0.7,
      "entrada": "latigo",
      "sonidos": [
       {
@@ -209,15 +210,15 @@
      "camara": [
       {
        "s": "inicio",
-       "x": 0.185,
-       "y": 0.55,
-       "ancho": 300
+       "x": 0.155,
+       "y": 0.47,
+       "ancho": 360
       },
       {
        "s": "fin",
-       "x": 0.185,
-       "y": 0.55,
-       "ancho": 270
+       "x": 0.15,
+       "y": 0.47,
+       "ancho": 320
       }
      ]
     }
@@ -536,7 +537,7 @@
    "x": 540,
    "frase": 6,
    "tras": "soplar",
-   "mas": 0.05,
+   "mas": 0.45,
    "dura": 1.0,
    "sonido": null
   }
