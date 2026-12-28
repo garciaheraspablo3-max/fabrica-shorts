@@ -1,0 +1,41 @@
+ARCHIVO: 019-zombis-siguen-sin-sentido
+TEMA: mas cosas de los zombis que no tienen sentido
+FORMATO: 9:16
+DURACION: 21s
+LOGO: pvz-1.png (esquina superior derecha, toda la duración)
+
+[00-03] GANCHO
+VOZ:
+Los zombis de pe uve zeta siguen sin tener sentido
+CLIP: BUSCAR escena=noche
+SONIDO: vine-boom.mp3 volumen=70 t=2.2
+
+[03-07] PUERTA
+VOZ:
+Uno viene a tu casa con su propia puerta
+por si la tuya no le gusta XD
+CLIP: BUSCAR zombi=puerta
+SONIDO: thud.mp3 volumen=80 t=1.6
+
+[07-11] BAILON
+VOZ:
+Otro llega bailando con varios bailarines
+a una invasión
+CLIP: BUSCAR zombi=bailon
+SONIDO: bruh.mp3 volumen=80 t=3.1
+
+[11-15] CENA
+VOZ:
+Se come un cactus con pinchos y todo
+y un tronco ardiendo sin soplar
+CLIP: BUSCAR planta=cactus
+SONIDO: minecraft-eat.mp3 volumen=85 t=0.5
+
+[15-21] MINERO
+VOZ:
+Pero el peor es el minero
+cava un túnel entero
+sale justo al lado de tu casa
+y se da la vuelta XD
+CLIP: BUSCAR zombi=minero
+SONIDO: slip-sfx.mp3 volumen=85 t=4.6

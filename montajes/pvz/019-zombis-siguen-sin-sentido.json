@@ -1,0 +1,547 @@
+{
+ "titulo": "Los zombis de PvZ SIGUEN sin tener sentido",
+ "registro": "019-zombis-siguen-sin-sentido",
+ "formato": "F3 no tiene sentido",
+ "duracion": [
+  20,
+  26
+ ],
+ "apertura": "zombis-con-puerta",
+ "subtitulos": "limpia",
+ "color_clave": "#FF9A1F",
+ "musica": "wii-party-soundtrack-3.opus",
+ "voz_entera": true,
+ "escribir": {
+  "PvZ": "PvZ"
+ },
+ "areas": {
+  "partida-perdida-alfinal.mp4": [
+   1920,
+   864,
+   0,
+   0
+  ]
+ },
+ "pausas_antes": [
+  {
+   "frase": 10,
+   "palabra": "y",
+   "total": 0.3,
+   "t": 19.2
+  }
+ ],
+ "frases": [
+  {
+   "texto": "Los zombis de PvZ siguen sin tener sentido",
+   "clave": "sentido",
+   "planos": [
+    {
+     "accion": "Zombis raros avanzando, con los de la puerta a la vista",
+     "archivo": "nivel-ultimo-noche.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 69.9,
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.7,
+       "y": 0.45,
+       "ancho": 486
+      },
+      {
+       "s": "fin",
+       "x": 0.69,
+       "y": 0.42,
+       "ancho": 440
+      }
+     ]
+    },
+    {
+     "accion": "Un zombi conduciendo una máquina de hielo",
+     "archivo": "Gameplay Nivel Piscina.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 3.05,
+     "desde": "de",
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -15,
+       "en": "plano"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.6,
+       "y": 0.62,
+       "ancho": 420
+      },
+      {
+       "s": "fin",
+       "x": 0.6,
+       "y": 0.62,
+       "ancho": 370
+      }
+     ]
+    },
+    {
+     "accion": "Un zombi con una escalera por el tejado",
+     "archivo": "GameplayNivelTecho.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 6.4,
+     "desde": "siguen",
+     "entrada": "latigo",
+     "sonidos": [
+      {
+       "archivo": "vine-boom.mp3",
+       "db": -10,
+       "palabra": "sentido"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.71,
+       "y": 0.4,
+       "ancho": 400
+      },
+      {
+       "s": "fin",
+       "x": 0.7,
+       "y": 0.38,
+       "ancho": 310
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "uno viene a tu casa con su propia puerta",
+   "clave": "puerta",
+   "planos": [
+    {
+     "accion": "El robot deja en el tejado a un zombi con una puerta mosquitera",
+     "archivo": "Gameplay Nivel Final.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 91.68,
+     "entrada": "latigo",
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -15,
+       "en": "plano"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.7,
+       "y": 0.6,
+       "ancho": 420
+      },
+      {
+       "s": "fin",
+       "x": 0.7,
+       "y": 0.6,
+       "ancho": 380
+      }
+     ]
+    },
+    {
+     "accion": "De cerca: el zombi avanza detrás de su puerta",
+     "archivo": "Gameplay Nivel Final.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "desde": "con",
+     "palabra": "propia",
+     "evento_s": 93.0,
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "thud.mp3",
+       "db": -9,
+       "palabra": "puerta"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.7,
+       "y": 0.57,
+       "ancho": 300
+      },
+      {
+       "s": "fin",
+       "x": 0.675,
+       "y": 0.57,
+       "ancho": 240
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "por si la tuya no le gusta XD",
+   "clave": "tuya",
+   "mostrar": [
+    "gusta",
+    "XD"
+   ],
+   "planos": [
+    {
+     "accion": "La puerta de tu casa, con dos zombis delante",
+     "archivo": "partida-perdida-alfinal.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 10.02,
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "wrong-answer.mp3",
+       "db": -12,
+       "palabra": "gusta"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.185,
+       "y": 0.55,
+       "ancho": 300
+      },
+      {
+       "s": "fin",
+       "x": 0.185,
+       "y": 0.55,
+       "ancho": 270
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "otro llega bailando con varios bailarines",
+   "clave": "bailando",
+   "planos": [
+    {
+     "accion": "El bailón entra y saca a sus cuatro bailarines de la tierra",
+     "archivo": "nivel-ultimo-noche.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "bailarines",
+     "evento_s": 59.0,
+     "entrada": "latigo",
+     "sonidos": [
+      {
+       "archivo": "michaeljackson-heee.mp3",
+       "db": -8,
+       "palabra": "bailando"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.7,
+       "y": 0.4,
+       "ancho": 400
+      },
+      {
+       "s": 58.2,
+       "x": 0.675,
+       "y": 0.4,
+       "ancho": 440
+      },
+      {
+       "s": "fin",
+       "x": 0.675,
+       "y": 0.4,
+       "ancho": 460
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "a una invasión",
+   "clave": "invasión",
+   "planos": [
+    {
+     "accion": "El bailón y los cuatro bailarines, más de cerca",
+     "archivo": "nivel-ultimo-noche.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 60.05,
+     "entrada": "golpe",
+     "temblor": true,
+     "sonidos": [
+      {
+       "archivo": "bruh.mp3",
+       "db": -9,
+       "palabra": "invasión"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.655,
+       "y": 0.36,
+       "ancho": 400
+      },
+      {
+       "s": "fin",
+       "x": 0.65,
+       "y": 0.36,
+       "ancho": 360
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "se come un cactus con pinchos y todo",
+   "clave": "cactus",
+   "mostrar": [
+    "todo"
+   ],
+   "planos": [
+    {
+     "accion": "Un zombi se come un cactus a mordiscos",
+     "archivo": "Gameplay Nivel Día 2 (distinto al otro).mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "cactus",
+     "evento_s": 219.5,
+     "entrada": "latigo",
+     "sonidos": [
+      {
+       "archivo": "minecraft-eat.mp3",
+       "db": -8,
+       "palabra": "cactus"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.44,
+       "y": 0.2,
+       "ancho": 300
+      },
+      {
+       "s": "fin",
+       "x": 0.435,
+       "y": 0.18,
+       "ancho": 240
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "y un tronco ardiendo sin soplar",
+   "clave": "soplar",
+   "planos": [
+    {
+     "accion": "Un zombi muerde una plantorcha encendida",
+     "archivo": "nivel-noche.mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "ardiendo",
+     "evento_s": 9.8,
+     "entrada": "latigo",
+     "temblor": true,
+     "sonidos": [
+      {
+       "archivo": "minecraft-hit.mp3",
+       "db": -8,
+       "palabra": "ardiendo"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.63,
+       "y": 0.65,
+       "ancho": 300
+      },
+      {
+       "s": "fin",
+       "x": 0.625,
+       "y": 0.63,
+       "ancho": 240
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "pero el peor es el minero",
+   "clave": "minero",
+   "planos": [
+    {
+     "accion": "La piscina con niebla: se empieza a mover la tierra",
+     "archivo": "nivel-niebla(con minero).mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 0.05,
+     "entrada": "latigo",
+     "sonidos": [
+      {
+       "archivo": "whoosh.mp3",
+       "db": -15,
+       "en": "plano"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.47,
+       "y": 0.4,
+       "ancho": 440
+      },
+      {
+       "s": "fin",
+       "x": 0.5,
+       "y": 0.4,
+       "ancho": 400
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "cava un túnel entero",
+   "clave": "túnel",
+   "planos": [
+    {
+     "accion": "La tierra avanza por el jardín hacia la casa",
+     "archivo": "nivel-niebla(con minero).mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 1.4,
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "minecraft-drop-sfx.mp3",
+       "db": -9,
+       "palabra": "cava"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.53,
+       "y": 0.42,
+       "ancho": 300
+      },
+      {
+       "s": "fin",
+       "x": 0.46,
+       "y": 0.42,
+       "ancho": 280
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "sale justo al lado de tu casa",
+   "clave": "casa",
+   "mostrar": [
+    "lado"
+   ],
+   "planos": [
+    {
+     "accion": "El minero sale de la tierra pegado a la casa",
+     "archivo": "nivel-niebla(con minero).mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "palabra": "casa",
+     "evento_s": 5.5,
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "pop-sfx.mp3",
+       "db": -8,
+       "palabra": "casa"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.33,
+       "y": 0.38,
+       "ancho": 330
+      },
+      {
+       "s": "fin",
+       "x": 0.285,
+       "y": 0.36,
+       "ancho": 290
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "y se da la vuelta XD",
+   "clave": "vuelta",
+   "planos": [
+    {
+     "accion": "El minero se gira y anda hacia la derecha, de espaldas a la casa",
+     "archivo": "nivel-niebla(con minero).mp4",
+     "mirado": true,
+     "accion_dentro": true,
+     "empieza_s": 5.98,
+     "entrada": "golpe",
+     "sonidos": [
+      {
+       "archivo": "slip-sfx.mp3",
+       "db": -6,
+       "palabra": "vuelta"
+      }
+     ],
+     "camara": [
+      {
+       "s": "inicio",
+       "x": 0.28,
+       "y": 0.36,
+       "ancho": 290
+      },
+      {
+       "s": "fin",
+       "x": 0.29,
+       "y": 0.35,
+       "ancho": 240
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "memes": [
+  {
+   "archivo": "girasol-sin-palabras.png",
+   "mascota": true,
+   "zona": [
+    0.03,
+    0,
+    1,
+    0.46
+   ],
+   "ancho": 560,
+   "x": 540,
+   "frase": 6,
+   "tras": "soplar",
+   "mas": 0.05,
+   "dura": 1.0,
+   "sonido": null
+  }
+ ],
+ "dudas": [
+  "El bailón y la plantorcha son los dos en el jardín de noche: no hay otro clip de ninguno de los dos."
+ ]
+}
