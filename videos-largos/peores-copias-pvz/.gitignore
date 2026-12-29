@@ -1,0 +1,7 @@
+media/
+clips/
+render/
+trabajo/
+.venv/
+__pycache__/
+*.pyc

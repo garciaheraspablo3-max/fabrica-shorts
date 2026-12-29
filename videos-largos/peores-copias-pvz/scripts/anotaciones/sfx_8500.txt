@@ -1,0 +1,80 @@
+# rótulos de 8500 en orden (R0..R78): nombre | etiquetas | riesgo copyright
+John Cena tema | sorpresa,entrada,risa | alto
+Wuaaah! | grito,sorpresa | medio
+Grito de cabra | grito,risa,sorpresa | bajo
+Yeeeeih! | celebracion,risa | medio
+Grito meme | grito,miedo,sorpresa | medio
+Sonido alerta | alerta,peligro,virus | bajo
+We'll be right back | corte,fail,risa | medio
+Cuack | risa,pato | bajo
+Pedo reverb | risa,fail | bajo
+Error Windows | error,virus,fail | medio
+Ñam Yoshi | comer,risa | alto
+Corneta de aire | celebracion,impacto | bajo
+Burgir | risa | medio
+Are you winning son? | troll,risa | medio
+Awww | ternura,decepcion | bajo
+Badum tssss | chiste,risa | bajo
+Cachetada | golpe,impacto | bajo
+Ballon boy | risa,miedo | alto
+Hueso roto | golpe,fail,dolor | bajo
+Bonk | golpe,risa | bajo
+Diarrea explosiva | risa,asco | bajo
+Bruh | decepcion,aburrimiento | medio
+Eructo | risa,asco | bajo
+Incorrecto | error,fail | bajo
+Censura | censura,risa | bajo
+Doit chino | risa,exito | medio
+Grillos | silencio,espera,aburrimiento | bajo
+Ovación | celebracion,victoria,aplauso | bajo
+Marcación de teléfono | llamada | bajo
+Ding | idea,exito,puntuacion | bajo
+Discord #1 | notificacion | medio
+Discord #2 | notificacion | medio
+Redoble | suspense,revelacion | bajo
+Drama | drama,sorpresa | bajo
+Mordisco | comer | bajo
+Dark Souls jefe final | drama,epico,combate | alto
+Explosión | explosion,impacto | bajo
+Explosión #2 | explosion,impacto | bajo
+Fail | fail,decepcion | bajo
+FBI open up | amenaza,risa | medio
+Misión completa GTA | victoria,exito | alto
+Detenido GTA | fail,derrota | alto
+Latidos | miedo,suspense,nervios | bajo
+Música dramática | drama,suspense | bajo
+Moneda Mario Bros | dinero,exito,puntuacion | alto
+Salto Mario Bros | salto,risa | alto
+Click | click | bajo
+Risa india Mutahar | risa,troll | medio
+Nice! | exito,aprobacion | medio
+Teléfono descolgado | llamada,corte | bajo
+Llamada | llamada | bajo
+Pop | pop,aparicion | bajo
+Golpe | golpe,impacto | bajo
+Golpe #2 | golpe,impacto | bajo
+Rebobinar | rebobinar,transicion | bajo
+Scratch #2 | corte,transicion | bajo
+Recargar | arma,recarga | bajo
+Risa Ibai | risa | alto
+Off Roblox | muerte,fail,risa | alto
+Escopeta recargando | arma,recarga | bajo
+Escopetazo | disparo,impacto | bajo
+Deslizar | transicion,swoosh | bajo
+Slip | resbalon,fail | bajo
+Squeaky | risa | bajo
+Suspenso | suspense,miedo | bajo
+Suspenso #6 | suspense,miedo | bajo
+Swoosh | transicion,swoosh | bajo
+Swoosh #5 | transicion,swoosh | bajo
+Bong | golpe,impacto | bajo
+Música final feliz | final,celebracion | bajo
+Cuchillo | arma,miedo | bajo
+Música Titanic fail flauta | fail,drama,risa | alto
+Risa de rana | risa | bajo
+Desaparecer | desaparecer,magia | bajo
+Why are you running? | huida,risa | medio
+Aaaaaugh! | grito,dolor,fail | medio
+Piano dross | misterio,suspense | medio
+Ultra instinto | epico,poder | alto
+Gnomo | risa,sorpresa | medio

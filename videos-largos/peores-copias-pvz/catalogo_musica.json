@@ -1,0 +1,768 @@
+{
+ "descripcion": "Análisis automático de media/musica (scripts/analizar_musica.py). Energía en dB RMS por tramos de 5 s. El carácter sale de reglas sobre las medidas; el indicio de voz es heurístico y hay que confirmarlo escuchando.",
+ "canciones": {
+  "lost-woods-zelda": {
+   "archivo": "media/musica/lost-woods-zelda.opus",
+   "duracion": 77.0,
+   "lufs": -17.7,
+   "lra": 5.7,
+   "pico_dbfs": -4.2,
+   "tempo_bpm": 89.1,
+   "fuerza_pulso": 0.848,
+   "energia_mediana_db": -21.3,
+   "rango_dinamico_db": 10.0,
+   "brillo_hz": 2508,
+   "proporcion_graves": 0.133,
+   "energia_5s_db": [
+    -21.1,
+    -19.2,
+    -18.6,
+    -23.4,
+    -22.5,
+    -23.0,
+    -20.9,
+    -19.2,
+    -18.7,
+    -20.6,
+    -22.6,
+    -24.5,
+    -20.8,
+    -21.4,
+    -25.8,
+    -37.4
+   ],
+   "tramos": [
+    {
+     "ini": 0,
+     "fin": 5,
+     "nivel": "media"
+    },
+    {
+     "ini": 5,
+     "fin": 15,
+     "nivel": "alta"
+    },
+    {
+     "ini": 15,
+     "fin": 20,
+     "nivel": "baja"
+    },
+    {
+     "ini": 20,
+     "fin": 25,
+     "nivel": "media"
+    },
+    {
+     "ini": 25,
+     "fin": 30,
+     "nivel": "baja"
+    },
+    {
+     "ini": 30,
+     "fin": 35,
+     "nivel": "media"
+    },
+    {
+     "ini": 35,
+     "fin": 50,
+     "nivel": "alta"
+    },
+    {
+     "ini": 50,
+     "fin": 55,
+     "nivel": "media"
+    },
+    {
+     "ini": 55,
+     "fin": 60,
+     "nivel": "baja"
+    },
+    {
+     "ini": 60,
+     "fin": 65,
+     "nivel": "alta"
+    },
+    {
+     "ini": 65,
+     "fin": 70,
+     "nivel": "media"
+    },
+    {
+     "ini": 70,
+     "fin": 80,
+     "nivel": "baja"
+    }
+   ],
+   "caracter_auto": "tranquila",
+   "indicio_voz": false,
+   "voz_medidas": {
+    "centro": 0.382,
+    "lados": 0.395,
+    "centro_vs_lados": 6.183
+   }
+  },
+  "mii-channel-light-music-remix": {
+   "archivo": "media/musica/mii-channel-light-music-remix.opus",
+   "duracion": 154.9,
+   "lufs": -14.3,
+   "lra": 3.2,
+   "pico_dbfs": -0.6,
+   "tempo_bpm": 152.0,
+   "fuerza_pulso": 0.674,
+   "energia_mediana_db": -18.3,
+   "rango_dinamico_db": 2.6,
+   "brillo_hz": 1061,
+   "proporcion_graves": 0.277,
+   "energia_5s_db": [
+    -18.2,
+    -18.0,
+    -17.7,
+    -18.3,
+    -17.3,
+    -18.5,
+    -16.2,
+    -16.7,
+    -18.8,
+    -18.5,
+    -18.7,
+    -18.0,
+    -19.2,
+    -17.7,
+    -17.0,
+    -17.8,
+    -18.8,
+    -18.5,
+    -19.0,
+    -18.9,
+    -16.6,
+    -18.8,
+    -18.5,
+    -18.4,
+    -18.6,
+    -17.3,
+    -19.3,
+    -16.9,
+    -16.9,
+    -17.3,
+    -24.4
+   ],
+   "tramos": [
+    {
+     "ini": 0,
+     "fin": 10,
+     "nivel": "media"
+    },
+    {
+     "ini": 10,
+     "fin": 15,
+     "nivel": "alta"
+    },
+    {
+     "ini": 15,
+     "fin": 20,
+     "nivel": "media"
+    },
+    {
+     "ini": 20,
+     "fin": 25,
+     "nivel": "alta"
+    },
+    {
+     "ini": 25,
+     "fin": 30,
+     "nivel": "media"
+    },
+    {
+     "ini": 30,
+     "fin": 40,
+     "nivel": "alta"
+    },
+    {
+     "ini": 40,
+     "fin": 45,
+     "nivel": "baja"
+    },
+    {
+     "ini": 45,
+     "fin": 50,
+     "nivel": "media"
+    },
+    {
+     "ini": 50,
+     "fin": 55,
+     "nivel": "baja"
+    },
+    {
+     "ini": 55,
+     "fin": 60,
+     "nivel": "media"
+    },
+    {
+     "ini": 60,
+     "fin": 65,
+     "nivel": "baja"
+    },
+    {
+     "ini": 65,
+     "fin": 75,
+     "nivel": "alta"
+    },
+    {
+     "ini": 75,
+     "fin": 80,
+     "nivel": "media"
+    },
+    {
+     "ini": 80,
+     "fin": 85,
+     "nivel": "baja"
+    },
+    {
+     "ini": 85,
+     "fin": 90,
+     "nivel": "media"
+    },
+    {
+     "ini": 90,
+     "fin": 100,
+     "nivel": "baja"
+    },
+    {
+     "ini": 100,
+     "fin": 105,
+     "nivel": "alta"
+    },
+    {
+     "ini": 105,
+     "fin": 110,
+     "nivel": "baja"
+    },
+    {
+     "ini": 110,
+     "fin": 120,
+     "nivel": "media"
+    },
+    {
+     "ini": 120,
+     "fin": 125,
+     "nivel": "baja"
+    },
+    {
+     "ini": 125,
+     "fin": 130,
+     "nivel": "alta"
+    },
+    {
+     "ini": 130,
+     "fin": 135,
+     "nivel": "baja"
+    },
+    {
+     "ini": 135,
+     "fin": 150,
+     "nivel": "alta"
+    },
+    {
+     "ini": 150,
+     "fin": 155,
+     "nivel": "baja"
+    }
+   ],
+   "caracter_auto": "animada",
+   "indicio_voz": false,
+   "voz_medidas": {
+    "centro": 0.352,
+    "lados": 0.344,
+    "centro_vs_lados": 1.385
+   }
+  },
+  "nintendo-dsi-shop-theme": {
+   "archivo": "media/musica/nintendo-dsi-shop-theme.opus",
+   "duracion": 130.0,
+   "lufs": -16.3,
+   "lra": 2.3,
+   "pico_dbfs": -0.4,
+   "tempo_bpm": 99.4,
+   "fuerza_pulso": 0.712,
+   "energia_mediana_db": -18.4,
+   "rango_dinamico_db": 2.3,
+   "brillo_hz": 1236,
+   "proporcion_graves": 0.343,
+   "energia_5s_db": [
+    -18.5,
+    -19.9,
+    -18.8,
+    -17.9,
+    -19.0,
+    -17.5,
+    -18.9,
+    -18.5,
+    -18.8,
+    -18.3,
+    -18.2,
+    -18.1,
+    -17.6,
+    -19.5,
+    -18.9,
+    -17.8,
+    -18.9,
+    -17.8,
+    -18.9,
+    -18.0,
+    -19.1,
+    -18.2,
+    -18.3,
+    -18.0,
+    -17.5,
+    -21.7
+   ],
+   "tramos": [
+    {
+     "ini": 0,
+     "fin": 5,
+     "nivel": "media"
+    },
+    {
+     "ini": 5,
+     "fin": 10,
+     "nivel": "baja"
+    },
+    {
+     "ini": 10,
+     "fin": 15,
+     "nivel": "media"
+    },
+    {
+     "ini": 15,
+     "fin": 20,
+     "nivel": "alta"
+    },
+    {
+     "ini": 20,
+     "fin": 25,
+     "nivel": "baja"
+    },
+    {
+     "ini": 25,
+     "fin": 30,
+     "nivel": "alta"
+    },
+    {
+     "ini": 30,
+     "fin": 35,
+     "nivel": "baja"
+    },
+    {
+     "ini": 35,
+     "fin": 55,
+     "nivel": "media"
+    },
+    {
+     "ini": 55,
+     "fin": 65,
+     "nivel": "alta"
+    },
+    {
+     "ini": 65,
+     "fin": 75,
+     "nivel": "baja"
+    },
+    {
+     "ini": 75,
+     "fin": 80,
+     "nivel": "alta"
+    },
+    {
+     "ini": 80,
+     "fin": 85,
+     "nivel": "baja"
+    },
+    {
+     "ini": 85,
+     "fin": 90,
+     "nivel": "alta"
+    },
+    {
+     "ini": 90,
+     "fin": 95,
+     "nivel": "baja"
+    },
+    {
+     "ini": 95,
+     "fin": 100,
+     "nivel": "alta"
+    },
+    {
+     "ini": 100,
+     "fin": 105,
+     "nivel": "baja"
+    },
+    {
+     "ini": 105,
+     "fin": 115,
+     "nivel": "media"
+    },
+    {
+     "ini": 115,
+     "fin": 125,
+     "nivel": "alta"
+    },
+    {
+     "ini": 125,
+     "fin": 130,
+     "nivel": "baja"
+    }
+   ],
+   "caracter_auto": "tranquila",
+   "indicio_voz": true,
+   "voz_medidas": {
+    "centro": 0.424,
+    "lados": 0.324,
+    "centro_vs_lados": 3.05
+   }
+  },
+  "shop-miitomo": {
+   "archivo": "media/musica/shop-miitomo.opus",
+   "duracion": 144.3,
+   "lufs": -15.6,
+   "lra": 2.8,
+   "pico_dbfs": -0.1,
+   "tempo_bpm": 89.1,
+   "fuerza_pulso": 0.683,
+   "energia_mediana_db": -16.8,
+   "rango_dinamico_db": 3.2,
+   "brillo_hz": 1363,
+   "proporcion_graves": 0.39,
+   "energia_5s_db": [
+    -17.0,
+    -16.3,
+    -16.5,
+    -15.6,
+    -16.8,
+    -16.4,
+    -16.8,
+    -16.4,
+    -16.9,
+    -17.8,
+    -18.3,
+    -18.1,
+    -19.0,
+    -17.3,
+    -15.9,
+    -16.5,
+    -15.8,
+    -16.5,
+    -16.6,
+    -16.8,
+    -16.8,
+    -16.4,
+    -17.8,
+    -18.1,
+    -18.4,
+    -18.2,
+    -18.2,
+    -19.1,
+    -30.0
+   ],
+   "tramos": [
+    {
+     "ini": 0,
+     "fin": 5,
+     "nivel": "media"
+    },
+    {
+     "ini": 5,
+     "fin": 20,
+     "nivel": "alta"
+    },
+    {
+     "ini": 20,
+     "fin": 25,
+     "nivel": "media"
+    },
+    {
+     "ini": 25,
+     "fin": 30,
+     "nivel": "alta"
+    },
+    {
+     "ini": 30,
+     "fin": 35,
+     "nivel": "media"
+    },
+    {
+     "ini": 35,
+     "fin": 40,
+     "nivel": "alta"
+    },
+    {
+     "ini": 40,
+     "fin": 45,
+     "nivel": "media"
+    },
+    {
+     "ini": 45,
+     "fin": 65,
+     "nivel": "baja"
+    },
+    {
+     "ini": 65,
+     "fin": 70,
+     "nivel": "media"
+    },
+    {
+     "ini": 70,
+     "fin": 90,
+     "nivel": "alta"
+    },
+    {
+     "ini": 90,
+     "fin": 105,
+     "nivel": "media"
+    },
+    {
+     "ini": 105,
+     "fin": 110,
+     "nivel": "alta"
+    },
+    {
+     "ini": 110,
+     "fin": 115,
+     "nivel": "media"
+    },
+    {
+     "ini": 115,
+     "fin": 145,
+     "nivel": "baja"
+    }
+   ],
+   "caracter_auto": "tranquila",
+   "indicio_voz": false,
+   "voz_medidas": {
+    "centro": 0.412,
+    "lados": 0.408,
+    "centro_vs_lados": 3.635
+   }
+  },
+  "spongebob-song": {
+   "archivo": "media/musica/spongebob-song.opus",
+   "duracion": 123.0,
+   "lufs": -17.5,
+   "lra": 3.3,
+   "pico_dbfs": -4.3,
+   "tempo_bpm": 117.5,
+   "fuerza_pulso": 0.739,
+   "energia_mediana_db": -20.5,
+   "rango_dinamico_db": 35.3,
+   "brillo_hz": 1733,
+   "proporcion_graves": 0.175,
+   "energia_5s_db": [
+    -24.0,
+    -21.5,
+    -20.5,
+    -21.7,
+    -20.6,
+    -19.7,
+    -20.5,
+    -19.3,
+    -19.4,
+    -20.0,
+    -19.1,
+    -19.8,
+    -18.7,
+    -19.2,
+    -19.5,
+    -20.2,
+    -20.8,
+    -22.2,
+    -19.4,
+    -19.5,
+    -20.7,
+    -21.3,
+    -55.6,
+    -50.4,
+    -55.4
+   ],
+   "tramos": [
+    {
+     "ini": 0,
+     "fin": 10,
+     "nivel": "baja"
+    },
+    {
+     "ini": 10,
+     "fin": 15,
+     "nivel": "media"
+    },
+    {
+     "ini": 15,
+     "fin": 20,
+     "nivel": "baja"
+    },
+    {
+     "ini": 20,
+     "fin": 25,
+     "nivel": "media"
+    },
+    {
+     "ini": 25,
+     "fin": 30,
+     "nivel": "alta"
+    },
+    {
+     "ini": 30,
+     "fin": 35,
+     "nivel": "media"
+    },
+    {
+     "ini": 35,
+     "fin": 45,
+     "nivel": "alta"
+    },
+    {
+     "ini": 45,
+     "fin": 50,
+     "nivel": "media"
+    },
+    {
+     "ini": 50,
+     "fin": 55,
+     "nivel": "alta"
+    },
+    {
+     "ini": 55,
+     "fin": 60,
+     "nivel": "media"
+    },
+    {
+     "ini": 60,
+     "fin": 75,
+     "nivel": "alta"
+    },
+    {
+     "ini": 75,
+     "fin": 85,
+     "nivel": "media"
+    },
+    {
+     "ini": 85,
+     "fin": 90,
+     "nivel": "baja"
+    },
+    {
+     "ini": 90,
+     "fin": 100,
+     "nivel": "alta"
+    },
+    {
+     "ini": 100,
+     "fin": 105,
+     "nivel": "media"
+    },
+    {
+     "ini": 105,
+     "fin": 125,
+     "nivel": "baja"
+    }
+   ],
+   "caracter_auto": "animada",
+   "indicio_voz": false,
+   "voz_medidas": {
+    "centro": 0.416,
+    "lados": 0.411,
+    "centro_vs_lados": 18819.883
+   }
+  },
+  "wii-party-soundtrack-3": {
+   "archivo": "media/musica/wii-party-soundtrack-3.opus",
+   "duracion": 108.1,
+   "lufs": -13.4,
+   "lra": 4.3,
+   "pico_dbfs": -0.3,
+   "tempo_bpm": 80.7,
+   "fuerza_pulso": 0.912,
+   "energia_mediana_db": -17.0,
+   "rango_dinamico_db": 6.4,
+   "brillo_hz": 1786,
+   "proporcion_graves": 0.219,
+   "energia_5s_db": [
+    -17.5,
+    -16.8,
+    -16.6,
+    -15.7,
+    -16.7,
+    -15.4,
+    -15.7,
+    -19.8,
+    -19.2,
+    -17.4,
+    -17.5,
+    -17.2,
+    -15.6,
+    -15.4,
+    -16.9,
+    -15.5,
+    -16.7,
+    -20.2,
+    -18.8,
+    -17.5,
+    -21.8,
+    -33.9
+   ],
+   "tramos": [
+    {
+     "ini": 0,
+     "fin": 10,
+     "nivel": "media"
+    },
+    {
+     "ini": 10,
+     "fin": 35,
+     "nivel": "alta"
+    },
+    {
+     "ini": 35,
+     "fin": 45,
+     "nivel": "baja"
+    },
+    {
+     "ini": 45,
+     "fin": 60,
+     "nivel": "media"
+    },
+    {
+     "ini": 60,
+     "fin": 70,
+     "nivel": "alta"
+    },
+    {
+     "ini": 70,
+     "fin": 75,
+     "nivel": "media"
+    },
+    {
+     "ini": 75,
+     "fin": 80,
+     "nivel": "alta"
+    },
+    {
+     "ini": 80,
+     "fin": 85,
+     "nivel": "media"
+    },
+    {
+     "ini": 85,
+     "fin": 110,
+     "nivel": "baja"
+    }
+   ],
+   "caracter_auto": "tranquila",
+   "indicio_voz": false,
+   "voz_medidas": {
+    "centro": 0.392,
+    "lados": 0.38,
+    "centro_vs_lados": 1.617
+   }
+  }
+ }
+}

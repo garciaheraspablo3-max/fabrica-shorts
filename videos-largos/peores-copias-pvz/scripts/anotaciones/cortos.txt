@@ -1,0 +1,9 @@
+# clips cortos sueltos. Formato igual; "alias" indica el archivo.
+alias=8488
+m 0-8.034104 | lluvia de ventanas de error de Windows sobre negro | virus,error,fail,caos | cr=bajo crop=1536:864:256:0
+alias=8490
+m 0-4.249252 | ventanas de error de Windows (fondo verde) y pantallazo azul al final | virus,error,fail | cr=bajo crop=1538:864:190:0 verde=1 nota=el verde solo en los primeros ~3 s, luego pantallazo azul
+alias=8493
+m 0-5.602000 | reloj de pared con agujas girando (pantalla verde) | espera,tiempo,aburrimiento | cr=bajo verde=1
+alias=8492
+m 0-7.722000 | bola de paja rodando en el desierto de Minecraft (vertical) | espera,aburrimiento,soledad | cr=medio

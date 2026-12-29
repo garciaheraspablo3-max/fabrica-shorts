@@ -1,0 +1,88 @@
+# Momentos de mis grabaciones. alias | inicio-fin (s) | tipo | motivo
+# tipo: momento (lo mejor jugando) | muerto (acelerar x4/x8) | anuncio | especial (menús/pantallas útiles para el guion) | fuera (no usar)
+# ---- 2538: sandbox vista desde arriba (sin audio). Copia: "Sandbox Play..."
+2538 | 0-7 | muerto | campo vacío al empezar
+2538 | 10-20 | momento | el campo se llena y los Crazy Daves (los "bichos blancos") corren sin sentido
+2538 | 25-37 | momento | fila de TNT en la carretera y explosión en cadena (la gorda a 0:34)
+2538 | 60-75 | momento | trampas rojas, rayas amarillas y zombis; explosión a 1:10-1:12
+2538 | 75-78 | especial | DAVE: Crazy Dave atrapado entre zombis, abajo a la derecha (recuadro x=2080 y=650 w=300 h=300 a 1:15.5-1:17)
+2538 | 82-100 | momento | explosión naranja (1:24), gargantúa explota (1:29-1:30) y la horda gris llena la carretera
+2538 | 144-158 | momento | explosiones naranjas y salpicadura roja sobre la carretera (2:32, 2:36)
+2538 | 198-212 | momento | fila de guisantes y plantas con pinchos contra la horda: buen final
+2538 | 106-126 | muerto | campo casi vacío (1:46-2:06)
+2538 | 160-176 | muerto | campo casi vacío (2:40-2:56)
+2538 | 180-188 | muerto | poco movimiento (3:00-3:08)
+# ---- 2539: sandbox de lado, guisantes con pistola. Copia: "Plants VS Zo..." (guisante con pistola)
+2539 | 0-5 | muerto | campo vacío, aún mudo
+2539 | 6-24 | momento | los guisantes se multiplican (de 6 a más de 25)
+2539 | 28-38 | momento | llueven pistolas moradas sobre los guisantes
+2539 | 48-58 | momento | torre de zombis y pantalla "Ad Break In.. 1" (0:54) que congela todo
+2539 | 54-56 | anuncio | Ad Break In.. 1 (primero)
+2539 | 70-80 | momento | explosión con rayos amarillos (1:12-1:14), el sonido más fuerte
+2539 | 96-110 | momento | muro de zombis con la torre tambaleándose encima
+2539 | 113-119 | momento | segundo "Ad Break In.. 1" (1:56): anuncio cada minuto
+2539 | 116-118 | anuncio | Ad Break In.. 1 (segundo)
+2539 | 134-143 | muerto | casi sin cambios (2:14-2:23)
+2539 | 160-180 | momento | conos volando, balas amarillas y brillo naranja de explosiones
+2539 | 180-189 | momento | final con explosiones y guisantes disparando
+2539 | 190.5-192 | anuncio | Ad Break In.. al final
+# ---- 2541: Angry Plants (vídeo vertical, la partida es la franja y=956-1444)
+2541 | 0-3 | especial | carpeta PvZ con 9 apps (NO usar para la carpeta: usar la foto de 4)
+2541 | 3.5-7 | especial | PANTALLA BLANCA DE CARGA (para la broma del virus)
+2541 | 9.5-11 | especial | ficha del juego "Angry Plants" con descripción
+2541 | 11.5-13.5 | especial | pantalla negra "GameMonetize Loading..." (otra carga sospechosa)
+2541 | 15-21 | anuncio | anuncio negro "You can skip this..."
+2541 | 21-28 | especial | tráiler (pantalla de la jungla con botón de play; también un instante a 0:14)
+2541 | 30-38 | especial | tienda: 2 plantas desbloqueadas y 7 candados
+2541 | 38.5-44.5 | anuncio | anuncio negro
+2541 | 45-48 | especial | "Drag plants to field as they ready" al empezar
+2541 | 50-57 | muerto | campo del desierto vacío
+2541 | 64-73 | muerto | esperando zombis
+2541 | 74-90 | momento | llegan los zombis y las plantas empiezan a disparar
+2541 | 100-116 | momento | más plantas, disparos a varios zombis
+2541 | 116-130 | momento | el momento más movido de la partida (1:56-2:10)
+2541 | 138-148 | momento | la planta roja lanza fuego al zombi (2:27)
+2541 | 149-185 | fuera | app de notas (2:29) y luego Canva con otra cosa: cortar
+# ---- 2542: Angry Plants, jungla
+2542 | 0-2 | especial | pantalla de inicio con botón de play
+2542 | 2.5-4 | anuncio | anuncio negro
+2542 | 4-9 | especial | tienda: girasol 50 y planta roja 100, el resto con candado
+2542 | 9.5-16 | anuncio | anuncio negro "You can skip this in..."
+2542 | 16-46 | muerto | campo vacío con un girasol esperando (para el x8 con reloj)
+2542 | 64-80 | momento | primeros zombis y plantas colocadas
+2542 | 80-92 | momento | la planta roja dispara fuego al zombi que se acerca
+2542 | 100-116 | momento | varios zombis a la vez y disparos de fuego
+2542 | 120-136 | momento | la batalla se llena de zombis
+2542 | 140-158 | momento | final de la jungla con muchos disparos
+# ---- 2546: Angry Plants, final de la jungla y desierto
+2546 | 0-9 | momento | final de la jungla: muchas plantas disparando a la vez
+2546 | 10-16.5 | anuncio | anuncio negro tras ganar
+2546 | 16.5-20 | especial | pantalla NEXT LEVEL
+2546 | 21-24 | especial | tienda otra vez
+2546 | 24-30 | anuncio | anuncio negro
+2546 | 31-34 | especial | empieza el nivel del desierto
+2546 | 35-41 | muerto | desierto vacío esperando
+2546 | 60-80 | momento | batalla en el desierto, fuego contra los zombis
+2546 | 85-91 | anuncio | anuncio negro
+2546 | 91-99 | momento | vuelve la partida con una gran explosión naranja y muchas plantas
+# ---- 2544: juego de fusionar plantas (lienzo 1920x1080, móvil x=664-1136). Marca de agua SIMPLE.GAME
+2544 | 0-4 | fuera | carpeta girada (vídeo en vertical)
+2544 | 4-9 | fuera | pantalla blanca y ficha del juego
+2544 | 9-19 | anuncio | anuncio negro "You can skip this in..."
+2544 | 19-37 | anuncio | anuncio encima de la partida desenfocada, con cuenta atrás "You can skip this in 7 secs"
+2544 | 40-50 | momento | cartel FAIL y "Level 2"
+2544 | 52-62 | momento | cartel WIN y "Level 3"
+2544 | 76-80 | especial | NEW PLANTS (nueva planta desbloqueada)
+2544 | 80-86 | anuncio | anuncio negro
+2544 | 96-112 | momento | WIN, aparece el BOSS y pelea con el borde rojo
+2544 | 112-126 | momento | cofre azul con cartas nuevas y CONGRATULATIONS
+2544 | 134-148 | momento | logro conseguido y cartel WIN
+2544 | 149-155 | anuncio | anuncio negro
+2544 | 158-168 | momento | misiones completadas, WIN y "Automatic combined unlocked"
+2544 | 190-206 | momento | BOSS final y premio
+2544 | 206-219 | momento | segundo cofre azul con cartas
+2544 | 219-229 | anuncio | anuncio negro al final
+# ---- 2545: la bomba (sandbox de lado)
+2545 | 3-9 | momento | EL MEJOR CLIP: cae la bomba roja y el muro de zombis desaparece en una nube verde
+2545 | 12-22 | momento | el terreno queda hecho un cráter y unas aspas blancas giran por el aire
+2545 | 23-26 | anuncio | Ad Break In.. 2
