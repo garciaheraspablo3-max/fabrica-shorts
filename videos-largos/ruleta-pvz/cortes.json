@@ -1,0 +1,112 @@
+{
+ "nota": "Tramos que SE QUEDAN. inicio = primer fotograma que entra; fin = primer fotograma que ya no entra. Segundos del archivo original.",
+ "fundido_audio_s": 0.012,
+ "fps": 60,
+ "partidas": [
+  {
+   "limpio": "1-8_intento1_DERROTA.mp4",
+   "tramos": [
+    {
+     "archivo": "29-12-2026_15-45-18.mp4",
+     "inicio": 1.0828,
+     "fin": 353.5952
+    },
+    {
+     "archivo": "29-12-2026_15-52-16.mp4",
+     "inicio": 0.2438,
+     "fin": 19.9732
+    }
+   ]
+  },
+  {
+   "limpio": "1-8_intento2_VICTORIA.mp4",
+   "tramos": [
+    {
+     "archivo": "29-12-2026_15-53-57.mp4",
+     "inicio": 0.8514,
+     "fin": 48.485
+    },
+    {
+     "archivo": "29-12-2026_15-53-57.mp4",
+     "inicio": 55.722,
+     "fin": 338.9742
+    }
+   ]
+  },
+  {
+   "limpio": "2-8_VICTORIA.mp4",
+   "tramos": [
+    {
+     "archivo": "29-12-2026_16-01-54.mp4",
+     "inicio": 4.64,
+     "fin": 290.832
+    }
+   ]
+  },
+  {
+   "limpio": "3-8_intento1_DERROTA.mp4",
+   "tramos": [
+    {
+     "archivo": "29-12-2026_16-09-38.mp4",
+     "inicio": 0.4659,
+     "fin": 467.4848
+    }
+   ]
+  },
+  {
+   "limpio": "3-8_intento2_VICTORIA.mp4",
+   "tramos": [
+    {
+     "archivo": "29-12-2026_16-17-51.mp4",
+     "inicio": 0.0456,
+     "fin": 432.3888
+    }
+   ]
+  },
+  {
+   "limpio": "4-8_VICTORIA.mp4",
+   "tramos": [
+    {
+     "archivo": "29-12-2026_16-32-05.mp4",
+     "inicio": 15.4641,
+     "fin": 344.6824
+    },
+    {
+     "archivo": "29-12-2026_16-32-05.mp4",
+     "inicio": 366.9502,
+     "fin": 604.5584
+    }
+   ]
+  },
+  {
+   "limpio": "5-8_intento1_DERROTA.mp4",
+   "tramos": [
+    {
+     "archivo": "29-12-2026_16-43-54.mp4",
+     "inicio": 0.8148,
+     "fin": 473.2064
+    }
+   ]
+  },
+  {
+   "limpio": "5-8_intento2_DERROTA.mp4",
+   "tramos": [
+    {
+     "archivo": "29-12-2026_16-43-54.mp4",
+     "inicio": 474.4748,
+     "fin": 861.0369
+    }
+   ]
+  },
+  {
+   "limpio": "5-8_intento3_VICTORIA.mp4",
+   "tramos": [
+    {
+     "archivo": "29-12-2026_16-43-54.mp4",
+     "inicio": 862.8716,
+     "fin": 1437.8033
+    }
+   ]
+  }
+ ]
+}
