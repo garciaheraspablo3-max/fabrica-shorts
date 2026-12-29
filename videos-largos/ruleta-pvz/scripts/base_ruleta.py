@@ -13,7 +13,7 @@ VEL = 1.1
 P = {'1a': '1-8_intento1_DERROTA', '5a': '5-8_intento1_DERROTA', '5b': '5-8_intento2_DERROTA', '5c': '5-8_intento3_VICTORIA'}
 SR = 48000
 # palabrotas que se tapan: (bloque, ini, fin en la voz original, pitido extra en segundos)
-TACOS = {'b1': [(37.05, 37.305, 0)], 'b5': [(42.62, 43.03, 0), (62.59, 62.855, 0), (99.57, 99.98, 1.75)]}
+TACOS = {'b1': [(34.70, 34.95, 0)], 'b5': [(42.62, 43.03, 0), (62.59, 62.855, 0), (99.57, 99.98, 1.75)]}
 TAPADA = {'puta': 'p#@!', 'coño': 'c#@!'}
 
 
