@@ -101,7 +101,7 @@ Tercer intento
 Pongo un montón de macetas vacías
 luego ya veré qué pongo encima
 
-Aquí ya está ardiendo el tejado
+Aquí está ardiendo el tejado
 y me salta un logro por ahorrador
 Pues gracias, supongo
 
@@ -138,3 +138,167 @@ Ponédmelo en los comentarios, si vale o no vale
 Y si queréis otra, decidme qué plantas meto en la ruleta
 las peores que se os ocurran
 Venga, nos vemos"""
+
+B2="""Bueno, con tres plantas no se puede, ya lo habéis visto
+así que lo cambio, que me dé cinco
+las mismas de antes
+y me añade Hielaguisantes y Patatapum
+con esto ya sí, espero
+
+Vienen dos por aquí
+y la patata todavía no está lista
+Venga, va, sal ya, sal ya
+¡Toma!
+¡Uf, por los pelos!
+
+Y sí, he vuelto a poner la seta de día
+no me preguntéis
+y aquí otra vez
+entre dos con cubo, además
+es que soy gilipollas
+
+Lo mejor es que tengo 300 soles
+que es justo lo que vale la Melonpulta
+y no la pongo
+en toda la partida, ni una
+Viendo esto ahora, me quiero morir
+
+Aquí quito un girasol para poner una patata
+que soy un girasol
+o sea, está feo lo que acabo de hacer
+
+Vale, queda uno, solo uno
+y no se muere
+le pongo un girasol, un cactus, otro girasol
+¿pero cuánto aguanta este?
+¡Muérete ya, hijo de puta!
+Ahora, por fin
+y la patata ahí, que ni la ha pisado, pobre
+
+2-8, este es de noche
+así que las setas ya funcionan, menos mal
+me da Fruta estrella, Seta desesporadora, Lanzaguisantes, Jalapeño
+y Tripitidora, que vale 325
+
+y yo tengo 25 soles
+Pues esa no la vais a ver, ya os lo digo
+
+Iba todo bastante bien, la verdad
+y de repente
+¿pero qué coño hace este bailando?
+Que se ha traído hasta los focos
+yo pagando la casa y este montando una discoteca
+
+Yo a lo mío, a llenarlo todo de estrellas
+parece el fondo de pantalla de mi tía
+
+Última oleada
+¡Hostias!
+¿Pero cuántos son?
+Espera, espera, que tengo el Jalapeño
+¡Toma ya!
+
+Pues ganado
+y no he gastado ni un cortacésped, ojo"""
+B3="""3-8, ahora con piscina
+como voy ganando me quita una, así que cuatro plantas
+Planta carnívora, Hielaguisantes
+Trébol, que no lo voy a usar, ya os aviso
+y Seta miedica
+que es de día otra vez, y esta también se duerme
+me cago en todo
+
+Pues lo de siempre, se la come dormida
+pongo un girasol
+se lo come
+pongo otra seta
+también
+Vale, dejo de darle de comer
+
+¡Espera, para, vuelve atrás!
+que lleva un flotador de pato
+Es que no lo había visto
+¿Cómo voy a tenerle miedo a esta mierda?
+
+Y aquí intento plantar en el agua
+que ponga primero un nenúfar, dice
+ya, ya lo sé, me he equivocado
+
+Y estos, con delfines
+tres, encima
+¿pero de dónde sacan los delfines?
+¿Quién coño ha hecho este nivel?
+
+Vale, queda esta fila
+pongo nenúfar y la carnívora
+y con esto lo paro, lo paro seguro
+¡No, no, no, que la salta!
+Me cago en el puto delfín
+
+Pues he perdido contra un delfín, muy bien
+
+Venga, otra vez
+le pongo una seta para que se entretenga
+y pasa de ella
+que no se la quiere comer
+me da hasta pena
+
+Ahora el nenúfar lo pongo en el césped
+que solo va en el agua, me dice
+Llevo jugando a esto toda la vida, os lo juro
+
+Total, que la que va bien es la Hielaguisantes
+pues la pongo en todos lados
+y a tomar por culo
+
+Uy, mira cuántos patos
+van todos ahí apretados
+me encanta
+
+Queda este, que va congelado y no llega nunca
+¡Venga, hombre!
+y mira dónde se para, en la seta
+la que no sirve para nada
+pues ahí ha aguantado
+¡Ganado!"""
+B4="""4-8, de noche, con piscina y encima con niebla
+me salen Humoseta, Petacereza, Repetidora, Nuez y Seta hipnótica
+y yo aquí ya digo: una mierda
+con esto no me lo paso
+
+Así que voy a hacer una cosa, no os chivéis
+quito la Repetidora
+quito la Nuez
+y meto la Seta desesporadora, que es gratis
+Ya está, aquí no ha pasado nada
+
+La Petacereza sí me la quedo, que es muy buena
+y luego no la uso
+hago trampas y ni así, joder
+
+Es que no se ve nada
+¿De dónde salen?
+¡Hostia, qué susto!
+Pongo la Planterna, a ver
+Vale, ahora sí se ve
+casi estaba mejor antes
+
+Este va dando saltos
+y pasa por encima de todo, claro
+ahí va otro
+¡Que llega, que llega a la casa!
+Uf, el cortacésped, menos mal
+
+¡No, la luz no, no te comas la luz!
+Genial, otra vez a oscuras
+pongo otra
+y se la comen también
+pues otra
+qué remedio
+
+Última oleada, y con la niebla otra vez
+que no veo una puta mierda
+Yo disparo y ya está
+pues parece que va
+¡Sí, sí, ganado!
+Con trampas, vale, pero ganado"""

@@ -1449,7 +1449,7 @@
 },
 {
 "esc": 51,
-"txt": "Aquí ya está ardiendo el tejado",
+"txt": "Aquí está ardiendo el tejado",
 "ini": 69.035,
 "dt": 0.0,
 "hueco": 0.55,
@@ -1458,11 +1458,6 @@
 {
 "w": "Aquí",
 "ini": 69.035,
-"fin": 69.24
-},
-{
-"w": "ya",
-"ini": 69.24,
 "fin": 69.36
 },
 {

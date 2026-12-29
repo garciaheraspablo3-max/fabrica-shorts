@@ -1,0 +1,1895 @@
+[
+{
+"esc": 23,
+"txt": "3-8, ahora con piscina",
+"ini": 0.07,
+"fin": 1.91,
+"pal": [
+{
+"w": "3-8,",
+"ini": 0.07,
+"fin": 0.56
+},
+{
+"w": "ahora",
+"ini": 0.56,
+"fin": 1.06
+},
+{
+"w": "con",
+"ini": 1.06,
+"fin": 1.38
+},
+{
+"w": "piscina",
+"ini": 1.38,
+"fin": 1.91
+}
+]
+},
+{
+"esc": 23,
+"txt": "como voy ganando me quita una, así que cuatro plantas",
+"ini": 2.1,
+"dt": 0.22,
+"hueco": 0.19,
+"fin": 4.95,
+"pal": [
+{
+"w": "como",
+"ini": 2.1,
+"fin": 2.24
+},
+{
+"w": "voy",
+"ini": 2.24,
+"fin": 2.46
+},
+{
+"w": "ganando",
+"ini": 2.46,
+"fin": 2.864
+},
+{
+"w": "me",
+"ini": 2.864,
+"fin": 2.98
+},
+{
+"w": "quita",
+"ini": 2.98,
+"fin": 3.24
+},
+{
+"w": "una,",
+"ini": 3.24,
+"fin": 3.48
+},
+{
+"w": "así",
+"ini": 3.48,
+"fin": 3.92
+},
+{
+"w": "que",
+"ini": 3.92,
+"fin": 4.1
+},
+{
+"w": "cuatro",
+"ini": 4.1,
+"fin": 4.34
+},
+{
+"w": "plantas",
+"ini": 4.34,
+"fin": 4.95
+}
+]
+},
+{
+"esc": 23,
+"txt": "Planta carnívora, Hielaguisantes",
+"ini": 5.165,
+"dt": 0.0,
+"hueco": 0.21,
+"fin": 7.095,
+"pal": [
+{
+"w": "Planta",
+"ini": 5.165,
+"fin": 5.46
+},
+{
+"w": "carnívora,",
+"ini": 5.46,
+"fin": 6.119
+},
+{
+"w": "Hielaguisantes",
+"ini": 6.119,
+"fin": 7.095
+}
+]
+},
+{
+"esc": 23,
+"txt": "Trébol, que no lo voy a usar, ya os aviso",
+"ini": 7.305,
+"dt": 0.04,
+"hueco": 0.21,
+"fin": 9.82,
+"pal": [
+{
+"w": "Trébol,",
+"ini": 7.305,
+"fin": 7.82
+},
+{
+"w": "que",
+"ini": 7.82,
+"fin": 7.9
+},
+{
+"w": "no",
+"ini": 7.9,
+"fin": 8.04
+},
+{
+"w": "lo",
+"ini": 8.04,
+"fin": 8.16
+},
+{
+"w": "voy",
+"ini": 8.16,
+"fin": 8.32
+},
+{
+"w": "a",
+"ini": 8.32,
+"fin": 8.46
+},
+{
+"w": "usar,",
+"ini": 8.46,
+"fin": 9.07
+},
+{
+"w": "ya",
+"ini": 9.07,
+"fin": 9.2
+},
+{
+"w": "os",
+"ini": 9.2,
+"fin": 9.38
+},
+{
+"w": "aviso",
+"ini": 9.38,
+"fin": 9.82
+}
+]
+},
+{
+"esc": 23,
+"txt": "y Seta miedica",
+"ini": 9.96,
+"dt": -0.02,
+"hueco": 0.14,
+"fin": 10.805,
+"pal": [
+{
+"w": "y",
+"ini": 9.96,
+"fin": 10.07
+},
+{
+"w": "Seta",
+"ini": 10.07,
+"fin": 10.32
+},
+{
+"w": "miedica",
+"ini": 10.32,
+"fin": 10.805
+}
+]
+},
+{
+"esc": 23,
+"txt": "que es de día otra vez, y esta también se duerme",
+"ini": 10.995,
+"dt": 0.04,
+"hueco": 0.19,
+"fin": 13.72,
+"pal": [
+{
+"w": "que",
+"ini": 10.995,
+"fin": 11.08
+},
+{
+"w": "es",
+"ini": 11.08,
+"fin": 11.28
+},
+{
+"w": "de",
+"ini": 11.28,
+"fin": 11.4
+},
+{
+"w": "día",
+"ini": 11.4,
+"fin": 11.6
+},
+{
+"w": "otra",
+"ini": 11.6,
+"fin": 11.82
+},
+{
+"w": "vez,",
+"ini": 11.82,
+"fin": 12.4
+},
+{
+"w": "y",
+"ini": 12.4,
+"fin": 12.48
+},
+{
+"w": "esta",
+"ini": 12.48,
+"fin": 12.78
+},
+{
+"w": "también",
+"ini": 12.78,
+"fin": 13.08
+},
+{
+"w": "se",
+"ini": 13.08,
+"fin": 13.3
+},
+{
+"w": "duerme",
+"ini": 13.3,
+"fin": 13.72
+}
+]
+},
+{
+"esc": 23,
+"txt": "me cago en todo",
+"ini": 13.875,
+"dt": 0.02,
+"hueco": 0.15,
+"fin": 14.775,
+"pal": [
+{
+"w": "me",
+"ini": 13.875,
+"fin": 14.02
+},
+{
+"w": "cago",
+"ini": 14.02,
+"fin": 14.3
+},
+{
+"w": "en",
+"ini": 14.3,
+"fin": 14.44
+},
+{
+"w": "todo",
+"ini": 14.44,
+"fin": 14.775
+}
+]
+},
+{
+"esc": 24,
+"txt": "Pues lo de siempre, se la come dormida",
+"ini": 15.37,
+"dt": 0.02,
+"hueco": 0.6,
+"fin": 17.515,
+"pal": [
+{
+"w": "Pues",
+"ini": 15.37,
+"fin": 15.46
+},
+{
+"w": "lo",
+"ini": 15.46,
+"fin": 15.64
+},
+{
+"w": "de",
+"ini": 15.64,
+"fin": 15.78
+},
+{
+"w": "siempre,",
+"ini": 15.78,
+"fin": 16.38
+},
+{
+"w": "se",
+"ini": 16.38,
+"fin": 16.5
+},
+{
+"w": "la",
+"ini": 16.5,
+"fin": 16.62
+},
+{
+"w": "come",
+"ini": 16.62,
+"fin": 17.08
+},
+{
+"w": "dormida",
+"ini": 17.08,
+"fin": 17.515
+}
+]
+},
+{
+"esc": 24,
+"txt": "pongo un girasol",
+"ini": 17.685,
+"dt": 0.0,
+"hueco": 0.17,
+"fin": 18.73,
+"pal": [
+{
+"w": "pongo",
+"ini": 17.685,
+"fin": 17.94
+},
+{
+"w": "un",
+"ini": 17.94,
+"fin": 18.14
+},
+{
+"w": "girasol",
+"ini": 18.14,
+"fin": 18.73
+}
+]
+},
+{
+"esc": 24,
+"txt": "se lo come",
+"ini": 18.88,
+"dt": 0.02,
+"hueco": 0.15,
+"fin": 19.48,
+"pal": [
+{
+"w": "se",
+"ini": 18.88,
+"fin": 19.0
+},
+{
+"w": "lo",
+"ini": 19.0,
+"fin": 19.12
+},
+{
+"w": "come",
+"ini": 19.12,
+"fin": 19.48
+}
+]
+},
+{
+"esc": 24,
+"txt": "pongo otra seta",
+"ini": 19.675,
+"dt": 0.02,
+"hueco": 0.2,
+"fin": 20.605,
+"pal": [
+{
+"w": "pongo",
+"ini": 19.675,
+"fin": 19.96
+},
+{
+"w": "otra",
+"ini": 19.96,
+"fin": 20.2
+},
+{
+"w": "seta",
+"ini": 20.2,
+"fin": 20.605
+}
+]
+},
+{
+"esc": 24,
+"txt": "también",
+"ini": 20.775,
+"dt": 0.04,
+"hueco": 0.17,
+"fin": 21.255,
+"pal": [
+{
+"w": "también",
+"ini": 20.775,
+"fin": 21.255
+}
+]
+},
+{
+"esc": 24,
+"txt": "Vale, dejo de darle de comer",
+"ini": 21.45,
+"dt": 0.01,
+"hueco": 0.2,
+"fin": 22.965,
+"pal": [
+{
+"w": "Vale,",
+"ini": 21.45,
+"fin": 21.94
+},
+{
+"w": "dejo",
+"ini": 21.94,
+"fin": 22.22
+},
+{
+"w": "de",
+"ini": 22.22,
+"fin": 22.34
+},
+{
+"w": "darle",
+"ini": 22.34,
+"fin": 22.58
+},
+{
+"w": "de",
+"ini": 22.58,
+"fin": 22.74
+},
+{
+"w": "comer",
+"ini": 22.74,
+"fin": 22.965
+}
+]
+},
+{
+"esc": 25,
+"txt": "¡Espera, para, vuelve atrás!",
+"ini": 23.585,
+"dt": 0.02,
+"hueco": 0.62,
+"fin": 25.265,
+"pal": [
+{
+"w": "¡Espera,",
+"ini": 23.585,
+"fin": 24.08
+},
+{
+"w": "para,",
+"ini": 24.08,
+"fin": 24.38
+},
+{
+"w": "vuelve",
+"ini": 24.38,
+"fin": 24.94
+},
+{
+"w": "atrás!",
+"ini": 24.94,
+"fin": 25.265
+}
+]
+},
+{
+"esc": 25,
+"txt": "que lleva un flotador de pato",
+"ini": 25.325,
+"dt": 0.09,
+"hueco": 0.06,
+"fin": 27.06,
+"pal": [
+{
+"w": "que",
+"ini": 25.325,
+"fin": 25.64
+},
+{
+"w": "lleva",
+"ini": 25.64,
+"fin": 25.88
+},
+{
+"w": "un",
+"ini": 25.88,
+"fin": 26.06
+},
+{
+"w": "flotador",
+"ini": 26.06,
+"fin": 26.54
+},
+{
+"w": "de",
+"ini": 26.54,
+"fin": 26.7
+},
+{
+"w": "pato",
+"ini": 26.7,
+"fin": 27.06
+}
+]
+},
+{
+"esc": 25,
+"txt": "Es que no lo había visto",
+"ini": 27.215,
+"dt": 0.07,
+"hueco": 0.15,
+"fin": 28.185,
+"pal": [
+{
+"w": "Es",
+"ini": 27.215,
+"fin": 27.34
+},
+{
+"w": "que",
+"ini": 27.34,
+"fin": 27.46
+},
+{
+"w": "no",
+"ini": 27.46,
+"fin": 27.58
+},
+{
+"w": "lo",
+"ini": 27.58,
+"fin": 27.7
+},
+{
+"w": "había",
+"ini": 27.7,
+"fin": 27.88
+},
+{
+"w": "visto",
+"ini": 27.88,
+"fin": 28.185
+}
+]
+},
+{
+"esc": 25,
+"txt": "¿Cómo voy a tenerle miedo a esta mierda?",
+"ini": 28.255,
+"dt": -0.01,
+"hueco": 0.07,
+"fin": 30.39,
+"pal": [
+{
+"w": "¿Cómo",
+"ini": 28.255,
+"fin": 28.66
+},
+{
+"w": "voy",
+"ini": 28.66,
+"fin": 28.88
+},
+{
+"w": "a",
+"ini": 28.88,
+"fin": 29.04
+},
+{
+"w": "tenerle",
+"ini": 29.04,
+"fin": 29.42
+},
+{
+"w": "miedo",
+"ini": 29.42,
+"fin": 29.62
+},
+{
+"w": "a",
+"ini": 29.62,
+"fin": 29.8
+},
+{
+"w": "esta",
+"ini": 29.8,
+"fin": 29.96
+},
+{
+"w": "mierda?",
+"ini": 29.96,
+"fin": 30.39
+}
+]
+},
+{
+"esc": 26,
+"txt": "Y aquí intento plantar en el agua",
+"ini": 30.94,
+"dt": 0.01,
+"hueco": 0.55,
+"fin": 32.82,
+"pal": [
+{
+"w": "Y",
+"ini": 30.94,
+"fin": 31.04
+},
+{
+"w": "aquí",
+"ini": 31.04,
+"fin": 31.18
+},
+{
+"w": "intento",
+"ini": 31.18,
+"fin": 31.78
+},
+{
+"w": "plantar",
+"ini": 31.78,
+"fin": 32.26
+},
+{
+"w": "en",
+"ini": 32.26,
+"fin": 32.36
+},
+{
+"w": "el",
+"ini": 32.36,
+"fin": 32.48
+},
+{
+"w": "agua",
+"ini": 32.48,
+"fin": 32.82
+}
+]
+},
+{
+"esc": 26,
+"txt": "que ponga primero un nenúfar, dice",
+"ini": 32.985,
+"dt": 0.02,
+"hueco": 0.16,
+"fin": 35.145,
+"pal": [
+{
+"w": "que",
+"ini": 32.985,
+"fin": 33.06
+},
+{
+"w": "ponga",
+"ini": 33.06,
+"fin": 33.4
+},
+{
+"w": "primero",
+"ini": 33.4,
+"fin": 33.66
+},
+{
+"w": "un",
+"ini": 33.66,
+"fin": 33.98
+},
+{
+"w": "nenúfar,",
+"ini": 33.98,
+"fin": 34.78
+},
+{
+"w": "dice",
+"ini": 34.78,
+"fin": 35.145
+}
+]
+},
+{
+"esc": 26,
+"txt": "ya, ya lo sé, me he equivocado",
+"ini": 35.285,
+"dt": -0.03,
+"hueco": 0.14,
+"fin": 37.185,
+"pal": [
+{
+"w": "ya,",
+"ini": 35.285,
+"fin": 35.72
+},
+{
+"w": "ya",
+"ini": 35.72,
+"fin": 35.86
+},
+{
+"w": "lo",
+"ini": 35.86,
+"fin": 36.0
+},
+{
+"w": "sé,",
+"ini": 36.0,
+"fin": 36.36
+},
+{
+"w": "me",
+"ini": 36.36,
+"fin": 36.5
+},
+{
+"w": "he",
+"ini": 36.5,
+"fin": 36.64
+},
+{
+"w": "equivocado",
+"ini": 36.64,
+"fin": 37.185
+}
+]
+},
+{
+"esc": 27,
+"txt": "Y estos, con delfines",
+"ini": 37.735,
+"dt": 0.01,
+"hueco": 0.55,
+"fin": 39.155,
+"pal": [
+{
+"w": "Y",
+"ini": 37.735,
+"fin": 37.82
+},
+{
+"w": "estos,",
+"ini": 37.82,
+"fin": 38.38
+},
+{
+"w": "con",
+"ini": 38.38,
+"fin": 38.5
+},
+{
+"w": "delfines",
+"ini": 38.5,
+"fin": 39.155
+}
+]
+},
+{
+"esc": 27,
+"txt": "tres, encima",
+"ini": 39.37,
+"dt": 0.05,
+"hueco": 0.21,
+"fin": 40.405,
+"pal": [
+{
+"w": "tres,",
+"ini": 39.37,
+"fin": 39.88
+},
+{
+"w": "encima",
+"ini": 39.88,
+"fin": 40.405
+}
+]
+},
+{
+"esc": 27,
+"txt": "¿pero de dónde sacan los delfines?",
+"ini": 40.58,
+"dt": 0.02,
+"hueco": 0.17,
+"fin": 42.325,
+"pal": [
+{
+"w": "¿pero",
+"ini": 40.58,
+"fin": 40.72
+},
+{
+"w": "de",
+"ini": 40.72,
+"fin": 40.86
+},
+{
+"w": "dónde",
+"ini": 40.86,
+"fin": 41.04
+},
+{
+"w": "sacan",
+"ini": 41.04,
+"fin": 41.56
+},
+{
+"w": "los",
+"ini": 41.56,
+"fin": 41.68
+},
+{
+"w": "delfines?",
+"ini": 41.68,
+"fin": 42.325
+}
+]
+},
+{
+"esc": 27,
+"txt": "¿Quién coño ha hecho este nivel?",
+"ini": 42.515,
+"dt": 0.04,
+"hueco": 0.19,
+"fin": 44.025,
+"pal": [
+{
+"w": "¿Quién",
+"ini": 42.515,
+"fin": 42.7
+},
+{
+"w": "coño",
+"ini": 42.7,
+"fin": 42.96
+},
+{
+"w": "ha",
+"ini": 42.96,
+"fin": 43.12
+},
+{
+"w": "hecho",
+"ini": 43.12,
+"fin": 43.36
+},
+{
+"w": "este",
+"ini": 43.36,
+"fin": 43.58
+},
+{
+"w": "nivel?",
+"ini": 43.58,
+"fin": 44.025
+}
+]
+},
+{
+"esc": 28,
+"txt": "Vale, queda esta fila",
+"ini": 44.57,
+"dt": 0.03,
+"hueco": 0.55,
+"fin": 45.925,
+"pal": [
+{
+"w": "Vale,",
+"ini": 44.57,
+"fin": 45.09
+},
+{
+"w": "queda",
+"ini": 45.09,
+"fin": 45.23
+},
+{
+"w": "esta",
+"ini": 45.23,
+"fin": 45.55
+},
+{
+"w": "fila",
+"ini": 45.55,
+"fin": 45.925
+}
+]
+},
+{
+"esc": 28,
+"txt": "pongo nenúfar y la carnívora",
+"ini": 46.1,
+"dt": 0.03,
+"hueco": 0.17,
+"fin": 47.485,
+"pal": [
+{
+"w": "pongo",
+"ini": 46.1,
+"fin": 46.4
+},
+{
+"w": "nenúfar",
+"ini": 46.4,
+"fin": 46.73
+},
+{
+"w": "y",
+"ini": 46.73,
+"fin": 46.85
+},
+{
+"w": "la",
+"ini": 46.85,
+"fin": 46.95
+},
+{
+"w": "carnívora",
+"ini": 46.95,
+"fin": 47.485
+}
+]
+},
+{
+"esc": 28,
+"txt": "y con esto lo paro, lo paro seguro",
+"ini": 47.645,
+"dt": -0.02,
+"hueco": 0.16,
+"fin": 49.56,
+"pal": [
+{
+"w": "y",
+"ini": 47.645,
+"fin": 47.73
+},
+{
+"w": "con",
+"ini": 47.73,
+"fin": 47.91
+},
+{
+"w": "esto",
+"ini": 47.91,
+"fin": 48.11
+},
+{
+"w": "lo",
+"ini": 48.11,
+"fin": 48.27
+},
+{
+"w": "paro,",
+"ini": 48.27,
+"fin": 48.73
+},
+{
+"w": "lo",
+"ini": 48.73,
+"fin": 48.87
+},
+{
+"w": "paro",
+"ini": 48.87,
+"fin": 49.15
+},
+{
+"w": "seguro",
+"ini": 49.15,
+"fin": 49.56
+}
+]
+},
+{
+"esc": 28,
+"txt": "¡No, no, no, que la salta!",
+"ini": 49.69,
+"dt": -0.04,
+"hueco": 0.13,
+"fin": 51.56,
+"pal": [
+{
+"w": "¡No,",
+"ini": 49.69,
+"fin": 50.13
+},
+{
+"w": "no,",
+"ini": 50.13,
+"fin": 50.49
+},
+{
+"w": "no,",
+"ini": 50.49,
+"fin": 50.87
+},
+{
+"w": "que",
+"ini": 50.87,
+"fin": 50.97
+},
+{
+"w": "la",
+"ini": 50.97,
+"fin": 51.11
+},
+{
+"w": "salta!",
+"ini": 51.11,
+"fin": 51.56
+}
+]
+},
+{
+"esc": 28,
+"txt": "Me cago en el puto delfín",
+"ini": 51.695,
+"dt": 0.01,
+"hueco": 0.13,
+"fin": 53.33,
+"pal": [
+{
+"w": "Me",
+"ini": 51.695,
+"fin": 51.85
+},
+{
+"w": "cago",
+"ini": 51.85,
+"fin": 52.13
+},
+{
+"w": "en",
+"ini": 52.13,
+"fin": 52.25
+},
+{
+"w": "el",
+"ini": 52.25,
+"fin": 52.43
+},
+{
+"w": "puto",
+"ini": 52.43,
+"fin": 52.83
+},
+{
+"w": "delfín",
+"ini": 52.83,
+"fin": 53.33
+}
+]
+},
+{
+"esc": 29,
+"txt": "Pues he perdido contra un delfín, muy bien",
+"ini": 53.94,
+"dt": 0.03,
+"hueco": 0.61,
+"fin": 56.14,
+"pal": [
+{
+"w": "Pues",
+"ini": 53.94,
+"fin": 54.02
+},
+{
+"w": "he",
+"ini": 54.02,
+"fin": 54.18
+},
+{
+"w": "perdido",
+"ini": 54.18,
+"fin": 54.6
+},
+{
+"w": "contra",
+"ini": 54.6,
+"fin": 54.84
+},
+{
+"w": "un",
+"ini": 54.84,
+"fin": 55.06
+},
+{
+"w": "delfín,",
+"ini": 55.06,
+"fin": 55.7
+},
+{
+"w": "muy",
+"ini": 55.7,
+"fin": 55.84
+},
+{
+"w": "bien",
+"ini": 55.84,
+"fin": 56.14
+}
+]
+},
+{
+"esc": 30,
+"txt": "Venga, otra vez",
+"ini": 56.755,
+"dt": 0.03,
+"hueco": 0.62,
+"fin": 57.725,
+"pal": [
+{
+"w": "Venga,",
+"ini": 56.755,
+"fin": 57.08
+},
+{
+"w": "otra",
+"ini": 57.08,
+"fin": 57.44
+},
+{
+"w": "vez",
+"ini": 57.44,
+"fin": 57.725
+}
+]
+},
+{
+"esc": 30,
+"txt": "le pongo una seta para que se entretenga",
+"ini": 58.01,
+"dt": 0.19,
+"hueco": 0.28,
+"fin": 60.545,
+"pal": [
+{
+"w": "le",
+"ini": 58.01,
+"fin": 58.12
+},
+{
+"w": "pongo",
+"ini": 58.12,
+"fin": 58.48
+},
+{
+"w": "una",
+"ini": 58.48,
+"fin": 58.72
+},
+{
+"w": "seta",
+"ini": 58.72,
+"fin": 59.14
+},
+{
+"w": "para",
+"ini": 59.14,
+"fin": 59.44
+},
+{
+"w": "que",
+"ini": 59.44,
+"fin": 59.6
+},
+{
+"w": "se",
+"ini": 59.6,
+"fin": 59.76
+},
+{
+"w": "entretenga",
+"ini": 59.76,
+"fin": 60.545
+}
+]
+},
+{
+"esc": 30,
+"txt": "y pasa de ella",
+"ini": 60.695,
+"dt": 0.17,
+"hueco": 0.15,
+"fin": 61.55,
+"pal": [
+{
+"w": "y",
+"ini": 60.695,
+"fin": 60.76
+},
+{
+"w": "pasa",
+"ini": 60.76,
+"fin": 61.02
+},
+{
+"w": "de",
+"ini": 61.02,
+"fin": 61.24
+},
+{
+"w": "ella",
+"ini": 61.24,
+"fin": 61.55
+}
+]
+},
+{
+"esc": 30,
+"txt": "que no se la quiere comer",
+"ini": 61.72,
+"dt": 0.22,
+"hueco": 0.17,
+"fin": 62.8,
+"pal": [
+{
+"w": "que",
+"ini": 61.72,
+"fin": 61.78
+},
+{
+"w": "no",
+"ini": 61.78,
+"fin": 61.92
+},
+{
+"w": "se",
+"ini": 61.92,
+"fin": 62.08
+},
+{
+"w": "la",
+"ini": 62.08,
+"fin": 62.2
+},
+{
+"w": "quiere",
+"ini": 62.2,
+"fin": 62.38
+},
+{
+"w": "comer",
+"ini": 62.38,
+"fin": 62.8
+}
+]
+},
+{
+"esc": 30,
+"txt": "me da hasta pena",
+"ini": 62.945,
+"dt": 0.2,
+"hueco": 0.14,
+"fin": 63.82,
+"pal": [
+{
+"w": "me",
+"ini": 62.945,
+"fin": 63.08
+},
+{
+"w": "da",
+"ini": 63.08,
+"fin": 63.24
+},
+{
+"w": "hasta",
+"ini": 63.24,
+"fin": 63.46
+},
+{
+"w": "pena",
+"ini": 63.46,
+"fin": 63.82
+}
+]
+},
+{
+"esc": 31,
+"txt": "Ahora el nenúfar lo pongo en el césped",
+"ini": 64.355,
+"dt": -0.0,
+"hueco": 0.54,
+"fin": 66.29,
+"pal": [
+{
+"w": "Ahora",
+"ini": 64.355,
+"fin": 64.62
+},
+{
+"w": "el",
+"ini": 64.62,
+"fin": 64.82
+},
+{
+"w": "nenúfar",
+"ini": 64.82,
+"fin": 65.18
+},
+{
+"w": "lo",
+"ini": 65.18,
+"fin": 65.32
+},
+{
+"w": "pongo",
+"ini": 65.32,
+"fin": 65.62
+},
+{
+"w": "en",
+"ini": 65.62,
+"fin": 65.78
+},
+{
+"w": "el",
+"ini": 65.78,
+"fin": 65.9
+},
+{
+"w": "césped",
+"ini": 65.9,
+"fin": 66.29
+}
+]
+},
+{
+"esc": 31,
+"txt": "que solo va en el agua, me dice",
+"ini": 66.475,
+"dt": 0.02,
+"hueco": 0.18,
+"fin": 68.19,
+"pal": [
+{
+"w": "que",
+"ini": 66.475,
+"fin": 66.54
+},
+{
+"w": "solo",
+"ini": 66.54,
+"fin": 66.74
+},
+{
+"w": "va",
+"ini": 66.74,
+"fin": 66.96
+},
+{
+"w": "en",
+"ini": 66.96,
+"fin": 67.1
+},
+{
+"w": "el",
+"ini": 67.1,
+"fin": 67.23
+},
+{
+"w": "agua,",
+"ini": 67.23,
+"fin": 67.73
+},
+{
+"w": "me",
+"ini": 67.73,
+"fin": 67.84
+},
+{
+"w": "dice",
+"ini": 67.84,
+"fin": 68.19
+}
+]
+},
+{
+"esc": 31,
+"txt": "Llevo jugando a esto toda la vida, os lo juro",
+"ini": 68.33,
+"dt": -0.01,
+"hueco": 0.14,
+"fin": 70.865,
+"pal": [
+{
+"w": "Llevo",
+"ini": 68.33,
+"fin": 68.56
+},
+{
+"w": "jugando",
+"ini": 68.56,
+"fin": 69.01
+},
+{
+"w": "a",
+"ini": 69.01,
+"fin": 69.12
+},
+{
+"w": "esto",
+"ini": 69.12,
+"fin": 69.31
+},
+{
+"w": "toda",
+"ini": 69.31,
+"fin": 69.56
+},
+{
+"w": "la",
+"ini": 69.56,
+"fin": 69.76
+},
+{
+"w": "vida,",
+"ini": 69.76,
+"fin": 70.31
+},
+{
+"w": "os",
+"ini": 70.31,
+"fin": 70.4
+},
+{
+"w": "lo",
+"ini": 70.4,
+"fin": 70.54
+},
+{
+"w": "juro",
+"ini": 70.54,
+"fin": 70.865
+}
+]
+},
+{
+"esc": 32,
+"txt": "Total, que la que va bien es la Hielaguisantes",
+"ini": 71.42,
+"dt": 0.0,
+"hueco": 0.56,
+"fin": 73.915,
+"pal": [
+{
+"w": "Total,",
+"ini": 71.42,
+"fin": 72.01
+},
+{
+"w": "que",
+"ini": 72.01,
+"fin": 72.07
+},
+{
+"w": "la",
+"ini": 72.07,
+"fin": 72.18
+},
+{
+"w": "que",
+"ini": 72.18,
+"fin": 72.32
+},
+{
+"w": "va",
+"ini": 72.32,
+"fin": 72.46
+},
+{
+"w": "bien",
+"ini": 72.46,
+"fin": 72.7
+},
+{
+"w": "es",
+"ini": 72.7,
+"fin": 72.87
+},
+{
+"w": "la",
+"ini": 72.87,
+"fin": 72.98
+},
+{
+"w": "Hielaguisantes",
+"ini": 72.98,
+"fin": 73.915
+}
+]
+},
+{
+"esc": 32,
+"txt": "pues la pongo en todos lados",
+"ini": 74.175,
+"dt": 0.03,
+"hueco": 0.26,
+"fin": 75.665,
+"pal": [
+{
+"w": "pues",
+"ini": 74.175,
+"fin": 74.26
+},
+{
+"w": "la",
+"ini": 74.26,
+"fin": 74.43
+},
+{
+"w": "pongo",
+"ini": 74.43,
+"fin": 74.74
+},
+{
+"w": "en",
+"ini": 74.74,
+"fin": 74.93
+},
+{
+"w": "todos",
+"ini": 74.93,
+"fin": 75.07
+},
+{
+"w": "lados",
+"ini": 75.07,
+"fin": 75.665
+}
+]
+},
+{
+"esc": 32,
+"txt": "y a tomar por culo",
+"ini": 75.825,
+"dt": 0.36,
+"hueco": 0.16,
+"fin": 76.755,
+"pal": [
+{
+"w": "y",
+"ini": 75.825,
+"fin": 75.91
+},
+{
+"w": "a",
+"ini": 75.91,
+"fin": 76.04
+},
+{
+"w": "tomar",
+"ini": 76.04,
+"fin": 76.19
+},
+{
+"w": "por",
+"ini": 76.19,
+"fin": 76.44
+},
+{
+"w": "culo",
+"ini": 76.44,
+"fin": 76.755
+}
+]
+},
+{
+"esc": 33,
+"txt": "Uy, mira cuántos patos",
+"ini": 77.305,
+"dt": 0.02,
+"hueco": 0.55,
+"fin": 78.87,
+"pal": [
+{
+"w": "Uy,",
+"ini": 77.305,
+"fin": 77.64
+},
+{
+"w": "mira",
+"ini": 77.64,
+"fin": 77.86
+},
+{
+"w": "cuántos",
+"ini": 77.86,
+"fin": 78.4
+},
+{
+"w": "patos",
+"ini": 78.4,
+"fin": 78.87
+}
+]
+},
+{
+"esc": 33,
+"txt": "van todos ahí apretados",
+"ini": 79.02,
+"dt": -0.02,
+"hueco": 0.15,
+"fin": 80.44,
+"pal": [
+{
+"w": "van",
+"ini": 79.02,
+"fin": 79.2
+},
+{
+"w": "todos",
+"ini": 79.2,
+"fin": 79.42
+},
+{
+"w": "ahí",
+"ini": 79.42,
+"fin": 79.76
+},
+{
+"w": "apretados",
+"ini": 79.76,
+"fin": 80.44
+}
+]
+},
+{
+"esc": 33,
+"txt": "me encanta",
+"ini": 80.59,
+"dt": 0.01,
+"hueco": 0.15,
+"fin": 81.26,
+"pal": [
+{
+"w": "me",
+"ini": 80.59,
+"fin": 80.72
+},
+{
+"w": "encanta",
+"ini": 80.72,
+"fin": 81.26
+}
+]
+},
+{
+"esc": 34,
+"txt": "Queda este, que va congelado y no llega nunca",
+"ini": 81.87,
+"dt": 0.01,
+"hueco": 0.61,
+"fin": 84.625,
+"pal": [
+{
+"w": "Queda",
+"ini": 81.87,
+"fin": 82.07
+},
+{
+"w": "este,",
+"ini": 82.07,
+"fin": 82.67
+},
+{
+"w": "que",
+"ini": 82.67,
+"fin": 82.77
+},
+{
+"w": "va",
+"ini": 82.77,
+"fin": 82.91
+},
+{
+"w": "congelado",
+"ini": 82.91,
+"fin": 83.51
+},
+{
+"w": "y",
+"ini": 83.51,
+"fin": 83.79
+},
+{
+"w": "no",
+"ini": 83.79,
+"fin": 83.91
+},
+{
+"w": "llega",
+"ini": 83.91,
+"fin": 84.13
+},
+{
+"w": "nunca",
+"ini": 84.13,
+"fin": 84.625
+}
+]
+},
+{
+"esc": 34,
+"txt": "¡Venga, hombre!",
+"ini": 84.795,
+"dt": -0.02,
+"hueco": 0.17,
+"fin": 85.735,
+"pal": [
+{
+"w": "¡Venga,",
+"ini": 84.795,
+"fin": 85.37
+},
+{
+"w": "hombre!",
+"ini": 85.37,
+"fin": 85.735
+}
+]
+},
+{
+"esc": 34,
+"txt": "y mira dónde se para, en la seta",
+"ini": 85.88,
+"dt": -0.03,
+"hueco": 0.14,
+"fin": 87.72,
+"pal": [
+{
+"w": "y",
+"ini": 85.88,
+"fin": 86.01
+},
+{
+"w": "mira",
+"ini": 86.01,
+"fin": 86.19
+},
+{
+"w": "dónde",
+"ini": 86.19,
+"fin": 86.37
+},
+{
+"w": "se",
+"ini": 86.37,
+"fin": 86.65
+},
+{
+"w": "para,",
+"ini": 86.65,
+"fin": 87.07
+},
+{
+"w": "en",
+"ini": 87.07,
+"fin": 87.21
+},
+{
+"w": "la",
+"ini": 87.21,
+"fin": 87.39
+},
+{
+"w": "seta",
+"ini": 87.39,
+"fin": 87.72
+}
+]
+},
+{
+"esc": 34,
+"txt": "la que no sirve para nada",
+"ini": 87.86,
+"dt": 0.03,
+"hueco": 0.14,
+"fin": 89.425,
+"pal": [
+{
+"w": "la",
+"ini": 87.86,
+"fin": 87.97
+},
+{
+"w": "que",
+"ini": 87.97,
+"fin": 88.13
+},
+{
+"w": "no",
+"ini": 88.13,
+"fin": 88.45
+},
+{
+"w": "sirve",
+"ini": 88.45,
+"fin": 88.85
+},
+{
+"w": "para",
+"ini": 88.85,
+"fin": 89.05
+},
+{
+"w": "nada",
+"ini": 89.05,
+"fin": 89.425
+}
+]
+},
+{
+"esc": 34,
+"txt": "pues ahí ha aguantado",
+"ini": 89.63,
+"dt": 0.04,
+"hueco": 0.2,
+"fin": 90.725,
+"pal": [
+{
+"w": "pues",
+"ini": 89.63,
+"fin": 89.71
+},
+{
+"w": "ahí",
+"ini": 89.71,
+"fin": 89.95
+},
+{
+"w": "ha",
+"ini": 89.95,
+"fin": 90.09
+},
+{
+"w": "aguantado",
+"ini": 90.09,
+"fin": 90.725
+}
+]
+},
+{
+"esc": 34,
+"txt": "¡Ganado!",
+"ini": 90.87,
+"dt": 0.0,
+"hueco": 0.14,
+"fin": 91.255,
+"pal": [
+{
+"w": "¡Ganado!",
+"ini": 90.87,
+"fin": 91.255
+}
+]
+}
+]

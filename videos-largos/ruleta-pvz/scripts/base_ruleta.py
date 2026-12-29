@@ -1,5 +1,5 @@
 """Piezas comunes del montaje de la ruleta: voz (x1,1 + pitidos), tomas de juego, camara, ruleta."""
-import json, math, subprocess as sp, sys
+import json, math, re, subprocess as sp, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -8,13 +8,14 @@ sys.path.insert(0, str(T / 'pc/scripts'))
 import motor as M
 from motor import Capa, Fija, W, H, FPS, fuente, rotulo, imagen, pop, desliza, quieto, zoom, fundido, temblor, ease_out, ease_in_out
 
-M.CLAVE = {x.lower() for x in "ZonGirasol ruleta cinco 1-8 5-8 Cactus Melonpulta Seta congelada 300 75 soles chocolate girasoles oleada Coltapulta Jalapeño Apisonaflor Comepiedras coles Gargantuar maceta macetas becario logro muérete borde una perdido frutería cuatro trampa comentarios peores cono sandías".split()} - {'una'}
+M.CLAVE = {x.lower() for x in "ZonGirasol ruleta cinco 1-8 5-8 Cactus Melonpulta Seta congelada 300 75 soles chocolate girasoles oleada Coltapulta Jalapeño Apisonaflor Comepiedras coles Gargantuar maceta macetas becario logro muérete borde perdido frutería Hielaguisantes Patatapum estrella desesporadora Lanzaguisantes Tripitidora 325 25 patata carnívora Trébol miedica nenúfar delfines delfín patos pato piscina niebla Humoseta Petacereza Repetidora Nuez hipnótica trampas Planterna cortacésped ganado discoteca cuatro trampa comentarios peores cono sandías".split()} - {'una'}
 VEL = 1.1
-P = {'1a': '1-8_intento1_DERROTA', '5a': '5-8_intento1_DERROTA', '5b': '5-8_intento2_DERROTA', '5c': '5-8_intento3_VICTORIA'}
+P = {'1a': '1-8_intento1_DERROTA', '1b': '1-8_intento2_VICTORIA', '2': '2-8_VICTORIA', '3a': '3-8_intento1_DERROTA', '3b': '3-8_intento2_VICTORIA', '4': '4-8_VICTORIA', '5a': '5-8_intento1_DERROTA', '5b': '5-8_intento2_DERROTA', '5c': '5-8_intento3_VICTORIA'}
 SR = 48000
 # palabrotas que se tapan: (bloque, ini, fin en la voz original, pitido extra en segundos)
-TACOS = {'b1': [(34.70, 34.95, 0)], 'b5': [(42.62, 43.03, 0), (62.59, 62.855, 0), (99.57, 99.98, 1.75)]}
-TAPADA = {'puta': 'p#@!', 'coño': 'c#@!'}
+TACOS = {'b1': [(34.70, 34.95, 0)], 'b2': [(25.72, 26.50, 0), (51.79, 52.15, 0), (77.07, 77.355, 0)], 'b3': [(42.72, 42.965, 0), (52.47, 52.82, 0), (76.50, 76.80, 0)],
+         'b4': [(57.03, 57.285, 0)], 'b5': [(42.60, 43.03, 0), (62.50, 62.79, 0), (99.44, 99.90, 1.75)]}
+TAPADA = {'puta': 'p#@!', 'puto': 'p#@!', 'coño': 'c#@!', 'culo': 'c#@!', 'gilipollas': 'g#@!'}
 
 
 def sfx(n):
@@ -178,22 +179,30 @@ def girasol(n, alto):
     return _g[(n, alto)]
 
 
-def vivo(cx, cy, lado=-1, tiembla=0, sale=.18):
-    """Entra desde un lado, respira y (opcional) tiembla."""
+def vivo(cx, cy, lado=-1, tiembla=0, sale=.14):
+    """Sube desde abajo, respira y (opcional) tiembla. Nunca queda cortado por un lado."""
     def f(lt, d):
-        x = cx + lado * 520 * (1 - ease_out(lt / .32)); y = cy + 7 * math.sin(lt * 5.2)
+        x = cx; y = cy + 700 * (1 - ease_out(lt / .22)) + 6 * math.sin(lt * 5.2)
         if tiembla: x += tiembla * math.sin(lt * 71); y += tiembla * math.cos(lt * 57)
-        if d - lt < sale: x += lado * 560 * (1 - (d - lt) / sale) ** 2
+        if sale and d - lt < sale: y += 800 * (1 - (d - lt) / sale) ** 2
         return x, y, 1 + .012 * math.sin(lt * 5.2 + 1), 1
     return f
+
+
+def cambia(cx, cy, tiembla=0):
+    """Cambio de pose en el sitio."""
+    return lambda lt, d: (cx + tiembla * math.sin(lt * 71), cy + 6 * math.sin(lt * 5.2), .95 + .05 * ease_out(lt / .15) + .012 * math.sin(lt * 5.2), 1)
 
 
 # ---------------------------------------------------------------- cartas y ruleta
 _A = Image.open(F3 / 'car/a.png').convert('RGB'); _B = Image.open(F3 / 'car/b.png').convert('RGB')
 def _panel(r, c): x = 400 + 14 + 76.3 * c; y = 180 + 6 + 102.3 * r; return _A.crop((round(x), round(y), round(x) + 70, round(y) + 99))
+_D = Image.open(F3 / 'car/d.png').convert('RGB')
+def _pn(r, c): x = 414 + 76.3 * c; y = 186 + 102.3 * r; return _D.crop((round(x), round(y), round(x) + 70, round(y) + 99))
 def _barra(i): x = 400 + 113.5 + 73.5 * i; return _B.crop((round(x), 13, round(x) + 70, 111))
 CARTA = {'Girasol': _panel(0, 1), 'Cactus': _barra(1), 'Seta congelada': _barra(2), 'Melonpulta': _barra(3), 'Petacereza': _panel(0, 2), 'Nuez': _panel(0, 3),
          'Hielaguisantes': _panel(0, 5), 'Planta carnívora': _panel(0, 6), 'Repetidora': _panel(0, 7), 'Trébol': _panel(3, 3), 'Humoseta': _barra(8), 'Seta miedica': _barra(5), 'Seta hipnótica': _barra(6)}
+CARTA.update({'Patatapum': _pn(0, 4), 'Seta desesporadora': _pn(1, 0), 'Tripitidora': _pn(2, 2), 'Jalapeño': _pn(2, 4), 'Fruta estrella': _pn(3, 5), 'Lanzaguisantes': _pn(0, 0)})
 ORDEN = ['Cactus', 'Petacereza', 'Trébol', 'Melonpulta', 'Humoseta', 'Hielaguisantes', 'Seta congelada', 'Nuez', 'Planta carnívora', 'Repetidora', 'Seta hipnótica', 'Seta miedica']
 BAR_X = [547 + 73.6 * i for i in range(10)]            # centro de cada carta en la barra (px de partida)
 
@@ -204,8 +213,9 @@ def carta(n, alto=330):
     c.paste(im, (12, 12)); return Fija(c)
 
 
-def _rueda(encendida, D=980):
-    S = 2; d = D * S; im = Image.new('RGBA', (d, d)); g = ImageDraw.Draw(im); c = d / 2; N = len(ORDEN); w = 360 / N
+def _rueda(encendida, D=980, orden=None):
+    orden = orden or ORDEN
+    S = 2; d = D * S; im = Image.new('RGBA', (d, d)); g = ImageDraw.Draw(im); c = d / 2; N = len(orden); w = 360 / N
     g.ellipse((4, 4, d - 4, d - 4), fill=(92, 46, 14)); r = c - 58 * S / 2 - 10
     cols = [(247, 181, 0), (76, 175, 60), (226, 74, 51), (120, 72, 190)]
     for i in range(N):
@@ -213,7 +223,7 @@ def _rueda(encendida, D=980):
     for i in range(24):
         a = math.radians(i * 15 + 7.5); x, y = c + (c - 24 * S / 2 - 8) * math.cos(a), c + (c - 24 * S / 2 - 8) * math.sin(a); q = 11 * S
         g.ellipse((x - q, y - q, x + q, y + q), fill=(255, 244, 170) if encendida else (110, 95, 70))
-    for i, n in enumerate(ORDEN):
+    for i, n in enumerate(orden):
         k = CARTA[n].crop((5, 14, 65, 75)).resize((132 * S, 134 * S), Image.LANCZOS); q = Image.new('RGBA', (148 * S, 150 * S)); m = Image.new('L', q.size)
         ImageDraw.Draw(q).rounded_rectangle((0, 0, q.width - 1, q.height - 1), 26, fill=(255, 255, 255, 255)); q.paste(k, (8 * S, 8 * S))
         q = q.rotate(-i * w, expand=True, resample=Image.BICUBIC); a = math.radians(-90 + i * w); rr = r * .73
@@ -227,30 +237,32 @@ def _rueda(encendida, D=980):
 
 
 _r = {}
-def rueda(on, D=980):
-    if (on, D) not in _r: _r[(on, D)] = _rueda(on, D)
-    return _r[(on, D)]
+def rueda(on, D=980, orden=None):
+    k = (on, D, tuple(orden or ORDEN))
+    if k not in _r: _r[k] = _rueda(on, D, orden)
+    return _r[k]
 
 
 class Ruleta:
     """giros: [(t_ini, t_fin, planta | None, vueltas)] en tiempo de video; la planta queda bajo la flecha."""
 
-    def __init__(s, t0, giros, D=980, luz=lambda t: True):
-        s.t0, s.g, s.D, s.luz = t0, giros, D, luz
+    def __init__(s, t0, giros, D=760, luz=lambda t: True, orden=None, ini='Nuez'):
+        s.t0, s.g, s.D, s.luz, s.o = t0, giros, D, luz, orden or ORDEN
+        s.a0 = s.o.index(ini) * 360 / len(s.o) + 8.0
 
     def ang(s, t):
-        a = 8.0
+        a = s.a0
         for x0, x1, p, v in s.g:
             fin = a + 360 * v if p is None else None
             if p is not None:
-                o = ORDEN.index(p) * 360 / len(ORDEN) + 5; fin = a + (o - a) % 360 + 360 * v
+                o = s.o.index(p) * 360 / len(s.o) + 5; fin = a + (o - a) % 360 + 360 * v
             if t < x0: return a
             if t < x1: u = (t - x0) / (x1 - x0); return a + (fin - a) * (1 - (1 - u) ** 2.4 if p else u ** 1.4)
             a = fin
         return a
 
     def __call__(s, lt):
-        t = s.t0 + lt; return rueda(s.luz(t), s.D).rotate(s.ang(t), resample=Image.BILINEAR)
+        t = s.t0 + lt; return rueda(s.luz(t), s.D, s.o).rotate(s.ang(t), resample=Image.BILINEAR)
 
     def cerrar(s): pass
 
@@ -304,7 +316,10 @@ def render(nombre, capas, t0, t1, audio, partes=4, parte=None, tam=(1280, 720), 
 
 
 # ---------------------------------------------------------------- arreglos de la primera revision
-def subtitulos(v):
+SUB_T, SUB_Y = 74, 990
+
+
+def subtitulos(v, pos={}):
     """Cada frase por separado (nunca se junta el final de una con el principio de otra)."""
     out = []
     for i, f in enumerate(v.fr):
@@ -313,7 +328,7 @@ def subtitulos(v):
         for j in range(1, n + 1):
             for a in range(max(0, j - 7), j):
                 t = ' '.join(w['w'] for w in ws[a:j])
-                if a not in mejor or (len(t) > 31 and j - a > 1): continue
+                if a not in mejor or (len(t) > 32 and j - a > 1): continue
                 c = mejor[a][0] + 10 + (len(t) - 24) ** 2 / 60
                 if j < n:
                     u = ws[j - 1]['w']
@@ -325,7 +340,9 @@ def subtitulos(v):
             t1 = ws[tr[k + 1][0]]['ini'] if k + 1 < len(tr) else min(sig, f['fin'] + .35)
             for p0, p1 in v.pit:                         # el subtitulo tapado aguanta lo que dura el pitido
                 if k + 1 == len(tr) and f['ini'] < p0 < f['fin'] and p1 > t1: t1 = min(p1, sig)
-            q = Capa(ws[a]['ini'], t1, Fija(M.img_subtitulo(tuple(w['w'] for w in ws[a:j]))), quieto(960, 970), z=100, nombre='sub'); q.palabras = [w['w'] for w in ws[a:j]]; out.append(q)
+            im = M.img_subtitulo(tuple(w['w'] for w in ws[a:j]), SUB_T); e = f['esc']; ii = v.esc[e]['f'].index(f)
+            x, y = pos.get((e, ii), pos.get(e, (960, SUB_Y))); x = min(max(x, im.width / 2 + 10), 1910 - im.width / 2)
+            q = Capa(ws[a]['ini'], t1, Fija(im), quieto(x, y), z=100, nombre='sub'); q.palabras = [w['w'] for w in ws[a:j]]; out.append(q)
     return out
 
 
@@ -350,6 +367,9 @@ def opaco(im, lt):
     im = im.copy(); im.putalpha(im.getchannel('A').point(lambda q: min(255, int(q * 1.9)))); return im
 
 
+TOPE = 2.8                                             # efectos + musica nunca pasan de la voz + 3 dB
+
+
 def mezcla(b, v, S, MU, baja=-10):
     """Voz + musica (con ducking) + efectos que bajan `baja` dB mientras se habla: la voz siempre por encima."""
     o = F3 / 'out'; lee = lambda p: np.frombuffer(sp.run(['ffmpeg', '-v', 'error', '-i', str(p), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
@@ -361,11 +381,136 @@ def mezcla(b, v, S, MU, baja=-10):
     g = act.copy()
     for i in range(1, len(g)): g[i] = min(1, g[i - 1] + .4) if act[i] else max(0, g[i - 1] - .06)
     db = np.interp(np.arange(n) / k, np.arange(len(g)), g * baja)[:, None]
-    y = a[:n] + e[:n] * 10 ** (db / 20)
-    sp.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'alimiter=limit=0.84:attack=3:release=60:level=false', str(o / f'{b}.wav')], input=y.astype(np.float32).tobytes(), check=True)
+    e = e[:n] * 10 ** (db / 20)
+    vz = v.solo; m = len(vz) // k; rv = np.sqrt((vz[:m * k].reshape(-1, k) ** 2).mean(1)); ref = np.sqrt((rv[rv > .02] ** 2).mean() / 2)   # nivel medio de la voz (la voz mono pierde 3 dB al pasar a estereo)
+    c2 = np.concatenate([[0], np.cumsum((e ** 2).max(1).astype(np.float64))]); i0 = np.arange(0, n, k); w = int(.05 * SR)
+    rm = np.sqrt((c2[np.minimum(i0 + w // 2, n)] - c2[np.maximum(i0 - w // 2, 0)]) / w); ca = np.concatenate([[0], np.cumsum((a[:n] ** 2).max(1).astype(np.float64))]); ra = np.sqrt((ca[np.minimum(i0 + w // 2, n)] - ca[np.maximum(i0 - w // 2, 0)]) / w)
+    ra = np.where(np.interp(i0 / k, np.arange(len(act)), act) > 0, 0, ra); g2 = np.minimum(1, np.maximum(ref * 10 ** (TOPE / 20) - ra, .05 * ref) / np.maximum(rm, 1e-6))
+    g2 = np.array([g2[max(0, i - 4):i + 5].min() for i in range(len(g2))]); g2 = np.convolve(np.pad(g2, 2, mode='edge'), np.ones(5) / 5, 'valid')
+    e = e * np.interp(np.arange(n), i0, g2)[:, None]
+    y = a[:n] + e
+    sp.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'alimiter=limit=0.84:attack=3:release=60:level=false', str(o / f'{b}.wav')], input=np.pad(y, ((0, SR), (0, 0)))[:round(round(v.dur * FPS) / FPS * SR)].astype(np.float32).tobytes(), check=True)
 
 
 def con_borde(im, lt):
     """Borde negro alrededor de un rotulo recortado, para que se lea sobre el tejado."""
     a = im.getchannel('A').point(lambda q: min(255, q * 2)); b = Image.new('RGBA', im.size, (0, 0, 0, 0)); b.putalpha(a.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(1)))
     c = im.copy(); c.putalpha(a); return Image.alpha_composite(b, c)
+
+
+# ---------------------------------------------------------------- utiles de escena (bloques 1-5)
+def kit():
+    C, S, MU = [], [], []
+    A = lambda *a, **k: C.append(Capa(*a, **k))
+    def s(t, n, db=-19, ini=0, d=None): S.append((t, sfx(n) if not isinstance(n, Path) else n, db, ini, d))
+    def juego(p, anclas, cam=None, ex=None, t0=None, t1=None, ef=None, libre=False, z=0):
+        t0 = anclas[0][0] if t0 is None else t0; t1 = anclas[-1][0] if t1 is None else t1
+        T_ = Toma(p, anclas, t0); T_.p = p
+        A(t0, t1, T_, camara(cam or [(t0, L)], t0, ex, libre), z=z, nombre='juego', efecto=ef)
+    def g(t0, t1, n, x=1690, alto=900, y=1010, snd=True, lado=0, **k):
+        m = girasol(n, alto).img.width / 2 + 8; x = min(max(x, m), 1920 - m)          # nunca cortado por los lados
+        A(t0, t1, girasol(n, alto), vivo(x, y, **k), z=40, nombre='girasol'); snd and s(t0, 'whoosh', -27)
+    def rot(t0, t1, txt, x, y, tam=110, col=(255, 225, 53), snd='pop-sfx', borde=(0, 0, 0), rr=0, fondo_=None): A(t0, t1, rotulo(txt, tam, col, borde, 12, fondo=fondo_, rot=rr), pop(x, y), z=50, nombre='rotulo'); snd and s(t0, snd, -22)
+    def poses(lista, b, x=270, y=640, alto=820, entra=True):
+        for i, (t, n) in enumerate(lista):
+            t1 = lista[i + 1][0] if i + 1 < len(lista) else b
+            A(t, t1, girasol(n, alto), vivo(x, y, sale=0) if i == 0 and entra else cambia(x, y), z=40, nombre='girasol')
+            if i == 0 and entra: s(t, 'whoosh', -27)
+    def tirada(a, b, orden, ini, plan, juntas=(), alto=230, y0=300, D=760):
+        """Ruleta a la izquierda; cada planta sale en grande a la derecha y pasa a su hueco. plan: [(planta, t, t_giro, vueltas)]"""
+        A(a, b, Ruleta(a, [(tg, t - .04, p, vu) for p, t, tg, vu in plan], D, orden=orden, ini=ini), quieto(440, 495), z=10, nombre='ruleta'); A(a, b, flecha(110), quieto(440, 495 - D / 2 - 6), z=12, nombre='flecha')
+        n = len(plan) + len(juntas); dx = min(262, 1000 / n); X0 = 1390 - dx * (n - 1) / 2
+        todas = [(p, t, 0) for p, t in juntas] + [(p, t, 1) for p, t, _, _ in plan]
+        for i, (p, t, gr) in enumerate(todas):
+            X = X0 + dx * i; cab = next(c for c in range(30, 12, -1) if max(fuente(c).getlength(w) for w in p.upper().split()) + 14 < dx)
+            sg = todas[i + 1][1] - t if i + 1 < len(todas) else 9; hq = min(.42, max(.14, sg - .27))
+            def an(lt, d, X=X, gr=gr, hq=hq):
+                if not gr: q = ease_out(lt / .2); return X, y0, .5 + .5 * q, min(1, lt * 9)
+                if lt < hq: q = ease_out(lt / .2); return 1390, 705, .5 + 1.1 * q, min(1, lt * 9)
+                q = ease_in_out((lt - hq) / .25); return 1390 + (X - 1390) * q, 705 + (y0 - 705) * q, 1.6 - .6 * q, 1
+            A(t, b, carta(p, alto), an, z=30 + i, nombre='carta')
+            A(t + (hq + .3 if gr else .15), b, rotulo(p.upper().replace(' ', '\n'), cab, (255, 255, 255), grosor=6), pop(X, y0 + alto / 2 + (52 if ' ' in p else 36)), z=30, nombre='nombre')
+        for p, t, tg, vu in plan: s(tg, 'spin-sfx', -22, 0, max(.1, t - tg)); s(t, 29, -21)
+    return C, S, MU, A, s, juego, g, rot, poses, tirada
+
+
+# tramos (segundos de la version limpia) en que el propio juego ensena un cartel
+JUEGO = {'1a': [(199.9, 204.8), (263.5, 270.0), (366.9, 373)], '1b': [(109.1, 110.3)], '2': [(256.4, 261.2)], '3a': [(31.6, 35), (253.9, 256.4), (461.7, 468)], '3b': [(261.2, 261.85), (379.8, 384.6)], '4': [(282, 288.8)],
+         '5a': [(245.5, 250.5), (466.6, 473)], '5b': [(382, 387)], '5c': [(8, 11.2), (448.5, 451), (477, 487.4)]}
+
+
+def _caja(c, t):
+    lt = t - c.t0; im = c.fuente(lt) if not isinstance(c.fuente, (M.Video, Toma)) else None
+    if c.nombre == 'ruleta': bb = (0, 0, c.fuente.D if isinstance(c.fuente, Ruleta) else im.width) * 1; w = h = bb[2]; bb = (0, 0, w, h)
+    elif im is None: w, h = c.fuente.w, c.fuente.h; bb = getattr(c, 'util', (0, 0, w, h))
+    else: w, h = im.size; bb = (im.getchannel('A').point(lambda q: 255 * (q > 200)).getbbox() if im.mode == 'RGBA' else None) or (0, 0, w, h)
+    x, y, z, al = c.anim(lt, c.t1 - c.t0)
+    r = [x + (bb[0] - w / 2) * z, y + (bb[1] - h / 2) * z, x + (bb[2] - w / 2) * z, y + (bb[3] - h / 2) * z]
+    if c.nombre == 'girasol': r[3] = r[1] + (r[3] - r[1]) * .40       # solo la cara
+    return r
+
+
+def revisa(C, dur):
+    """Un cartel o meme como mucho, nada encima de carteles del juego y ningun solape entre textos, ruleta, cartas y cara del girasol."""
+    F = {}
+    for k in range(int(dur * 10)):
+        t = k / 10 + .05; V = [c for c in C if c.t0 + .26 <= t < c.t1 - .16 and c.nombre in ('rotulo', 'meme', 'marcador', 'sub', 'ruleta', 'girasol', 'carta', 'nombre')]
+        car = [c for c in V if c.nombre in ('rotulo', 'meme', 'marcador')]
+        if len(car) > 1: F.setdefault('DOS CARTELES ' + ' + '.join(getattr(c.fuente, 'texto', c.nombre)[:20] for c in car), []).append(t)
+        for j in C:
+            if j.nombre == 'juego' and j.t0 <= t < j.t1:
+                T_ = j.fuente; g = float(np.interp(t, T_.X, T_.Y)) if hasattr(T_, 'p') else -1
+                if any(a <= g <= b for a, b in JUEGO.get(getattr(T_, 'p', ''), [])) and car and not getattr(j, 'fondo', 0): F.setdefault('SOBRE CARTEL DEL JUEGO ' + getattr(car[0].fuente, 'texto', car[0].nombre), []).append(t)
+        B = [(c, _caja(c, t)) for c in V]
+        for i, (c, r) in enumerate(B):
+            if c.nombre != 'girasol' and (r[0] < -2 or r[2] > 1922 or r[1] < -2 or r[3] > 1082): F.setdefault(f'FUERA {c.nombre} {getattr(c.fuente, "texto", "")[:20]}', []).append(t)
+            for d, q in B[i + 1:]:
+                if c.nombre == d.nombre == 'carta' or {c.nombre, d.nombre} == {'carta', 'nombre'} and 0: continue
+                ox, oy = min(r[2], q[2]) - max(r[0], q[0]), min(r[3], q[3]) - max(r[1], q[1])
+                if ox > 6 and oy > 6: F.setdefault('TAPA ' + ' / '.join(getattr(k.fuente, 'texto', ' '.join(getattr(k, 'palabras', [k.nombre])))[:24].replace('\n', ' ') for k in (c, d)) + f' [{c.nombre},{d.nombre}] {ox:.0f}x{oy:.0f}', []).append(t)
+    G = {}
+    for k, v in F.items(): G.setdefault(re.sub(r' \d+x\d+$', '', k), [k, []])[1].extend(v)
+    for k, (ej, v) in G.items(): print('  !', ej, f'{min(v):.1f}-{max(v):.1f}')
+    print('  revision:', len(G), 'avisos')
+
+
+def solido(im, lt):
+    """Meme recortado del verde sin ninguna transparencia por dentro."""
+    im = im.copy(); im.putalpha(im.getchannel('A').point(lambda q: max(0, min(255, (q - 40) * 6)))); return im
+
+
+def vineta():
+    r = Image.new('L', (96, 54)); ImageDraw.Draw(r).ellipse((-6, -8, 102, 62), fill=255); r = r.filter(ImageFilter.GaussianBlur(9)).resize((1920, 1080)).point(lambda q: 255 - q)
+    v = Image.new('RGBA', (1920, 1080), (190, 0, 0, 0)); v.putalpha(r); return Fija(v)
+
+
+def oscuro(k): return lambda im, lt: im.point(lambda q: int(q * k))
+
+
+def panel(lineas, tam=110, ancho=None, borde=(255, 255, 255)):
+    """Un solo cartel con varias lineas de color: [(texto, color)]."""
+    f = fuente(tam); w = ancho or max(int(f.getlength(t)) for t, _ in lineas) + 110; h = int(tam * 1.3); im = Image.new('RGBA', (w, h * len(lineas) + 60)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, im.height - 1), 40, fill=(18, 22, 40, 240), outline=borde, width=8)
+    for i, (t, c) in enumerate(lineas): d.text((w / 2, 30 + h * (i + .5)), t, font=f, fill=c, anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0))
+    q = Fija(im); q.texto = ' / '.join(t for t, _ in lineas); return q
+
+
+def vhs(im, lt):
+    a = np.asarray(im).copy(); q = np.random.default_rng(int(lt * 30))
+    for _ in range(7):
+        y = int(q.integers(0, 850)); h = int(q.integers(8, 40)); a[y:y + h] = np.roll(a[y:y + h], int(q.integers(-150, 150)), 1)
+    for _ in range(3): y = int(q.integers(0, 860)); a[y:y + 3] = 235
+    return Image.fromarray(a)
+
+
+def en_caja(col=(24, 28, 48), borde=10):
+    """Meme en verde puesto sobre una tarjeta lisa con borde blanco (se lee igual encima de cualquier plano)."""
+    def f(im, lt):
+        c = Image.new('RGBA', im.size, (255, 255, 255, 255)); ImageDraw.Draw(c).rectangle((borde, borde, im.width - borde, im.height - borde), fill=(*col, 255)); return Image.alpha_composite(c, im)
+    return f
+
+
+def drake(no, si, alto=520):
+    im = Image.open(F3 / 'mem/8503_175.png').convert('RGB').resize((alto, alto), Image.LANCZOS)
+    for k, n in enumerate((no, si)): c = CARTA[n].resize((round(alto * .30), round(alto * .42)), Image.LANCZOS); im.paste(c, (round(alto * .75 - c.width / 2), round(alto * (.25 + .5 * k) - c.height / 2)))
+    c = Image.new('RGBA', (alto + 20, alto + 20), (255, 255, 255, 255)); c.paste(im, (10, 10)); return Fija(c)

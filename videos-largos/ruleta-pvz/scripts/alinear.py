@@ -2,7 +2,7 @@ import json,re,unicodedata,difflib,sys,subprocess as sp,numpy as np
 import frases
 def norm(w):
     w=unicodedata.normalize('NFD',w.lower());return re.sub('[^a-z0-9]','',''.join(c for c in w if unicodedata.category(c)!='Mn'))
-for b,txt,esc0 in(('b1',frases.B1,1),('b5',frases.B5,42)):
+for b,txt,esc0 in [q for q in (('b1',frases.B1,1),('b2',frases.B2,11),('b3',frases.B3,23),('b4',frases.B4,35),('b5',frases.B5,42)) if q[0] in sys.argv[1:]]:
     a=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f'voz/{b}.mp3','-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout,np.float32)
     e=np.array([np.sqrt((a[i:i+160]**2).mean()) for i in range(0,len(a)-160,80)])   # 5ms
     # huecos de silencio >=40ms
@@ -40,7 +40,7 @@ for b,txt,esc0 in(('b1',frases.B1,1),('b5',frases.B5,42)):
         c=[g for g in gaps if g[0]>=F[k-1]['ini']+.1]
         g=min(c,key=lambda g:abs(g[1]-t)-1.2*min(.3,g[1]-g[0]))
         f['ini']=g[1];F[k-1]['fin']=g[0];f['dt']=round(g[1]-t,2);f['hueco']=round(g[1]-g[0],2)
-    F[-1]['fin']=max(g[0] for g in gaps if g[0]>F[-1]['ini']+.5) if gaps[-1][1]>len(a)/16000-.1 else len(a)/16000
+    F[-1]['fin']=max([g[0] for g in gaps if g[0]>F[-1]['ini']+.35] or [len(a)/16000]) if gaps[-1][1]>len(a)/16000-.1 else len(a)/16000
     for f in F:
         ws=P[f.pop('i'):f.pop('j')];
         for w in ws: w['ini']=round(min(max(w['ini'],f['ini']),f['fin']),3);w['fin']=round(min(max(w['fin'],w['ini']+.05),f['fin']),3)
