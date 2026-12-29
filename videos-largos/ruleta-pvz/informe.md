@@ -49,7 +49,7 @@ Tiempos del archivo ORIGINAL (min:seg). La lista exacta al fotograma está en `c
 | 16-17-51 | 0:00.00 | 0:00.05 | pausa (2 fotogramas) |
 | 16-17-51 | 7:12.39 | 7:14.87 | menú tras ganar |
 | 16-32-05 | 0:00.00 | 0:15.46 | pausa de otra partida, opciones, almanaque y menús |
-| 16-32-05 | 5:44.68 | 6:06.95 | pausa de 22 segundos |
+| 16-32-05 | 5:44.63 | 6:06.97 | pausa de 22 segundos, con el clic del botón |
 | 16-32-05 | 10:04.56 | 10:07.19 | menú tras ganar |
 | 16-43-54 | 0:00.00 | 0:00.81 | menú de niveles |
 | 16-43-54 | 7:53.21 | 7:54.48 | GAME OVER con botones; separa intento 1 y 2 |
@@ -139,8 +139,8 @@ Velocidad normal, 1920x864, 60 fps fijos, calidad muy alta (CRF 14). Están en e
 - Selector: 0:04–0:39
 - Primer zombi: 1:28
 - Peligro: 5:27 llega un saltador a la casa: cortacésped de la fila 2; 7:44 se comen la Planterna; 9:04 horda final y otra vez niebla
-- Oleadas (HUGE WAVE): 4:42, 8:35. **FINAL WAVE: 8:42**
-- Cartel final: 9:18 saco del premio
+- Oleadas (HUGE WAVE): 4:42, 8:34. **FINAL WAVE: 8:42**
+- Cartel final: 9:17 saco del premio
 - Velocidad del juego: x1 toda la partida
 - Ratos muertos (marcados, no cortados): 0:46–1:28 solo niebla; 1:49–2:49 esperando soles
 
