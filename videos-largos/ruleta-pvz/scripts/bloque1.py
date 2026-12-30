@@ -10,7 +10,7 @@ def monta():
     # 1 ---- en frio: el Gargantuar en la puerta (corta justo ANTES de plantar)
     e = v.fin(1, 4) + .12
     juego('5c', [(0, 547.6), (v(1, 3), 556.6), (e, 560.8)], [(0, L)], ex=sacude(v(1, 0, 1), 14))
-    A(0, e, vin, late(.8), z=20); s(.05, 42, -21, 1.3, 5.05); s(5.6, 42, -21, 1.3, e - 5.6)
+    A(0, e, vin, late(.8), z=20); s(.05, 42, -24, 1.3, 5.05); s(5.6, 42, -24, 1.3, e - 5.6); A.real('5c', 548.6, 1.2, -19)
     g(v(1, 1), v(1, 2) - .05, 'susto', x=1660, tiembla=4)
     A(v(1, 2) + .25, v(1, 3) + .1, M.recuadro(118, 150, (255, 225, 40), 9), pop(BAR_X[3] * 1.25, 62 * 1.25), z=45); s(v(1, 2) + .25, 'pop-sfx', -22)
     rot(v(1, 3) + .05, v.fin(1, 3) + .25, '2 SEGUNDOS', 1330, 420, 150, (255, 60, 50))
@@ -32,7 +32,6 @@ def monta():
     rot(v(2, 2) + .05, v(2, 3) - .02, '5\nNIVELES', 800, 470, 120)
     A(v(2, 3) + .05, v(2, 4) - .02, carta('Girasol', 400), pop(800, 400), z=30, nombre='carta'); rot(v(2, 3) + .4, v(2, 4) - .02, 'SIEMPRE', 800, 720, 90)
     rot(v(2, 4) + .15, b, 'SIEMPRE\n1  QUE\nATAQUE', 800, 470, 96)
-    MU.append((a, v.fin(3), F3 / 'packs/mii.opus', 0, -31, .2, .5))
 
     # 3 ---- ruleta larga
     a = v(3); fin_r = v(3, 5) - .1; k = [v(3, i, 0) for i in (2, 3, 4)]
@@ -42,7 +41,7 @@ def monta():
     A(a, fin_r, RU, quieto(500, 505), z=10, nombre='ruleta'); A(a, fin_r, flecha(110), quieto(500, 109), z=12, nombre='flecha')
     rot(a, v(3, 1) + .2, '1-8', 1400, 500, 330, snd='vine-boom')
     for i, (p, t) in enumerate(zip(pl, k)):
-        s(ini[i], 'spin-sfx', -21, 0, k[i] - ini[i]); s(t, 29, -20)
+        s(t, 29, -20); s(t + .5, 'whoosh-sfx-2', -25)
         X = 1130 + 270 * i; Q = 1400                          # sale en grande abajo y sube a su hueco
         def an(lt, d, X=X):
             if lt < .5: q = ease_out(lt / .22); return Q, 715, .4 + .7 * q, min(1, lt * 9)
@@ -59,17 +58,20 @@ def monta():
 
     # 4 ---- el del cono y la Melonpulta
     a, b = v(4), v.fin(4); cae = v(4, 3) - .1
-    juego('1a', [(a, 116.2), (v(4, 1), 118.0), (v(4, 2), 119.1), (cae, 120.2), (v.fin(4, 3), 120.75), (b, 131.0)],
+    juego('1a', [(a, 115.3), (cae, 120.2), (v.fin(4, 3), 122.4), (b, 126.5)],
          [(a, L), (v(4, 1) - .1, L), (v(4, 1) + .4, (1.6, 700, 380)), (v.fin(4, 4), (1.6, 640, 380)), (v.fin(4, 4) + .5, L)], ex=sacude(cae))
     g(v(4, 2), v.fin(4, 2) + .15, 'susto', x=1690, tiembla=5)
-    s(cae, 34, -15); rot(v(4, 3, 2), v.fin(4, 3) + .25, '-300 SOLES', 1000, 300, 170, (255, 60, 50), snd='coconut-sfx')
+    for t in (a + .5, a + 1.7, a + 2.9, cae - .5): s(t, 34, -19)
+    s(cae, 34, -14); s(cae + .05, 'thud', -18); rot(v(4, 3, 2), v.fin(4, 3) + .25, '-300 SOLES', 1000, 300, 170, (255, 60, 50), snd='coconut-sfx')
     s(v.fin(4, 4) + .02, 71, -19, 0, 2.2); g(v.fin(4, 4) + .1, b, 'facepalm', x=235)
 
     # 5 ---- la seta dormida
     a, b = v(5), v.fin(5); z1, z2 = v(5, 1), v(5, 2)
-    juego('1a', [(a, 132.2), (v(5, 0, 5), 134.75), (z1, 135.0), (z2, 135.85), (v(5, 3), 136.45), (b, 138.4)], [(a, L), (z1 - .2, L), (z1 + .1, (2.1, 830, 200)), (v.fin(5, 2), (2.1, 830, 200)), (v.fin(5, 2) + .3, L)])
-    A(z1 + .1, v(5, 3) - .1, marco(F3 / 'mem/8503_311.png', 500), pop(1520, 520), z=45, nombre='meme'); s(z1 + .1, 'awkward', -23, 0, 1.2)
-    s(v(5, 2, 3), 34, -15); q = v(5, 3) + 1.0
+    zc = z1 + 1.04; ZS = (2.1, 830, 257)
+    juego('1a', [(a, 132.6), (z1 - .8, 134.6), (zc, 136.5)], [(a, L), (z1 - .75, L), (z1 - .4, ZS)])
+    juego('1a', [(zc, 135.45), (b, 139.1)], [(zc, ZS), (v.fin(5, 2), ZS), (v.fin(5, 2) + .3, L)])
+    s(z1 - .8, 51, -18); A.negro(z1, zc - z1, F3 / 'mem/8503_311.png', 'awkward', -17)
+    s(zc + .15, 34, -17); s(v(5, 2, 3), 34, -15); q = v(5, 3) + 1.0
     rot(v(5, 3) + .05, q, '-75 SOLES', 1130, 330, 150, (255, 60, 50), snd='coconut-sfx')
     rot(q + .05, b, 'SIESTAS: 1', 310, 260, 78, (150, 220, 255), snd='minecraft-xp', fondo_=(20, 30, 60, 225))
 
@@ -83,14 +85,15 @@ def monta():
     a, b = v(7), v.fin(7); t = v(7, 2) - .1; fs = v.fin(7, 3); cj = fs + .3; Z = (1.7, 960, 864)
     juego('1a', [(a, 199.3), (v(7, 0, 4), 200.35), (t, 202.3)], [(a, L)], ex=sacude(v(7, 0, 4) + .1, 20))
     juego('1a', [(t, 292.9), (cj, 296.2)], [(t, (1.25, 768, 864)), (t + .4, Z)], libre=True)
-    s(v(7, 0, 0), 5, -22, 0, 1.2); s(v(7, 3, 3), 34, -20)
+    s(v(7, 0, 0), 5, -19, 0, 1.2); A.real('1a', 200.3, 1.6, -15); s(v(7, 2), 51, -19); s(v(7, 3, 3), 34, -18)
     rot(v(7, 3, 4) + .1, fs + .25, 'SIESTAS: 2', 1000, 330, 78, (150, 220, 255), snd='minecraft-xp', fondo_=(20, 30, 60, 225))
     juego('1a', [(cj, 297.0), (b, 299.4)], [(cj, L)])
     A(cj, b, M.Video(F3 / 'mem/8494_007.mov', .2, 2.7, (1920, 1080), alfa=True, ajuste='estirar', filtro='eq=gamma=1.35'), quieto(), z=45, nombre='meme', efecto=solido)
-    s(cj, F3 / 'mem/8494_007.wav', -21, 0, b - cj)
+    s(cj, F3 / 'mem/8494_007.wav', -15, 0, b - cj)
 
     # 8 ---- el chocolate: a pantalla completa y sin tapar el aviso
     a, b = v(8), v.fin(8); t = v(8, 1, 7)
+    s(a + .05, T / f"limpio/{P['4']}.mp4", -13, 326.1, 1.3)                  # cortacesped de la propia grabacion
     juego('1a', [(a, 261.3), (v(8, 1), 262.75), (t, 264.75), (b, 268.4)], [(a, L)])
     A(v(8, 1) + .2, t, flecha_a(230, -35), temblor(quieto(1300, 420), 0, 9, 8), z=30, nombre='flecha'); s(v(8, 1) + .2, 'pop-sfx', -22)
     s(t - .1, 'minecraft-xp', -21); s(v(8, 3) + .15, 48, -18, 0, 1.1)
@@ -99,20 +102,23 @@ def monta():
     # 9 ---- girasoles de barrera
     a, b = v(9), v.fin(9)
     juego('1a', [(a, 315.4), (a + 1.1, 317.6), (b, 333.6)], [(a, L), (a + .5, (1.55, 1000, 348)), (v(9, 1), (1.55, 1000, 348)), (v(9, 1) + .5, L)])
+    for i in range(4): s(a + .25 + .42 * i, 51, -21)
     A(a + .7, a + 1.9, flecha_a(230, 60), temblor(quieto(815, 470), 0, 9, 8), z=30, nombre='flecha')
     rot(a + 1.9, v(9, 1), 'x3', 1230, 560, 120, (255, 255, 255), snd=None)
-    g(v(9, 1) - .1, b, 'facepalm', x=235); s(v(9, 1) + .1, 14, -20)
-    MU.append((v(4), v.fin(8), F3 / 'packs/miitomo.opus', 0, -32, .4, .6)); MU.append((a, v.fin(9), F3 / 'packs/wii.opus', 0, -31, .3, .3))
+    g(v(9, 1) - .1, b, 'facepalm', x=235); s(v(9, 1) + .5, 14, -18)
 
     # 10 --- derrota
     a, b = v(10), v.fin(10); yd = v.fin(10, 1) + .12; t = v(10, 2) - .15
     J = (1.25, 815, 432)
     juego('1a', [(a, 358.6), (v(10, 0, 3), 360.4), (yd, 364.6)], [(a, L), (a + .3, (1.9, 450, 284)), (v.fin(10, 0), (1.9, 450, 400)), (v(10, 1), J), (yd, J)], libre=True)
     s(v(10, 0, 3), 'thud', -18)
-    juego('1a', [(yd, 364.6), (b, 366.75)], [(yd, J)], ef=lambda im, lt: im.convert('L').convert('RGB').point(lambda q: int(q * .45)))
+    gris = lambda im, lt: im.convert('L').convert('RGB').point(lambda q: int(q * .45))
+    juego('1a', [(yd, 364.6), (t, 366.4)], [(yd, J)], ef=gris); juego('1a', [(t, 343.4), (b, 349.4)], [(t, L)], ef=gris)
+    A.real('1a', 360.6, 1.0, -17)
     A(yd, t, M.Video(F3 / 'mem/8494_020.mov', .5, 4.5, (1920, 360), crop='640:120:320:330', alfa=True, ajuste='estirar', filtro=None), fundido(zoom(1.0, 1.12, 960, 540), .15, .1), z=45, nombre='meme', efecto=rojo_sangre)
-    s(yd, F3 / 'mem/8494_020.wav', -17, 0, t - yd)
+    s(yd, F3 / 'mem/8494_020.wav', -13, 0, t - yd)
     A(t, b, girasol('enfado', 960), vivo(520, 590, tiembla=3, sale=0), z=40, nombre='girasol'); s(t, 'whoosh', -24)
     rot(v(10, 2, 1), b, '1  NIVEL\n1  DERROTA', 1330, 430, 130, (255, 60, 50)); s(v(10, 3) + .1, 'vine-boom', -19)
+    A.pista([(0, 'tenso', 0, 0), (r1, 'mii', 27, 0), (v(4), 'wii', 0, 0), (v(5), 'bob', 0, 0), (v(7) - .2, 'tenso', 3, 1), (cj, 'bob', 24, 0), (v(8), 'miitomo', 0, 0), (v(9), 'wii', 30, 0), (v(10) - .2, 'tenso', 1, 1), (yd, 43, 1, 0), (t, 'bob', 60, 0)], v.dur)
     C.extend(subtitulos(v, {1: (1330, 990), (7, 2): (960, 110), (7, 3): (960, 110), 8: (960, 785)}))
     return v, C, S, MU

@@ -2,8 +2,8 @@
 from base_ruleta import *
 
 def monta():
-    v = Voz('b5', pre={42: .15, 47: .3, 52: .5, 56: 4.3, 57: .15}, post={42: .3, 43: .45, 44: .3, 45: 1.0, 46: .45, 47: 1.2, 48: .5, 49: .5, 50: .35, 51: .6, 52: .35, 53: 1.0, 54: .5, 55: .5, 56: 1.9, 57: 2.6},
-            extra={(42, 2): .9, (42, 3): .25, (42, 4): .95, (44, 3): .25, (46, 3): 1.5, (48, 3): .9, (42, 5): 1.3, (49, 1): .1, (53, 1): .25, (55, 1): .4, (55, 2): .45, (55, 3): .35, (55, 4): .5, (55, 5): .45, (56, 1): 1.95, (56, 2): .15, (57, 3): .25, (57, 6): .2})
+    v = Voz('b5', pre={42: .15, 47: .3, 52: .5, 56: 4.3, 57: .15}, post={42: .3, 43: .45, 44: .3, 45: 1.0, 46: .45, 47: 1.2, 48: .5, 49: .5, 50: .35, 51: .6, 52: .35, 53: 1.2, 54: .5, 55: .5, 56: 1.9, 57: 2.6},
+            extra={(42, 2): .9, (42, 3): .25, (42, 4): .95, (44, 3): .25, (46, 3): 1.5, (48, 3): .9, (42, 5): .3, (49, 1): .1, (53, 1): .25, (55, 1): .4, (55, 2): .45, (55, 3): .35, (55, 4): .5, (55, 5): .45, (56, 1): 1.95, (56, 2): .15, (57, 3): .25, (57, 6): .2})
     C, S, MU, A, s, juego, g, rot, poses, tirada = kit(); vin = vineta()
 
     # 42 --- la ruleta arranca, scratch, se apaga como una tele; elige el
@@ -12,7 +12,6 @@ def monta():
     gi = v(42, 1)
     A(a, off + .33, Ruleta(a, [(gi, off - .2, None, 6)], 760, ini='Trébol'), quieto(1480, 495), z=10, nombre='ruleta'); A(a, off + .33, flecha(110), quieto(1480, 109), z=12, nombre='flecha')
     rot(v(42, 0, 4), gi + .1, '5-8', 800, 470, 230, snd='vine-boom')
-    s(gi, 'spin-sfx', -21, 0, off - gi - .1)
     poses([(a, 'pulgares'), (v(42, 2) - .1, 'brazos')], off + .33)
     s(v(42, 3) - .02, 55, -14)
     def tele(lt):
@@ -27,22 +26,23 @@ def monta():
     A(on, sel, girasol('brazos', 820), cambia(270, 640), z=40, nombre='girasol'); s(on, 46, -20, 0, .4)
     rot(v(42, 4, 6) - .05, sel, 'ELIJO\nYO', 800, 470, 180)
     q = [v(42, 5, 0), v(42, 5, 1), v(42, 5, 2), v(42, 6, 1)]
-    juego('5a', [(sel, 26.6), (b, 29.3)], [(sel, L)]); C.append(flash(sel, .15, .5))
-    rot(sel + .1, b, 'ELEGIDAS\nA DEDO', 250, 330, 50, (255, 255, 255), snd=None, rr=-4, fondo_=(200, 40, 30, 235))
+    juego('5a', [(sel, 26.0), (b, 26.0 + b - sel)], [(sel, L)]); C.append(flash(sel, .15, .5))
+    rot(sel + .1, sel + 4.9, 'ELEGIDAS\nA DEDO', 250, 330, 50, (255, 255, 255), snd=None, rr=-4, fondo_=(200, 40, 30, 235))
     for t, i in zip(q, (1, 3, 4, 5)): A(t, b, M.recuadro(108, 146, (255, 225, 40), 9), pop(BAR_X[i] * 1.25, 78), z=45); s(t, 'pop-sfx', -21)
     g(v(42, 7) - .05, b, 'encoge')
 
     # 43 --- todo de coles
     a, b = v(43), v.fin(43); t = v(43, 2) - .05
-    juego('5a', [(a, 158), (b, 288)], [(a, L)]); s(a, 'bongo-run', -21, 0, b - a)
-    A(v(43, 2), v(43, 3) + .5, marco(F3 / 'mem/8503_179.png', 380), pop(1500, 480), z=45, nombre='meme')
+    juego('5a', [(a, 158), (b, 288)], [(a, L)]); s(a, 'bongo-run', -18, 0, 2.4)
+    for i in range(14): s(a + .3 + .34 * i, 51, -23)
+    A(v(43, 2), v(43, 3) + .5, marco(F3 / 'mem/8503_179.png', 380), pop(1500, 480), z=45, nombre='meme'); s(v(43, 2), 3, -15, 0, 1.6)
     g(v(43, 3, 6), b, 'risa', alto=860)
 
     # 44 --- aparece el Gargantuar: barra de jefe final
     a, b = v(44), v.fin(44); t = v(44, 1); ap = v(44, 3); hit = v.fin(44, 3) - .35
     juego('5a', [(a, 292.0), (t, 293.6), (v(44, 2), 295.6), (ap, 300.8), (hit, 302.95), (v(44, 5), 304.6), (b, 306.4)],
          [(a, L), (t, L), (t + .5, (1.7, 1300, 420)), (v(44, 2) + .5, (1.7, 1300, 440)), (ap, L), (ap + .3, (1.45, 1150, 372)), (v(44, 5) - .1, (1.45, 1150, 372)), (v(44, 5) + .2, (1.7, 1290, 400)), (b, (1.8, 1290, 400))], ex=sacude(hit))
-    s(v(44, 2), 'vine-boom', -14); s(v(44, 2) + .1, 35, -24, 0, b - v(44, 2)); s(hit, 52, -16)
+    s(v(44, 2), 'vine-boom', -14); s(hit, 53, -12, 0, 1.0)
     g(v(44, 5) + .05, b, 'susto', tiembla=5, x=230)
 
     # 45 --- el Jalapeno para el pequenito
@@ -54,13 +54,13 @@ def monta():
     # 46 --- la Apisonaflor que mira
     a, b = v(46), v.fin(46); gr = v.fin(46, 2)
     juego('5a', [(a, 423.2), (v(46, 1), 426.2), (gr, 430.0), (v(46, 3), 434.2), (b, 439.5)], [(a, L), (a + .7, L), (a + 1.2, (1.7, 1000, 318)), (gr, (1.9, 1040, 284)), (b, L)])
-    A(v(46, 0, 5), v.fin(46, 0) + .1, flecha_a(230, 200), temblor(quieto(1330, 520), 0, 9, 8), z=30); s(v(46, 0, 5), 'pop-sfx', -21)
+    A(v(46, 0, 5), v.fin(46, 0) + .1, flecha_a(230, 200), temblor(quieto(1330, 520), 0, 9, 8), z=30); s(v(46, 0, 3), 51, -18); s(v(46, 0, 5), 'pop-sfx', -21)
     s(gr + .1, 26, -19, 0, 2.6)
     g(v(46, 3), b, 'enfado', x=235)
 
     # 47 --- marcador
     a, b = v(47), v.fin(47)
-    juego('5a', [(a - .02, 463.0), (b, 465.3)], [(a, (1.25, 815, 432))], t0=a, ef=lambda im, lt: im.point(lambda q: int(q * .55))); s(a + .1, 38, -22, 0, 2.0)
+    juego('5a', [(a - .02, 463.0), (b, 465.3)], [(a, (1.25, 815, 432))], t0=a, ef=lambda im, lt: im.point(lambda q: int(q * .55))); s(a + .1, 38, -15, 0, 1.7)
     m = Image.new('RGBA', (1300, 330)); d = ImageDraw.Draw(m); d.rounded_rectangle((0, 0, 1299, 329), 40, fill=(18, 22, 40, 245), outline=(255, 255, 255), width=8)
     for x, n, p_, c in ((325, 'GIGANTES', '1', (120, 220, 120)), (975, 'GIRASOLES', '0', (255, 225, 53))):
         d.text((x, 75), n, font=fuente(74), fill=c, anchor='mm'); d.text((x, 215), p_, font=fuente(190), fill=(255, 255, 255), anchor='mm')
@@ -69,27 +69,27 @@ def monta():
 
     # 48 --- la maceta vacia: Gargantuar y maceta dentro del cuadro
     a, b = v(48), v.fin(48); K = (1.25, 1000, 432); h = v(48, 3) - .05
-    juego('5b', [(a, 190.6), (v(48, 1, 2), 192.65), (h - .2, 193.85), (h, 194.4), (b, 197.4)], [(a, K)], ex=sacude(h, 30))
-    rot(a, v(48, 1), 'INTENTO 2', 330, 260, 90, (255, 255, 255)); s(v(48, 2) - .05, 'coconut-sfx', -15); s(h, 'thud', -17)
+    juego('5b', [(a, 190.4), (h, 194.4), (b, 197.4)], [(a, K)], ex=sacude(h, 30))
+    rot(a, v(48, 1), 'INTENTO 2', 330, 260, 90, (255, 255, 255)); s(v(48, 2) - .05, 'coconut-sfx', -15); s(h, 53, -12, 0, .9); s(h + .05, 18, -17)
     A(v(48, 2) - .05, h, flecha_a(210, 197), temblor(quieto(1412, 868), 0, 9, 6), z=30, nombre='flecha'); rot(v(48, 2) - .05, h, 'VACÍA', 1700, 790, 110, snd=None)
     g(v(48, 3, 3), b, 'piensa_a', x=235)
 
     # 49 --- este iba bien
     a, b = v(49), v.fin(49); c1 = v(49, 2) - .08; c2 = v(49, 3) - .05; c3 = v(49, 4) - .08
-    juego('5b', [(a, 301.0), (v(49, 1), 303.7), (c1, 308.6)], [(a, L), (v(49, 1) - .2, L), (v(49, 1) + .2, (1.6, 700, 520))]); s(v(49, 1) + .12, 52, -17); s(c1 - .45, 'thud', -17)
+    juego('5b', [(a, 301.0), (v(49, 1), 303.7), (c1, 308.6)], [(a, L), (v(49, 1) - .2, L), (v(49, 1) + .2, (1.6, 700, 520))]); s(v(49, 1) + .12, 53, -14, 0, .9); s(c1 - .45, 'thud', -15)
     g(a, v(49, 1) - .1, 'pulgares')
     juego('5b', [(c1, 335.1), (c2, 337.6)], [(c1, L)], ex=sacude(c1 + .1, 30)); s(c1 + .05, 'explosion-2', -17, 0, 1.6); C.append(flash(c1 + .03, .2))
-    juego('5b', [(c2, 338.5), (c3, 345.5)], [(c2, L)]); rot(c2 + .1, c3, '¡CASI!', 250, 270, 105, (120, 255, 120))
+    juego('5b', [(c2, 340.0), (c3, 342.2)], [(c2, L)]); rot(c2 + .1, c3, '¡CASI!', 250, 270, 105, (120, 255, 120))
     juego('5b', [(c3, 366.6), (v(49, 5), 370.2), (v(49, 6), 374.8), (b, 381.2)], [(c3, L), (v(49, 6), L), (v(49, 6) + .5, (1.25, 815, 432))])
     q5 = v(49, 5) + 1.4
     A(c3 + .3, q5, M.recuadro(190, 250, (255, 235, 40), 12), lambda lt, d: (float(np.interp(c3 + .3 + lt, [c3 + .3, v(49, 5), q5], [630, 553, 458])), 775, 1, 1), z=30); s(c3, 'wrong-answer', -20); s(c3 + .55, 'pop-sfx', -21)
-    rot(v(49, 5, 6), v(49, 6), 'EL\nBECARIO', 250, 270, 88, (255, 255, 255)); s(v(49, 6) - .15, 71, -23, 0, 2.6)
+    rot(v(49, 5, 6), v(49, 6), 'EL\nBECARIO', 250, 270, 88, (255, 255, 255)); s(v(49, 6) + .5, 38, -15, 0, 1.6)
     g(v(49, 6), b, 'enfado', tiembla=4)
-    MU.append((a, c3, sfx(65), 0, -27, .15, .04))
 
     # 50 --- macetas vacias
     a, b = v(50), v.fin(50)
     juego('5c', [(a, 11.3), (v(50, 1), 12.6), (b, 33.0)], [(a, L), (v(50, 1), L), (v(50, 1) + .5, (1.5, 640, 504)), (b, L)])
+    for i in range(8): s(v(50, 1) + .22 * i, 51, -21)
     rot(a, v(50, 1), 'INTENTO\n3', 250, 270, 88, (255, 255, 255)); g(v(50, 2), b, 'piensa_b')
 
     # 51 --- el logro del propio juego, a pantalla completa y sin nada encima
@@ -100,22 +100,28 @@ def monta():
 
     # 52 --- ultima oleada (sin musica, latidos)
     a, b = v(52), v.fin(52); ba, dg, ar = v(52, 1), v(52, 2), v(52, 3)
-    juego('5c', [(a, 484.7), (ba - .1, 487.6), (ba + .25, 489.8), (dg, 491.3), (dg + .15, 494.0), (ar, 503.0), (b, 510.6)], [(a, L), (dg, L), (dg + .5, (1.45, 1240, 372)), (ar, (1.45, 1240, 372)), (ar + .2, (1.45, 1240, 372)), (b, L)])
-    for t, t2, y in ((ar, ar + .75, 330), (ar + .75, b - .2, 690)): A(t, t2, flecha_a(230, 180), temblor(quieto(1690, y), 0, 9, 8), z=30, nombre='flecha'); s(t, 'pop-sfx', -22)
+    G2 = (1.45, 1240, 380)
+    juego('5c', [(a, 484.35), (ba - .1, 489.3), (dg, 492.0)], [(a, L), (ba, (1.32, 790, 410)), (dg, (1.32, 830, 410))])
+    juego('5c', [(dg, 500.0), (ar, 502.3), (b, 507.8)], [(dg, G2)])
+    A.real('5c', 487.9, 1.5, -12)
+    for i, t in enumerate((ba, ba + .25, ba + .5)): s(t, 66, -20)
+    s(dg, 'vine-boom', -14); s(dg + .55, 52, -16)
+    for t, t2, g_, x0, x1, y in ((ar, ar + .9, 0, 958, 912, 440), (ar + .9, b - .1, 180, 1530, 1478, 850)):     # pegadas al borde de cada Gargantuar, y avanzan con el
+        A(t, t2, flecha_a(230, g_), lambda lt, d, x0=x0, x1=x1, y=y: (x0 + (x1 - x0) * lt / d + 7 * math.sin(lt * 9), y, 1, 1), z=30, nombre='flecha'); s(t, 'pop-sfx', -19)
     g(v(52, 3, 4), b, 'susto', x=235, tiembla=5)
     x = a
-    while x < v(54): d = min(5.05, v(54) - x); s(x, 42, -20, 1.3, d); x += 5.55
+    while x < v(54): d = min(5.05, v(54) - x); s(x, 42, -24, 1.3, d); x += 5.55
 
     # 53 --- jalapeno en medio
     a, b = v(53), v.fin(53); f = v(53, 0, 3)
     juego('5c', [(a, 511.3), (f, 512.75), (v.fin(53, 0), 513.9), (b, 518.6)], [(a, L), (v(53, 1) - .1, L), (v(53, 1) + .15, (1.6, 1180, 380)), (b, (1.7, 1180, 420))], ex=sacude(f, 30))
-    s(f, 'explosion-2', -16, 0, 2.2); C.append(flash(f, .2)); s(v(53, 1), 55, -18)
-    A(v.fin(53, 2) + .05, b, marco(F3 / 'mem/8503_224.png', 300), pop(290, 375), z=45, nombre='meme'); s(v.fin(53, 2) + .05, 16, -19)
+    s(f, 'explosion-2', -12, 0, 2.2); C.append(flash(f, .2)); s(v(53, 1), 55, -18)
+    A.negro(v.fin(53, 2) + .08, b - v.fin(53, 2) - .08, F3 / 'mem/8503_224.png', 16, -13)
 
     # 54 --- apisonaflor al ultimo
     a, b = v(54), v.fin(54)
     juego('5c', [(a, 529.0), (v(54, 0, 4), 531.55), (v(54, 1), 532.4), (b, 536.4)], [(a, L)], ex=sacude(v(54, 0, 4)))
-    s(v(54, 0, 4), 52, -15); s(v(54, 1) - .05, 'dun-dun-duuuunnnn', -17, 0, 2.6)
+    s(v(54, 0, 4), 53, -13, 0, .8); s(v(54, 1) - .05, 'dun-dun-duuuunnnn', -17, 0, 2.6)
 
     # 55 --- que llega: latidos cada vez mas rapidos, zoom lento
     a, b = v(55), v.fin(55)
@@ -147,11 +153,10 @@ def monta():
     A(ru, b, Fija(fondo('noche', .95)), quieto(), z=1, nombre='fondo')
     A(ru, b, Ruleta(ru, [(luz, b + 1.5, None, 3)], 760, luz=lambda t: t >= luz, ini='Trébol'), quieto(1480, 495), z=10, nombre='ruleta')
     rot(ru + .3, v(57, 8) - .02, '¿QUÉ\nMETO?', 800, 440, 120)
-    s(luz, 46, -18, 0, .4); s(luz + .1, 'spin-sfx', -21, 0, 1.2); C.append(flash(luz, .2, .5))
-    MU.append((a, b, F3 / 'packs/mii.opus', 0, -30, .5, .4))
-    MU.append((v(42), off, F3 / 'packs/dsi.opus', 0, -31, .2, .03)); MU.append((v(44), v(44, 2), F3 / 'packs/dsi.opus', 12, -31, .2, .05))
-    MU.append((v(45), f_45 := v(45, 2) + .1, F3 / 'packs/dsi.opus', 20, -31, .2, .05)); MU.append((v(46), v.fin(46, 2), F3 / 'packs/dsi.opus', 30, -31, .2, .05))
-    MU.append((v(48), v.fin(48), F3 / 'packs/miitomo.opus', 0, -31, .3, .3)); MU.append((v(50), v.fin(51), F3 / 'packs/miitomo.opus', 20, -31, .3, .4))
+    s(luz, 46, -18, 0, .4); C.append(flash(luz, .2, .5))
+    ga = v(44, 2)
+    A.pista([(0, 'dsi', 0, 0), (off, None, 0, 0), (on, 'mii', 28, 0), (v(43), 'wii', 0, 0), (v(44), 'dsi', 12, 0), (ga, 35, 0, 0), (v(45), 'miitomo', 30, 0), (v(46), 'bob', 50, 0), (v(48), 'miitomo', 0, 0), (v(49), 'tenso', 0, 0), (c3, 'bob', 60, 0), (v(50), 'dsi', 50, 0), (v(51), 'miitomo', 20, 0), (v(52), 'tenso', 0, 1), (v(53), 35, 0, 1), (v(54), 'tenso', 8, 1), (v(55), 'tenso', 5, 1),
+             (v(56) - .06, None, 0, 0), (v(56, 0) + 1.0, 69, 0, 0), (v(56, 2) + .3, None, 0, 0), (v(57), 'mii', 0, 0)], v.dur)
     # subtitulos; el del taco final se queda lo que dura el pitido
     su = subtitulos(v, {(48, 1): (520, 990), (48, 2): (520, 990), (49, 1): (1350, 990), (51, 0): (620, 785), (51, 1): (560, 785), (51, 2): (960, 785), 54: (560, 990), 55: (1380, 990), 56: (1330, 990), (56, 1): (1130, 990), (56, 2): (1075, 990)})
     C.extend(su)

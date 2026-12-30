@@ -540,3 +540,9 @@ Falta una música de **tensión** para la final: ninguna de las 6 lo es. En efec
 1. Las plantas del 3-8 que salieron en la ruleta.
 2. Si en el 1-8, 2-8, 3-8 y 4-8 quieres decir que esas plantas salieron aunque no se usaran.
 3. Si el 4-8 sin grabar se cuenta o se ignora.
+
+## 10. Segunda ronda de correcciones del vídeo entero
+
+- **Causa de los tirones:** el montaje, no las grabaciones. Los originales de Drive van fluidos en los tramos señalados. El montaje ralentizaba los clips (hasta x0,16) para cuadrarlos con las palabras y repetía fotogramas; en 6:52, además, el momento elegido era casi quieto. Ahora ningún clip baja de velocidad normal y siempre se leen 30 imágenes distintas por segundo. Única excepción, a propósito: la jugada final.
+- **Comprobadores:** `scripts/tirones.py` (fotogramas repetidos), `scripts/nivel.py` (música y efectos respecto a la voz, silencios) y `scripts/taco.py` (qué parte de cada palabrota queda tapada).
+- **Música:** unos 13 dB por debajo de la voz al hablar y unos 11 en los huecos. Silencio solo en el apagón y en la jugada final.

@@ -2,7 +2,7 @@
 import json, math, re, subprocess as sp, sys
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import ImageEnhance, Image, ImageDraw, ImageFilter
 T = Path('/home/user/trabajo'); F3 = T / 'fase3'
 sys.path.insert(0, str(T / 'pc/scripts'))
 import motor as M
@@ -12,10 +12,10 @@ M.CLAVE = {x.lower() for x in "ZonGirasol ruleta cinco 1-8 5-8 Cactus Melonpulta
 VEL = 1.1
 P = {'1a': '1-8_intento1_DERROTA', '1b': '1-8_intento2_VICTORIA', '2': '2-8_VICTORIA', '3a': '3-8_intento1_DERROTA', '3b': '3-8_intento2_VICTORIA', '4': '4-8_VICTORIA', '5a': '5-8_intento1_DERROTA', '5b': '5-8_intento2_DERROTA', '5c': '5-8_intento3_VICTORIA'}
 SR = 48000
-# palabrotas que se tapan: (bloque, ini, fin en la voz original, pitido extra en segundos)
-TACOS = {'b1': [(34.70, 34.95, 0)], 'b2': [(25.72, 26.50, 0), (51.79, 52.15, 0), (77.07, 77.355, 0)], 'b3': [(42.72, 42.965, 0), (52.47, 52.82, 0), (76.50, 76.80, 0)],
-         'b4': [(57.03, 57.285, 0)], 'b5': [(42.60, 43.03, 0), (62.50, 62.79, 0), (99.44, 99.90, 1.75)]}
-TAPADA = {'puta': 'p#@!', 'puto': 'p#@!', 'coño': 'c#@!', 'culo': 'c#@!', 'gilipollas': 'g#@!'}
+# palabrotas: se oye el principio y se pita solo el final: (bloque, ini, fin en la voz original, pitido extra en segundos)
+TACOS = {'b1': [(34.825, 34.955, 0)], 'b2': [(26.10, 26.50, 0), (51.905, 52.15, 0), (77.21, 77.365, 0)], 'b3': [(42.81, 42.965, 0), (52.67, 52.825, 0), (76.64, 76.80, 0)],
+         'b4': [(57.16, 57.285, 0)], 'b5': [(42.70, 42.97, 0), (62.63, 62.79, 0), (99.575, 99.90, .5)]}
+TAPADA = {'gilipollas': 'gilipo####', 'puta': 'pu##', 'puto': 'pu##', 'coño': 'co##', 'culo': 'cu##'}
 
 
 def sfx(n):
@@ -58,7 +58,7 @@ class Voz:
             trozos.append((t0, y))
             pal = [dict(w=w['w'], ini=t + (w['ini'] - f['ini']) / VEL, fin=t + (w['fin'] - f['ini']) / VEL) for w in f['pal']]
             for w in pal:
-                for u, v in TAPADA.items(): w['w'] = w['w'].replace(u, v).replace('@!!', '@!')
+                for u, v in TAPADA.items(): w['w'] = w['w'].replace(u, v)
             fin = t + (f['fin'] - f['ini']) / VEL
             r = dict(esc=e, txt=f['txt'], ini=t, fin=fin, palabras=pal)
             s.esc[e]['f'].append(r); s.fr.append(r); t = fin
@@ -84,47 +84,63 @@ class Voz:
     def fin(s, e, i=None): return s.esc[e]['fin'] if i is None else s.esc[e]['f'][i]['fin']
 
 
+def ritmo(anclas, vmin=1.0):
+    """Ningun tramo por debajo de la velocidad real: mueve lo minimo las anclas (regresion isotonica) y convierte
+    los acelerones cortos y brutales en un corte limpio a velocidad normal."""
+    X = [a for a, _ in anclas]; Z = [b - vmin * a for a, b in anclas]; n = len(X)
+    B = []
+    for i, z in enumerate(Z):
+        B.append([z, .35 if i in (0, n - 1) else 1.0, 1])
+        while len(B) > 1 and B[-2][0] > B[-1][0]:
+            z1, w1, k1 = B.pop(); z0, w0, k0 = B.pop(); B.append([(z0 * w0 + z1 * w1) / (w0 + w1), w0 + w1, k0 + k1])
+    Y = [z + vmin * x for x, z in zip(X, [b[0] for b in B for _ in range(b[2])])]
+    o = []
+    for i in range(n):
+        o.append((X[i], max(0, Y[i])))
+        if i + 1 < n:
+            d = X[i + 1] - X[i]; v = (Y[i + 1] - Y[i]) / max(d, 1e-3)
+            if v > 4.4 and d < 1.35:
+                m = X[i] + d * .45; k = 1.25; o += [(m, Y[i] + (m - X[i]) * k), (m + 1e-4, Y[i + 1] - (X[i + 1] - m) * k)]
+    return o
+
+
 class Toma:
     """Tramo de partida con anclas [(t_video, t_partida)...]: cada accion cae en su palabra."""
 
     def __init__(s, p, anclas, t0, blur=False, rev=False):
-        s.path = str(T / f'limpio/{P[p]}.mp4'); s.t0 = t0; s.blur = blur; s.rev = rev
+        s.path = str(T / f'limpio/{P[p]}.mp4'); s.t0 = t0; s.rev = rev; s.p = p
         s.X = [a for a, _ in anclas]; s.Y = [b for _, b in anclas]
-        s.a, s.z = min(s.Y), max(s.Y)
-        v = max(abs((y1 - y0) / max(x1 - x0, 1e-3)) for x0, y0, x1, y1 in zip(s.X, s.Y, s.X[1:], s.Y[1:])) if len(s.X) > 1 else 1
-        s.r = 60 if v < 2.5 else max(2, 60 / v * 1.0) if v < 6 else max(.4, 30 / v)
-        s.proc = None; s.i = -1; s.u = None; s.mem = None
+        s.a, s.z = min(s.Y), max(s.Y); s.proc = None; s.i = -1; s.u = None; s.mem = None; s.k = -1
+        if rev: s.r = max(.4, 30 / max(abs((s.Y[-1] - s.Y[0]) / (s.X[-1] - s.X[0])), .5))
 
-    def abre(s):
-        s.proc = sp.Popen(['ffmpeg', '-v', 'error', '-ss', f'{s.a:.3f}', '-t', f'{s.z - s.a + .15:.3f}', '-i', s.path, '-vf', f'fps={s.r:.4f}', '-an', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], stdout=sp.PIPE, stderr=sp.DEVNULL)
+    def abre(s, a, z, r):
+        s.proc = sp.Popen(['ffmpeg', '-v', 'error', '-ss', f'{a:.3f}', '-t', f'{z - a + .25:.3f}', '-i', s.path, '-vf', f'fps={r:.4f}', '-an', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], stdout=sp.PIPE, stderr=sp.DEVNULL)
 
     def lee(s):
         b = s.proc.stdout.read(1920 * 864 * 3)
         return np.frombuffer(b, np.uint8).reshape(864, 1920, 3) if len(b) == 1920 * 864 * 3 else None
 
     def __call__(s, lt):
-        j = int(round((float(np.interp(s.t0 + lt, s.X, s.Y)) - s.a) * s.r))
-        if s.proc is None and s.mem is None: s.abre()
+        t = s.t0 + lt
         if s.rev:
             if s.mem is None:
-                s.mem = []
+                s.mem = []; s.abre(s.a, s.z, s.r)
                 while (q := s.lee()) is not None: s.mem.append(q)
-            q = s.mem[min(max(j, 0), len(s.mem) - 1)]
-        else:
-            while s.i < j:
-                q = s.lee()
-                if q is None: break
-                s.u = q; s.i += 1
-            q = s.u
-        im = Image.fromarray(q)
-        if s.blur:
-            f = im.resize((96, 43), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3)).resize((1920, 1080), Image.BICUBIC).point(lambda v: int(v * .6))
-            f.paste(im, (0, 0)); return f
-        return im
+            j = round((float(np.interp(t, s.X, s.Y)) - s.a) * s.r); return Image.fromarray(s.mem[min(max(j, 0), len(s.mem) - 1)])
+        k = max([i for i in range(len(s.X) - 1) if s.X[i] <= t] or [0]); d = s.X[k + 1] - s.X[k]; v = (s.Y[k + 1] - s.Y[k]) / max(d, 1e-6)
+        if k != s.k:
+            if s.proc: s.proc.kill()
+            s.k = k; s.i = -1; s.r = 60 if v < 1.9 else 30 / v * (2 if v < 8 else 1); s.abre(s.Y[k], s.Y[k + 1] + (.5 if k == len(s.X) - 2 else 0), s.r)
+        j = int((t - s.X[k]) * v * s.r + 1e-3)
+        while s.i < j:
+            q = s.lee()
+            if q is None: break
+            s.u = q; s.i += 1
+        return Image.fromarray(s.u)
 
     def cerrar(s):
         if s.proc: s.proc.kill()
-        s.proc = None; s.mem = None
+        s.proc = None; s.mem = None; s.k = -1
 
 
 L = (1.25, 768, 432); R = (1.25, 1152, 432)           # camara base: barra de plantas siempre entera
@@ -175,7 +191,7 @@ def girasol(n, alto):
         al = c.getchannel('A'); b = al.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1))
         s = Image.new('RGBA', c.size); s.putalpha(al.filter(ImageFilter.GaussianBlur(10)).point(lambda v: v // 2))
         w = Image.new('RGBA', c.size, (255, 255, 255, 0)); w.putalpha(b)
-        _g[(n, alto)] = Fija(Image.alpha_composite(Image.alpha_composite(s, w), c))
+        _g[(n, alto)] = Fija(Image.alpha_composite(Image.alpha_composite(s, w), c)); _g[(n, alto)].pose = n
     return _g[(n, alto)]
 
 
@@ -342,7 +358,9 @@ def subtitulos(v, pos={}):
                 if k + 1 == len(tr) and f['ini'] < p0 < f['fin'] and p1 > t1: t1 = min(p1, sig)
             im = M.img_subtitulo(tuple(w['w'] for w in ws[a:j]), SUB_T); e = f['esc']; ii = v.esc[e]['f'].index(f)
             x, y = pos.get((e, ii), pos.get(e, (960, SUB_Y))); x = min(max(x, im.width / 2 + 10), 1910 - im.width / 2)
-            q = Capa(ws[a]['ini'], t1, Fija(im), quieto(x, y), z=100, nombre='sub'); q.palabras = [w['w'] for w in ws[a:j]]; out.append(q)
+            pz = [(ws[a]['ini'], t1, 0)]                  # sobre un meme en negro, el subtitulo va abajo y centrado
+            for n0, n1 in NEGROS: pz = [(p, q, g) for x0, x1, g0 in pz for p, q, g in ((x0, min(x1, n0), g0), (max(x0, n0), min(x1, n1), 1), (max(x0, n1), x1, g0)) if q - p > .02]
+            for p, q_, g in pz: q = Capa(p, q_, Fija(im), quieto(960 if g else x, SUB_Y if g else y), z=100, nombre='sub'); q.palabras = [w['w'] for w in ws[a:j]]; out.append(q)
     return out
 
 
@@ -367,29 +385,73 @@ def opaco(im, lt):
     im = im.copy(); im.putalpha(im.getchannel('A').point(lambda q: min(255, int(q * 1.9)))); return im
 
 
-TOPE = 2.8                                             # efectos + musica nunca pasan de la voz + 3 dB
+TOPE = 3.0                                             # efectos + musica nunca pasan de la voz + 3 dB
+NEGROS, TOMAS = [], []                                 # memes a pantalla negra [(t0, t1)] y clips de partida del bloque
+MUS_VOZ, MUS_HUECO, MUS_NEGRO = -12.0, -8.5, -24.0    # musica respecto a la voz: hablando, en los huecos y bajo un meme en negro
 
 
-def mezcla(b, v, S, MU, baja=-10):
-    """Voz + musica (con ducking) + efectos que bajan `baja` dB mientras se habla: la voz siempre por encima."""
-    o = F3 / 'out'; lee = lambda p: np.frombuffer(sp.run(['ffmpeg', '-v', 'error', '-i', str(p), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
-    v.guarda(o / f'{b}_cero.wav', np.zeros_like(v.x))
-    M.mezclar(o / f'{b}_voz.wav', [], MU, 0, v.dur, o / f'{b}_a.wav'); M.mezclar(o / f'{b}_cero.wav', S, [], 0, v.dur, o / f'{b}_e.wav')
-    a, e = lee(o / f'{b}_a.wav'), lee(o / f'{b}_e.wav'); n = min(len(a), len(e)); k = 480
-    act = np.zeros(n // k + 2)
-    for f in v.fr: act[int(f['ini'] * 100):int(f['fin'] * 100) + 1] = 1
-    g = act.copy()
-    for i in range(1, len(g)): g[i] = min(1, g[i - 1] + .4) if act[i] else max(0, g[i - 1] - .06)
-    db = np.interp(np.arange(n) / k, np.arange(len(g)), g * baja)[:, None]
-    e = e[:n] * 10 ** (db / 20)
-    vz = v.solo; m = len(vz) // k; rv = np.sqrt((vz[:m * k].reshape(-1, k) ** 2).mean(1)); ref = np.sqrt((rv[rv > .02] ** 2).mean() / 2)   # nivel medio de la voz (la voz mono pierde 3 dB al pasar a estereo)
-    c2 = np.concatenate([[0], np.cumsum((e ** 2).max(1).astype(np.float64))]); i0 = np.arange(0, n, k); w = int(.05 * SR)
-    rm = np.sqrt((c2[np.minimum(i0 + w // 2, n)] - c2[np.maximum(i0 - w // 2, 0)]) / w); ca = np.concatenate([[0], np.cumsum((a[:n] ** 2).max(1).astype(np.float64))]); ra = np.sqrt((ca[np.minimum(i0 + w // 2, n)] - ca[np.maximum(i0 - w // 2, 0)]) / w)
-    ra = np.where(np.interp(i0 / k, np.arange(len(act)), act) > 0, 0, ra); g2 = np.minimum(1, np.maximum(ref * 10 ** (TOPE / 20) - ra, .05 * ref) / np.maximum(rm, 1e-6))
-    g2 = np.array([g2[max(0, i - 4):i + 5].min() for i in range(len(g2))]); g2 = np.convolve(np.pad(g2, 2, mode='edge'), np.ones(5) / 5, 'valid')
-    e = e * np.interp(np.arange(n), i0, g2)[:, None]
-    y = a[:n] + e
-    sp.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'alimiter=limit=0.84:attack=3:release=60:level=false', str(o / f'{b}.wav')], input=np.pad(y, ((0, SR), (0, 0)))[:round(round(v.dur * FPS) / FPS * SR)].astype(np.float32).tobytes(), check=True)
+def _lee(p, ini=0, d=None, hp=0):
+    c = ['ffmpeg', '-v', 'error', '-ss', f'{ini:.3f}'] + (['-t', f'{d:.3f}'] if d else []) + ['-i', str(p), '-vn', '-af', f'highpass=f={hp}' if hp else 'anull', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-']
+    return np.frombuffer(sp.run(c, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+
+
+def _nivel(x, w=.05, k=480):
+    """RMS (canal mas alto) en ventana centrada w, cada 10 ms."""
+    n = len(x); c = np.concatenate([[0], np.cumsum((x ** 2).max(1).astype(np.float64))]); i = np.arange(0, n, k); h = int(w * SR / 2)
+    a, b = np.maximum(i - h, 0), np.minimum(i + h, n); return np.sqrt((c[b] - c[a]) / np.maximum(b - a, 1))
+
+
+def _curva(q, sube, baja):
+    """Suaviza una curva en dB (paso 10 ms): sube y baja a tantos dB por paso."""
+    o = q.copy()
+    for i in range(1, len(o)): o[i] = o[i - 1] + min(max(q[i] - o[i - 1], -baja), sube)
+    return o
+
+
+def rel(db): return min(max((db + 19) * .7 - 1, -8), 3)          # nivel pedido en el guion de montaje -> dB respecto a la voz (golpe mas fuerte del efecto)
+
+
+def mezcla(b, v, S, MU):
+    """Voz + musica continua (12-14 dB por debajo hablando, mas alta en los huecos) + efectos medidos por su golpe mas fuerte."""
+    o = F3 / 'out'; N = round(round(v.dur * FPS) / FPS * SR); k = 480; m = N // k + 1
+    voz = np.repeat(v.x[:N, None], 2, 1) * .7071; voz = np.pad(voz, ((0, N - len(voz)), (0, 0)))
+    z = v.solo[:len(v.solo) // k * k].reshape(-1, k); rv = np.sqrt((z ** 2).mean(1)); ref = float(np.sqrt((rv[rv > .02] ** 2).mean() / 2)); g = lambda d: 10 ** (d / 20)
+    act = np.zeros(m + 1)
+    for f in v.fr: act[max(0, int(f['ini'] * 100) - 8):int(f['fin'] * 100) + 6] = 1
+    neg = np.zeros(m + 1)
+    for a, c in NEGROS: neg[int(a * 100):int(c * 100)] = 1
+    interp = lambda q: np.interp(np.arange(N) / k, np.arange(len(q)), q)[:, None].astype(np.float32)
+    # musica: nivel igualado (ventana de 2 s) para que no desaparezca en las partes flojas de la cancion
+    mu = np.zeros((N, 2), np.float32)
+    for t0, t1, p, ini, extra, fi, fo in MU:
+        n = int((min(t1, v.dur) - t0) * SR); x = _lee(p, ini, (t1 - t0) + .1)
+        if len(x) < n:                                    # se repite desde el principio, con un cruce corto
+            y = _lee(p, 0, None); y = y[:max(len(y) - int(.05 * SR), SR)]
+            while len(x) < n:
+                c = min(int(.25 * SR), len(x)); u = np.linspace(0, 1, c)[:, None]; x[-c:] = x[-c:] * (1 - u) + y[:c] * u; x = np.concatenate([x, y[c:]])
+        x = x[:n]; L_ = _nivel(x, 2.0); L_ = np.maximum(L_, np.percentile(L_, 90) * .3); x = x * np.interp(np.arange(n), np.arange(len(L_)) * k, ref / np.maximum(L_, 1e-5))[:, None] * g(extra)
+        for q, s in ((int(fi * SR), 1), (int(fo * SR), -1)):
+            q = min(q, n)
+            if q: r = np.sin(np.linspace(0, np.pi / 2, q))[:, None]; (x.__setitem__(slice(0, q), x[:q] * r) if s > 0 else x.__setitem__(slice(n - q, n), x[n - q:] * r[::-1]))
+        i = int(t0 * SR); e = min(N, i + n); mu[i:e] += x[:e - i].astype(np.float32)
+    mu *= g(interp(_curva(np.where(neg > 0, MUS_NEGRO, np.where(act > 0, MUS_VOZ, MUS_HUECO)), .12, 1.2)))
+    # efectos
+    ef = np.zeros((N, 2), np.float32); mem = {}
+    for t, p, db, ini, d in S:
+        q = (str(p), round(ini, 2), d)
+        if q not in mem: mem[q] = _lee(p, ini, d, 160 if 'limpio' in str(p) else 0)
+        x = mem[q]; x = x[int(np.argmax(np.abs(x).max(1) > .05 * np.abs(x).max())) if not ini else 0:]
+        if not len(x) or t >= v.dur: continue
+        x = x * (ref * g(rel(db)) / max(_nivel(x).max(), 1e-5)); c = min(int(.06 * SR), len(x)); x[-c:] *= np.linspace(1, 0, c)[:, None]
+        if 'limpio' in str(p): c = min(int(.03 * SR), len(x)); x[:c] *= np.linspace(0, 1, c)[:, None]
+        i = int(max(t, 0) * SR); e = min(N, i + len(x)); ef[i:e] += x[:e - i]
+    ef *= g(interp(_curva(np.where((act > 0) & (neg == 0), -5.0, 0.0), .15, 2.0)))
+    # tope: efectos + musica <= voz + TOPE (y a la altura de la voz mientras se habla)
+    tp = np.interp(np.arange(len(_nivel(ef))), np.arange(m + 1), np.where((act > 0) & (neg == 0), ref * g(-1), ref * g(TOPE)))
+    q = np.minimum(1, np.maximum(tp - _nivel(mu), .1 * ref) / np.maximum(_nivel(ef), 1e-6)); q = np.array([q[max(0, i - 5):i + 6].min() for i in range(len(q))]); q = np.convolve(np.pad(q, 2, mode='edge'), np.ones(5) / 5, 'valid')
+    ef *= interp(q)
+    guarda = lambda x, n, af='anull': sp.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', af, str(o / n)], input=x.astype(np.float32).tobytes(), check=True)
+    guarda(mu, f'{b}_mu.wav'); guarda(ef, f'{b}_ef.wav'); guarda(voz + mu + ef, f'{b}.wav', 'alimiter=limit=0.84:attack=3:release=60:level=false')
 
 
 def con_borde(im, lt):
@@ -399,23 +461,69 @@ def con_borde(im, lt):
 
 
 # ---------------------------------------------------------------- utiles de escena (bloques 1-5)
+POSE = {'susto': ('mario-jump-sound', 'Piuww', 63), 'pulgares': ('anime-pop-sfx', 44), 'risa': ('cartoon-boing', 45), 'facepalm': (16, 'slap-hard'), 'enfado': ('minecraft-hit', 53), 'encoge': ('slip-sfx', 62),
+        'piensa_a': ('ddlc-select-sfx', 30), 'piensa_b': (31, 'ddlc-select-sfx'), 'saluda': (51, 'funny-whoosh-sfx'), 'brazos': ('whoosh-wind-sfx', 66)}
+
+
+def tenso():
+    """Fondo de tension: «Suspenso» y «Dark Souls jefe final» unidos sin sus silencios (solo en el disco de la sesion)."""
+    p = F3 / 'sfx/tenso.wav'
+    if not p.exists(): sp.run(['ffmpeg', '-y', '-v', 'error', '-i', str(sfx(64)), '-i', str(sfx(35)), '-filter_complex', '[0]atrim=0.05:5.8,asetpts=PTS-STARTPTS,loudnorm=I=-18:TP=-2,aresample=48000[a];[1]atrim=0.35:7,asetpts=PTS-STARTPTS,loudnorm=I=-18:TP=-2,aresample=48000[b];[a][b]acrossfade=d=0.5', str(p)], check=True)
+    return p
+
+
+def tictac():
+    """Tic de la ruleta (chasquido corto de madera), una sola vez en disco."""
+    p = F3 / 'sfx/tic.wav'
+    if not p.exists():
+        t = np.arange(int(.035 * SR)) / SR; q = np.random.default_rng(3)
+        x = (np.sin(2 * np.pi * 1900 * t) * .6 + np.sin(2 * np.pi * 950 * t) * .5 + q.normal(0, .35, len(t))) * np.exp(-t * 170); x[:40] *= np.linspace(0, 1, 40)
+        sp.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', str(p)], input=(x * .5).astype(np.float32).tobytes(), check=True)
+    return p
+
+
 def kit():
-    C, S, MU = [], [], []
-    A = lambda *a, **k: C.append(Capa(*a, **k))
+    C, S, MU = [], [], []; NEGROS.clear(); TOMAS.clear(); usos = {}
+
     def s(t, n, db=-19, ini=0, d=None): S.append((t, sfx(n) if not isinstance(n, Path) else n, db, ini, d))
+
+    def A(t0, t1, fu, *a, **k):
+        C.append(Capa(t0, t1, fu, *a, **k)); po = getattr(fu, 'pose', None)
+        if po and k.get('son', 1): i = usos.get(po, 0); usos[po] = i + 1; s(t0 + .02, POSE[po][i % len(POSE[po])], -21)
+        if isinstance(fu, Ruleta):                        # tic-tic al girar y golpe al parar en cada planta
+            tt = np.arange(t0, t1, .004); w = 360 / len(fu.o); n = np.floor(np.array([fu.ang(t) for t in tt]) / (w / 2)); u = -1
+            for t in tt[1:][np.diff(n) != 0]:
+                if t - u >= .062: s(t, tictac(), -23); u = t
+            for _, x1, p, _ in fu.g:
+                if p is not None: s(x1, 52, -17, 0, .5)
+
     def juego(p, anclas, cam=None, ex=None, t0=None, t1=None, ef=None, libre=False, z=0):
         t0 = anclas[0][0] if t0 is None else t0; t1 = anclas[-1][0] if t1 is None else t1
-        T_ = Toma(p, anclas, t0); T_.p = p
+        T_ = Toma(p, ritmo(anclas), t0); TOMAS.append((t0, t1, T_))
         A(t0, t1, T_, camara(cam or [(t0, L)], t0, ex, libre), z=z, nombre='juego', efecto=ef)
+
+    def real(p, y, d, db=-15):
+        """Sonido de la propia partida (segundo y de la version limpia), colocado donde se ve ese momento."""
+        for a, b, T_ in TOMAS:
+            for x0, y0, x1, y1 in zip(T_.X, T_.Y, T_.X[1:], T_.Y[1:]):
+                if T_.p == p and y0 <= y < y1 and x1 - x0 > .01: s(x0 + (y - y0) * (x1 - x0) / (y1 - y0), T / f'limpio/{P[p]}.mp4', db, y, d); return
+        print('  ! sonido fuera de plano', p, y)
+
+    def negro(t, d, img, son, db=-15, ini=0, alto=800):
+        """Corte seco a negro con el meme grande en el centro, sin marco, y corte seco de vuelta."""
+        im = Image.open(img).convert('RGBA') if not isinstance(img, Image.Image) else img; k = min(1500 / im.width, alto / im.height); im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        A(t, t + d, Fija(Image.new('RGBA', (W, H), (0, 0, 0, 255))), quieto(), z=95, nombre='negro'); A(t, t + d, Fija(im), quieto(960, 465), z=96, nombre='meme_negro'); NEGROS.append((t, t + d))
+        if son is not None: s(t, son, db, ini, d + .15)
+
     def g(t0, t1, n, x=1690, alto=900, y=1010, snd=True, lado=0, **k):
         m = girasol(n, alto).img.width / 2 + 8; x = min(max(x, m), 1920 - m)          # nunca cortado por los lados
-        A(t0, t1, girasol(n, alto), vivo(x, y, **k), z=40, nombre='girasol'); snd and s(t0, 'whoosh', -27)
-    def rot(t0, t1, txt, x, y, tam=110, col=(255, 225, 53), snd='pop-sfx', borde=(0, 0, 0), rr=0, fondo_=None): A(t0, t1, rotulo(txt, tam, col, borde, 12, fondo=fondo_, rot=rr), pop(x, y), z=50, nombre='rotulo'); snd and s(t0, snd, -22)
+        (A if snd else lambda *a, **q: C.append(Capa(*a, **q)))(t0, t1, girasol(n, alto), vivo(x, y, **k), z=40, nombre='girasol')
+
+    def rot(t0, t1, txt, x, y, tam=110, col=(255, 225, 53), snd='pop-sfx', borde=(0, 0, 0), rr=0, fondo_=None): A(t0, t1, rotulo(txt, tam, col, borde, 12, fondo=fondo_, rot=rr), pop(x, y), z=50, nombre='rotulo'); s(t0, snd or 'pop-sfx', -20 if snd else -23)
+
     def poses(lista, b, x=270, y=640, alto=820, entra=True):
-        for i, (t, n) in enumerate(lista):
-            t1 = lista[i + 1][0] if i + 1 < len(lista) else b
-            A(t, t1, girasol(n, alto), vivo(x, y, sale=0) if i == 0 and entra else cambia(x, y), z=40, nombre='girasol')
-            if i == 0 and entra: s(t, 'whoosh', -27)
+        for i, (t, n) in enumerate(lista): A(t, lista[i + 1][0] if i + 1 < len(lista) else b, girasol(n, alto), vivo(x, y, sale=0) if i == 0 and entra else cambia(x, y), z=40, nombre='girasol')
+
     def tirada(a, b, orden, ini, plan, juntas=(), alto=230, y0=300, D=760):
         """Ruleta a la izquierda; cada planta sale en grande a la derecha y pasa a su hueco. plan: [(planta, t, t_giro, vueltas)]"""
         A(a, b, Ruleta(a, [(tg, t - .04, p, vu) for p, t, tg, vu in plan], D, orden=orden, ini=ini), quieto(440, 495), z=10, nombre='ruleta'); A(a, b, flecha(110), quieto(440, 495 - D / 2 - 6), z=12, nombre='flecha')
@@ -430,7 +538,16 @@ def kit():
                 q = ease_in_out((lt - hq) / .25); return 1390 + (X - 1390) * q, 705 + (y0 - 705) * q, 1.6 - .6 * q, 1
             A(t, b, carta(p, alto), an, z=30 + i, nombre='carta')
             A(t + (hq + .3 if gr else .15), b, rotulo(p.upper().replace(' ', '\n'), cab, (255, 255, 255), grosor=6), pop(X, y0 + alto / 2 + (52 if ' ' in p else 36)), z=30, nombre='nombre')
-        for p, t, tg, vu in plan: s(tg, 'spin-sfx', -22, 0, max(.1, t - tg)); s(t, 29, -21)
+        for p, t, tg, vu in plan: s(t, 29, -21); s(t + .42, 'whoosh-sfx-2', -25)
+
+    def pista(L_, fin):
+        """Musica seguida: [(t, archivo, segundo de la cancion, dB extra)]; archivo None = silencio. Cruce corto entre canciones."""
+        L_ = sorted(L_, key=lambda q: q[0])
+        for i, (t, p, ini, ex) in enumerate(L_):
+            if p is None: continue
+            sig = L_[i + 1] if i + 1 < len(L_) else (fin, None); cr = sig[1] is not None
+            MU.append((t, sig[0] + (.3 if cr else 0), sfx(p) if not isinstance(p, str) else tenso() if p == 'tenso' else T / f'assets/sfx2/{p}.mp3' if '-' in p else F3 / f'packs/{p}.opus', ini, ex, .3 if i and L_[i - 1][1] is not None else .08, .3 if cr else .06))
+    A.real, A.negro, A.pista = real, negro, pista
     return C, S, MU, A, s, juego, g, rot, poses, tirada
 
 
@@ -454,7 +571,9 @@ def revisa(C, dur):
     """Un cartel o meme como mucho, nada encima de carteles del juego y ningun solape entre textos, ruleta, cartas y cara del girasol."""
     F = {}
     for k in range(int(dur * 10)):
-        t = k / 10 + .05; V = [c for c in C if c.t0 + .26 <= t < c.t1 - .16 and c.nombre in ('rotulo', 'meme', 'marcador', 'sub', 'ruleta', 'girasol', 'carta', 'nombre')]
+        t = k / 10 + .05
+        if any(a - .05 <= t <= b + .05 for a, b in NEGROS): continue
+        V = [c for c in C if c.t0 + .26 <= t < c.t1 - .16 and c.nombre in ('rotulo', 'meme', 'marcador', 'sub', 'ruleta', 'girasol', 'carta', 'nombre')]
         car = [c for c in V if c.nombre in ('rotulo', 'meme', 'marcador')]
         if len(car) > 1: F.setdefault('DOS CARTELES ' + ' + '.join(getattr(c.fuente, 'texto', c.nombre)[:20] for c in car), []).append(t)
         for j in C:
