@@ -556,4 +556,4 @@ Falta una música de **tensión** para la final: ninguna de las 6 lo es. En efec
 
 - X roja sobre las cartas de relleno en todos los niveles: tabla `RELLENO` y función `tacha` en `scripts/base_ruleta.py`. Va dibujada en la imagen de la partida, así que sigue a la barra en los zooms.
 - Revisadas las nueve grabaciones enteras: ninguna carta de relleno llega a plantarse (la maceta del 3-8, intento 1, y la Seta miedica del 4-8 solo se marcan y se sueltan).
-- `scripts/final.sh` saca el vídeo final: 1920x1080, 30 fps, H.264 CRF 17, AAC 320k.
+- `scripts/final.sh` saca el vídeo final: 1920x1080, 30 fps, H.264 CRF 19,5 (con 17 pasa de los 500 MB que admite el envío), AAC 320k.
