@@ -10,4 +10,4 @@ if q == 'audio':
     print('dur', round(v.dur, 2), {k: (round(x['ini'], 1), round(x['fin'], 1)) for k, x in v.esc.items()}, 'pitidos', v.pit)
 elif q == 'revisa': print(b, round(v.dur, 2), {k: round(x['ini'], 1) for k, x in v.esc.items()}); revisa(C, v.dur)
 elif q == 'parte': render(b, C, 0, v.dur, None, int(sys.argv[4]), int(sys.argv[3]))
-elif q == 'final': render(b, C, 0, v.dur, None, int(sys.argv[4]), int(sys.argv[3]), (1920, 1080), 19.5, 'medium', 'final_')
+elif q == 'final': render(b, C, 0, v.dur, None, int(sys.argv[4]), int(sys.argv[3]), (1920, 1080), 20.8, 'medium', 'final_')
