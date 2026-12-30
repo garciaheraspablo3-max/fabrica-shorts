@@ -551,3 +551,9 @@ Falta una música de **tensión** para la final: ninguna de las 6 lo es. En efec
 
 - `scripts/mete_planterna.py` inserta el audio `planterna` en la voz del bloque 4, entre «que es gratis» y «Ya está», a la misma sonoridad. El bloque 4 dura 4,66 s más.
 - Zoom a la barra de arriba con el catálogo oscurecido, X roja en Repetidora y Nuez, y flecha en Seta desesporadora y Planterna. Ninguna otra carta señalada.
+
+## 12. Versión final
+
+- X roja sobre las cartas de relleno en todos los niveles: tabla `RELLENO` y función `tacha` en `scripts/base_ruleta.py`. Va dibujada en la imagen de la partida, así que sigue a la barra en los zooms.
+- Revisadas las nueve grabaciones enteras: ninguna carta de relleno llega a plantarse (la maceta del 3-8, intento 1, y la Seta miedica del 4-8 solo se marcan y se sueltan).
+- `scripts/final.sh` saca el vídeo final: 1920x1080, 30 fps, H.264 CRF 17, AAC 320k.

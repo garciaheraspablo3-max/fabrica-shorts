@@ -104,6 +104,36 @@ def ritmo(anclas, vmin=1.0):
     return o
 
 
+# cartas de relleno de la barra (posicion 0-9) y segundos de la partida entre los que llevan X
+RELLENO = {'1a': (range(4, 10), 28, 360.6), '1b': (range(6, 10), 17, 999), '2': (range(6, 10), 16, 999), '3a': (range(6, 10), 22, 455.4), '3b': (range(6, 10), 0, 999),
+           '4': (range(7, 10), 38, 999), '5a': (range(6, 10), 29.5, 460.8), '5b': (range(6, 10), 6, 375.0), '5c': (range(6, 10), 6, 999)}
+
+
+def _x_barra(k=4):
+    im = Image.new('RGBA', (94 * k, 94 * k)); d = ImageDraw.Draw(im)
+    for w, c in ((19 * k, (0, 0, 0)), (11 * k, (255, 30, 30))): d.line((12 * k, 12 * k, 82 * k, 82 * k), fill=c, width=w); d.line((82 * k, 12 * k, 12 * k, 82 * k), fill=c, width=w)
+    return im
+_X = _x_barra(); _XM = {}
+
+
+def tacha(im, p, y):
+    """X roja sobre las cartas de relleno, dibujada en la propia imagen de la partida: sigue a la barra en cualquier zoom."""
+    ii, a, z = RELLENO[p]
+    if not a <= y < z: return im
+    if z < 900 and y > z - 1.2:                          # al perder, el juego quita la barra de golpe
+        q = np.asarray(im)[15:105, [round(510.2 + 73.6 * i) for i in range(5, 10)]].astype(int)
+        if np.median(q[..., 2]) > 75 or np.median(q[..., 0] - q[..., 2]) < 20: return im
+    im = im.copy()
+    for n, i in enumerate(ii):
+        k = 1.0
+        if p == '5a' and y < 31:                         # entran una a una, como en el 1-8
+            u = (y - a - .09 * n) / .22
+            if u <= 0: continue
+            k = 1 + .6 * max(0, 1 - u)
+        w = round(75.2 * k); g = _XM.setdefault(w, _X.resize((w, w), Image.LANCZOS)); im.paste(g, (round(BAR_X[i] - w / 2), round(62.4 - w / 2)), g)
+    return im
+
+
 class Toma:
     """Tramo de partida con anclas [(t_video, t_partida)...]: cada accion cae en su palabra."""
 
@@ -126,7 +156,7 @@ class Toma:
             if s.mem is None:
                 s.mem = []; s.abre(s.a, s.z, s.r)
                 while (q := s.lee()) is not None: s.mem.append(q)
-            j = round((float(np.interp(t, s.X, s.Y)) - s.a) * s.r); return Image.fromarray(s.mem[min(max(j, 0), len(s.mem) - 1)])
+            j = round((float(np.interp(t, s.X, s.Y)) - s.a) * s.r); j = min(max(j, 0), len(s.mem) - 1); return tacha(Image.fromarray(s.mem[j]), s.p, s.a + j / s.r)
         k = max([i for i in range(len(s.X) - 1) if s.X[i] <= t] or [0]); d = s.X[k + 1] - s.X[k]; v = (s.Y[k + 1] - s.Y[k]) / max(d, 1e-6)
         if k != s.k:
             if s.proc: s.proc.kill()
@@ -136,7 +166,7 @@ class Toma:
             q = s.lee()
             if q is None: break
             s.u = q; s.i += 1
-        return Image.fromarray(s.u)
+        return tacha(Image.fromarray(s.u), s.p, s.Y[k] + max(s.i, 0) / s.r)
 
     def cerrar(s):
         if s.proc: s.proc.kill()
@@ -319,11 +349,11 @@ def marco(p, alto, borde=10):
     c = Image.new('RGBA', (im.width + 2 * borde, im.height + 2 * borde), (255, 255, 255, 255)); c.paste(im, (borde, borde)); return Fija(c)
 
 
-def render(nombre, capas, t0, t1, audio, partes=4, parte=None, tam=(1280, 720), crf=25):
+def render(nombre, capas, t0, t1, audio, partes=4, parte=None, tam=(1280, 720), crf=25, pre='veryfast', suf=''):
     """Un trozo del video en baja calidad (sin audio)."""
     a = t0 + round((t1 - t0) * FPS * parte / partes) / FPS; b = t0 + round((t1 - t0) * FPS * (parte + 1) / partes) / FPS
-    o = F3 / f'out/{nombre}_{parte}.mp4'; vis = [c for c in capas if c.t1 > a and c.t0 < b]
-    p = sp.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', f'scale={tam[0]}:{tam[1]}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(crf), '-threads', '1', '-pix_fmt', 'yuv420p', str(o)], stdin=sp.PIPE)
+    o = F3 / f'out/{suf}{nombre}_{parte}.mp4'; vis = [c for c in capas if c.t1 > a and c.t0 < b]
+    p = sp.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', f'scale={tam[0]}:{tam[1]}', '-c:v', 'libx264', '-preset', pre, '-crf', str(crf), '-threads', '1', '-pix_fmt', 'yuv420p', *(['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709'] if suf else []), str(o)], stdin=sp.PIPE)
     for i in range(round((b - a) * FPS)):
         t = a + i / FPS + 1e-6; p.stdin.write(M.componer(vis, t).tobytes())
         for c in vis:
