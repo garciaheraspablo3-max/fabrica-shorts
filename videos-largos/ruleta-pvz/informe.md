@@ -546,3 +546,8 @@ Falta una música de **tensión** para la final: ninguna de las 6 lo es. En efec
 - **Causa de los tirones:** el montaje, no las grabaciones. Los originales de Drive van fluidos en los tramos señalados. El montaje ralentizaba los clips (hasta x0,16) para cuadrarlos con las palabras y repetía fotogramas; en 6:52, además, el momento elegido era casi quieto. Ahora ningún clip baja de velocidad normal y siempre se leen 30 imágenes distintas por segundo. Única excepción, a propósito: la jugada final.
 - **Comprobadores:** `scripts/tirones.py` (fotogramas repetidos), `scripts/nivel.py` (música y efectos respecto a la voz, silencios) y `scripts/taco.py` (qué parte de cada palabrota queda tapada).
 - **Música:** unos 13 dB por debajo de la voz al hablar y unos 11 en los huecos. Silencio solo en el apagón y en la jugada final.
+
+## 11. Frase nueva de la Planterna (4-8)
+
+- `scripts/mete_planterna.py` inserta el audio `planterna` en la voz del bloque 4, entre «que es gratis» y «Ya está», a la misma sonoridad. El bloque 4 dura 4,66 s más.
+- Zoom a la barra de arriba con el catálogo oscurecido, X roja en Repetidora y Nuez, y flecha en Seta desesporadora y Planterna. Ninguna otra carta señalada.

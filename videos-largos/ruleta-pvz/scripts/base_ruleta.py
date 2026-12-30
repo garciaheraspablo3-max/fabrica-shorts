@@ -14,7 +14,7 @@ P = {'1a': '1-8_intento1_DERROTA', '1b': '1-8_intento2_VICTORIA', '2': '2-8_VICT
 SR = 48000
 # palabrotas: se oye el principio y se pita solo el final: (bloque, ini, fin en la voz original, pitido extra en segundos)
 TACOS = {'b1': [(34.825, 34.955, 0)], 'b2': [(26.10, 26.50, 0), (51.905, 52.15, 0), (77.21, 77.365, 0)], 'b3': [(42.81, 42.965, 0), (52.67, 52.825, 0), (76.64, 76.80, 0)],
-         'b4': [(57.16, 57.285, 0)], 'b5': [(42.70, 42.97, 0), (62.63, 62.79, 0), (99.575, 99.90, .5)]}
+         'b4': [(61.513, 61.638, 0)], 'b5': [(42.70, 42.97, 0), (62.63, 62.79, 0), (99.575, 99.90, .5)]}
 TAPADA = {'gilipollas': 'gilipo####', 'puta': 'pu##', 'puto': 'pu##', 'coño': 'co##', 'culo': 'cu##'}
 
 

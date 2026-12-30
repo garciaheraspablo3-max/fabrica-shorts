@@ -3,7 +3,7 @@ from base_ruleta import *
 
 def monta():
     v = Voz('b4', pre={36: .2, 38: .15, 40: .15}, post={35: .5, 36: .8, 37: .4, 38: .5, 39: .7, 40: .6, 41: 1.1},
-            extra={(35, 1): .35, (36, 1): .3, (36, 2): .45, (36, 3): .3, (38, 2): .5, (38, 4): .3, (39, 4): .15, (40, 1): .45, (40, 2): .2, (40, 4): .25, (41, 4): .3, (41, 5): .2})
+            extra={(35, 1): .35, (36, 1): .3, (36, 2): .45, (36, 3): .5, (36, 4): .2, (36, 6): .3, (38, 2): .5, (38, 4): .3, (39, 4): .15, (40, 1): .45, (40, 2): .2, (40, 4): .25, (41, 4): .3, (41, 5): .2})
     C, S, MU, A, s, juego, g, rot, poses, tirada = kit()
 
     # 35 --- ruleta corta: cinco plantas
@@ -16,17 +16,34 @@ def monta():
     g(v(35, 2), b, 'enfado', x=1390, y=850, alto=640, tiembla=3)
 
     # 36 --- la trampa
-    a, b = v(36), v.fin(36); t1, t2, t3, t4 = [v(36, i) for i in (1, 2, 3, 4)]; rec = lambda x, z, i: A(x, z, M.recuadro(108, 146, (255, 50, 40), 10), pop(BAR_X[i] * 1.25, 78), z=45, nombre='recuadro')
+    a, b = v(36), v.fin(36); t1, t2, t3, tp, tn, t4 = [v(36, i) for i in range(1, 7)]
     juego('4', [(a, 14.0), (t1 - .1, 24.0)], [(a, L)]); g(a + .2, t1 - .15, 'piensa_b')
-    juego('4', [(t1 - .1, 24.6), (t2 - .1, 27.2)], [(t1 - .1, L)]); rec(t1 - .05, t1 + .85, 2); s(t1 + .85, 73, -20)
-    juego('4', [(t2 - .1, 31.4), (t3 - .1, 34.0)], [(t2 - .1, L)]); rec(t2 - .05, t2 + .75, 3); s(t2 + .8, 73, -20)
-    juego('4', [(t3 - .1, 26.6), (t4 - .1, 29.3)], [(t3 - .1, (2.6, 600, 345))], libre=True); s(t3 + .9, 'pop-sfx', -20)
+    B0, B1 = (2.85, 790, 0), (3.0, 790, 0)             # zoom a la barra de arriba (las cartas elegidas), no al catalogo
+    neg = Fija(Image.new('RGBA', (2600, 1800), (0, 0, 0, 185)))
+    def sombra(t, t_, f, al):                          # oscurece todo lo que hay debajo de la barra (el catalogo)
+        def an(lt, d):
+            _, yy, z, _ = f(lt, 0); return 960, yy + z * (122 - 432) + 900, 1, min(1, max(0, al(lt)))
+        A(t, t_, neg, an, z=40, nombre='sombra')
+    def barra(t, t_, y0, cam):                         # clip a velocidad real + funcion para pegar algo a la carta i
+        juego('4', [(t, y0), (t_, y0 + t_ - t)], cam, libre=True); f = camara(cam, t, None, True); sombra(t, t_, f, (lambda lt: lt / .35) if t < t2 - 1 else lambda lt: 1)
+        def pega(p, q, fu, i, y=58, bote=0, n='equis'):
+            def an(lt, d):
+                x, yy, z, _ = f(p + lt - t, 0); k = 1 + .5 * max(0, 1 - lt / .12)
+                return x + z * (BAR_X[i] - 960), yy + z * (y - 432) + bote * math.sin(lt * 9), k, 1
+            A(p, q, fu, an, z=45, nombre=n)
+        return pega
+    e1, e2 = t2 - .3, t3 - .3                          # instante en que la carta se va de la barra
+    q = barra(t1 - .1, t2 - .1, 26.96 - (e1 - t1 + .1), [(t1 - .1, L), (t1 + .25, B0), (t2 - .1, B1)]); x_ = v(36, 1, 2); q(x_, e1, equis(170, 24), 2); s(x_, 73, -18); s(e1, 'whoosh', -22)
+    q = barra(t2 - .1, t3 - .1, 33.64 - (e2 - t2 + .1), [(t2 - .1, B0), (t3 - .1, B1)]); x_ = v(36, 2, 2); q(x_, e2, equis(170, 24), 3); s(x_, 73, -18); s(e2, 'whoosh', -22)
+    q = barra(t3 - .1, tp - .08, 34.06, [(t3 - .1, B0), (tp - .1, B1)]); x_ = v(36, 3, 3); q(x_, v.fin(36, 3) + .1, flecha_a(230, 90), 5, 158, 9, 'flecha'); s(x_, 'pop-sfx', -20)
+    q = barra(tp - .08, tn - .08, 34.06, [(tp - .1, B0), (tn - .1, B1)]); x_ = v(36, 4, 8); q(x_, tn - .08, flecha_a(230, 90), 4, 158, 9, 'flecha'); s(x_, 'pop-sfx', -20)
+    juego('4', [(tn - .08, 34.5), (t4 - .1, 34.5 + t4 - .02 - tn)], [(tn - .08, B1), (tn + .7, L)], libre=True); s(tn - .05, 'whoosh', -24)     # se abre y se ve la niebla
+    sombra(tn - .08, tn + .4, camara([(tn - .08, B1), (tn + .7, L)], tn - .08, None, True), lambda lt: 1 - lt / .45)
     juego('4', [(t4 - .1, 34.9), (b, 37.55)], [(t4 - .1, L)]); rot(t4 + .1, b, 'TRAMPA', 250, 330, 100, (255, 60, 50), snd='dun-dun-duuuunnnn', rr=-8); g(t4 + .3, b, 'encoge')
 
     # 37 --- la Petacereza que no usa
     a, b = v(37), v.fin(37)
     juego('4', [(a, 46.0), (b, 85.0)], [(a, L)])
-    A(v(37, 0, 1), v(37, 1), M.recuadro(108, 146, (255, 225, 40), 9), pop(BAR_X[2] * 1.25, 78), z=45, nombre='recuadro'); s(v(37, 0, 1), 'pop-sfx', -21)
     g(v(37, 2), b, 'facepalm'); s(v(37, 1) + .1, 26, -19, 0, .9)
     for i in range(9): s(a + .3 + .48 * i, 51, -23)
 
